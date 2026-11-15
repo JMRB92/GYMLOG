@@ -1,0 +1,81 @@
+{
+  "old": 143,
+  "added": 92,
+  "total": 235,
+  "templates": [
+    {
+      "name": "Plan de entrenamiento — 5 días",
+      "days": 5,
+      "slots": 29
+    },
+    {
+      "name": "TABLA DE ENTRENAMIENTO",
+      "days": 5,
+      "slots": 29
+    },
+    {
+      "name": "Full Body de 2 días",
+      "days": 2,
+      "slots": 16
+    },
+    {
+      "name": "Hipertrofia de 5 días",
+      "days": 5,
+      "slots": 24
+    },
+    {
+      "name": "Push Pull Legs de 3 días",
+      "days": 3,
+      "slots": 19
+    },
+    {
+      "name": "Rutina híbrida — 5 días",
+      "days": 5,
+      "slots": 37
+    }
+  ],
+  "images_new": 51,
+  "no_image_new": [
+    "Press inclinado en máquina",
+    "Press declinado en máquina",
+    "Aperturas en polea alta",
+    "Aperturas en polea baja",
+    "Aperturas declinadas con mancuernas",
+    "Press de pecho en máquina convergente",
+    "Press de pecho unilateral en máquina",
+    "Press de pecho en polea media",
+    "Aperturas de pecho con banda elástica",
+    "Pulldown en máquina",
+    "Pulldown unilateral en máquina",
+    "Remo sentado en polea con agarre cerrado",
+    "Remo abierto en máquina",
+    "Remo cerrado en máquina",
+    "Remo unilateral en máquina",
+    "Remo alto en máquina (High Row)",
+    "Remo en máquina T con agarre superior",
+    "Jalón unilateral en máquina",
+    "Pullover en polea con cuerda",
+    "Elevaciones laterales en máquina",
+    "Elevaciones laterales en polea bilateral",
+    "Press de hombros en máquina con agarre frontal",
+    "Elevación frontal en máquina",
+    "Encogimientos de hombros en máquina",
+    "Curl de bíceps en polea baja con barra Z",
+    "Curl de bíceps en máquina de discos",
+    "Extensión de tríceps en polea alta con barra Z",
+    "Fondos de tríceps en máquina de discos",
+    "Prensa pendular de piernas",
+    "Prensa de piernas vertical",
+    "Zancadas caminando con barra",
+    "Sentadilla pendular en máquina",
+    "Curl femoral tumbado unilateral en máquina",
+    "Patada de glúteo en máquina tumbada",
+    "Patada de glúteo en máquina de pie",
+    "Aducción de cadera en polea baja",
+    "Abducción de cadera en polea baja",
+    "Elevación de gemelos en prensa",
+    "Crunch en polea alta",
+    "Curl de muñeca en polea",
+    "Curl inverso con barra Z"
+  ]
+}
