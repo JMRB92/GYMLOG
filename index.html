@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/ui.css"></head>
 <body><div class="app">
 <header class="top"><div class="brandlockup"><img class="brand-logo" src="gym-log-logo.png" alt="Logotipo GYM LOG"><div class="brandtext"><div class="brand">GYM <span>LOG</span></div></div></div><div class="row top-actions"><button class="ghost small" data-action="share-link">Compartir Gymlog</button><button id="quickResume" class="secondary hidden">Reanudar</button></div><small id="topSub" class="top-tagline">Tu entrenamiento, sin complicaciones</small></header><div class="version-tag" aria-label="Versión de desarrollo 2.0 alfa 4">v2.0 alfa 4</div>
-<nav class="nav" id="nav" aria-label="Navegación principal"></nav><main id="main"></main></div>
+<nav class="nav" id="nav" aria-label="Navegación principal"></nav><main id="main"></main><aside id="floatingTimer" class="gl-floating-timer hidden" aria-label="Descanso"><div><span class="small" id="floatingTimerLabel">Descanso</span><strong id="floatingTimerDigits">02:00</strong></div><button type="button" class="secondary" id="floatingTimerToggle">Pausar</button><button type="button" class="ghost" id="floatingTimerAdd" aria-label="Añadir 15 segundos">+15 s</button><button type="button" class="ghost" id="floatingTimerOpen" aria-label="Abrir temporizador">↗</button></aside></div>
 <script src="js/ui.js"></script>
 <script src="js/catalog.js"></script>
 <script>
@@ -137,7 +137,7 @@ async function load(){
   }
   normalizeDatabase({legacyActiveFallback:!db.routines.some(r=>typeof r.active==='boolean')});
   if(!Array.isArray(db.trash))db.trash=[];
-  Object.assign(timer,timerFromRecord(db.restTimer));
+  Object.assign(timer,timerFromRecord(db.restTimer));timer.open=!!db.restTimer?.open||timer.running;
   if(!await save())return false;
   return true;
  }catch(e){if(recoveryRaw===null&&!storeConnection){try{recoveryRaw=localStorage.getItem('gymlog_db')}catch(_){} }storageProblem='No se pueden abrir los datos guardados. Se han conservado sin sustituirlos. '+(e?.message||'');if(!storeConnection&&recoveryRaw!==null)storageProblem+=' La copia disponible es la antigua de LocalStorage, no necesariamente la última revisión.';return false}
@@ -147,7 +147,7 @@ async function save(backup=false){
  saveBusy=true;const wasInert=document.body.inert;document.body.inert=true;
  try{
   if(!Array.isArray(db.trash))db.trash=[];
-  db.restTimer={running:timer.running,end:timer.end,remaining:getRemaining()};
+  db.restTimer={running:timer.running,end:timer.end,remaining:getRemaining(),open:!!timer.open};
   const raw=JSON.stringify(db);failedRaw=raw;
   const result=await commitGymState(storeConnection,storeRevision,raw,{backup});
   storeRevision=result.revision;persistedRaw=raw;failedRaw=null;storageProblem='';
@@ -190,7 +190,7 @@ async function startSession(routine,day){
  page='workout';render();window.scrollTo(0,0);
 }
 function go(p){page=p;render();window.scrollTo(0,0)}
-function render(){if(!bootReady)return;document.documentElement.dataset.theme=GymUI.theme(db.settings.theme);const active=GymUI.activePage(page);$$('.nav button').forEach(b=>{const selected=b.dataset.page===active;b.classList.toggle('active',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('#quickResume').classList.toggle('hidden',!(db.activeSession&&db.activeSession.status==='active')||page==='workout');const main=$('#main');const views={home:homeView,routines:routinesView,library:libraryView,calculators:calculatorsView,history:historyView,progress:()=>'<div class="actions"><button class="secondary" data-go="history">Ver historial</button></div>'+progressView(),settings:settingsView,workout:workoutView,timer:timerView,more:GymUI.moreMarkup};main.innerHTML=(views[page]||views.home)();bind();if(page==='calculators')bindCalculator();if(page==='home'){const cal=$('#calendarScroll');if(cal)cal.scrollTop=cal.scrollHeight}}
+function render(){if(!bootReady)return;updateFloatingTimer();document.documentElement.dataset.theme=GymUI.theme(db.settings.theme);const active=GymUI.activePage(page);$$('.nav button').forEach(b=>{const selected=b.dataset.page===active;b.classList.toggle('active',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('#quickResume').classList.toggle('hidden',!(db.activeSession&&db.activeSession.status==='active')||page==='workout');const main=$('#main');const views={home:homeView,routines:routinesView,library:libraryView,calculators:calculatorsView,history:historyView,progress:()=>'<div class="actions"><button class="secondary" data-go="history">Ver historial</button></div>'+progressView(),settings:settingsView,workout:workoutView,timer:timerView,more:GymUI.moreMarkup};main.innerHTML=(views[page]||views.home)();bind();if(page==='calculators')bindCalculator();if(page==='home'){const cal=$('#calendarScroll');if(cal)cal.scrollTop=cal.scrollHeight}}
 function homeView(){
  const orderedRoutines=[...db.routines].filter(r=>r.active&&!(r.proOnly&&readStored('gymlog_pro_active')!=='1')).sort((a,b)=>(a.id===db.lastRoutine?-1:b.id===db.lastRoutine?1:0));
  return `${GymUI.dashboard(db,esc)}${db.activeSession?`<div class="card"><div class="row between"><div><div class="subtitle">Entrenamiento pendiente</div><div class="muted small">${esc(db.activeSession.routineNameSnapshot)} · ${esc(db.activeSession.dayNameSnapshot)}</div></div><span class="pill">En curso</span></div><div class="actions"><button data-action="resume">Reanudar entrenamiento</button><button class="secondary" data-action="discard-session">Descartar</button></div></div>`:''}
@@ -597,7 +597,7 @@ else if(a==='show-routine'){page='workout';render();window.scrollTo(0,0)}
 else if(a==='save-exit-session'){if(await save()){page='home';render();window.scrollTo(0,0)}}
 else if(a==='open-timer'){timer.open=true;page='timer';render()}
 else if(a==='back-workout'){page=db.activeSession?'workout':'home';render()}
-else if(a==='toggle-set'){let s=db.activeSession,e=s?.exercises.find(e=>e.id===b.dataset.ex),set=e?.sets[Number(b.dataset.index)];if(set){set.completed=!set.completed;if(set.completed&&db.settings.autoTimer){timer.remaining=e.rest||120;timer.running=true;timer.end=Date.now()+timer.remaining*1000}await save();render()}}
+else if(a==='toggle-set'){let s=db.activeSession,e=s?.exercises.find(e=>e.id===b.dataset.ex),set=e?.sets[Number(b.dataset.index)];if(set){set.completed=!set.completed;if(set.completed&&db.settings.autoTimer){timer.remaining=e.rest||120;timer.running=true;timer.open=true;timer.end=Date.now()+timer.remaining*1000}await save();render()}}
 else if(a==='add-set'||a==='remove-set'){let e=db.activeSession?.exercises.find(e=>e.id===b.dataset.ex);if(e){if(a==='add-set')e.sets.push({id:uid(),weight:'',reps:'',duration:'',completed:false});else if(canRemoveLastSet(e))e.sets.pop();else{alert('No se puede eliminar la última serie si está completada o es la única.');return}await save();render()}}
 else if(a==='move-session-ex'){const arr=db.activeSession?.exercises||[],i=arr.findIndex(x=>x.id===b.dataset.ex),j=i+Number(b.dataset.dir||0);if(i>=0&&j>=0&&j<arr.length){[arr[i],arr[j]]=[arr[j],arr[i]];// El orden de una sesión no cambia la plantilla de rutina.
 await save();render()}}
@@ -606,8 +606,8 @@ else if(a==='session-ex-notes'){let e=db.activeSession?.exercises.find(e=>e.id==
 else if(a==='add-session-ex')chooseExercise(async ex=>{db.activeSession.exercises.push({...ex,id:uid(),exerciseId:ex.id,sets:Array.from({length:3},()=>({id:uid(),weight:'',reps:'',duration:'',completed:false})),reps:'8–12',metric:'reps',rest:120,exerciseNameSnapshot:ex.name});await save();render()})
 else if(a==='session-replace-ex'){openSessionReplaceModal(b.dataset.ex)}
 else if(a==='finish-session'){let s=db.activeSession;if(s&&confirm('¿Finalizar y guardar este entrenamiento?')){const previousCompletedAt=s.completedAt;const previousStatus=s.status;s.status='completed';s.completedAt=now();db.sessions.push(JSON.parse(JSON.stringify(s)));db.activeSession=null;if(await save()){page='history';render();offerBackupReminder()}else{db.sessions.pop();db.activeSession=s;s.status=previousStatus;if(previousCompletedAt===undefined)delete s.completedAt;else s.completedAt=previousCompletedAt}}}
-else if(a==='timer-toggle'){if(timer.running){timer.remaining=getRemaining();timer.running=false}else{timer.running=true;timer.end=Date.now()+timer.remaining*1000}await save();render()}
-else if(a==='timer-reset'){timer.running=false;timer.remaining=120;timer.end=0;await save();render()}
+else if(a==='timer-toggle'){timer.open=true;if(timer.running){timer.remaining=getRemaining();timer.running=false}else{timer.running=true;timer.end=Date.now()+timer.remaining*1000}await save();render()}
+else if(a==='timer-reset'){timer.running=false;timer.open=false;timer.remaining=120;timer.end=0;await save();render()}
 else if(a==='timer-add'){timer.remaining=getRemaining()+Number(b.dataset.seconds);if(timer.running)timer.end=Date.now()+timer.remaining*1000;await save();render()}
 else if(a==='timer-set'){timer.remaining=Math.max(1,Number($('#timerCustom').value)||120);timer.running=false;timer.end=0;await save();render()}
 else if(a==='save-settings'){const old={...db.settings};db.settings.theme=GymUI.theme($('#themeSelect').value);db.settings.unit=$('#unit').value;db.settings.compound=Math.max(1,Number($('#compound').value)||150);db.settings.isolation=Math.max(1,Number($('#isolation').value)||90);db.settings.autoTimer=$('#autoTimer').checked;if(!await save()){db.settings=old;return}render()}
@@ -734,7 +734,7 @@ function restoreFile(ev){
    else if(obj.format==='gymlog-backup'&&Array.isArray(obj.library)&&Array.isArray(obj.routines)&&Array.isArray(obj.sessions)){
     if(!confirm('¿Fusionar la copia con los datos actuales? Aceptar = fusionar, Cancelar = reemplazar.')){
      if(!confirm('¿Seguro que quieres reemplazar todos los datos actuales?'))return;
-     db=JSON.parse(JSON.stringify(obj));delete db.exportedAt;Object.assign(timer,timerFromRecord(db.restTimer));
+     db=JSON.parse(JSON.stringify(obj));delete db.exportedAt;Object.assign(timer,timerFromRecord(db.restTimer));timer.open=!!db.restTimer?.open||timer.running;
     }else{
      const existingIds=new Set([...db.routines.map(r=>r.id),...(db.trash||[]).filter(x=>x.kind==='routine').map(x=>x.item.id)]);
      obj.routines.forEach(source=>{if(!source.id)throw Error('Rutina sin identificador');if(!existingIds.has(source.id)){const r=JSON.parse(JSON.stringify(source));db.routines.push(r);existingIds.add(r.id)}});
@@ -756,8 +756,9 @@ function restoreFile(ev){
 
 function getRemaining(){return timer.running?Math.max(0,(timer.end-Date.now())/1000):timer.remaining}
 function formatTime(sec){sec=Math.max(0,Math.ceil(sec));return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`}
-function tick(){if(!bootReady)return;if(timer.running){timer.remaining=getRemaining();if(timer.remaining<=0){timer.running=false;timer.remaining=0;try{if(navigator.vibrate)navigator.vibrate([250,120,250])}catch(e){}if(page==='timer')render();else{const btn=$('[data-action="open-timer"]');if(btn)btn.textContent='⏱ Descanso terminado'}}else if(page==='timer'){let d=$('#timerDigits');if(d)d.textContent=formatTime(timer.remaining);let sub=$('#topSub');if(sub)sub.textContent='Descanso: '+formatTime(timer.remaining)}}}
+function updateFloatingTimer(){const box=$('#floatingTimer');if(!box)return;const remaining=getRemaining();const visible=bootReady&&page!=='timer'&&(timer.running||timer.open||remaining===0);box.classList.toggle('hidden',!visible);document.body.classList.toggle('gl-timer-visible',visible);if(!visible)return;$('#floatingTimerDigits').textContent=formatTime(remaining);$('#floatingTimerLabel').textContent=remaining===0?'Descanso terminado':timer.running?'Descanso':'En pausa';$('#floatingTimerToggle').textContent=timer.running?'Pausar':'Iniciar';$('#floatingTimerToggle').disabled=remaining===0}
+function tick(){if(!bootReady)return;if(timer.running){timer.remaining=getRemaining();if(timer.remaining<=0){timer.running=false;timer.remaining=0;timer.end=0;try{if(navigator.vibrate)navigator.vibrate([250,120,250])}catch(e){}if(page==='timer')render()}}if(page==='timer'){const digits=$('#timerDigits');if(digits)digits.textContent=formatTime(getRemaining())}const btn=$('[data-action="open-timer"]');if(btn)btn.textContent='⏱ Temporizador '+(timer.running?formatTime(getRemaining()):timer.remaining===0?'· Terminado':'');updateFloatingTimer()}
 function editUnused(){}
-$('#quickResume').onclick=()=>{if(!bootReady)return;page='workout';render()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});(async()=>{if(!await load()){showStorageRecovery();return}await loadProConfig();await syncExternalCatalog();await syncExternalTemplates();if(storageProblem){showStorageRecovery();return}$('#nav').innerHTML=GymUI.navMarkup();bootReady=true;render();showPrivacyNotice()})().catch(e=>{storageProblem=String(e);showStorageRecovery()});if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('No se pudo registrar el modo instalable:',e)))}setInterval(tick,250);
+$('#floatingTimerToggle').onclick=()=>action({dataset:{action:'timer-toggle'}});$('#floatingTimerAdd').onclick=()=>action({dataset:{action:'timer-add',seconds:'15'}});$('#floatingTimerOpen').onclick=()=>go('timer');$('#quickResume').onclick=()=>{if(!bootReady)return;page='workout';render()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});(async()=>{if(!await load()){showStorageRecovery();return}await loadProConfig();await syncExternalCatalog();await syncExternalTemplates();if(storageProblem){showStorageRecovery();return}$('#nav').innerHTML=GymUI.navMarkup();bootReady=true;render();showPrivacyNotice()})().catch(e=>{storageProblem=String(e);showStorageRecovery()});if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('No se pudo registrar el modo instalable:',e)))}setInterval(tick,250);
 })();
 </script></body></html>

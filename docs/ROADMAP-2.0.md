@@ -17,7 +17,7 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 - [ ] 12. Registro avanzado
 - [ ] 13. Técnicas avanzadas
 - [ ] 14. RIR y RPE
-- [ ] 15. Temporizador automático y flotante (persistencia implementada, flotante pendiente)
+- [ ] 15. Temporizador automático y flotante (persistencia y panel flotante implementados; validación en curso)
 - [ ] 16. Cardio y movilidad
 - [ ] 17. Mapa muscular
 - [ ] 18. Estadísticas avanzadas
@@ -104,3 +104,5 @@ Estado: 1/38 tareas maestras verificadas; 7 en desarrollo/validación (02,03,04,
 - [ ] Resolver individualmente los 20 pares candidatos de duplicidad; no se ha fusionado ningún registro ambiguo.
 - [ ] Revisar licencias y correspondencia gráfica; se conservan 7 recursos declarados propios y no se muestran imágenes externas oficiales pendientes de autorización.
 - [ ] Enlaces públicos a LYFTA y revisión técnica del catálogo restante.
+
+- [ ] Temporizador flotante, controles y persistencia implementados; pruebas ampliadas de integración pendientes de resultado.
