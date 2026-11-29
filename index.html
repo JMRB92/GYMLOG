@@ -20,7 +20,7 @@
 <script>
 (()=>{'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+const uid=()=>globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2,10)+Date.now().toString(36);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const now=()=>new Date().toISOString();
 const memoryStore=Object.create(null);
@@ -637,7 +637,7 @@ else if(a==='start-day'){const routine=findRoutine(b.dataset.routine);if(!routin
 else if(a==='new-routine')importText()
 else if(a==='manual-routine')editRoutine(null)
 else if(a==='routine-edit'){const r=findRoutine(id);if(r&&!r.isTemplate)editRoutine(r);else if(r?.isTemplate)alert('Las rutinas de serie están protegidas. Duplica la rutina para editar la copia.')}
-else if(a==='duplicate-routine'){let r=findRoutine(id);if(r?.proOnly&&readStored('gymlog_pro_active')!=='1'){alert('Esta rutina está disponible exclusivamente con GYM LOG PRO.');return}if(r){let c=JSON.parse(JSON.stringify(r));c.id=uid();c.name+=' (copia)';c.isTemplate=false;c.active=true;c.createdAt=now();c.days.forEach(d=>{d.id=uid();d.exercises.forEach(e=>e.id=uid())});db.routines.push(c);await save();render();offerBackupReminder()}}
+else if(a==='duplicate-routine'){let r=findRoutine(id);if(r?.proOnly&&readStored('gymlog_pro_active')!=='1'){alert('Esta rutina está disponible exclusivamente con GYM LOG PRO.');return}if(r){let c=JSON.parse(JSON.stringify(r));c.id=uid();delete c.coachAssignment;c.name+=' (copia)';c.isTemplate=false;c.active=true;c.createdAt=now();c.days.forEach(d=>{d.id=uid();d.exercises.forEach(e=>e.id=uid())});db.routines.push(c);await save();render();offerBackupReminder()}}
 else if(a==='toggle-active'){let r=findRoutine(id);if(r?.proOnly&&readStored('gymlog_pro_active')!=='1'){alert('Esta rutina está disponible exclusivamente con GYM LOG PRO.');return}if(r){r.active=!r.active;await save();render()}}
 else if(a==='delete-routine'){const r=findRoutine(id);if(r?.isTemplate){alert('Las rutinas de serie no se pueden eliminar. Puedes desactivarlas en Inicio o duplicarlas.')}else if(r&&confirm('¿Mover esta rutina a la papelera? El historial se conservará.')){const previous=JSON.stringify(db);if(moveToTrash(db,'routine',id)){if(!await save(true)){db=JSON.parse(previous);return}render()}}}
 else if(a==='export-routine'){let r=findRoutine(id);if(r)download(JSON.stringify({format:'gymlog-routine',version:1,routine:r},null,2),`${safeName(r.name)}.gymlog`,'application/json')}
@@ -799,9 +799,9 @@ function restoreFile(ev){
   const previous=JSON.stringify(db),previousTimer={...timer};
   try{
    const obj=JSON.parse(reader.result);
-   if(obj.format==='gymlog-backup'){for(const k of ['measurements','photos'])if(obj[k]!=null&&!Array.isArray(obj[k]))throw Error('Datos personales no válidos');if(obj.measurements)obj.measurements=GymPersonal.merge([],obj.measurements,x=>GymPersonal.measurement(x.id,x.date,x.values));if(obj.photos)obj.photos=GymPersonal.merge([],obj.photos,x=>GymPersonal.photo(x.id,x.date,x.view,x.data));}
+   if(obj.format==='gymlog-backup'){Object.assign(obj,GymCoach.mergeBackup({},obj));for(const k of ['measurements','photos'])if(obj[k]!=null&&!Array.isArray(obj[k]))throw Error('Datos personales no válidos');if(obj.measurements)obj.measurements=GymPersonal.merge([],obj.measurements,x=>GymPersonal.measurement(x.id,x.date,x.values));if(obj.photos)obj.photos=GymPersonal.merge([],obj.photos,x=>GymPersonal.photo(x.id,x.date,x.view,x.data));}
    const remapRoutine=(source)=>{
-    const r=JSON.parse(JSON.stringify(source));r.id=uid();r.isTemplate=false;r.active=true;r.createdAt=r.createdAt||now();
+    const r=JSON.parse(JSON.stringify(source));r.id=uid();delete r.coachAssignment;r.isTemplate=false;r.active=true;r.createdAt=r.createdAt||now();
     if(!Array.isArray(r.days)||!r.days.length)throw Error('La rutina importada no contiene días.');
     r.days.forEach(d=>{d.id=uid();d.name=String(d.name||'Día');if(!Array.isArray(d.exercises))d.exercises=[];d.exercises.forEach(e=>{e.id=uid();const name=String(e.name||'Ejercicio');let local=db.library.find(x=>x.name.toLocaleLowerCase('es')===name.toLocaleLowerCase('es'));if(!local){local={...exercise(name,'General y funcional','General','Otro'),isCustom:true};db.library.push(local)}e.name=name;e.exerciseId=local.id;e.sets=Math.max(1,Number(e.sets)||3);e.reps=String(e.reps||'8–12');if(!e.metric)e.metric='reps';if(!e.rest)e.rest=120})});
     if(db.routines.some(x=>x.name===r.name))r.name+=' (importada)';return r;
@@ -817,7 +817,7 @@ function restoreFile(ev){
      const sessionIds=new Set([...db.sessions.map(s=>s.id),...(db.trash||[]).filter(x=>x.kind==='session').map(x=>x.item.id)]);for(const s of obj.sessions){if(!s.id)throw Error('Sesión sin identificador');if(!sessionIds.has(s.id)){db.sessions.push(s);sessionIds.add(s.id)}}
      const exerciseIds=new Set(db.library.map(e=>e.id));for(const e of obj.library){if(!e.id)throw Error('Ejercicio sin identificador');if(!exerciseIds.has(e.id)){db.library.push(e);exerciseIds.add(e.id)}}
      if(!db.activeSession&&obj.activeSession)db.activeSession=JSON.parse(JSON.stringify(obj.activeSession));
-     db.plans=GymStats.mergePlans(db.plans,obj.plans);db.athletes=GymExchange.mergeById(db.athletes,(obj.athletes||[]).map(x=>GymCoach.athlete(x.id,x.name)));for(const k of ['assignments','coachReports']){if(obj[k]!=null&&!Array.isArray(obj[k]))throw Error('Datos Coach no válidos');if(obj[k]?.length)throw Error('Para restaurar datos Coach utiliza reemplazar con una copia completa; la fusión de Coach todavía no está disponible.');}db.measurements=GymPersonal.merge(db.measurements,obj.measurements,x=>GymPersonal.measurement(x.id,x.date,x.values));db.photos=GymPersonal.merge(db.photos,obj.photos,x=>GymPersonal.photo(x.id,x.date,x.view,x.data));
+     db.plans=GymStats.mergePlans(db.plans,obj.plans);Object.assign(db,GymCoach.mergeBackup(db,obj));db.measurements=GymPersonal.merge(db.measurements,obj.measurements,x=>GymPersonal.measurement(x.id,x.date,x.values));db.photos=GymPersonal.merge(db.photos,obj.photos,x=>GymPersonal.photo(x.id,x.date,x.view,x.data));
      if(!Array.isArray(db.trash))db.trash=[];
      for(const x of (Array.isArray(obj.trash)?obj.trash:[])){if(!x.item?.id||!['session','routine'].includes(x.kind))throw Error('Papelera no válida');const key=x.kind==='session'?'sessions':'routines';if(!db[key].some(y=>y.id===x.item.id)&&!db.trash.some(y=>y.kind===x.kind&&y.item.id===x.item.id))db.trash.push(x)}
     }

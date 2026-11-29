@@ -239,6 +239,74 @@ with sync_playwright() as p:
     assert state(p10)['plans'][0]['date']=='2026-12-04'
     assert state(p10)['sessions'][0]['id']=='test-s'
     ctx.close()
+    # Alfa 11: exportaciones reales, importación idempotente y Coach entre contextos.
+    import zipfile, xml.etree.ElementTree as ET
+    ctx=browser.new_context(service_workers="block",accept_downloads=True)
+    fx=json.loads(json.dumps(FIXTURE))
+    fx["routines"][0]["days"][0]["exercises"]=[{"id":"test-ex-slot","exerciseId":"test-ex","name":"Press de prueba","sets":1,"reps":"8–12","metric":"reps","rest":120}]
+    ctx.add_init_script("if(localStorage.getItem('gymlog_db')===null)localStorage.setItem('gymlog_db',"+json.dumps(json.dumps(fx))+");localStorage.setItem('gymlog_pro_active','1');")
+    trainer=ctx.new_page();trainer.on("dialog",lambda d:d.accept());trainer.goto(BASE);ready(trainer)
+    trainer.locator('#nav [data-page="more"]').click();trainer.locator('[data-go="exchange"]').click()
+    for action,suffix in [('export-csv','.csv'),('export-xlsx','.xlsx'),('export-pdf','.pdf')]:
+        with trainer.expect_download() as downloaded:
+            trainer.locator('[data-action="'+action+'"]').click()
+        f=downloaded.value.path()
+        assert downloaded.value.suggested_filename.endswith(suffix)
+        if suffix=='.csv': assert 'Press de prueba' in Path(f).read_text(encoding='utf-8-sig')
+        elif suffix=='.xlsx':
+            with zipfile.ZipFile(f) as z:
+                assert z.testzip() is None
+                sheet=ET.fromstring(z.read('xl/worksheets/sheet1.xml'))
+                assert 'Press de prueba' in ''.join(sheet.itertext())
+        else: assert Path(f).read_bytes().startswith(b'%PDF-1.4')
+    csv='title,start_time,end_time,exercise_title,set_index,set_type,weight_kg,reps,distance_km,duration_seconds,rpe\nImportado,"5 Jan 2026, 17:00","5 Jan 2026, 18:00",Press,0,normal,60,10,,,8'
+    for i in range(2):
+        trainer.locator('#externalCsv').set_input_files({'name':'hevy.csv','mimeType':'text/csv','buffer':csv.encode()})
+        trainer.locator('[data-action="import-csv"]').click()
+        trainer.wait_for_function("() => !document.body.inert")
+        expect(trainer.locator('#externalCsv')).to_be_visible()
+        trainer.wait_for_timeout(250)
+        assert len(state(trainer)['sessions'])==2
+    trainer.locator('#nav [data-page="more"]').click();trainer.locator('[data-go="coach"]').click()
+    trainer.locator('#coachAlias').fill('Atleta A');trainer.locator('[data-action="coach-add-athlete"]').click();settled(trainer)
+    trainer.locator('#coachSourceRoutine').select_option('test-r')
+    trainer.evaluate("Object.defineProperty(navigator,'canShare',{value:()=>false,configurable:true})")
+    with trainer.expect_download() as assigned:
+        trainer.locator('[data-action="coach-assign"]').click()
+    plan=json.loads(Path(assigned.value.path()).read_text())
+    assert plan['format']=='gymroutine' and 'photos' not in plan
+    athlete_ctx=browser.new_context(service_workers="block",accept_downloads=True)
+    athlete_ctx.add_init_script("localStorage.setItem('gymlog_privacy_hide','1')")
+    athlete=athlete_ctx.new_page();athlete.on("dialog",lambda d:d.accept());athlete.goto(BASE);ready(athlete)
+    athlete.locator('#nav [data-page="more"]').click();athlete.locator('[data-go="coach"]').click()
+    assert athlete.locator('#coachAlias').count()==0
+    athlete.locator('#coachRoutineFile').set_input_files({'name':'plan.gymroutine','mimeType':'application/json','buffer':json.dumps(plan).encode()})
+    athlete.locator('[data-action="coach-import-routine"]').click()
+    expect(athlete.locator('#coachReceived option')).to_have_count(1)
+    r=next(r for r in state(athlete)['routines'] if r.get('coachAssignment'))
+    assert r['coachAssignment']['id']==plan['assignmentId']
+    # Un informe sintético validado por el mismo motor, sin copiar datos privados.
+    progress={'format':'gymprogress','schema':1,'assignmentId':plan['assignmentId'],'athleteId':plan['athleteId'],'sessions':[{'id':'coach-test-session','status':'completed','completedAt':'2026-11-28T12:00:00Z','weightUnit':'kg','assignmentVersion':1,'routineNameSnapshot':'Rutina','exercises':[{'exerciseId':'test-ex','name':'Press','sets':[{'id':'coach-set','completed':True,'weight':60,'reps':10}]}]}]}
+    for i in range(2):
+        trainer.locator('#coachProgressFile').set_input_files({'name':'progreso.gymprogress','mimeType':'application/json','buffer':json.dumps(progress).encode()})
+        trainer.locator('[data-action="coach-import-progress"]').click()
+        expect(trainer.locator('#main')).to_contain_text('1 sesiones recibidas')
+        trainer.wait_for_timeout(250)
+        assert len(state(trainer)['coachReports'])==1
+    assert len(state(trainer)['sessions'])==2
+    athlete_ctx.close();ctx.close()
+    # Arranque offline real desde la caché instalada.
+    offline_ctx=browser.new_context(service_workers="allow")
+    off=offline_ctx.new_page();off.goto(BASE);ready(off)
+    off.evaluate("navigator.serviceWorker.ready")
+    off.wait_for_function("navigator.serviceWorker.controller !== null",timeout=30000)
+    offline_ctx.set_offline(True)
+    off.reload();ready(off)
+    off.locator('#nav [data-page="more"]').click();off.locator('[data-go="academy"]').click()
+    assert off.locator('#main details').count()==10
+    off.locator('#nav [data-page="more"]').click();off.locator('[data-go="exchange"]').click()
+    expect(off.locator('#main')).to_contain_text('Importar historial Hevy / Strong')
+    offline_ctx.close()
     # Datos dañados: recuperación sin destruir LocalStorage ni crear estado vacío.
     ctx=browser.new_context(service_workers="block")
     ctx.add_init_script("localStorage.setItem('gymlog_db','{corrupto');")
