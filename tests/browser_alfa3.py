@@ -177,6 +177,40 @@ with sync_playwright() as p:
     assert not state(p8)['plans']
     assert state(p8)['sessions'][0]['id']=='test-s'
     ctx.close()
+    # Alfa 9: generador, calculadoras, calendario y PNG local.
+    ctx=browser.new_context(service_workers="block",accept_downloads=True)
+    data9=json.loads(json.dumps(FIXTURE))
+    data9["sessions"][0]["weightUnit"]="kg"
+    ctx.add_init_script("if(localStorage.getItem('gymlog_db')===null)localStorage.setItem('gymlog_db',"+json.dumps(json.dumps(data9))+");")
+    p9=ctx.new_page();p9.on("dialog",lambda d:d.accept());p9.goto(BASE);ready(p9)
+    assert len([r for r in state(p9)['routines'] if r.get('isTemplate')])==7
+    p9.locator('#nav [data-page="routines"]').click()
+    p9.locator('[data-go="generator"]').click()
+    p9.locator('#genDays').select_option('4')
+    p9.locator('#progWeight').fill('60');p9.locator('#progReps').fill('12');p9.locator('#progRir').fill('2')
+    p9.locator('[data-action="suggest-progression"]').click()
+    expect(p9.locator('#progResult')).to_contain_text('62.5')
+    p9.locator('[data-action="generate-routine"]').click();settled(p9)
+    assert len(next(r for r in state(p9)['routines'] if r['name']=='Rutina generada')['days'])==4
+    p9.locator('#nav [data-page="more"]').click()
+    p9.locator('[data-go="calculators"]').click()
+    p9.locator('[data-go="sport-calcs"]').click()
+    assert p9.locator('[data-action="sport-calc"]').count()==14
+    p9.locator('[data-action="sport-calc"][data-id="1rm"]').click()
+    expect(p9.locator('#sc-result-1rm')).to_contain_text('76 kg')
+    p9.locator('#nav [data-page="home"]').click()
+    p9.locator('[data-go="planner"]').click()
+    p9.locator('[data-action="plan-month"][data-offset="1"]').click()
+    assert p9.locator('[data-action="plan-pick"]').count()==42
+    p9.locator('[data-action="plan-pick"]').nth(15).click()
+    assert p9.locator('#planDate').input_value()==p9.locator('[data-action="plan-pick"]').nth(15).get_attribute('data-date')
+    p9.locator('#nav [data-page="progress"]').click()
+    p9.locator('[data-go="records"]').click()
+    p9.locator('[data-action="view-session"][data-id="test-s"]').click()
+    with p9.expect_download() as downloaded:
+        p9.locator('[data-action="share-image"]').click()
+    assert Path(downloaded.value.path()).read_bytes()[:8]==b'\\x89PNG\\r\\n\\x1a\\n'
+    ctx.close()
     # Datos dañados: recuperación sin destruir LocalStorage ni crear estado vacío.
     ctx=browser.new_context(service_workers="block")
     ctx.add_init_script("localStorage.setItem('gymlog_db','{corrupto');")
