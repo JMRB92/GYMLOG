@@ -1,25 +1,25 @@
-# Matriz de aceptación — GYM LOG 2.0 Alfa 12
+# Matriz de aceptación — GYM LOG 2.0 Alfa 13
 
-Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46288361342. Criterios de cierre específicos; una prueba parcial no cierra un módulo completo. Estado del código 23d74c29b0a827c53f921b27afd57fa5a1d53082. 
+Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. Criterios de cierre específicos; una prueba parcial no cierra un módulo completo. Última validación de limpieza de copias: https://github.com/JMRB92/GYMLOG/actions/runs/46290057063 (in_progress / pendiente).
 
 | Nº | Módulo | Estado | Criterio / evidencia pendiente |
 |---|---|---|---|
 | 01 | Requisitos | CERRADA | Alcance acordado y registrado. |
 | 02 | Auditoría | PARCIAL | Cotejar completamente v1.15 y todas las funciones 2.0 con inventario de cambios. |
 | 03 | Errores | PARCIAL | Corregir incidencias conocidas y resolver regresiones pendientes. |
-| 04 | Datos | PARCIAL | Pruebas de cuota, pestañas, borrado y recuperación; cifrado y más casos de restauración. |
-| 05 | Migración | PARCIAL | Ensayar copias reales de todas las versiones antiguas; revisar referencias ambiguas. |
+| 04 | Almacenamiento y protección de datos | PARCIAL | Copia cifrada AES-256-GCM/PBKDF2, copia sin fotos y restauración en Chromium verificadas; cifrado de base local y migración exhaustiva pendientes. |
+| 05 | Migración segura del historial | PARCIAL | Se conserva la migración existente y todas las regresiones. Faltan copias reales de todas las versiones, pruebas de sustitución y referencias ambiguas. |
 | 06 | Modularización | PARCIAL | Separar almacenamiento, vistas y acciones restantes del monolito. |
 | 07 | Interfaz | PARCIAL | Revisión visual y accesibilidad móvil/escritorio; navegación por teclado. |
 | 08 | Catálogo | PARCIAL | 14 pares ambiguos: confirmar material/postura antes de fusionar. |
 | 09 | Traducción | PARCIAL | Revisión lingüística y técnica de las 353 fichas. |
 | 10 | Medios | PARCIAL | 15 esquemas propios declarados; ampliar, revisar visualmente y resolver autorización LYFTA. |
 | 11 | Fichas | PARCIAL | 350 fichas seleccionables iniciales; 12 enriquecidas; revisar anatomía y alternativas de todas. |
-| 12 | Registro | PARCIAL | Completar flujos libre, retrospectivo, sustitución y protección de series. |
+| 12 | Registro avanzado | PARCIAL | Entrenamiento libre reanudable y registro retrospectivo con series reales verificados; faltan edición de historial y sustitución permanente con aceptación completa. |
 | 13 | Técnicas | PARCIAL | Validar planificación, rondas y flujos completos restantes. |
 | 14 | RIR/RPE | CERRADA | Límites y fallo; objetivos editados, transferidos e independientes del esfuerzo real; histórico conservado. |
-| 15 | Temporizador | PARCIAL | Descansos internos y persistencia verificados; avisos sonoros y otros navegadores pendientes. |
-| 16 | Cardio/movilidad | PARCIAL | Completar métricas y probar más modalidades, asistencia y edición. |
+| 15 | Temporizador automático y flotante | PARCIAL | Validación de segundos enteros 1–3600 y rollback en cambios; avisos sonoros y otros navegadores pendientes. |
+| 16 | Cardio y movilidad | PARCIAL | Validación de duración positiva entera, distancia, resistencia, inclinación y técnicas compatibles; faltan más modalidades, asistencia y edición. |
 | 17 | Mapa | PARCIAL | Revisión anatómica y visual; ampliar casos directos/indirectos. |
 | 18 | Estadísticas | PARCIAL | Gráficas de evolución, filtros, comparaciones y casos extremos. |
 | 19 | Récords | PARCIAL | Prueba del aviso real, marcas específicas y correcciones por edición. |
@@ -28,18 +28,18 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46288361342. 
 | 22 | Rutinas | PARCIAL | 12 plantillas / 218 referencias válidas; revisión deportiva y más plantillas previstas. |
 | 23 | Generador | PARCIAL | Prioridades, exclusiones, tiempo y equipamiento más granular. |
 | 24 | Progresión | PARCIAL | Rangos individualizados, varias sesiones y prueba de sugerencia en interfaz. |
-| 25 | Calculadoras | PARCIAL | 20 disponibles; revisión de las heredadas y baremo de fuerza fiable si se usa. |
+| 25 | 20 calculadoras deportivas | PARCIAL | 20 disponibles; las 17 nuevas tienen pruebas numéricas y las 3 heredadas se han verificado por interfaz, incluidos tres modelos TMB, edad y unidades. Falta baremo poblacional fiable de fuerza y revisión completa de referencias. |
 | 26 | Medidas | CERRADA | 12 campos, edición, borrado, gráfica temporal, objetivo, media semanal y masa libre de grasa estimada; recuperación verificada. |
-| 27 | Fotos | PARCIAL | Comparación y recuperación probadas; cifrado y copias antiguas pendientes. |
+| 27 | Fotografías de evolución | PARCIAL | Comparación y recuperación probadas; copias cifradas y sin fotos verificadas; limpieza de fotos en copias internas implementada, CI pendiente. Base local sin cifrar y copias descargadas no modificables. |
 | 28 | Objetivos | PARCIAL | Objetivo semanal y rachas; ampliar objetivos y logros de rendimiento. |
 | 29 | Academy | PARCIAL | 10 artículos; completar contenidos y contrastar fuentes. |
-| 30 | Importación | PARCIAL | Pruebas con exportaciones reales Hevy/Strong; resolución manual de conflictos y mapeos. |
-| 31 | Exportación | PARCIAL | CSV/XLSX/PDF de sesiones abiertos; medidas, rutinas y estadísticas pendientes. |
+| 30 | Importación de otras aplicaciones | PARCIAL | Hevy/Strong inicial, detección de conflictos y regresión superadas; faltan archivos externos reales variados y resolución manual. |
+| 31 | Exportación CSV/XLSX/PDF | CERRADA | CSV, Excel XLSX y PDF de entrenamientos, rutinas, estadísticas, medidas, récords e informes individuales Coach; 18 combinaciones de ámbito/formato comprobadas mediante descargas, contenido y lectores independientes; privacidad de fotos e informes verificada en lógica. |
 | 32 | PRO | PARCIAL | Desactivar/reactivar conserva datos; política definitiva de acceso pendiente. |
 | 33 | Coach | PARCIAL | Flujo gratuito/PRO verificado; informes comparativos, edición, archivo y cifrado. |
 | 34 | WhatsApp | PARCIAL | Archivos de ida y vuelta comprobados; dispositivo físico y menú compartir pendientes. |
 | 35 | PWA | PARCIAL | Arranque offline Chromium comprobado; actualizaciones, instalación y otros navegadores. |
-| 36 | Legal/privacidad | PARCIAL | Auditar licencias, referencias, solicitudes remotas, privacidad de copias y permisos. |
+| 36 | Auditoría legal y privacidad | PARCIAL | Cifrado opcional de archivos y exportación selectiva con confirmaciones; pendiente auditoría de red, cifrado en reposo, medios y LYFTA. |
 | 37 | Aceptación final | PENDIENTE | Cerrar criterios anteriores, regresión integral y auditoría de seguridad. |
 | 38 | ZIP/HTML | PENDIENTE | Construir y comprobar paquete final acumulativo sin publicar main. |
 

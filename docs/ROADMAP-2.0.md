@@ -6,19 +6,19 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 - [x] 01. Definición de requisitos
 - [ ] 02. Auditoría del código v1.15 (en curso)
 - [ ] 03. Corrección de errores existentes (Alfa 12: series vacías, orden inverso de rondas, conflictos de importación, validación de estructura; quedan auditorías)
-- [ ] 04. Almacenamiento y protección de datos (transacciones, copias, conflictos, validación de estructuras; falta cifrado opcional y revisión de restauraciones)
-- [ ] 05. Migración segura del historial y rutinas (validación Chromium de datos v1.15 superada; ampliar casos históricos)
+- [ ] 04. Almacenamiento y protección de datos — Copia cifrada AES-256-GCM/PBKDF2, copia sin fotos y restauración en Chromium verificadas; cifrado de base local y migración exhaustiva pendientes.
+- [ ] 05. Migración segura del historial — Se conserva la migración existente y todas las regresiones. Faltan copias reales de todas las versiones, pruebas de sustitución y referencias ambiguas.
 - [ ] 06. Modularización (CSS, interfaz, catálogo y motor de series separados; resto pendiente)
 - [ ] 07. Rediseño de interfaz (en curso: navegación, portada y temas implementados)
 - [ ] 08. Catálogo único sin duplicados (350 seleccionables, 3 archivados; 14 pares ambiguos conservados hasta obtener evidencia)
 - [ ] 09. Traducción y revisión de ejercicios (353 fichas iniciales redactadas; validación lingüística y de variantes pendiente)
 - [ ] 10. Imágenes autorizadas y enlaces públicos a LYFTA (15 esquemas declarados propios; carga remota bloqueada, autorización y revisión visual pendientes)
 - [ ] 11. Fichas técnicas y anatómicas (350 fichas iniciales, 12 ampliadas con errores frecuentes y alternativas; revisión independiente pendiente)
-- [ ] 12. Registro avanzado (tipos de serie y copia de valores: pruebas de lógica superadas; faltan más flujos)
+- [ ] 12. Registro avanzado — Entrenamiento libre reanudable y registro retrospectivo con series reales verificados; faltan edición de historial y sustitución permanente con aceptación completa.
 - [ ] 13. Técnicas avanzadas (descansos internos y orden inverso de rondas verificados; faltan planificación y pruebas adicionales)
 - [x] 14. RIR y RPE: valores reales y objetivo de rutina, límites, fallo, persistencia y transferencia Coach verificados en Chromium y lógica.
-- [ ] 15. Temporizador automático y flotante (descansos internos comprobados en Chromium, avisos sonoros y otros navegadores pendientes)
-- [ ] 16. Cardio y movilidad (duración, distancia, resistencia, inclinación; pruebas en curso)
+- [ ] 15. Temporizador automático y flotante — Validación de segundos enteros 1–3600 y rollback en cambios; avisos sonoros y otros navegadores pendientes.
+- [ ] 16. Cardio y movilidad — Validación de duración positiva entera, distancia, resistencia, inclinación y técnicas compatibles; faltan más modalidades, asistencia y edición.
 - [ ] 17. Mapa muscular (recuento, frecuencia y fecha última por periodo; esquema pendiente de refinamiento)
 - [ ] 18. Estadísticas avanzadas (gráfica temporal diaria y unidades separadas; faltan más gráficas y casos límite)
 - [ ] 19. Récords (avisos tras guardado, mejora respecto a marca previa y unidad conocida; pruebas de lógica superadas; faltan marcas adicionales y prueba de aviso real)
@@ -27,18 +27,18 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 - [ ] 22. Rutinas oficiales (12 plantillas, todas las 218 referencias comprobadas; revisión deportiva y ampliación pendientes)
 - [ ] 23. Generador de rutinas (objetivo, equipo y experiencia iniciales; faltan restricciones, prioridades y más configuraciones)
 - [ ] 24. Sobrecarga progresiva (sugerencias desde historial comparable; faltan rangos personalizados, análisis de varias sesiones y prueba de interfaz)
-- [ ] 25. 20 calculadoras deportivas (20 disponibles; 17 nuevas con pruebas numéricas; fuerza relativa y objetivo personal, falta baremo poblacional fiable y auditoría de las 3 heredadas)
+- [ ] 25. 20 calculadoras deportivas — 20 disponibles; las 17 nuevas tienen pruebas numéricas y las 3 heredadas se han verificado por interfaz, incluidos tres modelos TMB, edad y unidades. Falta baremo poblacional fiable de fuerza y revisión completa de referencias.
 - [x] 26. Peso y medidas: 12 campos opcionales, edición y borrado, gráfica temporal, masa libre de grasa estimada, objetivo y media semanal; recuperación de copia y navegador verificados.
-- [ ] 27. Fotografías (comparación, recuperación, avisos y borrado local comprobados; cifrado y gestión de copias pendientes)
+- [ ] 27. Fotografías de evolución — Comparación y recuperación probadas; copias cifradas y sin fotos verificadas; limpieza de fotos en copias internas implementada, CI pendiente. Base local sin cifrar y copias descargadas no modificables.
 - [ ] 28. Logros, objetivos y rachas (objetivo semanal, racha sin penalizar descansos y logros por sesiones; falta ampliar objetivos)
 - [ ] 29. Academy (10 artículos iniciales propios; revisión bibliográfica y ampliación pendientes)
-- [ ] 30. Importación de otras aplicaciones (conflictos de contenido detectados; falta validar más archivos reales, mapeo manual y variantes de formato)
-- [ ] 31. Exportación CSV, XLSX y PDF (sesiones: contenido CSV, Excel y PDF comprobado con lectores independientes; faltan ámbitos adicionales)
+- [ ] 30. Importación de otras aplicaciones — Hevy/Strong inicial, detección de conflictos y regresión superadas; faltan archivos externos reales variados y resolución manual.
+- [x] 31. Exportación CSV, Excel y PDF — CSV, Excel XLSX y PDF de entrenamientos, rutinas, estadísticas, medidas, récords e informes individuales Coach; 18 combinaciones de ámbito/formato comprobadas mediante descargas, contenido y lectores independientes; privacidad de fotos e informes verificada en lógica.
 - [ ] 32. Modo PRO (desactivación y reactivación con datos intactos en Chromium; distribución definitiva de funciones pendiente)
 - [ ] 33. Coach local PRO (informes con conflictos rechazados, flujo de ida y vuelta verificado; cifrado, comparativas, edición y archivo pendientes)
 - [ ] 34. Intercambio de rutinas y progreso por WhatsApp (archivos .gymroutine/.gymprogress y descarga alternativa verificadas; compartir directamente en dispositivo real pendiente)
 - [ ] 35. Offline y PWA (caché versionada sin activación forzada, arranque offline real en Chromium; actualización entre versiones, instalación y otros navegadores pendientes)
-- [ ] 36. Auditoría legal y privacidad (inventario de medios y revisión de enlaces en curso)
+- [ ] 36. Auditoría legal y privacidad — Cifrado opcional de archivos y exportación selectiva con confirmaciones; pendiente auditoría de red, cifrado en reposo, medios y LYFTA.
 - [ ] 37. Pruebas y correcciones integrales
 - [ ] 38. ZIP y HTML autónomo de prueba
 
@@ -217,3 +217,13 @@ Estado maestro Alfa 11: 1/38 verificadas, 35 en desarrollo/validación (02–36)
 - [ ] Cifrado opcional, formatos reales externos, auditoría de red en navegador, restauración exhaustiva, revisión visual/anatómica y validación multinavegador; consultar matriz de aceptación.
 
 Estado maestro Alfa 12: 3/38 cerradas (01,14,26), 33 en curso, 2 pendientes finales. No publicar main. Las pruebas de lógica y navegador no acreditan revisión profesional de contenido ni uso real de WhatsApp.
+
+## Alfa 13 — cierre de exportaciones y protección de copias
+- [x] 118 pruebas de lógica y regresión inicial, cifrado local de archivos AES-256-GCM, PBKDF2-SHA256 600.000 iteraciones, sal e IV aleatorios, contraseña incorrecta y alteración rechazadas, copia sin fotografías: https://github.com/JMRB92/GYMLOG/actions/runs/46289455722 .
+- [x] 119 pruebas y aceptación de copia cifrada, restauración de fotografías, copia sin fotos, tres calculadoras heredadas, tres fórmulas TMB, edad y unidades, exportaciones de rutinas/estadísticas/medidas y validación de cardio/temporizador: https://github.com/JMRB92/GYMLOG/actions/runs/46289574371 .
+- [x] 120 pruebas y exportación de récords personales e informes Coach por deportista. Seis ámbitos por tres formatos (18 combinaciones) comprobados en navegador: https://github.com/JMRB92/GYMLOG/actions/runs/46289834345 . Cierra la tarea 31.
+- [x] 121 pruebas de lógica (23 almacenamiento + 98 Node), entrenamiento libre reanudable y registro retrospectivo real sin alterar rutinas ni inventar duración: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456 . El primer intento de commit falló; el posterior se guardó correctamente.
+- [ ] Limpieza de fotos en cinco copias internas, sin modificar la base actual: in_progress / pendiente — https://github.com/JMRB92/GYMLOG/actions/runs/46290057063 .
+- [ ] Cifrado en reposo de la base local, migración con copias reales diversas, edición completa de historial, aceptación de sustitución, temporizador sonoro, cardio adicional, baremos de fuerza fiables, importaciones reales Hevy/Strong y auditoría de red. La contraseña se solicita mediante diálogo de navegador; pendiente campo enmascarado. No se puede recuperar contraseña perdida. Copias de seguridad antiguas descargadas permanecen intactas. Límite cifrado 59 MB de JSON UTF-8 y 80 MB de importación.
+
+Estado maestro Alfa 13: 4/38 cerradas (01,14,26,31), 32 en curso, 2 pendientes finales. No publicar main. 

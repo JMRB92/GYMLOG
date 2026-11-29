@@ -14,3 +14,6 @@ Las copias completas sí pueden contener fotografías, medidas y perfiles Coach.
 
 ## Evidencia
 https://github.com/JMRB92/GYMLOG/actions/runs/46287419605 : 106 pruebas de lógica y regresión Chromium, descarga de archivos, importación Hevy repetida, flujo Coach en dos contextos, recuperación de fotos y arranque offline. No equivale a validación de todos los formatos, lectores ni dispositivos.
+
+## Alfa 13
+Exportaciones CSV, XLSX y PDF de seis ámbitos: entrenamientos, rutinas, estadísticas por sesión, medidas corporales, récords e informes de un deportista Coach (PRO, confirmación y selección de deportista). Las fotografías no se incluyen en estos informes. Medidas e informes pueden contener datos privados sin cifrar. 18 combinaciones verificadas en navegador: https://github.com/JMRB92/GYMLOG/actions/runs/46289834345 . Copias completas cifradas opcionales mediante Web Crypto AES-256-GCM con PBKDF2-SHA256 600.000 iteraciones, sal e IV aleatorios y contraseña de 12 caracteres como mínimo. No existe recuperación de contraseña. El cifrado solo protege el archivo descargado; IndexedDB y copias internas no se cifran. Opción de copia sin fotos y de retirar fotos de las copias internas existentes; no elimina fotos de archivos externos, y nuevas copias pueden volver a incluir fotos de la base actual. 
