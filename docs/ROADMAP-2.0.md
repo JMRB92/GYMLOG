@@ -8,19 +8,19 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 - [ ] 03. Corrección de errores existentes (en curso: primer incremento verificado)
 - [ ] 04. Almacenamiento y protección de datos (en validación: flujo básico Chromium superado; faltan casos límite)
 - [ ] 05. Migración segura del historial y rutinas (validación Chromium de datos v1.15 superada; ampliar casos históricos)
-- [ ] 06. Modularización (en curso: CSS y módulo de interfaz separados)
+- [ ] 06. Modularización (CSS, interfaz, catálogo y motor de series separados; resto pendiente)
 - [ ] 07. Rediseño de interfaz (en curso: navegación, portada y temas implementados)
 - [ ] 08. Catálogo único sin duplicados (Alfa 6: 308 seleccionables, 3 archivados, 14 pares ambiguos)
 - [ ] 09. Traducción y revisión de ejercicios (183 fichas iniciales)
 - [ ] 10. Imágenes autorizadas y enlaces públicos a LYFTA (en curso: cuarentena de imágenes externas)
 - [ ] 11. Fichas técnicas y anatómicas (183 fichas iniciales)
-- [ ] 12. Registro avanzado (tipos de serie y copia de valores implementados; validación pendiente)
-- [ ] 13. Técnicas avanzadas (dropsets y superseries iniciales; validación pendiente)
-- [ ] 14. RIR y RPE (por serie real; objetivos de rutina pendientes)
+- [ ] 12. Registro avanzado (tipos de serie y copia de valores: pruebas de lógica superadas; faltan más flujos)
+- [ ] 13. Técnicas avanzadas (dropsets y superseries de dos ejercicios verificados en Chromium; resto pendiente)
+- [ ] 14. RIR y RPE (registro real verificado; objetivos de rutina pendientes)
 - [ ] 15. Temporizador automático y flotante (panel y persistencia verificados en Chromium; avisos y técnicas avanzadas pendientes)
 - [ ] 16. Cardio y movilidad
 - [ ] 17. Mapa muscular
-- [ ] 18. Estadísticas avanzadas
+- [ ] 18. Estadísticas avanzadas (escala de repeticiones dinámica y tratamiento de calentamiento/dropset incorporados; validación visual pendiente)
 - [ ] 19. Récords
 - [ ] 20. Resúmenes compartibles
 - [ ] 21. Calendario y planificación
@@ -128,8 +128,11 @@ La prueba adicional de carga de SVG y alias archivado queda in_progress al cierr
 
 ## Alfa 6 — motor de entrenamiento inicial
 - [x] Confirmada ejecución anterior de carga SVG y alias archivado: https://github.com/JMRB92/GYMLOG/actions/runs/46268555122 .
-- [ ] Motor de series independiente, calentamiento, fallo, dropset, RIR/RPE, copia de valores y superserie de dos ejercicios. Pruebas unitarias e integración añadidas; resultado pendiente.
-- [ ] Historial conserva técnicas y gráficas incluyen reducciones reales, excluyen calentamiento y amplían eje de repeticiones. Pruebas pendientes.
+- [x] Motor de series independiente: 11 pruebas unitarias superadas. Chromium comprueba configuración de dropset, RIR/RPE, superserie, descanso tras ambos ejercicios, recuperación de sesión y guardado histórico. https://github.com/JMRB92/GYMLOG/actions/runs/46269540087 .
+- [x] Persistencia histórica de técnicas verificada. Lógica de recuento separado de calentamiento y reducciones de dropset superada.
+- [ ] Validación visual de las gráficas y eje dinámico; más pruebas de copia de series y calentamiento en navegador.
 - [ ] Completar técnicas restantes, objetivos de esfuerzo, descansos especiales, pruebas de errores y revisiones de catálogo.
 
-- [ ] Lote Alfa 6: 35 ejercicios nuevos y 39 fichas antiguas ampliadas; 311 registros / 308 seleccionables / 183 fichas iniciales. Sin eliminar IDs ni añadir material externo. Pendiente validación CI.
+- [x] Lote Alfa 6: 35 ejercicios nuevos y 39 fichas antiguas ampliadas; 311 registros / 308 seleccionables / 183 fichas iniciales. Sin eliminar IDs ni añadir material externo. 50 pruebas de lógica y regresión Chromium superadas: https://github.com/JMRB92/GYMLOG/actions/runs/46269790797 .
+
+Estado maestro Alfa 6: 1/38 verificadas, 16 en desarrollo/validación (02–15, 18, 36), 21 pendientes. Los 14 pares ambiguos permanecen separados. Enlaces LYFTA desactivados, nueve ilustraciones propias declaradas. Faltan 42 ejercicios seleccionables para el objetivo de 350, revisión técnica independiente, nuevas técnicas (triseries, gigantes, rest-pause, cluster, negativas, unilateral), objetivos RIR/RPE, reglas de secuencia de superseries, validación de gráficas, otros navegadores y dispositivos físicos. No se publica main.
