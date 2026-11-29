@@ -59,6 +59,16 @@ with sync_playwright() as p:
     page.locator('[data-exercise-id="excel-1"]').first.click()
     expect(page.locator('#exerciseDetailBackdrop')).to_contain_text('Músculos principales')
     page.locator('#exerciseDetailClose').click()
+    page.locator('#libSearch').fill('dumbbell lateral raise')
+    expect(page.locator('[data-exercise-id="excel-75"]').first).to_be_visible()
+    page.locator('[data-exercise-id="excel-75"]').first.click()
+    expect(page.locator('#exerciseDetailImage')).to_have_attribute("src","assets/exercises/gl-elevacion-lateral.svg")
+    page.wait_for_function("document.querySelector('#exerciseDetailImage')?.naturalWidth > 0")
+    page.locator('#exerciseDetailClose').click()
+    page.locator('#libSearch').fill('curl de cable en polea baja a una mano')
+    expect(page.locator('[data-exercise-id="excel-194"]').first).to_be_visible()
+    assert page.locator('[data-exercise-id="excel-59"]').count()==0
+    assert any(x['id']=='excel-59' and x.get('legacyOnly') for x in state(page)['library'])
     assert len([x for x in state(page)['library'] if x.get('isExcel') and not x.get('legacyOnly')])==273
     assert not errors,errors
     ctx.close()

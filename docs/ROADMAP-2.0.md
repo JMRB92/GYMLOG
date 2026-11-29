@@ -114,9 +114,11 @@ Estado maestro Alfa 4: 1/38 verificadas; 11 en desarrollo/validación (02–11, 
 
 ## Alfa 5 — revisión técnica y equivalencias
 - [ ] Validar 247 registros, 244 seleccionables, tres alias archivados sin eliminar IDs históricos; 20 pares revisados (3 equivalencias de nombre, 3 variantes distintas, 14 ambiguas).
-- [ ] Validar 109 fichas técnicas iniciales, con las 95 posiciones de las tres rutinas cubiertas por 53 referencias únicas.
+- [x] Validación automatizada de cobertura: 109 fichas técnicas iniciales, 95 posiciones de las tres rutinas cubiertas por 53 referencias únicas. Pendiente revisión técnica independiente.
 - [ ] Ocho URLs públicas LYFTA localizadas; registro de revisión no activo por condiciones de enlace y verificación visual pendiente. Sin copiar material externo.
-- [ ] Validar ocultación del panel flotante y protección de referencias de papelera.
+- [x] Ocultación del panel flotante: prueba Chromium superada en ejecución https://github.com/JMRB92/GYMLOG/actions/runs/46268254440 . Protección de referencias de papelera implementada; cobertura de casos límite pendiente.
 - [ ] Ampliación a 350, ilustraciones propias nuevas, fuentes técnicas, revisión de variantes y compatibilidad restante.
 
-- [ ] 29 nuevas variantes propias, dos esquemas SVG originales (curl con barra y elevaciones laterales), caché y generador autónomo actualizados. Verificación pendiente de CI.
+- [x] 29 nuevas variantes propias; 39 pruebas de lógica superadas (23 almacenamiento, 5 interfaz, 11 catálogo). Dos SVG nuevos propios; cargado y revisión visual aún pendientes de confirmación de CI y revisión humana.
+
+- [ ] Validar en Chromium carga de SVG original y búsqueda de alias archivado; generador autónomo pendiente de prueba. Estado maestro: 1/38 verificadas, 11 en curso, 26 pendientes. No se publica main.

@@ -17,7 +17,7 @@ master=json.loads((root/'data/exercises-master.json').read_text())
 routines=json.loads((root/'data/routines.json').read_text())
 config=json.loads((root/'config/pro-config.json').read_text())
 
-assets={str(p.relative_to(root)).replace('\\\\','/'): 'data:image/svg+xml;base64,'+base64.b64encode(p.read_bytes()).decode() for p in (root/'assets/exercises').glob('*.svg')}
+assets={p.relative_to(root).as_posix(): 'data:image/svg+xml;base64,'+base64.b64encode(p.read_bytes()).decode() for p in (root/'assets/exercises').glob('*.svg')}
 injected='window.__GYMLOG_ASSETS__='+json.dumps(assets,ensure_ascii=False,separators=(',',':'))+';window.__GYMLOG_MASTER__='+json.dumps(master,ensure_ascii=False,separators=(',',':'))+';window.__GYMLOG_CATALOG__='+json.dumps(cat,ensure_ascii=False,separators=(',',':'))+';window.__GYMLOG_ROUTINES__='+json.dumps(routines,ensure_ascii=False,separators=(',',':'))+';window.GYMLOG_PRO_PASSWORD='+json.dumps(config.get('password',''))+';'
 s=s.replace('<script>\n(()=>{', '<script>'+injected+'</script>\n<script>\n(()=>{',1)
 s=s.replace("if('serviceWorker' in navigator&&location.protocol!=='file:')","if(false&&'serviceWorker' in navigator&&location.protocol!=='file:')")
