@@ -1,7 +1,7 @@
 {
   "name": "GYM LOG",
   "short_name": "GYM LOG",
-  "version": "2.0-alfa11",
+  "version": "2.0-alfa12",
   "description": "Registra tus rutinas, entrenamientos y progreso.",
   "start_url": "./",
   "scope": "./",
