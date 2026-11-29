@@ -11,9 +11,9 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 - [ ] 06. Modularización (CSS, interfaz, catálogo y motor de series separados; resto pendiente)
 - [ ] 07. Rediseño de interfaz (en curso: navegación, portada y temas implementados)
 - [ ] 08. Catálogo único sin duplicados (Alfa 7: 350 seleccionables, 3 archivados, 14 pares ambiguos)
-- [ ] 09. Traducción y revisión de ejercicios (225 fichas iniciales)
+- [ ] 09. Traducción y revisión de ejercicios (265 fichas iniciales)
 - [ ] 10. Imágenes autorizadas y enlaces públicos a LYFTA (en curso: cuarentena de imágenes externas)
-- [ ] 11. Fichas técnicas y anatómicas (225 fichas iniciales)
+- [ ] 11. Fichas técnicas y anatómicas (265 fichas iniciales)
 - [ ] 12. Registro avanzado (tipos de serie y copia de valores: pruebas de lógica superadas; faltan más flujos)
 - [ ] 13. Técnicas avanzadas (Alfa 7: rest-pause, cluster, negativas, unilateral y grupos de 2–4 implementados; validar flujos completos)
 - [ ] 14. RIR y RPE (registro real verificado; objetivos de rutina implementados, prueba completa pendiente)
@@ -158,3 +158,5 @@ Resultado Alfa 7: 58/58 comprobaciones de lógica ejecutadas sobre el código de
 ## Alfa 8
 - [x] Validación final Alfa 7 superada: https://github.com/JMRB92/GYMLOG/actions/runs/46271030874 .
 - [ ] Estadísticas, récords, comparación, resumen de texto compartible y agenda local implementados; pruebas pendientes.
+
+- [ ] Alfa 8: 40 fichas históricas ampliadas, total 265. Sin modificar IDs ni añadir medios externos. Validación pendiente.
