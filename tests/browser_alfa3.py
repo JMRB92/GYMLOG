@@ -211,6 +211,34 @@ with sync_playwright() as p:
         p9.locator('[data-action="share-image"]').click()
     assert Path(downloaded.value.path()).read_bytes()[:8]==bytes.fromhex('89504e470d0a1a0a')
     ctx.close()
+    # Alfa 10: datos personales, imagen comprimida local y racha.
+    ctx=browser.new_context(service_workers="block",accept_downloads=True)
+    ctx.add_init_script("if(localStorage.getItem('gymlog_db')===null)localStorage.setItem('gymlog_db',"+json.dumps(json.dumps(FIXTURE))+");")
+    p10=ctx.new_page();p10.on("dialog",lambda d:d.accept());p10.goto(BASE);ready(p10)
+    p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="body"]').click()
+    p10.locator('#body-weight').fill('82');p10.locator('#body-waist').fill('90')
+    p10.locator('[data-action="body-add"]').click();settled(p10)
+    assert state(p10)['measurements'][0]['values']=={'weight':82,'waist':90}
+    image=p10.evaluate("()=>{const c=document.createElement('canvas');c.width=64;c.height=64;return c.toDataURL('image/png').split(',')[1]}")
+    import base64
+    p10.locator('#photoFile').set_input_files({'name':'test.png','mimeType':'image/png','buffer':base64.b64decode(image)})
+    p10.locator('[data-action="photo-add"]').click()
+    expect(p10.locator('[data-action="photo-delete"]')).to_be_visible();settled(p10)
+    assert state(p10)['photos'][0]['data'].startswith('data:image/jpeg;base64,')
+    p10.reload();ready(p10);p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="body"]').click()
+    assert len(state(p10)['photos'])==1 and len(state(p10)['measurements'])==1
+    p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="goals"]').click();p10.locator('#weeklyGoal').fill('4')
+    p10.locator('[data-action="goal-save"]').click();settled(p10)
+    assert state(p10)['settings']['weeklyGoal']==4
+    p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="academy"]').click()
+    assert p10.locator('#main details').count()==5
+    p10.locator('#nav [data-page="home"]').click();p10.locator('[data-go="planner"]').click()
+    p10.locator('#planDate').fill('2026-12-03');p10.locator('[data-action="add-rest"]').click();settled(p10)
+    assert state(p10)['plans'][0]['kind']=='rest'
+    p10.locator('#planDate').fill('2026-12-04');p10.locator('[data-action="move-plan"]').click();settled(p10)
+    assert state(p10)['plans'][0]['date']=='2026-12-04'
+    assert state(p10)['sessions'][0]['id']=='test-s'
+    ctx.close()
     # Datos dañados: recuperación sin destruir LocalStorage ni crear estado vacío.
     ctx=browser.new_context(service_workers="block")
     ctx.add_init_script("localStorage.setItem('gymlog_db','{corrupto');")
