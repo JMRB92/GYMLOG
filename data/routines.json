@@ -2336,5 +2336,626 @@
         ]
       }
     ]
+  },
+  {
+    "id": "gl-official-5",
+    "name": "GYM LOG — Casa con mancuernas 3 días",
+    "isTemplate": true,
+    "active": false,
+    "days": [
+      {
+        "id": "gl-official-5-d0",
+        "name": "Día 1",
+        "exercises": [
+          {
+            "id": "gl-official-5-0-0",
+            "exerciseId": "excel-6",
+            "referenceExerciseId": "excel-6",
+            "name": "Press de banca plano con mancuernas",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-5-0-1",
+            "exerciseId": "excel-28",
+            "referenceExerciseId": "excel-28",
+            "name": "Remo unilateral con mancuerna",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-5-0-2",
+            "exerciseId": "excel-215",
+            "referenceExerciseId": "excel-215",
+            "name": "Peso muerto rumano con mancuernas",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-5-0-3",
+            "exerciseId": "excel-209",
+            "referenceExerciseId": "excel-209",
+            "name": "Zancadas caminando con mancuernas",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-5-0-4",
+            "exerciseId": "excel-75",
+            "referenceExerciseId": "excel-75",
+            "name": "Elevaciones laterales con mancuernas",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "id": "gl-official-5-d1",
+        "name": "Día 2",
+        "exercises": [
+          {
+            "id": "gl-official-5-1-0",
+            "exerciseId": "gl-chest-001",
+            "referenceExerciseId": "gl-chest-001",
+            "name": "Press de suelo con mancuernas",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-5-1-1",
+            "exerciseId": "excel-28",
+            "referenceExerciseId": "excel-28",
+            "name": "Remo unilateral con mancuerna",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-5-1-2",
+            "exerciseId": "gl-legs-002",
+            "referenceExerciseId": "gl-legs-002",
+            "name": "Zancada hacia atrás con mancuernas",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-5-1-3",
+            "exerciseId": "excel-52",
+            "referenceExerciseId": "excel-52",
+            "name": "Curl alterno con mancuernas",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-5-1-4",
+            "exerciseId": "excel-69",
+            "referenceExerciseId": "excel-69",
+            "name": "Plancha frontal",
+            "sets": 2,
+            "reps": "20–40 s",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "duration",
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "id": "gl-official-5-d2",
+        "name": "Día 3",
+        "exercises": [
+          {
+            "id": "gl-official-5-2-0",
+            "exerciseId": "excel-6",
+            "referenceExerciseId": "excel-6",
+            "name": "Press de banca plano con mancuernas",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-5-2-1",
+            "exerciseId": "excel-28",
+            "referenceExerciseId": "excel-28",
+            "name": "Remo unilateral con mancuerna",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-5-2-2",
+            "exerciseId": "excel-215",
+            "referenceExerciseId": "excel-215",
+            "name": "Peso muerto rumano con mancuernas",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-5-2-3",
+            "exerciseId": "excel-209",
+            "referenceExerciseId": "excel-209",
+            "name": "Zancadas caminando con mancuernas",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-5-2-4",
+            "exerciseId": "excel-75",
+            "referenceExerciseId": "excel-75",
+            "name": "Elevaciones laterales con mancuernas",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          }
+        ]
+      }
+    ],
+    "proOnly": false
+  },
+  {
+    "id": "gl-official-6",
+    "name": "GYM LOG — Calistenia 3 días",
+    "isTemplate": true,
+    "active": false,
+    "days": [
+      {
+        "id": "gl-official-6-d0",
+        "name": "Día 1",
+        "exercises": [
+          {
+            "id": "gl-official-6-0-0",
+            "exerciseId": "excel-12",
+            "referenceExerciseId": "excel-12",
+            "name": "Flexiones de brazos",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-6-0-1",
+            "exerciseId": "gl-back-002",
+            "referenceExerciseId": "gl-back-002",
+            "name": "Remo invertido en barra",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-6-0-2",
+            "exerciseId": "excel-107",
+            "referenceExerciseId": "excel-107",
+            "name": "Sentadillas con propio peso",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-6-0-3",
+            "exerciseId": "excel-119",
+            "referenceExerciseId": "excel-119",
+            "name": "Puente con propio peso",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-6-0-4",
+            "exerciseId": "excel-69",
+            "referenceExerciseId": "excel-69",
+            "name": "Plancha frontal",
+            "sets": 2,
+            "reps": "20–40 s",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "duration",
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "id": "gl-official-6-d1",
+        "name": "Día 2",
+        "exercises": [
+          {
+            "id": "gl-official-6-1-0",
+            "exerciseId": "gl-chest-004",
+            "referenceExerciseId": "gl-chest-004",
+            "name": "Flexiones con manos elevadas",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-6-1-1",
+            "exerciseId": "gl-back-002",
+            "referenceExerciseId": "gl-back-002",
+            "name": "Remo invertido en barra",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-6-1-2",
+            "exerciseId": "excel-111",
+            "referenceExerciseId": "excel-111",
+            "name": "Sentadilla búlgara con propio peso",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-6-1-3",
+            "exerciseId": "excel-120",
+            "referenceExerciseId": "excel-120",
+            "name": "Puentes a una pierna",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-6-1-4",
+            "exerciseId": "excel-232",
+            "referenceExerciseId": "excel-232",
+            "name": "Plancha lateral",
+            "sets": 2,
+            "reps": "20–40 s",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "duration",
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "id": "gl-official-6-d2",
+        "name": "Día 3",
+        "exercises": [
+          {
+            "id": "gl-official-6-2-0",
+            "exerciseId": "excel-12",
+            "referenceExerciseId": "excel-12",
+            "name": "Flexiones de brazos",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-6-2-1",
+            "exerciseId": "gl-back-002",
+            "referenceExerciseId": "gl-back-002",
+            "name": "Remo invertido en barra",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-6-2-2",
+            "exerciseId": "excel-107",
+            "referenceExerciseId": "excel-107",
+            "name": "Sentadillas con propio peso",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-6-2-3",
+            "exerciseId": "excel-119",
+            "referenceExerciseId": "excel-119",
+            "name": "Puente con propio peso",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-6-2-4",
+            "exerciseId": "excel-69",
+            "referenceExerciseId": "excel-69",
+            "name": "Plancha frontal",
+            "sets": 2,
+            "reps": "20–40 s",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "duration",
+            "notes": ""
+          }
+        ]
+      }
+    ],
+    "proOnly": false
+  },
+  {
+    "id": "gl-official-7",
+    "name": "GYM LOG — Suspensión TRX 3 días",
+    "isTemplate": true,
+    "active": false,
+    "days": [
+      {
+        "id": "gl-official-7-d0",
+        "name": "Día 1",
+        "exercises": [
+          {
+            "id": "gl-official-7-0-0",
+            "exerciseId": "gl-trx-001",
+            "referenceExerciseId": "gl-trx-001",
+            "name": "Remo en suspensión",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-7-0-1",
+            "exerciseId": "gl-trx-002",
+            "referenceExerciseId": "gl-trx-002",
+            "name": "Press de pecho en suspensión",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-7-0-2",
+            "exerciseId": "gl-trx-004",
+            "referenceExerciseId": "gl-trx-004",
+            "name": "Sentadilla asistida en suspensión",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-7-0-3",
+            "exerciseId": "gl-trx-003",
+            "referenceExerciseId": "gl-trx-003",
+            "name": "Curl femoral en suspensión",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-7-0-4",
+            "exerciseId": "excel-69",
+            "referenceExerciseId": "excel-69",
+            "name": "Plancha frontal",
+            "sets": 2,
+            "reps": "20–40 s",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "duration",
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "id": "gl-official-7-d1",
+        "name": "Día 2",
+        "exercises": [
+          {
+            "id": "gl-official-7-1-0",
+            "exerciseId": "gl-trx-001",
+            "referenceExerciseId": "gl-trx-001",
+            "name": "Remo en suspensión",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-7-1-1",
+            "exerciseId": "gl-trx-005",
+            "referenceExerciseId": "gl-trx-005",
+            "name": "Curl de bíceps en suspensión",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-7-1-2",
+            "exerciseId": "gl-trx-004",
+            "referenceExerciseId": "gl-trx-004",
+            "name": "Sentadilla asistida en suspensión",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-7-1-3",
+            "exerciseId": "gl-trx-006",
+            "referenceExerciseId": "gl-trx-006",
+            "name": "Extensión de tríceps en suspensión",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-7-1-4",
+            "exerciseId": "excel-232",
+            "referenceExerciseId": "excel-232",
+            "name": "Plancha lateral",
+            "sets": 2,
+            "reps": "20–40 s",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "duration",
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "id": "gl-official-7-d2",
+        "name": "Día 3",
+        "exercises": [
+          {
+            "id": "gl-official-7-2-0",
+            "exerciseId": "gl-trx-001",
+            "referenceExerciseId": "gl-trx-001",
+            "name": "Remo en suspensión",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-7-2-1",
+            "exerciseId": "gl-trx-002",
+            "referenceExerciseId": "gl-trx-002",
+            "name": "Press de pecho en suspensión",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-7-2-2",
+            "exerciseId": "gl-trx-004",
+            "referenceExerciseId": "gl-trx-004",
+            "name": "Sentadilla asistida en suspensión",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-7-2-3",
+            "exerciseId": "gl-trx-003",
+            "referenceExerciseId": "gl-trx-003",
+            "name": "Curl femoral en suspensión",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "reps",
+            "notes": ""
+          },
+          {
+            "id": "gl-official-7-2-4",
+            "exerciseId": "excel-69",
+            "referenceExerciseId": "excel-69",
+            "name": "Plancha frontal",
+            "sets": 2,
+            "reps": "20–40 s",
+            "rest": 120,
+            "targetRir": 3,
+            "metric": "duration",
+            "notes": ""
+          }
+        ]
+      }
+    ],
+    "proOnly": false
   }
 ]
