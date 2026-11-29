@@ -2,7 +2,7 @@
 (function(root){
 'use strict';
 const normalize=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-const own=Object.freeze({"excel-9":"press-plano-maquina","excel-15":"triceps-polea-cuerda","excel-29":"jalon-bilateral","excel-54":"curl-barra-z","excel-144":"press-inclinado-maquina","excel-145":"press-declinado-maquina","excel-181":"elevaciones-laterales-maquina"});
+const own=Object.freeze({"excel-9":"press-plano-maquina","excel-15":"triceps-polea-cuerda","excel-29":"jalon-bilateral","excel-54":"curl-barra-z","excel-144":"press-inclinado-maquina","excel-145":"press-declinado-maquina","excel-181":"elevaciones-laterales-maquina","excel-75":"gl-elevacion-lateral","excel-51":"gl-curl-barra"});
 function media(row){const expected=own[row.id];const path=expected?'assets/exercises/'+expected+'.svg':'';return path&&(row.image===path||row.imageUrl===path)?path:''}
 function validate(rows){if(!Array.isArray(rows)||!rows.length)throw Error('Catálogo vacío');const ids=new Set(),names=new Set();for(const r of rows){if(!r.id||!r.name||!r.group||ids.has(r.id))throw Error('Ficha inválida o ID duplicado');const key=normalize(r.name)+'|'+normalize(r.equipment);if(names.has(key))throw Error('Nombre y material duplicados: '+r.name);ids.add(r.id);names.add(key)}return rows}
 function match(ex,library){for(const id of [ex.referenceExerciseId,ex.exerciseId,ex.id].filter(Boolean)){const found=library.find(r=>r.id===id&&r.isExcel);if(found)return found}

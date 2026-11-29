@@ -1126,9 +1126,9 @@
       "Curl con barra"
     ],
     "status": "Ficha técnica inicial",
-    "image": "",
-    "source": "Redacción original GYM LOG",
-    "mediaStatus": "Sin recurso autorizado",
+    "image": "assets/exercises/gl-curl-barra.svg",
+    "source": "Ilustración esquemática original GYM LOG Alfa 5",
+    "mediaStatus": "Original; revisión visual pendiente",
     "legacyIds": [
       "excel-51"
     ]
@@ -1662,9 +1662,9 @@
       "Elevación lateral con mancuernas"
     ],
     "status": "Ficha técnica inicial",
-    "image": "",
-    "source": "Ficha propia GYM LOG",
-    "mediaStatus": "Sin recurso autorizado",
+    "image": "assets/exercises/gl-elevacion-lateral.svg",
+    "source": "Ilustración esquemática original GYM LOG Alfa 5",
+    "mediaStatus": "Original; revisión visual pendiente",
     "legacyIds": [
       "excel-75"
     ]
@@ -5505,6 +5505,627 @@
     ],
     "pattern": "Empuje horizontal",
     "instructions": "Inclina el cuerpo de forma estable, flexiona los codos y empuja las asas sin arquear la espalda.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-chest-001",
+    "name": "Press de suelo con mancuernas",
+    "english": "Dumbbell floor press",
+    "group": "Pectorales",
+    "equipment": "Mancuernas",
+    "primary": [
+      "Pectoral mayor"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides anterior"
+    ],
+    "pattern": "Empuje horizontal",
+    "instructions": "Túmbate en el suelo con los pies apoyados; baja hasta apoyar suavemente la parte posterior de los brazos y empuja.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-chest-002",
+    "name": "Press de suelo con barra",
+    "english": "Barbell floor press",
+    "group": "Pectorales",
+    "equipment": "Barra",
+    "primary": [
+      "Pectoral mayor"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides anterior"
+    ],
+    "pattern": "Empuje horizontal",
+    "instructions": "Usa soportes adecuados para sacar y devolver la barra; baja de forma controlada hasta que los brazos toquen el suelo.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-chest-003",
+    "name": "Flexiones con pies elevados",
+    "english": "Decline push-up",
+    "group": "Pectorales",
+    "equipment": "Peso corporal",
+    "primary": [
+      "Pectoral mayor"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides anterior"
+    ],
+    "pattern": "Empuje horizontal",
+    "instructions": "Apoya los pies en una superficie estable y flexiona los codos conservando la alineación del tronco.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-chest-004",
+    "name": "Flexiones con manos elevadas",
+    "english": "Incline push-up",
+    "group": "Pectorales",
+    "equipment": "Peso corporal",
+    "primary": [
+      "Pectoral mayor"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides anterior"
+    ],
+    "pattern": "Empuje horizontal",
+    "instructions": "Apoya las manos en un soporte firme y acerca el pecho al soporte sin perder alineación.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-back-001",
+    "name": "Remo con mancuernas y pecho apoyado en banco inclinado",
+    "english": "Chest-supported incline dumbbell row",
+    "group": "Espalda",
+    "equipment": "Mancuernas",
+    "primary": [
+      "Dorsal ancho",
+      "Romboides"
+    ],
+    "secondary": [
+      "Bíceps",
+      "Trapecio medio"
+    ],
+    "pattern": "Tirón horizontal",
+    "instructions": "Apoya el pecho en un banco inclinado y dirige los codos atrás sin levantar el torso.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-back-002",
+    "name": "Remo invertido en barra",
+    "english": "Inverted row",
+    "group": "Espalda",
+    "equipment": "Peso corporal",
+    "primary": [
+      "Romboides",
+      "Dorsal ancho"
+    ],
+    "secondary": [
+      "Bíceps",
+      "Deltoides posterior"
+    ],
+    "pattern": "Tirón horizontal",
+    "instructions": "Desde debajo de una barra fija segura, acerca el pecho a la barra manteniendo el cuerpo alineado.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-back-003",
+    "name": "Remo con banda elástica sentado",
+    "english": "Seated resistance band row",
+    "group": "Espalda",
+    "equipment": "Banda elástica",
+    "primary": [
+      "Dorsal ancho",
+      "Romboides"
+    ],
+    "secondary": [
+      "Bíceps"
+    ],
+    "pattern": "Tirón horizontal",
+    "instructions": "Asegura el anclaje de la banda y tira de los extremos hacia el tronco sin balancearte.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-shoulder-001",
+    "name": "Press Arnold sentado con mancuernas",
+    "english": "Seated Arnold press",
+    "group": "Hombros",
+    "equipment": "Mancuernas",
+    "primary": [
+      "Deltoides anterior"
+    ],
+    "secondary": [
+      "Deltoides lateral",
+      "Tríceps"
+    ],
+    "pattern": "Empuje vertical",
+    "instructions": "Desde las mancuernas frente al pecho, rota gradualmente los antebrazos mientras empujas; invierte al bajar.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-shoulder-002",
+    "name": "Elevación lateral sentado con mancuernas",
+    "english": "Seated dumbbell lateral raise",
+    "group": "Hombros",
+    "equipment": "Mancuernas",
+    "primary": [
+      "Deltoides lateral"
+    ],
+    "secondary": [
+      "Supraespinoso"
+    ],
+    "pattern": "Abducción de hombro",
+    "instructions": "Siéntate estable y eleva los brazos lateralmente sin impulso; controla la bajada.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-shoulder-003",
+    "name": "Rotación externa de hombro en polea",
+    "english": "Cable shoulder external rotation",
+    "group": "Hombros",
+    "equipment": "Polea",
+    "primary": [
+      "Infraespinoso",
+      "Redondo menor"
+    ],
+    "secondary": [],
+    "pattern": "Rotación externa",
+    "instructions": "Con el codo flexionado junto al costado, gira el antebrazo hacia fuera dentro de un rango cómodo y con carga ligera.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-biceps-001",
+    "name": "Curl de bíceps en polea baja con brazo retrasado",
+    "english": "Bayesian cable curl",
+    "group": "Bíceps",
+    "equipment": "Polea",
+    "primary": [
+      "Bíceps braquial"
+    ],
+    "secondary": [
+      "Braquial"
+    ],
+    "pattern": "Flexión de codo",
+    "instructions": "Colócate de espaldas a una polea baja con el brazo ligeramente retrasado. Flexiona el codo sin adelantar el hombro.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-biceps-002",
+    "name": "Curl martillo cruzado con mancuernas",
+    "english": "Cross-body hammer curl",
+    "group": "Bíceps",
+    "equipment": "Mancuernas",
+    "primary": [
+      "Braquial",
+      "Braquiorradial"
+    ],
+    "secondary": [
+      "Bíceps braquial"
+    ],
+    "pattern": "Flexión de codo",
+    "instructions": "Con agarre neutro, acerca la mancuerna hacia el lado contrario del pecho sin girar el tronco.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-biceps-003",
+    "name": "Curl de predicador unilateral con mancuerna",
+    "english": "Single-arm dumbbell preacher curl",
+    "group": "Bíceps",
+    "equipment": "Mancuerna",
+    "primary": [
+      "Bíceps braquial"
+    ],
+    "secondary": [
+      "Braquial"
+    ],
+    "pattern": "Flexión de codo",
+    "instructions": "Apoya el brazo sobre el banco y flexiona el codo, controlando el descenso sin rebotes.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-triceps-001",
+    "name": "Extensión de tríceps con banda elástica desde anclaje alto",
+    "english": "Resistance band triceps pushdown",
+    "group": "Tríceps",
+    "equipment": "Banda elástica",
+    "primary": [
+      "Tríceps braquial"
+    ],
+    "secondary": [],
+    "pattern": "Extensión de codo",
+    "instructions": "Comprueba el anclaje de la banda; extiende los codos junto al tronco y vuelve con control.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-legs-001",
+    "name": "Sentadilla Zercher con barra",
+    "english": "Zercher squat",
+    "group": "Cuádriceps",
+    "equipment": "Barra",
+    "primary": [
+      "Cuádriceps",
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Aductores",
+      "Erectores espinales"
+    ],
+    "pattern": "Sentadilla",
+    "instructions": "Coloca la barra en el pliegue de los codos desde soportes; flexiona cadera y rodillas manteniendo el tronco estable.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-legs-002",
+    "name": "Zancada hacia atrás con mancuernas",
+    "english": "Dumbbell reverse lunge",
+    "group": "Cuádriceps",
+    "equipment": "Mancuernas",
+    "primary": [
+      "Cuádriceps",
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Aductores"
+    ],
+    "pattern": "Zancada",
+    "instructions": "Da un paso hacia atrás, flexiona ambas piernas y vuelve al apoyo inicial mediante la pierna delantera.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-legs-003",
+    "name": "Sentadilla lateral con mancuerna",
+    "english": "Dumbbell lateral lunge",
+    "group": "Cuádriceps",
+    "equipment": "Mancuerna",
+    "primary": [
+      "Cuádriceps",
+      "Glúteo mayor",
+      "Aductores"
+    ],
+    "secondary": [
+      "Glúteo medio"
+    ],
+    "pattern": "Zancada lateral",
+    "instructions": "Da un paso lateral y lleva la cadera atrás sobre la pierna de apoyo; vuelve al centro.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-legs-004",
+    "name": "Peso muerto rumano unilateral con mancuerna",
+    "english": "Single-leg dumbbell Romanian deadlift",
+    "group": "Femoral o isquiotibiales",
+    "equipment": "Mancuerna",
+    "primary": [
+      "Isquiotibiales",
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Erectores espinales"
+    ],
+    "pattern": "Bisagra unilateral",
+    "instructions": "Con rodilla de apoyo ligeramente flexionada, lleva la cadera atrás y extiende la otra pierna; conserva el equilibrio.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-legs-005",
+    "name": "Curl femoral deslizante",
+    "english": "Sliding leg curl",
+    "group": "Femoral o isquiotibiales",
+    "equipment": "Discos deslizantes",
+    "primary": [
+      "Isquiotibiales"
+    ],
+    "secondary": [
+      "Glúteo mayor"
+    ],
+    "pattern": "Flexión de rodilla",
+    "instructions": "Tumbado boca arriba, desliza los talones hacia la pelvis manteniendo la cadera elevada en un rango controlable.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-legs-006",
+    "name": "Curl nórdico asistido",
+    "english": "Assisted Nordic hamstring curl",
+    "group": "Femoral o isquiotibiales",
+    "equipment": "Peso corporal y asistencia",
+    "primary": [
+      "Isquiotibiales"
+    ],
+    "secondary": [],
+    "pattern": "Flexión de rodilla",
+    "instructions": "Con los tobillos sujetos de forma segura, inclina el cuerpo desde las rodillas usando ayuda suficiente para controlar el descenso y el retorno.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-glute-001",
+    "name": "Hip thrust unilateral en banco",
+    "english": "Single-leg hip thrust",
+    "group": "Glúteos",
+    "equipment": "Peso corporal",
+    "primary": [
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Isquiotibiales"
+    ],
+    "pattern": "Extensión de cadera",
+    "instructions": "Apoya la espalda alta en un banco estable y extiende la cadera sobre una pierna sin rotar la pelvis.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-glute-002",
+    "name": "Extensión de cadera en cuadrupedia con banda",
+    "english": "Banded quadruped hip extension",
+    "group": "Glúteos",
+    "equipment": "Banda elástica",
+    "primary": [
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Isquiotibiales"
+    ],
+    "pattern": "Extensión de cadera",
+    "instructions": "Desde cuadrupedia, extiende una cadera contra la banda sin compensar con la zona lumbar.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-core-003",
+    "name": "Paseo unilateral con carga",
+    "english": "Suitcase carry",
+    "group": "Abdominales",
+    "equipment": "Mancuerna",
+    "primary": [
+      "Oblicuos"
+    ],
+    "secondary": [
+      "Antebrazos",
+      "Trapecio"
+    ],
+    "pattern": "Antiflexión lateral",
+    "instructions": "Camina con una carga en un lado sin inclinar el tronco; cambia de lado.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-core-004",
+    "name": "Plancha de oso",
+    "english": "Bear plank",
+    "group": "Abdominales",
+    "equipment": "Peso corporal",
+    "primary": [
+      "Abdominales"
+    ],
+    "secondary": [
+      "Deltoides",
+      "Cuádriceps"
+    ],
+    "pattern": "Antiextensión",
+    "instructions": "Desde cuadrupedia eleva ligeramente las rodillas del suelo y conserva la espalda estable.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-core-005",
+    "name": "Press Pallof con banda elástica",
+    "english": "Resistance band Pallof press",
+    "group": "Abdominales",
+    "equipment": "Banda elástica",
+    "primary": [
+      "Oblicuos",
+      "Abdominales"
+    ],
+    "secondary": [],
+    "pattern": "Antirrotación",
+    "instructions": "Con un anclaje firme, colócate de lado y extiende los brazos sin girar el tronco.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-trx-003",
+    "name": "Curl femoral en suspensión",
+    "english": "Suspension hamstring curl",
+    "group": "Femoral o isquiotibiales",
+    "equipment": "TRX",
+    "primary": [
+      "Isquiotibiales"
+    ],
+    "secondary": [
+      "Glúteo mayor"
+    ],
+    "pattern": "Flexión de rodilla",
+    "instructions": "Con los talones sujetos a las asas, flexiona las rodillas manteniendo control de la pelvis.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-trx-004",
+    "name": "Sentadilla asistida en suspensión",
+    "english": "Suspension assisted squat",
+    "group": "Cuádriceps",
+    "equipment": "TRX",
+    "primary": [
+      "Cuádriceps",
+      "Glúteo mayor"
+    ],
+    "secondary": [],
+    "pattern": "Sentadilla",
+    "instructions": "Sujeta las asas para mantener el equilibrio y flexiona cadera y rodillas; regresa con control.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-trx-005",
+    "name": "Curl de bíceps en suspensión",
+    "english": "Suspension biceps curl",
+    "group": "Bíceps",
+    "equipment": "TRX",
+    "primary": [
+      "Bíceps braquial"
+    ],
+    "secondary": [
+      "Braquial"
+    ],
+    "pattern": "Flexión de codo",
+    "instructions": "Mantén el cuerpo alineado y flexiona los codos para acercar las manos a la frente; vuelve con control.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-trx-006",
+    "name": "Extensión de tríceps en suspensión",
+    "english": "Suspension triceps extension",
+    "group": "Tríceps",
+    "equipment": "TRX",
+    "primary": [
+      "Tríceps braquial"
+    ],
+    "secondary": [
+      "Abdominales"
+    ],
+    "pattern": "Extensión de codo",
+    "instructions": "Con el cuerpo inclinado hacia delante, flexiona y extiende los codos manteniendo los brazos estables.",
     "aliases": [],
     "status": "Ficha técnica inicial",
     "image": "",

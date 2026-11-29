@@ -1,8 +1,8 @@
 {
   "base": 235,
-  "total": 247,
-  "technical": 80,
-  "ownMedia": 7,
+  "total": 276,
+  "technical": 109,
+  "ownMedia": 9,
   "legacyIds": [
     "excel-1",
     "excel-2",
@@ -955,7 +955,7 @@
     }
   ],
   "policy": "No copiar recursos protegidos de LYFTA. Imágenes externas anteriores en cuarentena. Sin enlaces externos nuevos hasta verificar la ficha pública concreta.",
-  "active": 244,
+  "active": 273,
   "archived": [
     {
       "legacy": "excel-59",
