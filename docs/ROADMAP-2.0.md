@@ -17,7 +17,7 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 - [ ] 12. Registro avanzado
 - [ ] 13. Técnicas avanzadas
 - [ ] 14. RIR y RPE
-- [ ] 15. Temporizador automático y flotante (persistencia y panel flotante implementados; validación en curso)
+- [ ] 15. Temporizador automático y flotante (panel y persistencia verificados en Chromium; avisos y técnicas avanzadas pendientes)
 - [ ] 16. Cardio y movilidad
 - [ ] 17. Mapa muscular
 - [ ] 18. Estadísticas avanzadas
@@ -105,8 +105,9 @@ Estado: 1/38 tareas maestras verificadas; 7 en desarrollo/validación (02,03,04,
 - [ ] Revisar licencias y correspondencia gráfica; se conservan 7 recursos declarados propios y no se muestran imágenes externas oficiales pendientes de autorización.
 - [ ] Enlaces públicos a LYFTA y revisión técnica del catálogo restante.
 
-- [ ] Temporizador flotante, controles y persistencia implementados; pruebas ampliadas de integración pendientes de resultado.
+- [x] Temporizador flotante, pausa, ampliación de 15 segundos, persistencia y acceso desde otras pantallas; integración Chromium superada. El buscador inglés y la ficha anatómica inicial también pasan. Ejecución: https://github.com/JMRB92/GYMLOG/actions/runs/46267295380 .
+- [ ] Completar avisos sonoros compatibles, cierre del panel, pruebas móviles reales y gestión de descanso en técnicas avanzadas.
 
-- [ ] Prueba Chromium ampliada con sesión activa legada, conflicto real entre dos pestañas y descarga de cambios no guardados. Pendiente de resultado CI.
+- [x] Prueba Chromium ampliada con sesión activa legada, conflicto real entre dos pestañas y descarga de cambios no guardados superada: https://github.com/JMRB92/GYMLOG/actions/runs/46267417848 .
 
 Estado maestro Alfa 4: 1/38 verificadas; 11 en desarrollo/validación (02–11, 15); 26 pendientes. No se ha publicado ni modificado main.
