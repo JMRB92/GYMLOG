@@ -156,7 +156,7 @@ a{color:#a30e16}
 .calc-explain{margin-top:12px;padding:13px;border-radius:12px;background:#fffdf5;border:1px solid #e5dec7;line-height:1.55;text-align:left;color:#232323;font-size:13px}.calc-explain p{margin:8px 0}.calc-scale{display:grid;gap:5px;margin:8px 0}.calc-scale span{font-size:12px;background:#f2f2f2;padding:7px 9px;border-radius:7px}.calc-scale .calc-current{background:#fff0a3;border:1px solid #dfb91a;font-weight:750}.calc-result .calc-number{font-variant-numeric:tabular-nums}
 </style></head>
 <body><div class="app">
-<header class="top"><div class="brandlockup"><img class="brand-logo" src="gym-log-logo.png" alt="Logotipo GYM LOG"><div class="brandtext"><div class="brand">GYM <span>LOG</span></div></div></div><div class="row top-actions"><button class="ghost small" data-action="share-link">Compartir Gymlog</button><button id="quickResume" class="secondary hidden">Reanudar</button></div><small id="topSub" class="top-tagline">Tu entrenamiento, sin complicaciones</small></header><div class="version-tag" aria-label="Versión 1.15">v1.15</div>
+<header class="top"><div class="brandlockup"><img class="brand-logo" src="gym-log-logo.png" alt="Logotipo GYM LOG"><div class="brandtext"><div class="brand">GYM <span>LOG</span></div></div></div><div class="row top-actions"><button class="ghost small" data-action="share-link">Compartir Gymlog</button><button id="quickResume" class="secondary hidden">Reanudar</button></div><small id="topSub" class="top-tagline">Tu entrenamiento, sin complicaciones</small></header><div class="version-tag" aria-label="Versión de desarrollo 2.0 alpha 1">v2.0 alfa 1</div>
 <nav class="nav" id="nav">
 <button data-page="home" class="active"><span class="ico">⌂</span>Inicio</button><button data-page="routines"><span class="ico">▤</span>Rutinas</button><button data-page="library"><span class="ico">＋</span>Biblioteca</button><button data-page="calculators"><span class="ico">▦</span>Calculadoras</button><button data-page="history"><span class="ico">◷</span>Historial</button><button data-page="progress"><span class="ico">↗</span>Progreso</button><button data-page="settings"><span class="ico">⚙</span>Ajustes</button>
 </nav><main id="main"></main></div>
@@ -212,16 +212,45 @@ function normalizeDatabase({legacyActiveFallback=false}={}){
  if(db.activeSession===undefined)db.activeSession=null;
  // No se activa ninguna rutina automáticamente al abrir Inicio.
 }
+// Protección de datos 2.0 — primer incremento. No usar almacenamiento volátil para el historial.
+let persistedRaw=null, recoveryRaw=null, storageProblem='';
 function load(){
- let parsed=null;
- try{parsed=JSON.parse(readStored('gymlog_db'))}catch(e){}
- if(!parsed||!Array.isArray(parsed.routines)||!Array.isArray(parsed.library)){seed();normalizeDatabase();save();return}
- db=parsed;
- const legacyActiveFallback=!db.routines.some(r=>typeof r.active==='boolean');
- normalizeDatabase({legacyActiveFallback});
- save();
+ try{
+  persistedRaw=localStorage.getItem('gymlog_db');
+  recoveryRaw=persistedRaw;
+  let raw=persistedRaw;
+  if(raw===null){try{raw=sessionStorage.getItem('gymlog_db')}catch(e){}}
+  recoveryRaw=raw;
+  if(raw===null){seed();normalizeDatabase();return save()}
+  const parsed=JSON.parse(raw);
+  if(!parsed||!Array.isArray(parsed.routines)||!Array.isArray(parsed.library)||!Array.isArray(parsed.sessions))throw Error('Formato de datos no reconocido');
+  db=parsed;normalizeDatabase({legacyActiveFallback:!db.routines.some(r=>typeof r.active==='boolean')});
+  return save();
+ }catch(e){storageProblem='No se pueden leer los datos guardados. Se han conservado sin sustituirlos.';return false}
 }
-function save(){try{writeStored('gymlog_db',JSON.stringify(db));return true}catch(e){console.error('No se pudieron guardar los datos:',e);alert('No se pudieron guardar los datos en este dispositivo. No cierres la sesión: libera espacio o exporta una copia de seguridad y vuelve a intentarlo.');return false}}
+function save(){
+ try{
+  if(localStorage.getItem('gymlog_db')!==persistedRaw)throw Error('Otra pestaña o proceso ha cambiado los datos. Exporta una copia de esta sesión y vuelve a abrir la aplicación antes de continuar.');
+  const raw=JSON.stringify(db);
+  localStorage.setItem('gymlog_db',raw);
+  persistedRaw=raw;
+  storageProblem='';
+  return true;
+ }catch(e){
+  storageProblem='No se han podido guardar los datos de forma permanente. No cierres la aplicación sin descargar una copia. '+(e?.message||'');
+  console.error('Error de guardado:',e);alert(storageProblem);return false;
+ }
+}
+function showStorageRecovery(){
+ const main=$('#main');$('#nav').classList.add('hidden');document.querySelector('.top-actions')?.classList.add('hidden');
+ main.innerHTML='<div class="card"><div class="title">Recuperación de datos</div><p id="recoveryReason"></p><p>No se ha creado una base vacía ni se han borrado los registros originales.</p><div class="actions"><button id="recoverDownload">Descargar datos de recuperación</button><button class="secondary" id="recoverRetry">Volver a intentar</button></div><p class="small muted">Conserva el archivo descargado. Puede contener datos sin normalizar o dañados.</p></div>';
+ $('#recoveryReason').textContent=storageProblem;
+ $('#recoverDownload').disabled=recoveryRaw===null&&!db;
+ $('#recoverDownload').onclick=()=>download(recoveryRaw!==null?recoveryRaw:JSON.stringify(db),'gymlog-recuperacion-'+new Date().toISOString().slice(0,10)+'.json','application/json');
+ $('#recoverRetry').onclick=()=>location.reload();
+}
+function hasCompletedSets(ex){return Array.isArray(ex?.sets)&&ex.sets.some(s=>s.completed===true)}
+function canRemoveLastSet(ex){return Array.isArray(ex?.sets)&&ex.sets.length>1&&!ex.sets[ex.sets.length-1].completed}
 let page='home', activeDay='';let timer={open:false,running:false,end:0,remaining:120,interval:null};
 const findRoutine=id=>db.routines.find(r=>r.id===id), findExercise=id=>db.library.find(e=>e.id===id);
 function latestFor(ex){return db.sessions.filter(s=>s.status==='completed').reverse().flatMap(s=>s.exercises.map(e=>({...e,session:s}))).find(e=>e.exerciseId===ex.exerciseId&&((e.variant||'')===(ex.variant||'')));}
@@ -619,7 +648,7 @@ document.addEventListener('click',event=>{
 
 function bind(){ $$('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));$$('[data-calendar-date]').forEach(b=>b.onclick=()=>openCalendarDate(b.dataset.calendarDate));$$('[data-progress-ex]').forEach(b=>b.onclick=()=>{window.progressExerciseKey=b.dataset.progressEx;render()});$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$$('[data-action]').forEach(b=>b.onclick=()=>action(b));const search=$('#libSearch');if(search)search.oninput=()=>{window.__GYMLOG_LIB_Q=search.value;const pos=search.selectionStart;render();$('#libSearch')?.focus();$('#libSearch')?.setSelectionRange(pos,pos)};const group=$('#libGroup');if(group)group.onchange=()=>{window.__GYMLOG_LIB_GROUP=group.value;render()};$$('[data-set-field]').forEach(inp=>inp.onchange=()=>{const s=db.activeSession,e=s.exercises.find(e=>e.id===inp.dataset.ex),set=e?.sets[Number(inp.dataset.index)];if(set){set[inp.dataset.setField]=inp.value===''?'':Number(inp.value);save()}});if($('#unit'))$('#unit').onchange=()=>{};if($('#restoreFile'))$('#restoreFile').onchange=restoreFile;if($('#catalogUploadFile'))$('#catalogUploadFile').onchange=importCatalogFile;}
 function openSessionReplaceModal(exId){
- const current=db.activeSession?.exercises.find(x=>x.id===exId);if(!current)return;
+ const current=db.activeSession?.exercises.find(x=>x.id===exId);if(!current)return;if(hasCompletedSets(current)){alert('Este ejercicio tiene series completadas. Añade otro ejercicio sin sustituir el registro existente.');return}
  const refs=eligibleExercises().filter(x=>x.id!==current.exerciseId);
  const groups=[...new Set(refs.map(x=>x.group||'Otros'))].sort((a,b)=>a.localeCompare(b,'es'));
  const overlay=document.createElement('div');overlay.className='exercise-modal-backdrop';
@@ -654,9 +683,10 @@ else if(a==='save-exit-session'){if(save()){page='home';render();window.scrollTo
 else if(a==='open-timer'){timer.open=true;page='timer';render()}
 else if(a==='back-workout'){page=db.activeSession?'workout':'home';render()}
 else if(a==='toggle-set'){let s=db.activeSession,e=s?.exercises.find(e=>e.id===b.dataset.ex),set=e?.sets[Number(b.dataset.index)];if(set){set.completed=!set.completed;if(set.completed&&db.settings.autoTimer){timer.remaining=e.rest||120;timer.running=true;timer.end=Date.now()+timer.remaining*1000}save();render()}}
-else if(a==='add-set'||a==='remove-set'){let e=db.activeSession?.exercises.find(e=>e.id===b.dataset.ex);if(e){if(a==='add-set')e.sets.push({id:uid(),weight:'',reps:'',duration:'',completed:false});else if(e.sets.length>1)e.sets.pop();save();render()}}
-else if(a==='move-session-ex'){const arr=db.activeSession?.exercises||[],i=arr.findIndex(x=>x.id===b.dataset.ex),j=i+Number(b.dataset.dir||0);if(i>=0&&j>=0&&j<arr.length){[arr[i],arr[j]]=[arr[j],arr[i]];const r=findRoutine(db.activeSession.routineId),d=r?.days.find(x=>x.id===db.activeSession.dayId);if(d){const order=new Map(arr.map((x,k)=>[x.id,k]));d.exercises.sort((x,y)=>(order.get(x.id)??999)-(order.get(y.id)??999))}save();render()}}
-else if(a==='remove-session-ex'){if(confirm('¿Quitar este ejercicio de la sesión?')){db.activeSession.exercises=db.activeSession.exercises.filter(e=>e.id!==b.dataset.ex);save();render()}}
+else if(a==='add-set'||a==='remove-set'){let e=db.activeSession?.exercises.find(e=>e.id===b.dataset.ex);if(e){if(a==='add-set')e.sets.push({id:uid(),weight:'',reps:'',duration:'',completed:false});else if(canRemoveLastSet(e))e.sets.pop();else{alert('No se puede eliminar la última serie si está completada o es la única.');return}save();render()}}
+else if(a==='move-session-ex'){const arr=db.activeSession?.exercises||[],i=arr.findIndex(x=>x.id===b.dataset.ex),j=i+Number(b.dataset.dir||0);if(i>=0&&j>=0&&j<arr.length){[arr[i],arr[j]]=[arr[j],arr[i]];// El orden de una sesión no cambia la plantilla de rutina.
+save();render()}}
+else if(a==='remove-session-ex'){const ex=db.activeSession?.exercises.find(e=>e.id===b.dataset.ex);if(hasCompletedSets(ex)){alert('Este ejercicio tiene series completadas y no se puede eliminar directamente.');return}if(confirm('¿Quitar este ejercicio de la sesión?')){db.activeSession.exercises=db.activeSession.exercises.filter(e=>e.id!==b.dataset.ex);save();render()}}
 else if(a==='session-ex-notes'){let e=db.activeSession?.exercises.find(e=>e.id===id);let n=prompt('Notas del ejercicio:',e?.notes||'');if(n!==null){e.notes=n;save()}}
 else if(a==='add-session-ex')chooseExercise(ex=>{db.activeSession.exercises.push({...ex,id:uid(),exerciseId:ex.id,sets:Array.from({length:3},()=>({id:uid(),weight:'',reps:'',duration:'',completed:false})),reps:'8–12',metric:'reps',rest:120,exerciseNameSnapshot:ex.name});save();render()})
 else if(a==='session-replace-ex'){openSessionReplaceModal(b.dataset.ex)}
@@ -672,7 +702,7 @@ else if(a==='show-privacy'){showPrivacyNotice(true)}
 else if(a==='backup'){download(JSON.stringify({...db,exportedAt:now(),format:'gymlog-backup'},null,2),'gymlog-copia-'+new Date().toISOString().slice(0,10)+'.json','application/json')}
 else if(a==='restore')$('#restoreFile').click()
 else if(a==='import-excel')return
-else if(a==='reset'){if(confirm('Esto borrará rutinas, sesiones y ajustes de este navegador. ¿Continuar?')&&confirm('Última confirmación: ¿has guardado una copia?')){removeStored('gymlog_db');seed();save();go('home');syncExternalCatalog().then(()=>syncExternalTemplates())}}
+else if(a==='reset'){if(confirm('Esto borrará rutinas, sesiones y ajustes de este navegador. ¿Continuar?')&&confirm('Última confirmación: ¿has guardado una copia?')){const previous=db;seed();if(!save()){db=previous;return}go('home');syncExternalCatalog().then(()=>syncExternalTemplates())}}
 else if(a==='export-all-routines')download(JSON.stringify({format:'gymlog-routines',version:1,routines:db.routines},null,2),'gymlog-rutinas.json','application/json')
 else if(a==='view-session')viewSession(id)
 else if(a==='delete-session'){if(confirm('¿Eliminar este entrenamiento del historial?')){db.sessions=db.sessions.filter(s=>s.id!==id);save();render()}}
@@ -773,6 +803,7 @@ function restoreFile(ev){
  const f=ev.target.files?.[0];if(!f)return;
  const reader=new FileReader();
  reader.onload=()=>{
+  const previous=JSON.stringify(db);
   try{
    const obj=JSON.parse(reader.result);
    const remapRoutine=(source)=>{
@@ -795,8 +826,8 @@ function restoreFile(ev){
     }
    }else if(obj.format==='gymlog-routines'&&Array.isArray(obj.routines)){obj.routines.forEach(r=>db.routines.push(remapRoutine(r)))}
    else throw Error('Formato no reconocido');
-   normalizeDatabase();save();alert('Importación completada.');go('home');
-  }catch(e){alert('No se pudo importar el archivo: '+(e?.message||'archivo no válido'))}
+   normalizeDatabase();if(!save()){db=JSON.parse(previous);return}alert('Importación completada.');go('home');
+  }catch(e){db=JSON.parse(previous);alert('No se pudo importar el archivo: '+(e?.message||'archivo no válido'))}
   ev.target.value='';
  };
  reader.onerror=()=>{alert('No se pudo leer el archivo seleccionado.');ev.target.value=''};
@@ -807,6 +838,6 @@ function getRemaining(){return timer.running?Math.max(0,(timer.end-Date.now())/1
 function formatTime(sec){sec=Math.max(0,Math.ceil(sec));return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`}
 function tick(){if(timer.running){timer.remaining=getRemaining();if(timer.remaining<=0){timer.running=false;timer.remaining=0;try{if(navigator.vibrate)navigator.vibrate([250,120,250])}catch(e){}if(page==='timer')render();else{const btn=$('[data-action="open-timer"]');if(btn)btn.textContent='⏱ Descanso terminado'}}else if(page==='timer'){let d=$('#timerDigits');if(d)d.textContent=formatTime(timer.remaining);let sub=$('#topSub');if(sub)sub.textContent='Descanso: '+formatTime(timer.remaining)}}}
 function editUnused(){}
-$('#quickResume').onclick=()=>{page='workout';render()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});load();save();render();showPrivacyNotice();(async()=>{await loadProConfig();await syncExternalCatalog();await syncExternalTemplates();render()})();if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('No se pudo registrar el modo instalable:',e)))}setInterval(tick,250);
+$('#quickResume').onclick=()=>{page='workout';render()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});if(!load()){showStorageRecovery();return}render();showPrivacyNotice();(async()=>{await loadProConfig();await syncExternalCatalog();await syncExternalTemplates();render()})();if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('No se pudo registrar el modo instalable:',e)))}setInterval(tick,250);
 })();
 </script></body></html>
