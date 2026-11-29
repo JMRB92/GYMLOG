@@ -160,3 +160,5 @@ Resultado Alfa 7: 58/58 comprobaciones de lógica ejecutadas sobre el código de
 - [ ] Estadísticas, récords, comparación, resumen de texto compartible y agenda local implementados; pruebas pendientes.
 
 - [ ] Alfa 8: 40 fichas históricas ampliadas, total 265. Sin modificar IDs ni añadir medios externos. Validación pendiente.
+
+- [ ] Frecuencia y última fecha por músculo, intensidad de color por volumen directo, temporizador manual por bloque y bloqueo de cambio de unidad durante sesión activa. Pruebas ampliadas pendientes.

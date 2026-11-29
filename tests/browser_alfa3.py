@@ -142,6 +142,41 @@ with sync_playwright() as p:
     p7.locator('#muscleDays').select_option('30')
     expect(p7.locator('#muscleDays')).to_have_value('30')
     ctx.close()
+    # Alfa 8: estadísticas, récords, agenda y resumen descargable.
+    ctx=browser.new_context(service_workers="block",accept_downloads=True)
+    data8=json.loads(json.dumps(FIXTURE))
+    data8["sessions"][0]["weightUnit"]="kg"
+    data8["sessions"][0]["completedAt"]="2026-11-28T12:00:00.000Z"
+    data8["sessions"][0]["exercises"][0]["sets"][0]["weight"]=60
+    ctx.add_init_script("if(localStorage.getItem('gymlog_db')===null)localStorage.setItem('gymlog_db',"+json.dumps(json.dumps(data8))+");")
+    p8=ctx.new_page();p8.on("dialog",lambda d:d.accept());p8.goto(BASE);ready(p8)
+    p8.locator('#nav [data-page="progress"]').click()
+    p8.locator('[data-go="stats"]').click()
+    p8.locator('#statsDays').select_option('365')
+    expect(p8.locator('#main')).to_contain_text('720 kg × rep')
+    p8.locator('#nav [data-page="progress"]').click()
+    p8.locator('[data-go="records"]').click()
+    expect(p8.locator('#main')).to_contain_text('Mayor carga: 60 × 12')
+    p8.locator('[data-action="view-session"][data-id="test-s"]').click()
+    expect(p8.locator('.gl-report')).to_contain_text('720 kg')
+    p8.evaluate("Object.defineProperty(navigator,'share',{value:undefined,configurable:true})")
+    with p8.expect_download() as downloaded:
+        p8.locator('[data-action="share-session"]').click()
+    assert '720 kg' in Path(downloaded.value.path()).read_text()
+    p8.locator('#nav [data-page="home"]').click()
+    p8.locator('[data-go="planner"]').click()
+    p8.locator('#planRoutine').select_option('test-r')
+    p8.locator('#planDate').fill('2026-12-01')
+    p8.locator('#planDay').select_option('d1')
+    p8.locator('[data-action="add-plan"]').click();settled(p8)
+    assert state(p8)['plans'][0]['date']=='2026-12-01'
+    p8.reload();ready(p8)
+    p8.locator('[data-go="planner"]').click()
+    expect(p8.locator('#main')).to_contain_text('2026-12-01')
+    p8.locator('[data-action="delete-plan"]').click();settled(p8)
+    assert not state(p8)['plans']
+    assert state(p8)['sessions'][0]['id']=='test-s'
+    ctx.close()
     # Datos dañados: recuperación sin destruir LocalStorage ni crear estado vacío.
     ctx=browser.new_context(service_workers="block")
     ctx.add_init_script("localStorage.setItem('gymlog_db','{corrupto');")
