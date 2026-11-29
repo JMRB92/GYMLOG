@@ -140,15 +140,17 @@ Estado maestro Alfa 6: 1/38 verificadas, 16 en desarrollo/validación (02–15, 
 ## Alfa 7 — catálogo
 - [x] Objetivo numérico de 350 ejercicios seleccionables alcanzado (353 registros, 3 archivados), 225 fichas iniciales y 235 IDs antiguos conservados. CI catálogo superada: https://github.com/JMRB92/GYMLOG/actions/runs/46270407230 . Revisión técnica independiente y duplicados ambiguos pendientes.
 
-- [ ] Técnicas rest-pause, cluster, negativas, unilateral, triserie y gigante de 4, objetivos de esfuerzo y orden de rondas. Implementación inicial, pendiente pruebas.
+- [x] Lógica de rest-pause, cluster, negativas, unilateral, triserie y gigante de 4, objetivos de esfuerzo y orden de rondas comprobada. La prueba Chromium de la ejecución 46270838119 pasó el registro de técnicas, secuencia y persistencia de cardio/movilidad antes de fallar en un clic SVG.
 
-- [ ] Registro de duración, distancia, resistencia e inclinación; selector de métrica en rutinas. Pendiente integración y métricas adicionales.
+- [x] Registro básico de duración, distancia, resistencia e inclinación; lógica de métricas y persistencia de duración/distancia/inclinación comprobadas. Pendientes pruebas completas del selector de rutina, ritmo, velocidad y estadísticas.
 
-- [ ] Mapa muscular inicial con zonas interactivas y cálculo por periodo, directo e indirecto. Pendiente validar.
+- [x] Lógica de mapa muscular por periodo, series directas e indirectas y desconocidas comprobada; interfaz en validación.
 
-- [ ] Dos esquemas SVG originales adicionales y prueba de navegador para técnicas, métricas y mapa muscular. Pendiente resultado CI.
+- [x] Dos esquemas SVG originales adicionales incorporados y registrados; validación de catálogo y correspondencia de rutas superada. Revisión visual y carga individual pendientes.
 
 - [x] Regresión intermedia con técnicas, cardio y mapa: https://github.com/JMRB92/GYMLOG/actions/runs/46270711357 . 57 comprobaciones de lógica (23 almacenamiento, 5 interfaz, 11 catálogo, 16 entrenamiento, 2 mapa). El primer CI falló por selector de superserie duplicado; corregido en la ejecución siguiente.
 - [ ] Prueba adicional de escala gráfica, triserie real y flujos completos de las nuevas técnicas en Chromium.
 
 - [ ] Detectado fallo de clic en SVG bilateral (centro geométrico cae sobre la espalda). Separadas las regiones simétricas en elementos independientes; repetición de prueba pendiente.
+
+Resultado Alfa 7: 58/58 comprobaciones de lógica ejecutadas sobre el código de la rama (23 almacenamiento, 5 interfaz, 11 catálogo, 17 entrenamiento, 2 mapa). Última integración Chromium: in_progress — https://github.com/JMRB92/GYMLOG/actions/runs/46271030874 . 353 registros, 350 seleccionables, 225 fichas iniciales (222 seleccionables y 3 archivadas); 128 fichas seleccionables pendientes. 11 ilustraciones declaradas propias. Objetivos de planificación implementados, edición completa de rutina pendiente de pruebas. Rest-pause/cluster guardan bloques, su agregación estadística y temporizador interno pendientes; faltan más pruebas de series negativas/unilaterales y gráficos. 14 pares ambiguos y autorización LYFTA pendientes. Estado maestro: 1/38 verificadas, 18 en desarrollo/validación (02–18 y 36), 19 pendientes; main intacta.
