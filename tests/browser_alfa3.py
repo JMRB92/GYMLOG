@@ -309,7 +309,7 @@ with sync_playwright() as p:
     expect(p10.locator('#main')).to_contain_text('Tu entrenamiento')
     assert len(state(p10)['photos'])==2 and len(state(p10)['sessions'])==1
     p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="exchange"]').click()
-    for scope,word in [('routines','Rutina'),('statistics','Series de fuerza'),('measurements','Masa libre de grasa')]:
+    for scope,word in [('routines','Rutina'),('statistics','Series de fuerza'),('measurements','Masa libre de grasa'),('records','Ejercicio')]:
         p10.locator('#exportScope').select_option(scope)
         for action in ['export-csv','export-xlsx','export-pdf']:
             with p10.expect_download() as downloaded:
@@ -438,6 +438,16 @@ with sync_playwright() as p:
         expect(trainer.locator('#main')).to_contain_text('1 sesiones recibidas')
         trainer.wait_for_timeout(250)
         assert len(state(trainer)['coachReports'])==1
+    trainer.locator('#nav [data-page="more"]').click();trainer.locator('[data-go="exchange"]').click()
+    trainer.locator('#exportScope').select_option('coach')
+    for action in ['export-csv','export-xlsx','export-pdf']:
+        with trainer.expect_download() as downloaded:
+            trainer.locator('[data-action="'+action+'"]').click()
+        content=Path(downloaded.value.path()).read_bytes()
+        if action=='export-csv': assert 'Series de fuerza' in content.decode('utf-8-sig')
+        elif action=='export-xlsx':
+            wb=load_workbook(BytesIO(content),read_only=True);assert 'Series de fuerza' in str(list(wb.active.values));wb.close()
+        else: assert 'Series de fuerza' in ''.join(x.extract_text() for x in PdfReader(BytesIO(content)).pages)
     assert len(state(trainer)['sessions'])==2
     trainer.locator('#nav [data-page="more"]').click();trainer.locator('[data-go="settings"]').click()
     trainer.locator('[data-action="pro-clear"]').click()
