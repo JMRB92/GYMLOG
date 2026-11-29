@@ -113,7 +113,7 @@ Estado: 1/38 tareas maestras verificadas; 7 en desarrollo/validación (02,03,04,
 Estado maestro Alfa 4: 1/38 verificadas; 11 en desarrollo/validación (02–11, 15); 26 pendientes. No se ha publicado ni modificado main.
 
 ## Alfa 5 — revisión técnica y equivalencias
-- [ ] Validar 247 registros, 244 seleccionables, tres alias archivados sin eliminar IDs históricos; 20 pares revisados (3 equivalencias de nombre, 3 variantes distintas, 14 ambiguas).
+- [x] Validación de estructura y lógica: 276 registros, 273 seleccionables, tres alias archivados sin eliminar IDs históricos; 20 pares revisados (3 equivalencias de nombre, 3 variantes distintas, 14 ambiguas).
 - [x] Validación automatizada de cobertura: 109 fichas técnicas iniciales, 95 posiciones de las tres rutinas cubiertas por 53 referencias únicas. Pendiente revisión técnica independiente.
 - [ ] Ocho URLs públicas LYFTA localizadas; registro de revisión no activo por condiciones de enlace y verificación visual pendiente. Sin copiar material externo.
 - [x] Ocultación del panel flotante: prueba Chromium superada en ejecución https://github.com/JMRB92/GYMLOG/actions/runs/46268254440 . Protección de referencias de papelera implementada; cobertura de casos límite pendiente.
@@ -122,3 +122,6 @@ Estado maestro Alfa 4: 1/38 verificadas; 11 en desarrollo/validación (02–11, 
 - [x] 29 nuevas variantes propias; 39 pruebas de lógica superadas (23 almacenamiento, 5 interfaz, 11 catálogo). Dos SVG nuevos propios; cargado y revisión visual aún pendientes de confirmación de CI y revisión humana.
 
 - [ ] Validar en Chromium carga de SVG original y búsqueda de alias archivado; generador autónomo pendiente de prueba. Estado maestro: 1/38 verificadas, 11 en curso, 26 pendientes. No se publica main.
+
+- [x] Regresión Chromium de Alfa 5 con los 276 registros superada: https://github.com/JMRB92/GYMLOG/actions/runs/46268468953 .
+La prueba adicional de carga de SVG y alias archivado queda in_progress al cierre; no contabilizar como superada. https://github.com/JMRB92/GYMLOG/actions/runs/46268555122
