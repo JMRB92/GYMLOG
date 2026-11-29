@@ -24,20 +24,20 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 - [ ] 19. Récords (avisos tras guardado, mejora respecto a marca previa y unidad conocida; pruebas de lógica superadas; faltan marcas adicionales y prueba de aviso real)
 - [ ] 20. Resúmenes compartibles (TXT y PNG verificados; PDF y periodos pendientes)
 - [ ] 21. Calendario y planificación (agenda, navegación, descansos y cambios de fecha verificados; faltan estados parciales y edición avanzada)
-- [ ] 22. Rutinas oficiales (10 plantillas, 200 posiciones; 3 originales conservadas; revisión deportiva y ampliación pendientes)
+- [ ] 22. Rutinas oficiales (12 plantillas, 218 posiciones, 95 originales conservadas; revisión deportiva y más plantillas pendientes)
 - [ ] 23. Generador de rutinas (objetivo, equipo y experiencia iniciales; faltan restricciones, prioridades y más configuraciones)
 - [ ] 24. Sobrecarga progresiva (sugerencias desde historial comparable; faltan rangos personalizados, análisis de varias sesiones y prueba de interfaz)
 - [ ] 25. 20 calculadoras deportivas (20 disponibles; 17 nuevas con pruebas numéricas; fuerza relativa y objetivo personal, falta baremo poblacional fiable y auditoría de las 3 heredadas)
-- [ ] 26. Peso y medidas (registro de nueve medidas y persistencia; faltan gráficas y edición)
-- [ ] 27. Fotografías (compresión local JPEG y persistencia verificada; faltan comparación, cifrado opcional y pruebas de recuperación)
+- [ ] 26. Peso y medidas (nueve medidas, gráfica individual y recuperación de copia verificadas; falta edición y más medidas)
+- [ ] 27. Fotografías (comparación de dos fotos, compresión y restauración verificadas; cifrado, borrado de copias y límites pendientes)
 - [ ] 28. Logros, objetivos y rachas (objetivo semanal, racha sin penalizar descansos y logros por sesiones; falta ampliar objetivos)
-- [ ] 29. Academy (cinco artículos iniciales propios; ampliar referencias, contenidos y revisión)
-- [ ] 30. Importación de otras aplicaciones
-- [ ] 31. Exportación CSV, XLSX y PDF
-- [ ] 32. Modo PRO
-- [ ] 33. Coach local PRO
-- [ ] 34. Intercambio de rutinas y progreso por WhatsApp
-- [ ] 35. Offline y PWA
+- [ ] 29. Academy (10 artículos iniciales propios; revisión bibliográfica y ampliación pendientes)
+- [ ] 30. Importación de otras aplicaciones (CSV Hevy/Strong; deduplicación y pruebas de formatos habituales; archivos reales diversos, asignación manual y medidas externas pendientes)
+- [ ] 31. Exportación CSV, XLSX y PDF (sesiones: descargas y contenido CSV/XLSX verificados, firma PDF comprobada; otros ámbitos y lectura independiente PDF pendientes)
+- [ ] 32. Modo PRO (Coach integrado, activación por interfaz verificada; política definitiva de acceso y pruebas de desactivación pendientes)
+- [ ] 33. Coach local PRO (alias, asignaciones versionadas, importación gratuita y progreso aislado por atleta; prueba de ida y vuelta Chromium superada; faltan informes comparativos, edición y archivo)
+- [ ] 34. Intercambio de rutinas y progreso por WhatsApp (archivos .gymroutine/.gymprogress y descarga alternativa verificadas; compartir directamente en dispositivo real pendiente)
+- [ ] 35. Offline y PWA (caché versionada sin activación forzada, arranque offline real en Chromium; actualización entre versiones, instalación y otros navegadores pendientes)
 - [ ] 36. Auditoría legal y privacidad (inventario de medios y revisión de enlaces en curso)
 - [ ] 37. Pruebas y correcciones integrales
 - [ ] 38. ZIP y HTML autónomo de prueba
@@ -189,3 +189,19 @@ Estado: 85 pruebas de lógica superadas en CI de 46272664048 (23 almacenamiento,
 - [ ] Comparación visual de fotos, cifrado opcional, gráficas de medidas, ampliar Academy, revisar fuentes, eliminar fotos también de copias según elección explícita, ampliar objetivos y estadísticas, validar progresión en pantalla y los temporizadores pendientes.
 
 Estado maestro Alfa 10: 1/38 verificadas, 29 en curso (02–29 y 36), 8 pendientes. 97 pruebas de lógica (23 almacenamiento + 74 Node), CI Chromium superada en 46276558766. El límite inicial es 30 fotos comprimidas en la base local; copias completas e internas pueden incluirlas, sin cifrar. No se toca main. Pendientes 14 pares ambiguos, revisión anatómica, autorización LYFTA y pruebas multinavegador.
+
+## Alfa 11
+- [x] Cierre de la regresión de Alfa 10: https://github.com/JMRB92/GYMLOG/actions/runs/46276714618 .
+- [x] Adaptadores CSV iniciales Hevy/Strong, unidades explícitas Strong, validación de filas y deduplicación; Hevy importado dos veces en Chromium sin duplicar la sesión. Strong probado con fixture sintético. No se reconstruyen automáticamente dropsets externos; se conserva el tipo original. Fuentes: https://help.hevyapp.com/hc/en-us/articles/43708290987415-Exporting-Your-Data-from-Hevy y https://github.com/smyrick/sugarwod-to-hevy/blob/main/docs/STRONG_FORMAT.md .
+- [x] Descargas CSV (texto y protección básica frente a fórmulas), XLSX (ZIP válido, contenido XML leído) y PDF (firma comprobada) en Chromium. Exportación de sesiones, sin fotos ni medidas. Pendiente lectura independiente del PDF y más ámbitos de exportación.
+- [x] Gráfica de nueve medidas y comparación de dos fotos en navegador; copia completa, eliminación local y restauración por fusión verificadas. No se cifra la base ni las copias; límite provisional de 30 fotos.
+- [x] Dos rutinas adicionales (fuerza básica y sesiones breves), 12 plantillas / 218 posiciones; regresión de referencias y número de plantillas superada. Diez artículos Academy visibles.
+- [x] Coach: alta de alias PRO, envío de asignación, importación gratuita en otro contexto, entrenamiento real, exportación de progreso filtrado, doble importación del informe sin duplicar. Informes separados del historial del entrenador. Validación de ID, fecha, versión y conflicto de deportista, fusión de copias probada en lógica. Sin compartir fotos ni medidas en archivos Coach.
+- [x] Arranque offline real con service worker instalado y acceso a Academy e intercambio; caché versionada y sin skipWaiting forzado.
+- [x] 106 pruebas de lógica (23 almacenamiento + 83 Node), Chromium ampliado superado: https://github.com/JMRB92/GYMLOG/actions/runs/46287419605 . Dos ejecuciones previas fallaron al intentar acceder a Coach PRO sin firma de activación en el fixture; la prueba se corrigió usando el formulario real.
+- [ ] Validar Strong con archivos reales de distintos dispositivos e idiomas, previsualización detallada, conflictos de sesiones modificadas, unidades y formatos externos adicionales; revisión de exportación PDF mediante lector, Excel con otras aplicaciones y exportación de medidas/rutinas/estadísticas.
+- [ ] Coach: cifrado opcional, edición de perfiles, archivado, informes comparativos, revisiones y prueba de actualización de rutina/activación y desactivación PRO en navegador. IDs de archivos restringidos a caracteres seguros; algunas rutinas legadas con referencias no canónicas pueden requerir mapeo. PRO local no es autenticación segura ni los archivos prueban identidad. Prueba real de WhatsApp no realizada; la hoja de compartir nativa depende del dispositivo y se ofrece descarga alternativa.
+- [ ] Completar temporizadores, avisos PR, objetivos RIR/RPE en rutinas, análisis de progresión, catálogo anatómico independiente, 14 duplicidades ambiguas, ilustraciones y permisos LYFTA. Gráfica corporal inicial por orden de registros, no por intervalo temporal proporcional. Revisar 12 rutinas y fuentes Academy.
+- [ ] Pruebas de actualización offline entre versiones, almacenamiento persistente, recuperación de datos, navegadores/dispositivos físicos, HTML autónomo y auditoría integral. No publicar main.
+
+Estado maestro Alfa 11: 1/38 verificadas, 35 en desarrollo/validación (02–36), 2 pendientes de cierre final (37–38). Todos los módulos funcionales tienen una implementación inicial; no equivale a completarlos. Próximo incremento: cerrar criterios de aceptación en lugar de ampliar indiscriminadamente.
