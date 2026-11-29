@@ -209,7 +209,7 @@ with sync_playwright() as p:
     p9.locator('[data-action="view-session"][data-id="test-s"]').click()
     with p9.expect_download() as downloaded:
         p9.locator('[data-action="share-image"]').click()
-    assert Path(downloaded.value.path()).read_bytes()[:8]==b'\\x89PNG\\r\\n\\x1a\\n'
+    assert Path(downloaded.value.path()).read_bytes()[:8]==bytes.fromhex('89504e470d0a1a0a')
     ctx.close()
     # Datos dañados: recuperación sin destruir LocalStorage ni crear estado vacío.
     ctx=browser.new_context(service_workers="block")
