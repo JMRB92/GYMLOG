@@ -15,11 +15,11 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 - [ ] 10. Imágenes autorizadas y enlaces públicos a LYFTA (en curso: cuarentena de imágenes externas)
 - [ ] 11. Fichas técnicas y anatómicas (225 fichas iniciales)
 - [ ] 12. Registro avanzado (tipos de serie y copia de valores: pruebas de lógica superadas; faltan más flujos)
-- [ ] 13. Técnicas avanzadas (dropsets y superseries de dos ejercicios verificados en Chromium; resto pendiente)
-- [ ] 14. RIR y RPE (registro real verificado; objetivos de rutina pendientes)
+- [ ] 13. Técnicas avanzadas (Alfa 7: rest-pause, cluster, negativas, unilateral y grupos de 2–4 implementados; validar flujos completos)
+- [ ] 14. RIR y RPE (registro real verificado; objetivos de rutina implementados, prueba completa pendiente)
 - [ ] 15. Temporizador automático y flotante (panel y persistencia verificados en Chromium; avisos y técnicas avanzadas pendientes)
-- [ ] 16. Cardio y movilidad
-- [ ] 17. Mapa muscular
+- [ ] 16. Cardio y movilidad (duración, distancia, resistencia, inclinación; pruebas en curso)
+- [ ] 17. Mapa muscular (esquema y recuento inicial por periodo; pruebas en curso)
 - [ ] 18. Estadísticas avanzadas (escala de repeticiones dinámica y tratamiento de calentamiento/dropset incorporados; validación visual pendiente)
 - [ ] 19. Récords
 - [ ] 20. Resúmenes compartibles
@@ -133,12 +133,12 @@ La prueba adicional de carga de SVG y alias archivado queda in_progress al cierr
 - [ ] Validación visual de las gráficas y eje dinámico; más pruebas de copia de series y calentamiento en navegador.
 - [ ] Completar técnicas restantes, objetivos de esfuerzo, descansos especiales, pruebas de errores y revisiones de catálogo.
 
-- [x] Lote Alfa 6: 35 ejercicios nuevos y 39 fichas antiguas ampliadas; 311 registros / 308 seleccionables / 225 fichas iniciales. Sin eliminar IDs ni añadir material externo. 50 pruebas de lógica y regresión Chromium superadas: https://github.com/JMRB92/GYMLOG/actions/runs/46269790797 .
+- [x] Lote Alfa 6: 35 ejercicios nuevos y 39 fichas antiguas ampliadas; 311 registros / 308 seleccionables / 183 fichas iniciales. Sin eliminar IDs ni añadir material externo. 50 pruebas de lógica y regresión Chromium superadas: https://github.com/JMRB92/GYMLOG/actions/runs/46269790797 .
 
 Estado maestro Alfa 6: 1/38 verificadas, 16 en desarrollo/validación (02–15, 18, 36), 21 pendientes. Los 14 pares ambiguos permanecen separados. Enlaces LYFTA desactivados, nueve ilustraciones propias declaradas. Faltan 42 ejercicios seleccionables para el objetivo de 350, revisión técnica independiente, nuevas técnicas (triseries, gigantes, rest-pause, cluster, negativas, unilateral), objetivos RIR/RPE, reglas de secuencia de superseries, validación de gráficas, otros navegadores y dispositivos físicos. No se publica main.
 
 ## Alfa 7 — catálogo
-- [ ] 350 seleccionables, 225 fichas iniciales, 235 IDs antiguos conservados; validar CI y revisar contenido técnico.
+- [x] Objetivo numérico de 350 ejercicios seleccionables alcanzado (353 registros, 3 archivados), 225 fichas iniciales y 235 IDs antiguos conservados. CI catálogo superada: https://github.com/JMRB92/GYMLOG/actions/runs/46270407230 . Revisión técnica independiente y duplicados ambiguos pendientes.
 
 - [ ] Técnicas rest-pause, cluster, negativas, unilateral, triserie y gigante de 4, objetivos de esfuerzo y orden de rondas. Implementación inicial, pendiente pruebas.
 
@@ -147,3 +147,6 @@ Estado maestro Alfa 6: 1/38 verificadas, 16 en desarrollo/validación (02–15, 
 - [ ] Mapa muscular inicial con zonas interactivas y cálculo por periodo, directo e indirecto. Pendiente validar.
 
 - [ ] Dos esquemas SVG originales adicionales y prueba de navegador para técnicas, métricas y mapa muscular. Pendiente resultado CI.
+
+- [x] Regresión intermedia con técnicas, cardio y mapa: https://github.com/JMRB92/GYMLOG/actions/runs/46270711357 . 57 comprobaciones de lógica (23 almacenamiento, 5 interfaz, 11 catálogo, 16 entrenamiento, 2 mapa). El primer CI falló por selector de superserie duplicado; corregido en la ejecución siguiente.
+- [ ] Prueba adicional de escala gráfica, triserie real y flujos completos de las nuevas técnicas en Chromium.

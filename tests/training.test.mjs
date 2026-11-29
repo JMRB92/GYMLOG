@@ -18,3 +18,5 @@ test('Negativas y unilateral guardan datos específicos',()=>{assert.equal(T.edi
 test('Objetivos de esfuerzo opcionales e independientes',()=>{assert.deepEqual(T.targets('0','9.5'),{targetRir:0,targetRpe:9.5});assert.throws(()=>T.targets(11,10))});
 
 test('Cardio y movilidad usan métricas específicas',()=>{assert.equal(T.metricFor({group:'Cardio'}),'cardio');assert.equal(T.metricFor({group:'Movilidad'}),'duration');assert.equal(T.metricFor({group:'Espalda'}),'reps');assert.ok(T.completionError({duration:''},'cardio'));assert.equal(T.completionError({duration:600},'cardio'),'');assert.equal(T.cardioSummary({duration:600,distance:2}),'600 s · 2 km')});
+
+test('Triserie real de tres ejercicios y orden de segunda ronda',()=>{const e=['a','b','c'].map(exercise);e.forEach(x=>x.sets.push({...s}));assert.ok(T.groupMany(e,'a','g',3));e[0].sets[0].completed=true;assert.ok(T.sequenceError(e,e[0],1));e[1].sets[0].completed=true;e[2].sets[0].completed=true;assert.equal(T.sequenceError(e,e[0],1),'');assert.equal(T.restAfter(e,e[2],0),true)});

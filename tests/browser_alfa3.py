@@ -130,6 +130,9 @@ with sync_playwright() as p:
     saved=[s for s in state(p7)['sessions'] if s['id']=='alfa7'][0]
     assert saved['exercises'][4]['sets'][0]['distance']==2 and saved['exercises'][5]['sets'][0]['duration']==600
     p7.locator('#nav [data-page="progress"]').click()
+    p7.locator('[data-progress-ex="excel-1|"]').click()
+    expect(p7.locator('#progressChart')).to_contain_text('35')
+    assert p7.locator('#progressChart svg circle').evaluate_all("(nodes)=>nodes.every(n=>Number(n.getAttribute('cy'))>=18 && Number(n.getAttribute('cy'))<=218)")
     p7.locator('[data-go="muscle"]').click()
     expect(p7.locator('#main')).to_contain_text('Mapa muscular')
     p7.locator('#muscleZone').select_option('pecho')
