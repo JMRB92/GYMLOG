@@ -8,8 +8,8 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 - [ ] 03. Corrección de errores existentes (en curso: primer incremento verificado)
 - [ ] 04. Almacenamiento y protección de datos (en curso: IndexedDB, copias y papelera implementados; faltan pruebas reales)
 - [ ] 05. Migración segura del historial y rutinas (implementada; pruebas simuladas superadas, navegador real pendiente)
-- [ ] 06. Modularización
-- [ ] 07. Rediseño de interfaz
+- [ ] 06. Modularización (en curso: CSS y módulo de interfaz separados)
+- [ ] 07. Rediseño de interfaz (en curso: navegación, portada y temas implementados)
 - [ ] 08. Catálogo único sin duplicados
 - [ ] 09. Traducción y revisión de ejercicios
 - [ ] 10. Imágenes autorizadas y enlaces públicos a LYFTA
@@ -84,3 +84,16 @@ Pruebas: 14 comprobaciones automatizadas de sintaxis y lógica con almacenamient
 - [ ] Temporizador flotante y avisos compatibles con dispositivo.
 
 La aplicación de desarrollo utiliza IndexedDB como fuente principal; la copia anterior en LocalStorage permanece intacta. Las revisiones se almacenan en una única colección de estado en esta fase, pendiente de modularizar y separar entidades. Los botones de copia interna permiten descargar archivos compatibles con importación, pendiente de prueba visual. No se ha modificado main ni publicado una entrega. Se han repetido las 23 comprobaciones sobre el código recuperado de GitHub (tests/storage-safety.mjs). No se tacha ningún nuevo punto maestro hasta validar el flujo completo: 1/38.
+
+## 2.0 alfa 3 — interfaz y validación
+- [x] Corrección del selector de navegación que trataba un único elemento como lista (verificación estática).
+- [x] Separación de CSS base, CSS de interfaz y componentes JS de presentación.
+- [x] Cinco destinos de navegación; acceso a historial, calculadoras, temporizador y ajustes conservado (pruebas de lógica y marcado).
+- [x] Resumen semanal calculado a partir de sesiones completadas, sin valores ficticios (pruebas de lógica).
+- [x] Preferencias de tema claro, oscuro y automático (validación de valores; persistencia y aspecto visual pendientes de prueba de navegador).
+- [x] Manifiesto y caché actualizados para los nuevos recursos; generador HTML ajustado a las rutas relativas y recursos separados (prueba de integración pendiente).
+- [x] 23 pruebas de almacenamiento simuladas y cinco de lógica/estructura de interfaz superadas sobre archivos recuperados del repositorio.
+- [ ] Validación integral en Chromium: script tests/browser_alfa3.py y flujo .github/workflows/validate-2.0.yml incorporados; no consta ejecución todavía. El contenedor no puede resolver GitHub y Chromium bloquea la navegación incluso en las páginas de prueba local (ERR_BLOCKED_BY_ADMINISTRATOR). El núcleo de IndexedDB recuperado coincide en longitud y hash FNV-1a con la copia de prueba, pero no se pudo ejecutar en navegador.
+- [ ] Completar modularización de negocio, temas de todas las pantallas, revisión visual y accesibilidad, pruebas de PWA y regresión en navegador. No publicar.
+
+Estado: 1/38 tareas maestras verificadas; 7 en desarrollo/validación (02,03,04,05,06,07,15), 30 sin iniciar. Main intacta.
