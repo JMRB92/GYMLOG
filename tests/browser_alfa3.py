@@ -308,6 +308,10 @@ with sync_playwright() as p:
     p10.locator('#restoreFile').set_input_files({'name':'cifrado.gymlog','mimeType':'application/json','buffer':encrypted})
     expect(p10.locator('#main')).to_contain_text('Tu entrenamiento')
     assert len(state(p10)['photos'])==2 and len(state(p10)['sessions'])==1
+    p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="settings"]').click()
+    p10.locator('[data-action="redact-internal-photos"]').click()
+    p10.wait_for_function("""async()=>{const db=await new Promise(r=>{const q=indexedDB.open('gymlog-v2',1);q.onsuccess=()=>r(q.result)});const rows=await Promise.all(Array.from({length:5},(_,i)=>new Promise(r=>{const q=db.transaction('records').objectStore('records').get('backup-'+i);q.onsuccess=()=>r(q.result)})));db.close();return rows.filter(Boolean).length>0&&rows.filter(Boolean).every(x=>!(JSON.parse(x.raw).photos||[]).length)}""")
+    assert len(state(p10)['photos'])==2 and len(state(p10)['sessions'])==1
     p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="exchange"]').click()
     for scope,word in [('routines','Rutina'),('statistics','Series de fuerza'),('measurements','Masa libre de grasa'),('records','Ejercicio')]:
         p10.locator('#exportScope').select_option(scope)
