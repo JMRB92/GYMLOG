@@ -78,7 +78,7 @@ with sync_playwright() as p:
     advanced["activeSession"]={"id":"advanced","routineId":"test-r","routineNameSnapshot":"Prueba avanzada","dayId":"d1","dayNameSnapshot":"Día de prueba","status":"active","startedAt":"2026-10-15T17:00:00.000Z","exercises":[{"id":"adv-a","exerciseId":"excel-1","name":"Press","exerciseNameSnapshot":"Press","sets":[{"id":"as1","weight":60,"reps":10,"completed":False}],"rest":120,"metric":"reps"},{"id":"adv-b","exerciseId":"excel-54","name":"Curl","exerciseNameSnapshot":"Curl","sets":[{"id":"bs1","weight":20,"reps":12,"completed":False}],"rest":120,"metric":"reps"}]}
     ctx.add_init_script("if(localStorage.getItem('gymlog_db')===null)localStorage.setItem('gymlog_db',"+json.dumps(json.dumps(advanced))+");")
     p2=ctx.new_page();p2.on("dialog",lambda d:d.accept());p2.goto(BASE);ready(p2);p2.locator('#quickResume').click()
-    p2.locator('[data-action="group-superset"][data-ex="adv-a"]').click();settled(p2)
+    p2.locator('[data-action="group-superset"][data-ex="adv-a"]').first.click();settled(p2)
     assert state(p2)['activeSession']['exercises'][0]['supersetId']==state(p2)['activeSession']['exercises'][1]['supersetId']
     p2.locator('[data-action="edit-set-tech"][data-ex="adv-a"]').click()
     p2.locator('#setTechType').select_option('drop');p2.locator('#setTechRir').fill('1');p2.locator('#setTechRpe').fill('9')

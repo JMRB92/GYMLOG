@@ -141,3 +141,5 @@ Estado maestro Alfa 6: 1/38 verificadas, 16 en desarrollo/validación (02–15, 
 - [ ] 350 seleccionables, 225 fichas iniciales, 235 IDs antiguos conservados; validar CI y revisar contenido técnico.
 
 - [ ] Técnicas rest-pause, cluster, negativas, unilateral, triserie y gigante de 4, objetivos de esfuerzo y orden de rondas. Implementación inicial, pendiente pruebas.
+
+- [ ] Registro de duración, distancia, resistencia e inclinación; selector de métrica en rutinas. Pendiente integración y métricas adicionales.
