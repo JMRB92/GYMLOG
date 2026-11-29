@@ -261,20 +261,25 @@
   },
   {
     "id": "excel-12",
-    "name": "Flexiones",
-    "english": "",
+    "name": "Flexiones de brazos",
+    "english": "Push-up",
     "group": "Pectorales",
-    "equipment": "Sin especificar",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "equipment": "Peso corporal",
+    "primary": [
+      "Pectoral mayor"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides anterior"
+    ],
+    "pattern": "Empuje horizontal",
+    "instructions": "Con cuerpo alineado, flexiona los codos y empuja el suelo sin hundir la cadera.",
     "aliases": [
       "Flexiones"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-12"
@@ -653,19 +658,25 @@
   {
     "id": "excel-30",
     "name": "Remo en máquina",
-    "english": "",
+    "english": "Machine row",
     "group": "Espalda",
-    "equipment": "Sin especificar",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "equipment": "Máquina",
+    "primary": [
+      "Dorsal ancho",
+      "Romboides"
+    ],
+    "secondary": [
+      "Bíceps",
+      "Deltoides posterior"
+    ],
+    "pattern": "Tirón horizontal",
+    "instructions": "Ajusta el asiento según el aparato y dirige los codos hacia atrás sin mover bruscamente el tronco.",
     "aliases": [
       "Remo en máquina"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-30"
@@ -674,19 +685,24 @@
   {
     "id": "excel-31",
     "name": "Jalón al pecho con agarre cerrado",
-    "english": "",
+    "english": "Close-grip lat pulldown",
     "group": "Espalda",
-    "equipment": "Sin especificar",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "equipment": "Polea",
+    "primary": [
+      "Dorsal ancho"
+    ],
+    "secondary": [
+      "Bíceps",
+      "Redondo mayor"
+    ],
+    "pattern": "Tirón vertical",
+    "instructions": "Sujeta un agarre estrecho y acerca los codos al tronco mientras tiras hacia el pecho.",
     "aliases": [
       "Jalón al pecho con agarre cerrado"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-31"
@@ -1094,19 +1110,24 @@
   {
     "id": "excel-51",
     "name": "Curl con barra",
-    "english": "",
+    "english": "Barbell curl",
     "group": "Bíceps",
-    "equipment": "Sin especificar",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "equipment": "Barra",
+    "primary": [
+      "Bíceps braquial"
+    ],
+    "secondary": [
+      "Braquial",
+      "Braquiorradial"
+    ],
+    "pattern": "Flexión de codo",
+    "instructions": "Flexiona los codos sin balancear la espalda; baja la barra de forma controlada.",
     "aliases": [
       "Curl con barra"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-51"
@@ -1115,19 +1136,23 @@
   {
     "id": "excel-52",
     "name": "Curl alterno con mancuernas",
-    "english": "",
+    "english": "Alternating dumbbell curl",
     "group": "Bíceps",
-    "equipment": "Sin especificar",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "equipment": "Mancuernas",
+    "primary": [
+      "Bíceps braquial"
+    ],
+    "secondary": [
+      "Braquial"
+    ],
+    "pattern": "Flexión de codo",
+    "instructions": "Flexiona un codo mientras giras la palma hacia arriba si procede; baja y alterna.",
     "aliases": [
       "Curl alterno con mancuernas"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-52"
@@ -1203,20 +1228,25 @@
   },
   {
     "id": "excel-56",
-    "name": "Curl alterno de martillo con mancuernas",
-    "english": "",
+    "name": "Curl martillo alterno con mancuernas",
+    "english": "Alternating dumbbell hammer curl",
     "group": "Bíceps",
-    "equipment": "Sin especificar",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "equipment": "Mancuernas",
+    "primary": [
+      "Braquial",
+      "Braquiorradial"
+    ],
+    "secondary": [
+      "Bíceps braquial"
+    ],
+    "pattern": "Flexión de codo",
+    "instructions": "Eleva una mancuerna manteniendo el agarre neutro y el codo estable; alterna los brazos.",
     "aliases": [
       "Curl alterno de martillo con mancuernas"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-56"
@@ -1225,19 +1255,23 @@
   {
     "id": "excel-57",
     "name": "Curl inclinado con mancuernas",
-    "english": "",
+    "english": "Incline dumbbell curl",
     "group": "Bíceps",
-    "equipment": "Sin especificar",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "equipment": "Mancuernas",
+    "primary": [
+      "Bíceps braquial"
+    ],
+    "secondary": [
+      "Braquial"
+    ],
+    "pattern": "Flexión de codo",
+    "instructions": "Apoya la espalda en un banco inclinado y flexiona los codos sin adelantar los brazos.",
     "aliases": [
       "Curl inclinado con mancuernas"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-57"
@@ -1266,24 +1300,30 @@
   },
   {
     "id": "excel-59",
-    "name": "Curl de cable en polea baja a una mano",
-    "english": "",
+    "name": "Curl unilateral en polea baja (registro anterior)",
+    "english": "Single-arm low cable curl",
     "group": "Bíceps",
-    "equipment": "Sin especificar",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "equipment": "Polea",
+    "primary": [
+      "Bíceps braquial"
+    ],
+    "secondary": [
+      "Braquial"
+    ],
+    "pattern": "Flexión de codo",
+    "instructions": "Flexiona un codo frente a una polea baja con el tronco estable.",
     "aliases": [
       "Curl de cable en polea baja a una mano"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Archivado: equivalente de biblioteca; historial independiente",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-59"
-    ]
+    ],
+    "legacyOnly": true,
+    "canonicalId": "excel-194"
   },
   {
     "id": "excel-60",
@@ -1632,19 +1672,23 @@
   {
     "id": "excel-76",
     "name": "Elevación frontal con mancuernas",
-    "english": "",
+    "english": "Dumbbell front raise",
     "group": "Hombros",
-    "equipment": "Sin especificar",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "equipment": "Mancuernas",
+    "primary": [
+      "Deltoides anterior"
+    ],
+    "secondary": [
+      "Pectoral mayor clavicular"
+    ],
+    "pattern": "Flexión de hombro",
+    "instructions": "Eleva las mancuernas hacia delante sin impulso y desciende despacio.",
     "aliases": [
       "Elevación frontal con mancuernas"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-76"
@@ -1989,19 +2033,24 @@
   {
     "id": "excel-93",
     "name": "Sentadilla",
-    "english": "",
+    "english": "Squat (equipment unspecified)",
     "group": "Cuádriceps",
     "equipment": "Sin especificar",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Cuádriceps",
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Aductores"
+    ],
+    "pattern": "Sentadilla",
+    "instructions": "Flexiona cadera y rodillas manteniendo el apoyo del pie. Regresa con control; confirma el material antes de elegir una variante.",
     "aliases": [
       "Sentadilla"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-93"
@@ -2072,20 +2121,24 @@
   },
   {
     "id": "excel-97",
-    "name": "Curl de pierna tumbado en máquina de femoral",
-    "english": "",
+    "name": "Curl femoral tumbado en máquina",
+    "english": "Lying machine leg curl",
     "group": "Femoral o isquiotibiales",
-    "equipment": "Sin especificar",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "equipment": "Máquina",
+    "primary": [
+      "Isquiotibiales"
+    ],
+    "secondary": [
+      "Gemelos"
+    ],
+    "pattern": "Flexión de rodilla",
+    "instructions": "Alinea la rodilla con el eje y flexiona las piernas sin levantar la pelvis.",
     "aliases": [
       "Curl de pierna tumbado en máquina de femoral"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-97"
@@ -2429,20 +2482,24 @@
   },
   {
     "id": "excel-114",
-    "name": "Sentadilla isométrica apoyado sobre la pared",
-    "english": "",
+    "name": "Sentadilla isométrica en pared",
+    "english": "Wall sit",
     "group": "Cuádriceps",
-    "equipment": "Sin especificar",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "equipment": "Peso corporal",
+    "primary": [
+      "Cuádriceps"
+    ],
+    "secondary": [
+      "Glúteo mayor"
+    ],
+    "pattern": "Isometría de piernas",
+    "instructions": "Apoya la espalda en la pared y mantén una flexión de rodillas cómoda sin contener la respiración.",
     "aliases": [
       "Sentadilla isométrica apoyado sobre la pared"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-114"
@@ -2744,24 +2801,31 @@
   },
   {
     "id": "excel-129",
-    "name": "Abducción de cadera con máquina de abducción de cadera",
-    "english": "",
+    "name": "Abducción de cadera en máquina (registro anterior)",
+    "english": "Machine hip abduction",
     "group": "Abductores",
-    "equipment": "Sin especificar",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "equipment": "Máquina",
+    "primary": [
+      "Glúteo medio",
+      "Glúteo menor"
+    ],
+    "secondary": [
+      "Tensor de la fascia lata"
+    ],
+    "pattern": "Abducción de cadera",
+    "instructions": "Abre las piernas con la pelvis estable y controla el regreso.",
     "aliases": [
       "Abducción de cadera con máquina de abducción de cadera"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Archivado: equivalente de biblioteca; historial independiente",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-129"
-    ]
+    ],
+    "legacyOnly": true,
+    "canonicalId": "excel-225"
   },
   {
     "id": "excel-130",
@@ -3112,19 +3176,24 @@
   {
     "id": "excel-146",
     "name": "Press de pecho en polea baja",
-    "english": "",
+    "english": "Low cable chest press",
     "group": "Pectorales",
     "equipment": "Polea",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Pectoral mayor"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides anterior"
+    ],
+    "pattern": "Empuje ascendente",
+    "instructions": "Coloca los agarres bajos y empuja hacia delante y arriba conservando una postura estable.",
     "aliases": [
       "Press de pecho en polea baja"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-146"
@@ -3405,41 +3474,54 @@
   },
   {
     "id": "excel-160",
-    "name": "Pulldown unilateral en máquina",
-    "english": "",
+    "name": "Jalón unilateral en máquina (registro anterior)",
+    "english": "Single-arm machine pulldown",
     "group": "Espalda",
     "equipment": "Máquina",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Dorsal ancho"
+    ],
+    "secondary": [
+      "Bíceps",
+      "Redondo mayor"
+    ],
+    "pattern": "Tirón vertical",
+    "instructions": "Tira con un brazo hacia abajo sin girar el tronco.",
     "aliases": [
       "Pulldown unilateral en máquina"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Archivado: equivalente de biblioteca; historial independiente",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-160"
-    ]
+    ],
+    "legacyOnly": true,
+    "canonicalId": "excel-172"
   },
   {
     "id": "excel-161",
     "name": "Remo sentado en polea baja",
-    "english": "",
+    "english": "Seated low cable row",
     "group": "Espalda",
     "equipment": "Polea",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Dorsal ancho",
+      "Romboides"
+    ],
+    "secondary": [
+      "Bíceps",
+      "Trapecio medio"
+    ],
+    "pattern": "Tirón horizontal",
+    "instructions": "Con pies apoyados, acerca el agarre al tronco y vuelve sin balanceo.",
     "aliases": [
       "Remo sentado en polea baja"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-161"
@@ -3448,19 +3530,26 @@
   {
     "id": "excel-162",
     "name": "Remo sentado en polea con agarre ancho",
-    "english": "",
+    "english": "Wide-grip seated cable row",
     "group": "Espalda",
     "equipment": "Polea",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Dorsal ancho",
+      "Romboides",
+      "Trapecio medio"
+    ],
+    "secondary": [
+      "Bíceps",
+      "Deltoides posterior"
+    ],
+    "pattern": "Tirón horizontal",
+    "instructions": "Siéntate estable y lleva el agarre ancho hacia el tronco sin balancearte.",
     "aliases": [
       "Remo sentado en polea con agarre ancho"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-162"
@@ -3511,19 +3600,26 @@
   {
     "id": "excel-165",
     "name": "Remo abierto en máquina",
-    "english": "",
+    "english": "Wide-grip machine row",
     "group": "Espalda",
     "equipment": "Máquina",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Romboides",
+      "Trapecio medio"
+    ],
+    "secondary": [
+      "Dorsal ancho",
+      "Deltoides posterior",
+      "Bíceps"
+    ],
+    "pattern": "Tirón horizontal",
+    "instructions": "Tira de los agarres abiertos hacia el tronco conservando el apoyo y sin balanceos.",
     "aliases": [
       "Remo abierto en máquina"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-165"
@@ -3553,19 +3649,25 @@
   {
     "id": "excel-167",
     "name": "Remo unilateral en máquina",
-    "english": "",
+    "english": "Single-arm machine row",
     "group": "Espalda",
     "equipment": "Máquina",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Dorsal ancho",
+      "Romboides"
+    ],
+    "secondary": [
+      "Bíceps",
+      "Deltoides posterior"
+    ],
+    "pattern": "Tirón horizontal",
+    "instructions": "Tira con un brazo manteniendo la pelvis y el tronco estables; repite al otro lado.",
     "aliases": [
       "Remo unilateral en máquina"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-167"
@@ -3574,19 +3676,25 @@
   {
     "id": "excel-168",
     "name": "Remo alto en máquina (High Row)",
-    "english": "",
+    "english": "Machine high row",
     "group": "Espalda",
     "equipment": "Máquina",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Dorsal ancho",
+      "Redondo mayor"
+    ],
+    "secondary": [
+      "Bíceps",
+      "Romboides"
+    ],
+    "pattern": "Tirón oblicuo",
+    "instructions": "Ajusta el asiento y tira de los agarres hacia abajo y atrás manteniendo el apoyo.",
     "aliases": [
       "Remo alto en máquina (High Row)"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-168"
@@ -3595,19 +3703,25 @@
   {
     "id": "excel-169",
     "name": "Remo en máquina con apoyo de pecho",
-    "english": "",
+    "english": "Chest-supported machine row",
     "group": "Espalda",
     "equipment": "Máquina",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Romboides",
+      "Dorsal ancho"
+    ],
+    "secondary": [
+      "Trapecio medio",
+      "Bíceps"
+    ],
+    "pattern": "Tirón horizontal",
+    "instructions": "Mantén el pecho sobre el soporte y tira de los agarres hacia el cuerpo.",
     "aliases": [
       "Remo en máquina con apoyo de pecho"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-169"
@@ -3616,19 +3730,25 @@
   {
     "id": "excel-170",
     "name": "Remo en máquina T con agarre superior",
-    "english": "",
+    "english": "Upper-grip machine T-bar row",
     "group": "Espalda",
     "equipment": "Máquina",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Romboides",
+      "Dorsal ancho"
+    ],
+    "secondary": [
+      "Trapecio medio",
+      "Bíceps"
+    ],
+    "pattern": "Tirón horizontal",
+    "instructions": "Utiliza el agarre superior de la máquina T y tira sin despegarte del soporte si existe.",
     "aliases": [
       "Remo en máquina T con agarre superior"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-170"
@@ -3658,19 +3778,25 @@
   {
     "id": "excel-172",
     "name": "Jalón unilateral en máquina",
-    "english": "",
+    "english": "Single-arm machine pulldown",
     "group": "Espalda",
     "equipment": "Máquina",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
-    "aliases": [
-      "Jalón unilateral en máquina"
+    "primary": [
+      "Dorsal ancho"
     ],
-    "status": "Pendiente de revisión técnica",
+    "secondary": [
+      "Bíceps",
+      "Redondo mayor"
+    ],
+    "pattern": "Tirón vertical",
+    "instructions": "Ajusta el asiento y lleva el codo hacia abajo; alterna lados.",
+    "aliases": [
+      "Jalón unilateral en máquina",
+      "Pulldown unilateral en máquina"
+    ],
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-172"
@@ -3763,19 +3889,24 @@
   {
     "id": "excel-177",
     "name": "Pullover en polea con cuerda",
-    "english": "",
+    "english": "Rope cable pullover",
     "group": "Espalda",
     "equipment": "Polea",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Dorsal ancho",
+      "Redondo mayor"
+    ],
+    "secondary": [
+      "Tríceps (cabeza larga)"
+    ],
+    "pattern": "Extensión de hombro",
+    "instructions": "Con codos ligeramente flexionados, lleva la cuerda desde arriba hacia los muslos sin convertirlo en un remo.",
     "aliases": [
       "Pullover en polea con cuerda"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-177"
@@ -3784,19 +3915,24 @@
   {
     "id": "excel-178",
     "name": "Hiperextensiones lumbares con lastre",
-    "english": "",
+    "english": "Weighted back extension",
     "group": "Espalda",
-    "equipment": "Variable / propio peso",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "equipment": "Peso corporal y lastre",
+    "primary": [
+      "Erectores espinales",
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Isquiotibiales"
+    ],
+    "pattern": "Extensión de cadera y tronco",
+    "instructions": "Sujeta el lastre cerca del cuerpo, flexiona la cadera y retorna hasta alinear el tronco.",
     "aliases": [
       "Hiperextensiones lumbares con lastre"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-178"
@@ -3805,19 +3941,24 @@
   {
     "id": "excel-179",
     "name": "Pájaros en máquina",
-    "english": "",
+    "english": "Machine rear delt fly",
     "group": "Hombros",
     "equipment": "Máquina",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Deltoides posterior"
+    ],
+    "secondary": [
+      "Romboides",
+      "Trapecio medio"
+    ],
+    "pattern": "Abducción horizontal",
+    "instructions": "Abre los brazos hacia atrás de forma controlada según la trayectoria de la máquina.",
     "aliases": [
       "Pájaros en máquina"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-179"
@@ -3826,19 +3967,24 @@
   {
     "id": "excel-180",
     "name": "Aperturas inversas en máquina (Peck Deck invertido)",
-    "english": "",
+    "english": "Reverse pec deck fly",
     "group": "Hombros",
     "equipment": "Máquina",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Deltoides posterior"
+    ],
+    "secondary": [
+      "Romboides",
+      "Trapecio medio"
+    ],
+    "pattern": "Abducción horizontal",
+    "instructions": "Colócate mirando al respaldo, abre los brazos sin impulso y controla el retorno.",
     "aliases": [
       "Aperturas inversas en máquina (Peck Deck invertido)"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-180"
@@ -3935,19 +4081,24 @@
   {
     "id": "excel-185",
     "name": "Press de hombros en máquina con agarre frontal",
-    "english": "",
+    "english": "Front-grip machine shoulder press",
     "group": "Hombros",
     "equipment": "Máquina",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Deltoides anterior"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides lateral"
+    ],
+    "pattern": "Empuje vertical",
+    "instructions": "Ajusta el asiento para iniciar con los agarres a una altura cómoda y empuja hacia arriba.",
     "aliases": [
       "Press de hombros en máquina con agarre frontal"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-185"
@@ -3977,19 +4128,23 @@
   {
     "id": "excel-187",
     "name": "Elevación frontal en polea con barra recta",
-    "english": "",
+    "english": "Straight-bar cable front raise",
     "group": "Hombros",
     "equipment": "Polea",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Deltoides anterior"
+    ],
+    "secondary": [
+      "Pectoral mayor clavicular"
+    ],
+    "pattern": "Flexión de hombro",
+    "instructions": "Eleva la barra hacia delante con los codos ligeramente flexionados y sin impulso.",
     "aliases": [
       "Elevación frontal en polea con barra recta"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-187"
@@ -3997,20 +4152,25 @@
   },
   {
     "id": "excel-188",
-    "name": "Face pull en polea con cuerda",
-    "english": "",
+    "name": "Face pull con cuerda",
+    "english": "Rope face pull",
     "group": "Hombros",
     "equipment": "Polea",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Deltoides posterior",
+      "Trapecio medio"
+    ],
+    "secondary": [
+      "Rotadores externos"
+    ],
+    "pattern": "Tirón hacia la cara",
+    "instructions": "Tira de la cuerda hacia la altura de la cara separando sus extremos y mantén el cuello relajado.",
     "aliases": [
       "Face pull en polea con cuerda"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-188"
@@ -4019,19 +4179,24 @@
   {
     "id": "excel-189",
     "name": "Press militar de pie con barra",
-    "english": "",
+    "english": "Standing barbell overhead press",
     "group": "Hombros",
     "equipment": "Barra",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Deltoides anterior"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides lateral"
+    ],
+    "pattern": "Empuje vertical",
+    "instructions": "De pie, estabiliza el abdomen y eleva la barra sobre la cabeza sin inclinarte hacia atrás.",
     "aliases": [
       "Press militar de pie con barra"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-189"
@@ -4082,19 +4247,24 @@
   {
     "id": "excel-192",
     "name": "Pájaros con mancuernas inclinado",
-    "english": "",
+    "english": "Bent-over dumbbell reverse fly",
     "group": "Hombros",
     "equipment": "Mancuernas",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Deltoides posterior"
+    ],
+    "secondary": [
+      "Romboides",
+      "Trapecio medio"
+    ],
+    "pattern": "Abducción horizontal",
+    "instructions": "Inclina el tronco manteniéndolo estable y abre los brazos lateralmente sin impulso.",
     "aliases": [
       "Pájaros con mancuernas inclinado"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-192"
@@ -4103,19 +4273,24 @@
   {
     "id": "excel-193",
     "name": "Curl de bíceps en polea baja con barra Z",
-    "english": "",
+    "english": "EZ-bar cable curl",
     "group": "Bíceps",
     "equipment": "Polea",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Bíceps braquial"
+    ],
+    "secondary": [
+      "Braquial",
+      "Braquiorradial"
+    ],
+    "pattern": "Flexión de codo",
+    "instructions": "Mantén el cuerpo estable y flexiona los codos contra la resistencia de la polea baja.",
     "aliases": [
       "Curl de bíceps en polea baja con barra Z"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-193"
@@ -4124,19 +4299,24 @@
   {
     "id": "excel-194",
     "name": "Curl de bíceps unilateral en polea baja",
-    "english": "",
+    "english": "Single-arm low cable curl",
     "group": "Bíceps",
     "equipment": "Polea",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
-    "aliases": [
-      "Curl de bíceps unilateral en polea baja"
+    "primary": [
+      "Bíceps braquial"
     ],
-    "status": "Pendiente de revisión técnica",
+    "secondary": [
+      "Braquial"
+    ],
+    "pattern": "Flexión de codo",
+    "instructions": "Con un agarre individual, flexiona el codo sin adelantar el hombro; alterna.",
+    "aliases": [
+      "Curl de bíceps unilateral en polea baja",
+      "Curl de cable en polea baja a una mano"
+    ],
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-194"
@@ -4166,19 +4346,23 @@
   {
     "id": "excel-196",
     "name": "Curl de bíceps en máquina de discos",
-    "english": "",
+    "english": "Plate-loaded machine biceps curl",
     "group": "Bíceps",
     "equipment": "Máquina",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Bíceps braquial"
+    ],
+    "secondary": [
+      "Braquial"
+    ],
+    "pattern": "Flexión de codo",
+    "instructions": "Ajusta el asiento y apoya los brazos si la máquina dispone de soporte; flexiona los codos.",
     "aliases": [
       "Curl de bíceps en máquina de discos"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-196"
@@ -4208,19 +4392,21 @@
   {
     "id": "excel-198",
     "name": "Extensión de tríceps en polea alta con barra Z",
-    "english": "",
+    "english": "EZ-bar cable triceps pushdown",
     "group": "Tríceps",
     "equipment": "Polea",
-    "primary": [],
+    "primary": [
+      "Tríceps braquial"
+    ],
     "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "pattern": "Extensión de codo",
+    "instructions": "Sujeta la barra Z con los codos cerca del tronco, extiende los brazos y controla el retorno.",
     "aliases": [
       "Extensión de tríceps en polea alta con barra Z"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-198"
@@ -4229,19 +4415,24 @@
   {
     "id": "excel-199",
     "name": "Fondos de tríceps en máquina sentado",
-    "english": "",
+    "english": "Seated machine dip",
     "group": "Tríceps",
     "equipment": "Máquina",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Tríceps braquial"
+    ],
+    "secondary": [
+      "Pectoral mayor",
+      "Deltoides anterior"
+    ],
+    "pattern": "Empuje descendente",
+    "instructions": "Ajusta el asiento, empuja los agarres hacia abajo y evita elevar los hombros.",
     "aliases": [
       "Fondos de tríceps en máquina sentado"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-199"
@@ -4271,19 +4462,21 @@
   {
     "id": "excel-201",
     "name": "Extensión de tríceps sobre la cabeza en polea con cuerda",
-    "english": "",
+    "english": "Overhead rope cable triceps extension",
     "group": "Tríceps",
     "equipment": "Polea",
-    "primary": [],
+    "primary": [
+      "Tríceps braquial"
+    ],
     "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "pattern": "Extensión de codo",
+    "instructions": "Con la cuerda por encima de la cabeza, estabiliza los brazos y extiende los codos sin arquear el tronco.",
     "aliases": [
       "Extensión de tríceps sobre la cabeza en polea con cuerda"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-201"
@@ -4336,19 +4529,24 @@
   {
     "id": "excel-204",
     "name": "Sentadilla Hack en máquina",
-    "english": "",
+    "english": "Machine hack squat",
     "group": "Cuádriceps",
     "equipment": "Máquina",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Cuádriceps"
+    ],
+    "secondary": [
+      "Glúteo mayor",
+      "Aductores"
+    ],
+    "pattern": "Sentadilla guiada",
+    "instructions": "Apoya espalda y hombros en la máquina. Flexiona rodillas y cadera y empuja la plataforma sin perder el apoyo.",
     "aliases": [
       "Sentadilla Hack en máquina"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-204"
@@ -4357,19 +4555,24 @@
   {
     "id": "excel-205",
     "name": "Prensa pendular de piernas",
-    "english": "",
+    "english": "Pendulum leg press",
     "group": "Cuádriceps",
     "equipment": "Máquina",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Cuádriceps",
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Aductores"
+    ],
+    "pattern": "Empuje de piernas",
+    "instructions": "Ajusta el asiento y conserva el apoyo durante el recorrido propio de la máquina pendular.",
     "aliases": [
       "Prensa pendular de piernas"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-205"
@@ -4378,19 +4581,24 @@
   {
     "id": "excel-206",
     "name": "Prensa de piernas inclinada a 45°",
-    "english": "",
+    "english": "45-degree leg press",
     "group": "Cuádriceps",
     "equipment": "Máquina",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Cuádriceps",
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Aductores"
+    ],
+    "pattern": "Empuje de piernas",
+    "instructions": "Apoya ambos pies, desciende hasta un rango que mantenga la pelvis estable y empuja sin rebote.",
     "aliases": [
       "Prensa de piernas inclinada a 45°"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-206"
@@ -4441,19 +4649,24 @@
   {
     "id": "excel-209",
     "name": "Zancadas caminando con mancuernas",
-    "english": "",
+    "english": "Dumbbell walking lunge",
     "group": "Cuádriceps",
     "equipment": "Mancuernas",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Cuádriceps",
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Aductores"
+    ],
+    "pattern": "Zancada",
+    "instructions": "Da un paso amplio y flexiona ambas piernas con estabilidad; avanza alternando lados.",
     "aliases": [
       "Zancadas caminando con mancuernas"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-209"
@@ -4504,19 +4717,23 @@
   {
     "id": "excel-212",
     "name": "Curl femoral sentado en máquina de discos",
-    "english": "",
+    "english": "Plate-loaded seated leg curl",
     "group": "Femoral o isquiotibiales",
     "equipment": "Máquina",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Isquiotibiales"
+    ],
+    "secondary": [
+      "Gemelos"
+    ],
+    "pattern": "Flexión de rodilla",
+    "instructions": "Alinea las rodillas con el eje y ajusta la sujeción del muslo. Flexiona las rodillas con control.",
     "aliases": [
       "Curl femoral sentado en máquina de discos"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-212"
@@ -4546,19 +4763,24 @@
   {
     "id": "excel-214",
     "name": "Peso muerto rumano con barra",
-    "english": "",
+    "english": "Barbell Romanian deadlift",
     "group": "Femoral o isquiotibiales",
     "equipment": "Barra",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Isquiotibiales",
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Erectores espinales"
+    ],
+    "pattern": "Bisagra de cadera",
+    "instructions": "Con rodillas ligeramente flexionadas, lleva la cadera atrás y mantén la barra cerca del cuerpo. Vuelve extendiendo la cadera.",
     "aliases": [
       "Peso muerto rumano con barra"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-214"
@@ -4609,19 +4831,23 @@
   {
     "id": "excel-217",
     "name": "Hip thrust en máquina específica",
-    "english": "",
+    "english": "Machine hip thrust",
     "group": "Glúteos",
     "equipment": "Máquina",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Isquiotibiales"
+    ],
+    "pattern": "Extensión de cadera",
+    "instructions": "Ajusta el apoyo y el cinturón de la máquina. Extiende la cadera sin hiperextender la espalda.",
     "aliases": [
       "Hip thrust en máquina específica"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-217"
@@ -4630,19 +4856,23 @@
   {
     "id": "excel-218",
     "name": "Patada de glúteo en máquina tumbada",
-    "english": "",
+    "english": "Lying machine glute kickback",
     "group": "Glúteos",
     "equipment": "Máquina",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Isquiotibiales"
+    ],
+    "pattern": "Extensión de cadera",
+    "instructions": "Apoya el tronco y empuja la plataforma hacia atrás con una pierna; evita girar la pelvis.",
     "aliases": [
       "Patada de glúteo en máquina tumbada"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-218"
@@ -4651,19 +4881,24 @@
   {
     "id": "excel-219",
     "name": "Sentadilla búlgara con mancuernas",
-    "english": "",
+    "english": "Dumbbell Bulgarian split squat",
     "group": "Glúteos",
     "equipment": "Mancuernas",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Cuádriceps",
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Aductores"
+    ],
+    "pattern": "Sentadilla unilateral",
+    "instructions": "Apoya el pie trasero en un banco bajo y flexiona la pierna delantera manteniendo el equilibrio.",
     "aliases": [
       "Sentadilla búlgara con mancuernas"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-219"
@@ -4792,7 +5027,8 @@
     "pattern": "Abducción de cadera",
     "instructions": "Abre las piernas manteniendo la pelvis estable y vuelve lentamente.",
     "aliases": [
-      "Abducción de cadera en máquina"
+      "Abducción de cadera en máquina",
+      "Abducción de cadera con máquina de abducción de cadera"
     ],
     "status": "Ficha técnica inicial",
     "image": "",
@@ -4826,19 +5062,23 @@
   {
     "id": "excel-227",
     "name": "Elevación de gemelos de pie en máquina",
-    "english": "",
+    "english": "Standing machine calf raise",
     "group": "Gemelos",
     "equipment": "Máquina",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Gastrocnemio"
+    ],
+    "secondary": [
+      "Sóleo"
+    ],
+    "pattern": "Flexión plantar",
+    "instructions": "Eleva los talones con rodillas casi extendidas y baja lentamente hasta un estiramiento cómodo.",
     "aliases": [
       "Elevación de gemelos de pie en máquina"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-227"
@@ -4888,20 +5128,25 @@
   },
   {
     "id": "excel-230",
-    "name": "Abdominales con rueda",
-    "english": "",
+    "name": "Rueda abdominal",
+    "english": "Ab wheel rollout",
     "group": "Abdominales",
     "equipment": "Rueda abdominal",
-    "primary": [],
-    "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "primary": [
+      "Abdominales"
+    ],
+    "secondary": [
+      "Dorsal ancho",
+      "Deltoides anterior"
+    ],
+    "pattern": "Antiextensión",
+    "instructions": "Desde rodillas, desliza la rueda hacia delante hasta mantener control lumbar y vuelve sin arquearte.",
     "aliases": [
       "Abdominales con rueda"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-230"
@@ -4910,19 +5155,22 @@
   {
     "id": "excel-231",
     "name": "Pallof press en polea",
-    "english": "",
+    "english": "Cable Pallof press",
     "group": "Abdominales",
     "equipment": "Polea",
-    "primary": [],
+    "primary": [
+      "Oblicuos",
+      "Abdominales"
+    ],
     "secondary": [],
-    "pattern": "",
-    "instructions": "",
+    "pattern": "Antirrotación",
+    "instructions": "Colócate de lado a la polea y aleja el agarre del pecho sin dejar que el tronco rote.",
     "aliases": [
       "Pallof press en polea"
     ],
-    "status": "Pendiente de revisión técnica",
+    "status": "Ficha técnica inicial",
     "image": "",
-    "source": "Ficha propia GYM LOG",
+    "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-231"

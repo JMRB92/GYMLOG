@@ -10,8 +10,8 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 - [ ] 05. Migración segura del historial y rutinas (validación Chromium de datos v1.15 superada; ampliar casos históricos)
 - [ ] 06. Modularización (en curso: CSS y módulo de interfaz separados)
 - [ ] 07. Rediseño de interfaz (en curso: navegación, portada y temas implementados)
-- [ ] 08. Catálogo único sin duplicados (en curso: catálogo maestro de 247 registros; 20 pares candidatos pendientes)
-- [ ] 09. Traducción y revisión de ejercicios (en curso: 30 fichas iniciales)
+- [ ] 08. Catálogo único sin duplicados (en curso: catálogo maestro de 247 registros, 244 seleccionables; 20 pares revisados, 14 ambiguos pendientes)
+- [ ] 09. Traducción y revisión de ejercicios (en curso: 80 fichas iniciales)
 - [ ] 10. Imágenes autorizadas y enlaces públicos a LYFTA (en curso: cuarentena de imágenes externas)
 - [ ] 11. Fichas técnicas y anatómicas (en curso: primeras 30 fichas)
 - [ ] 12. Registro avanzado
@@ -111,3 +111,10 @@ Estado: 1/38 tareas maestras verificadas; 7 en desarrollo/validación (02,03,04,
 - [x] Prueba Chromium ampliada con sesión activa legada, conflicto real entre dos pestañas y descarga de cambios no guardados superada: https://github.com/JMRB92/GYMLOG/actions/runs/46267417848 .
 
 Estado maestro Alfa 4: 1/38 verificadas; 11 en desarrollo/validación (02–11, 15); 26 pendientes. No se ha publicado ni modificado main.
+
+## Alfa 5 — revisión técnica y equivalencias
+- [ ] Validar 247 registros, 244 seleccionables, tres alias archivados sin eliminar IDs históricos; 20 pares revisados (3 equivalencias de nombre, 3 variantes distintas, 14 ambiguas).
+- [ ] Validar 80 fichas técnicas iniciales, con las 95 posiciones de las tres rutinas cubiertas por 53 referencias únicas.
+- [ ] Ocho URLs públicas LYFTA localizadas; registro de revisión no activo por condiciones de enlace y verificación visual pendiente. Sin copiar material externo.
+- [ ] Validar ocultación del panel flotante y protección de referencias de papelera.
+- [ ] Ampliación a 350, ilustraciones propias nuevas, fuentes técnicas, revisión de variantes y compatibilidad restante.

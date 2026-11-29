@@ -22,3 +22,5 @@ a,.media-links a{color:var(--gl-link)}:focus-visible{outline:2px solid var(--gl-
 
 /* Alfa 4: descanso persistente fuera de la pantalla de entrenamiento. */
 .gl-floating-timer{position:fixed;z-index:11;bottom:calc(83px + env(safe-area-inset-bottom));right:12px;left:auto;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:7px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:8px 10px;box-shadow:0 6px 24px #0003}.gl-floating-timer>div{display:grid;min-width:76px}.gl-floating-timer strong{font-size:22px;font-variant-numeric:tabular-nums;line-height:1.15}.gl-floating-timer button{padding:8px 10px;font-size:12px;min-height:44px}.gl-timer-visible .app{padding-bottom:166px}.gl-timer-visible .version-tag{display:none}@media(min-width:700px){.gl-floating-timer{bottom:20px;right:max(20px,calc((100vw - 1100px)/2))}}@media(max-width:350px){.gl-floating-timer{left:8px;right:8px;max-width:none;gap:5px}.gl-floating-timer button{padding:7px 8px}}
+
+@media(max-width:390px){.gl-floating-timer{left:8px;right:8px;max-width:none;gap:4px;padding:7px}.gl-floating-timer button{padding:7px 8px;min-width:36px}}

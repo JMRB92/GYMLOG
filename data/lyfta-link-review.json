@@ -1,0 +1,55 @@
+{
+  "source": "https://lyfta.app/terms",
+  "date": "2026-11-29",
+  "status": "Enlaces públicos localizados, no activos. Solicitar permiso para integración sistemática; no copiar ni incrustar contenido.",
+  "entries": [
+    {
+      "exerciseId": "excel-1",
+      "url": "https://www.lyfta.app/es/exercise/press-de-banca-7",
+      "review": "Página pública localizada; comprobar visualmente la variante antes de activación",
+      "enabled": false
+    },
+    {
+      "exerciseId": "excel-6",
+      "url": "https://www.lyfta.app/es/exercise/press-de-banca-con-mancuernas-84",
+      "review": "Página pública localizada; comprobar visualmente la variante antes de activación",
+      "enabled": false
+    },
+    {
+      "exerciseId": "excel-28",
+      "url": "https://www.lyfta.app/es/exercise/remo-inclinado-con-un-brazo-8h",
+      "review": "Página pública localizada; comprobar visualmente la variante antes de activación",
+      "enabled": false
+    },
+    {
+      "exerciseId": "excel-51",
+      "url": "https://www.lyfta.app/es/exercise/curl-con-barra-601",
+      "review": "Página pública localizada; comprobar visualmente la variante antes de activación",
+      "enabled": false
+    },
+    {
+      "exerciseId": "excel-52",
+      "url": "https://www.lyfta.app/es/exercise/curl-de-b%C3%ADceps-alternativo-82",
+      "review": "Página pública localizada; comprobar visualmente la variante antes de activación",
+      "enabled": false
+    },
+    {
+      "exerciseId": "excel-57",
+      "url": "https://www.lyfta.app/es/exercise/curl-inclinado-con-mancuernas-6i9",
+      "review": "Página pública localizada; comprobar visualmente la variante antes de activación",
+      "enabled": false
+    },
+    {
+      "exerciseId": "excel-75",
+      "url": "https://www.lyfta.app/es/exercise/elevacin-lateral-con-mancuernas-6iq",
+      "review": "Página pública localizada; comprobar visualmente la variante antes de activación",
+      "enabled": false
+    },
+    {
+      "exerciseId": "excel-76",
+      "url": "https://www.lyfta.app/es/exercise/elevacin-frontal-con-mancuernas-6hb",
+      "review": "Página pública localizada; comprobar visualmente la variante antes de activación",
+      "enabled": false
+    }
+  ]
+}

@@ -51,13 +51,15 @@ with sync_playwright() as p:
     assert abs(state(page)['restTimer']['end']-old_end-15000)<1000
     page.locator('#floatingTimerToggle').click();settled(page)
     assert state(page)['restTimer']['running'] is False
+    page.locator('#floatingTimerClose').click()
+    expect(page.locator('#floatingTimer')).to_be_hidden()
     page.locator('#nav [data-page="library"]').click()
     page.locator('#libSearch').fill('barbell bench press')
     expect(page.locator('[data-exercise-id="excel-1"]').first).to_be_visible()
     page.locator('[data-exercise-id="excel-1"]').first.click()
     expect(page.locator('#exerciseDetailBackdrop')).to_contain_text('Músculos principales')
     page.locator('#exerciseDetailClose').click()
-    assert len([x for x in state(page)['library'] if x.get('isExcel') and not x.get('legacyOnly')])==247
+    assert len([x for x in state(page)['library'] if x.get('isExcel') and not x.get('legacyOnly')])==244
     assert not errors,errors
     ctx.close()
     # Datos dañados: recuperación sin destruir LocalStorage ni crear estado vacío.

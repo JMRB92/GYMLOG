@@ -2,11 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffcc00"><meta name="description" content="GYM LOG: registra tus entrenamientos, rutinas, series, cargas y progreso de forma local."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GYM LOG"><title>GYM LOG 2.0 alfa 4</title>
+<meta name="theme-color" content="#ffcc00"><meta name="description" content="GYM LOG: registra tus entrenamientos, rutinas, series, cargas y progreso de forma local."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GYM LOG"><title>GYM LOG 2.0 alfa 5</title>
 <link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/ui.css"></head>
 <body><div class="app">
-<header class="top"><div class="brandlockup"><img class="brand-logo" src="gym-log-logo.png" alt="Logotipo GYM LOG"><div class="brandtext"><div class="brand">GYM <span>LOG</span></div></div></div><div class="row top-actions"><button class="ghost small" data-action="share-link">Compartir Gymlog</button><button id="quickResume" class="secondary hidden">Reanudar</button></div><small id="topSub" class="top-tagline">Tu entrenamiento, sin complicaciones</small></header><div class="version-tag" aria-label="Versión de desarrollo 2.0 alfa 4">v2.0 alfa 4</div>
-<nav class="nav" id="nav" aria-label="Navegación principal"></nav><main id="main"></main><aside id="floatingTimer" class="gl-floating-timer hidden" aria-label="Descanso"><div><span class="small" id="floatingTimerLabel">Descanso</span><strong id="floatingTimerDigits">02:00</strong></div><button type="button" class="secondary" id="floatingTimerToggle">Pausar</button><button type="button" class="ghost" id="floatingTimerAdd" aria-label="Añadir 15 segundos">+15 s</button><button type="button" class="ghost" id="floatingTimerOpen" aria-label="Abrir temporizador">↗</button></aside></div>
+<header class="top"><div class="brandlockup"><img class="brand-logo" src="gym-log-logo.png" alt="Logotipo GYM LOG"><div class="brandtext"><div class="brand">GYM <span>LOG</span></div></div></div><div class="row top-actions"><button class="ghost small" data-action="share-link">Compartir Gymlog</button><button id="quickResume" class="secondary hidden">Reanudar</button></div><small id="topSub" class="top-tagline">Tu entrenamiento, sin complicaciones</small></header><div class="version-tag" aria-label="Versión de desarrollo 2.0 alfa 5">v2.0 alfa 5</div>
+<nav class="nav" id="nav" aria-label="Navegación principal"></nav><main id="main"></main><aside id="floatingTimer" class="gl-floating-timer hidden" aria-label="Descanso"><div><span class="small" id="floatingTimerLabel">Descanso</span><strong id="floatingTimerDigits">02:00</strong></div><button type="button" class="secondary" id="floatingTimerToggle">Pausar</button><button type="button" class="ghost" id="floatingTimerAdd" aria-label="Añadir 15 segundos">+15 s</button><button type="button" class="ghost" id="floatingTimerOpen" aria-label="Abrir temporizador">↗</button><button type="button" class="ghost" id="floatingTimerClose" aria-label="Ocultar temporizador">×</button></aside></div>
 <script src="js/ui.js"></script>
 <script src="js/catalog.js"></script>
 <script>
@@ -174,7 +174,7 @@ function showStorageRecovery(){
 }
 function hasCompletedSets(ex){return Array.isArray(ex?.sets)&&ex.sets.some(s=>s.completed===true)}
 function canRemoveLastSet(ex){return Array.isArray(ex?.sets)&&ex.sets.length>1&&!ex.sets[ex.sets.length-1].completed}
-let page='home', activeDay='';let timer={open:false,running:false,end:0,remaining:120,interval:null};
+let page='home', activeDay='';let timer={hidden:false,open:false,running:false,end:0,remaining:120,interval:null};
 const findRoutine=id=>db.routines.find(r=>r.id===id), findExercise=id=>db.library.find(e=>e.id===id);
 function latestFor(ex){return db.sessions.filter(s=>s.status==='completed').reverse().flatMap(s=>s.exercises.map(e=>({...e,session:s}))).find(e=>e.exerciseId===ex.exerciseId&&((e.variant||'')===(ex.variant||'')));}
 async function startSession(routine,day){
@@ -321,15 +321,17 @@ async function applyCatalog(newExercises,status){
  const previousLibrary=db.library;
  const retained=db.library.filter(x=>x.isCustom);
  const idsReferenced=new Set();
- for(const r of db.routines){if(r.isTemplate)continue;for(const d of r.days||[])for(const ex of d.exercises||[])if(ex.exerciseId)idsReferenced.add(ex.exerciseId)}
- for(const session of db.sessions||[])for(const ex of session.exercises||[])if(ex.exerciseId)idsReferenced.add(ex.exerciseId);
- if(db.activeSession)for(const ex of db.activeSession.exercises||[])if(ex.exerciseId)idsReferenced.add(ex.exerciseId);
+ const keepRef=ex=>{for(const id of [ex.exerciseId,ex.referenceExerciseId])if(id)idsReferenced.add(id)};
+ for(const r of db.routines)for(const d of r.days||[])for(const ex of d.exercises||[])keepRef(ex);
+ for(const item of db.trash||[]){for(const day of item.item?.days||[])for(const ex of day.exercises||[])keepRef(ex);for(const ex of item.item?.exercises||[])keepRef(ex)}
+ for(const session of db.sessions||[])for(const ex of session.exercises||[])keepRef(ex);
+ if(db.activeSession)for(const ex of db.activeSession.exercises||[])keepRef(ex);
  const allIds=new Set(newExercises.map(x=>x.id));
  // No perder la ficha ni el historial de ejercicios antiguos usados en rutinas propias o sesiones.
  // Esas fichas se guardan como legado y no se muestran en el catálogo de selección.
  const legacy=db.library.filter(x=>!x.isCustom&&!allIds.has(x.id)&&idsReferenced.has(x.id)).map(x=>({...x,legacyOnly:true}));
  db.library=[...newExercises,...retained.filter(x=>!allIds.has(x.id)),...legacy.filter(x=>!allIds.has(x.id))];
- catalogStatus=status+' · '+newExercises.length+' ejercicios';if(!await save()){db.library=previousLibrary;throw Error('No se pudo guardar el catálogo')}render();
+ catalogStatus=status+' · '+newExercises.filter(x=>!x.legacyOnly).length+' ejercicios';if(!await save()){db.library=previousLibrary;throw Error('No se pudo guardar el catálogo')}render();
 }
 async function syncExternalCatalog(){
  try{
@@ -597,7 +599,7 @@ else if(a==='show-routine'){page='workout';render();window.scrollTo(0,0)}
 else if(a==='save-exit-session'){if(await save()){page='home';render();window.scrollTo(0,0)}}
 else if(a==='open-timer'){timer.open=true;page='timer';render()}
 else if(a==='back-workout'){page=db.activeSession?'workout':'home';render()}
-else if(a==='toggle-set'){let s=db.activeSession,e=s?.exercises.find(e=>e.id===b.dataset.ex),set=e?.sets[Number(b.dataset.index)];if(set){set.completed=!set.completed;if(set.completed&&db.settings.autoTimer){timer.remaining=e.rest||120;timer.running=true;timer.open=true;timer.end=Date.now()+timer.remaining*1000}await save();render()}}
+else if(a==='toggle-set'){let s=db.activeSession,e=s?.exercises.find(e=>e.id===b.dataset.ex),set=e?.sets[Number(b.dataset.index)];if(set){set.completed=!set.completed;if(set.completed&&db.settings.autoTimer){timer.remaining=e.rest||120;timer.running=true;timer.open=true;timer.hidden=false;timer.end=Date.now()+timer.remaining*1000}await save();render()}}
 else if(a==='add-set'||a==='remove-set'){let e=db.activeSession?.exercises.find(e=>e.id===b.dataset.ex);if(e){if(a==='add-set')e.sets.push({id:uid(),weight:'',reps:'',duration:'',completed:false});else if(canRemoveLastSet(e))e.sets.pop();else{alert('No se puede eliminar la última serie si está completada o es la única.');return}await save();render()}}
 else if(a==='move-session-ex'){const arr=db.activeSession?.exercises||[],i=arr.findIndex(x=>x.id===b.dataset.ex),j=i+Number(b.dataset.dir||0);if(i>=0&&j>=0&&j<arr.length){[arr[i],arr[j]]=[arr[j],arr[i]];// El orden de una sesión no cambia la plantilla de rutina.
 await save();render()}}
@@ -606,7 +608,7 @@ else if(a==='session-ex-notes'){let e=db.activeSession?.exercises.find(e=>e.id==
 else if(a==='add-session-ex')chooseExercise(async ex=>{db.activeSession.exercises.push({...ex,id:uid(),exerciseId:ex.id,sets:Array.from({length:3},()=>({id:uid(),weight:'',reps:'',duration:'',completed:false})),reps:'8–12',metric:'reps',rest:120,exerciseNameSnapshot:ex.name});await save();render()})
 else if(a==='session-replace-ex'){openSessionReplaceModal(b.dataset.ex)}
 else if(a==='finish-session'){let s=db.activeSession;if(s&&confirm('¿Finalizar y guardar este entrenamiento?')){const previousCompletedAt=s.completedAt;const previousStatus=s.status;s.status='completed';s.completedAt=now();db.sessions.push(JSON.parse(JSON.stringify(s)));db.activeSession=null;if(await save()){page='history';render();offerBackupReminder()}else{db.sessions.pop();db.activeSession=s;s.status=previousStatus;if(previousCompletedAt===undefined)delete s.completedAt;else s.completedAt=previousCompletedAt}}}
-else if(a==='timer-toggle'){timer.open=true;if(timer.running){timer.remaining=getRemaining();timer.running=false}else{timer.running=true;timer.end=Date.now()+timer.remaining*1000}await save();render()}
+else if(a==='timer-toggle'){timer.open=true;timer.hidden=false;if(timer.running){timer.remaining=getRemaining();timer.running=false}else{timer.running=true;timer.end=Date.now()+timer.remaining*1000}await save();render()}
 else if(a==='timer-reset'){timer.running=false;timer.open=false;timer.remaining=120;timer.end=0;await save();render()}
 else if(a==='timer-add'){timer.remaining=getRemaining()+Number(b.dataset.seconds);if(timer.running)timer.end=Date.now()+timer.remaining*1000;await save();render()}
 else if(a==='timer-set'){timer.remaining=Math.max(1,Number($('#timerCustom').value)||120);timer.running=false;timer.end=0;await save();render()}
@@ -756,9 +758,9 @@ function restoreFile(ev){
 
 function getRemaining(){return timer.running?Math.max(0,(timer.end-Date.now())/1000):timer.remaining}
 function formatTime(sec){sec=Math.max(0,Math.ceil(sec));return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`}
-function updateFloatingTimer(){const box=$('#floatingTimer');if(!box)return;const remaining=getRemaining();const visible=bootReady&&page!=='timer'&&(timer.running||timer.open||remaining===0);box.classList.toggle('hidden',!visible);document.body.classList.toggle('gl-timer-visible',visible);if(!visible)return;$('#floatingTimerDigits').textContent=formatTime(remaining);$('#floatingTimerLabel').textContent=remaining===0?'Descanso terminado':timer.running?'Descanso':'En pausa';$('#floatingTimerToggle').textContent=timer.running?'Pausar':'Iniciar';$('#floatingTimerToggle').disabled=remaining===0}
+function updateFloatingTimer(){const box=$('#floatingTimer');if(!box)return;const remaining=getRemaining();const visible=bootReady&&!timer.hidden&&page!=='timer'&&(timer.running||timer.open||remaining===0);box.classList.toggle('hidden',!visible);document.body.classList.toggle('gl-timer-visible',visible);if(!visible)return;$('#floatingTimerDigits').textContent=formatTime(remaining);$('#floatingTimerLabel').textContent=remaining===0?'Descanso terminado':timer.running?'Descanso':'En pausa';$('#floatingTimerToggle').textContent=timer.running?'Pausar':'Iniciar';$('#floatingTimerToggle').disabled=remaining===0}
 function tick(){if(!bootReady)return;if(timer.running){timer.remaining=getRemaining();if(timer.remaining<=0){timer.running=false;timer.remaining=0;timer.end=0;try{if(navigator.vibrate)navigator.vibrate([250,120,250])}catch(e){}if(page==='timer')render()}}if(page==='timer'){const digits=$('#timerDigits');if(digits)digits.textContent=formatTime(getRemaining())}const btn=$('[data-action="open-timer"]');if(btn)btn.textContent='⏱ Temporizador '+(timer.running?formatTime(getRemaining()):timer.remaining===0?'· Terminado':'');updateFloatingTimer()}
 function editUnused(){}
-$('#floatingTimerToggle').onclick=()=>action({dataset:{action:'timer-toggle'}});$('#floatingTimerAdd').onclick=()=>action({dataset:{action:'timer-add',seconds:'15'}});$('#floatingTimerOpen').onclick=()=>go('timer');$('#quickResume').onclick=()=>{if(!bootReady)return;page='workout';render()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});(async()=>{if(!await load()){showStorageRecovery();return}await loadProConfig();await syncExternalCatalog();await syncExternalTemplates();if(storageProblem){showStorageRecovery();return}$('#nav').innerHTML=GymUI.navMarkup();bootReady=true;render();showPrivacyNotice()})().catch(e=>{storageProblem=String(e);showStorageRecovery()});if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('No se pudo registrar el modo instalable:',e)))}setInterval(tick,250);
+$('#floatingTimerToggle').onclick=()=>action({dataset:{action:'timer-toggle'}});$('#floatingTimerAdd').onclick=()=>action({dataset:{action:'timer-add',seconds:'15'}});$('#floatingTimerOpen').onclick=()=>go('timer');$('#floatingTimerClose').onclick=()=>{timer.hidden=true;updateFloatingTimer()};$('#quickResume').onclick=()=>{if(!bootReady)return;page='workout';render()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});(async()=>{if(!await load()){showStorageRecovery();return}await loadProConfig();await syncExternalCatalog();await syncExternalTemplates();if(storageProblem){showStorageRecovery();return}$('#nav').innerHTML=GymUI.navMarkup();bootReady=true;render();showPrivacyNotice()})().catch(e=>{storageProblem=String(e);showStorageRecovery()});if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('No se pudo registrar el modo instalable:',e)))}setInterval(tick,250);
 })();
 </script></body></html>

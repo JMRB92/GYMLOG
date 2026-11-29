@@ -1,7 +1,7 @@
 {
   "base": 235,
   "total": 247,
-  "technical": 30,
+  "technical": 80,
   "ownMedia": 7,
   "legacyIds": [
     "excel-1",
@@ -816,103 +816,160 @@
     {
       "a": "excel-74",
       "b": "excel-82",
-      "status": "Pendiente: confirmar postura, equipo y recorrido; no fusionar"
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "La postura no está identificada en ambas fichas."
     },
     {
       "a": "excel-83",
       "b": "excel-88",
-      "status": "Pendiente: confirmar postura, equipo y recorrido; no fusionar"
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "El press genérico no indica postura ni material."
     },
     {
       "a": "excel-88",
       "b": "excel-189",
-      "status": "Pendiente: confirmar postura, equipo y recorrido; no fusionar"
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "El registro de pie no especifica barra."
     },
     {
       "a": "excel-95",
       "b": "excel-203",
-      "status": "Pendiente: confirmar postura, equipo y recorrido; no fusionar"
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "La extensión antigua no identifica el aparato."
     },
     {
       "a": "excel-98",
       "b": "excel-204",
-      "status": "Pendiente: confirmar postura, equipo y recorrido; no fusionar"
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "La variante Hack antigua no explicita máquina."
     },
     {
       "a": "excel-129",
       "b": "excel-225",
-      "status": "Pendiente: confirmar postura, equipo y recorrido; no fusionar"
+      "status": "Archivado solo en selección, ID histórico conservado",
+      "decision": "archivo",
+      "reason": "Mismo movimiento en máquina por denominación; ocultar ficha anterior, conservar ID."
     },
     {
       "a": "excel-130",
       "b": "excel-226",
-      "status": "Pendiente: confirmar postura, equipo y recorrido; no fusionar"
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "La altura de la polea antigua no está descrita."
     },
     {
       "a": "excel-140",
       "b": "excel-222",
-      "status": "Pendiente: confirmar postura, equipo y recorrido; no fusionar"
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "No consta trayectoria ni postura del contragolpe."
     },
     {
       "a": "excel-59",
       "b": "excel-194",
-      "status": "Pendiente: confirmar postura, equipo y recorrido; no fusionar"
+      "status": "Archivado solo en selección, ID histórico conservado",
+      "decision": "archivo",
+      "reason": "Mismo curl unilateral en polea baja por denominación; conservar ID."
     },
     {
       "a": "excel-64",
       "b": "excel-235",
-      "status": "Pendiente: confirmar postura, equipo y recorrido; no fusionar"
+      "status": "Mantener por variante",
+      "decision": "distinta",
+      "reason": "La barra recta y la barra Z no se unifican."
     },
     {
       "a": "excel-179",
       "b": "excel-180",
-      "status": "Pendiente: confirmar postura, equipo y recorrido; no fusionar"
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "Máquina genérica frente a pec deck específico."
     },
     {
       "a": "excel-80",
       "b": "excel-192",
-      "status": "Pendiente: confirmar postura, equipo y recorrido; no fusionar"
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "La postura del pájaro antiguo no está definida."
     },
     {
       "a": "excel-102",
       "b": "excel-215",
-      "status": "Pendiente: confirmar postura, equipo y recorrido; no fusionar"
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "No equiparar piernas rectas y rumano sin confirmar técnica."
     },
     {
       "a": "excel-103",
       "b": "excel-214",
-      "status": "Pendiente: confirmar postura, equipo y recorrido; no fusionar"
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "No equiparar piernas rectas y rumano sin confirmar técnica."
     },
     {
       "a": "excel-27",
       "b": "excel-227",
-      "status": "Pendiente: confirmar postura, equipo y recorrido; no fusionar"
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "El material del registro de pie no consta."
     },
     {
       "a": "excel-159",
       "b": "excel-172",
-      "status": "Pendiente: confirmar postura, equipo y recorrido; no fusionar"
+      "status": "Mantener por variante",
+      "decision": "distinta",
+      "reason": "Bilateral genérico frente a unilateral específico."
     },
     {
       "a": "excel-160",
       "b": "excel-172",
-      "status": "Pendiente: confirmar postura, equipo y recorrido; no fusionar"
+      "status": "Archivado solo en selección, ID histórico conservado",
+      "decision": "archivo",
+      "reason": "Pulldown y jalón unilateral en máquina son denominaciones equivalentes de biblioteca."
     },
     {
       "a": "excel-68",
       "b": "excel-233",
-      "status": "Pendiente: confirmar postura, equipo y recorrido; no fusionar"
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "Accesorio y posición del crunch no son equivalentes confirmados."
     },
     {
       "a": "excel-126",
       "b": "excel-220",
-      "status": "Pendiente: confirmar postura, equipo y recorrido; no fusionar"
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "La altura del apoyo no consta."
     },
     {
       "a": "excel-127",
       "b": "excel-119",
-      "status": "Pendiente: confirmar postura, equipo y recorrido; no fusionar"
+      "status": "Mantener por variante",
+      "decision": "distinta",
+      "reason": "Barra frente a peso corporal; no mezclar puente y hip thrust."
     }
   ],
-  "policy": "No copiar recursos protegidos de LYFTA. Imágenes externas anteriores en cuarentena. Sin enlaces externos nuevos hasta verificar la ficha pública concreta."
+  "policy": "No copiar recursos protegidos de LYFTA. Imágenes externas anteriores en cuarentena. Sin enlaces externos nuevos hasta verificar la ficha pública concreta.",
+  "active": 244,
+  "archived": [
+    {
+      "legacy": "excel-59",
+      "canonical": "excel-194"
+    },
+    {
+      "legacy": "excel-129",
+      "canonical": "excel-225"
+    },
+    {
+      "legacy": "excel-160",
+      "canonical": "excel-172"
+    }
+  ],
+  "officialUnique": 53,
+  "officialTechnical": 95
 }
