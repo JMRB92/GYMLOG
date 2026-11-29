@@ -11,6 +11,7 @@ s=s.replace('<script src="js/muscle.js"></script>','<script data-module="muscle"
 s=s.replace('<script src="js/stats.js"></script>','<script data-module="stats">'+(root/'js/stats.js').read_text(encoding='utf-8')+'</script>')
 s=s.replace('<script src="js/planning.js"></script>','<script data-module="planning">'+(root/'js/planning.js').read_text(encoding='utf-8')+'</script>')
 s=s.replace('<script src="js/calculators.js"></script>','<script data-module="calculators">'+(root/'js/calculators.js').read_text(encoding='utf-8')+'</script>')
+s=s.replace('<script src="js/personal.js"></script>','<script data-module="personal">'+(root/'js/personal.js').read_text(encoding='utf-8')+'</script>')
 for name in ['favicon-32.png','apple-touch-icon.png','gym-log-logo.png','assets-gymlog247-qr.png','doblejota-logo.png','icon-192.png','icon-512.png','icon-512-maskable.png']:
  path=root/name
  data='data:image/png;base64,'+base64.b64encode(path.read_bytes()).decode()

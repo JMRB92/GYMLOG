@@ -195,7 +195,7 @@ with sync_playwright() as p:
     p9.locator('#nav [data-page="more"]').click()
     p9.locator('[data-go="calculators"]').click()
     p9.locator('[data-go="sport-calcs"]').click()
-    assert p9.locator('[data-action="sport-calc"]').count()==14
+    assert p9.locator('[data-action="sport-calc"]').count()==17
     p9.locator('[data-action="sport-calc"][data-id="1rm"]').click()
     expect(p9.locator('#sc-result-1rm')).to_contain_text('76 kg')
     p9.locator('#nav [data-page="home"]').click()
