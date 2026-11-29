@@ -472,6 +472,33 @@ with sync_playwright() as p:
     off.locator('#nav [data-page="more"]').click();off.locator('[data-go="exchange"]').click()
     expect(off.locator('#main')).to_contain_text('Importar historial Hevy / Strong')
     offline_ctx.close()
+    # Alfa 13: entrenamiento libre y retrospectivo sin añadir rutinas.
+    ctx=browser.new_context(service_workers="block")
+    ctx.add_init_script("if(localStorage.getItem('gymlog_db')===null)localStorage.setItem('gymlog_db',"+json.dumps(json.dumps(FIXTURE))+");")
+    p13=ctx.new_page();p13.on("dialog",lambda d:d.accept());p13.goto(BASE);ready(p13)
+    routines_before=len(state(p13)['routines'])
+    p13.locator('[data-action="free-workout"]').click();settled(p13)
+    assert state(p13)['activeSession']['routineId'] is None
+    p13.reload();ready(p13)
+    expect(p13.locator('#quickResume')).to_be_visible()
+    p13.locator('[data-action="discard-session"]').click();settled(p13)
+    p13.locator('[data-action="past-workout"]').click()
+    p13.locator('#pastDate').fill('2026-11-20T15:00')
+    p13.locator('[data-action="start-past"]').click();settled(p13)
+    assert state(p13)['activeSession']['retrospectiveAt'].startswith('2026-11-20')
+    assert state(p13)['activeSession']['startedAt'] is None
+    p13.locator('[data-action="add-session-ex"]').click()
+    p13.locator('#pickSearch').fill('Press de banca')
+    p13.locator('[data-pick="excel-1"]').click();settled(p13)
+    p13.locator('[data-set-field="weight"]').first.fill('50');p13.locator('[data-set-field="weight"]').first.press('Tab');settled(p13)
+    p13.locator('[data-set-field="reps"]').first.fill('8');p13.locator('[data-set-field="reps"]').first.press('Tab');settled(p13)
+    p13.locator('[data-action="toggle-set"]').first.click();settled(p13)
+    p13.locator('[data-action="finish-session"]').click();settled(p13)
+    saved=next(x for x in state(p13)['sessions'] if x.get('retrospectiveAt'))
+    assert saved['completedAt']==saved['retrospectiveAt'] and saved['startedAt'] is None
+    assert saved['exercises'][0]['sets'][0]['reps']==8 and saved['exercises'][0]['sets'][0]['completed']
+    assert len(state(p13)['routines'])==routines_before and len(state(p13)['sessions'])==2
+    ctx.close()
     # Datos dañados: recuperación sin destruir LocalStorage ni crear estado vacío.
     ctx=browser.new_context(service_workers="block")
     ctx.add_init_script("localStorage.setItem('gymlog_db','{corrupto');")
