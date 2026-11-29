@@ -118,6 +118,9 @@ with sync_playwright() as p:
         else: p7.locator('#techSide').select_option('left')
         p7.locator('#setTechSave').click();settled(p7)
         assert state(p7)['activeSession']['exercises'][i]['sets'][0]['type']==typ
+        if i<2:
+            p7.locator('[data-action="block-rest"][data-ex="'+ex+'"]').first.click();settled(p7)
+            assert state(p7)['restTimer']['running'] and 0<state(p7)['restTimer']['remaining']<=20
         p7.locator('[data-action="toggle-set"][data-ex="'+ex+'"]').click();settled(p7)
     assert state(p7)['restTimer']['running']
     expect(p7.locator('[data-session-exercise="a7-4"]')).to_contain_text('Distancia (km)')
@@ -259,6 +262,13 @@ with sync_playwright() as p:
     expect(p10.locator('#main')).to_contain_text('Masa libre de grasa estimada: 64 kg')
     p10.locator('#bodyMetric').select_option('fat')
     expect(p10.locator('#main')).to_contain_text('20 (Grasa corporal registrada (%))')
+    p10.locator('#bodyMetric').select_option('lean')
+    expect(p10.locator('#main')).to_contain_text('64 (Masa libre de grasa estimada (kg))')
+    p10.locator('#bodyWeightGoal').fill('78')
+    p10.locator('[data-action="body-goal-save"]').click();settled(p10)
+    assert state(p10)['settings']['bodyWeightGoal']==78
+    expect(p10.locator('#main')).to_contain_text('Diferencia respecto al objetivo: 2 kg')
+
 
     p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="goals"]').click();p10.locator('#weeklyGoal').fill('4')
     p10.locator('[data-action="goal-save"]').click();settled(p10)
@@ -297,7 +307,8 @@ with sync_playwright() as p:
             assert 'GYM LOG' in ''.join(p.extract_text() for p in pdf.pages)
         if suffix=='.xlsx':
             from openpyxl import load_workbook
-            wb=load_workbook(f,read_only=True)
+            from io import BytesIO
+            wb=load_workbook(BytesIO(Path(f).read_bytes()),read_only=True)
             assert any('Press de prueba' in row for row in wb.active.values)
             wb.close()
     csv='title,start_time,end_time,exercise_title,set_index,set_type,weight_kg,reps,distance_km,duration_seconds,rpe\nImportado,"5 Jan 2026, 17:00","5 Jan 2026, 18:00",Press,0,normal,60,10,,,8'
@@ -311,6 +322,14 @@ with sync_playwright() as p:
     trainer.locator('#nav [data-page="more"]').click();trainer.locator('[data-go="settings"]').click()
     trainer.locator('#proPassword').fill(json.loads(Path('config/pro-config.json').read_text())['password'])
     trainer.locator('[data-action="pro-apply"]').click()
+    trainer.locator('#nav [data-page="more"]').click();trainer.locator('[data-go="coach"]').click()
+    trainer.locator('#nav [data-page="routines"]').click()
+    trainer.locator('[data-action="routine-edit"][data-id="test-r"]').click()
+    trainer.locator('[data-edit-ex]').first.click()
+    trainer.locator('#routineExRir').fill('0');trainer.locator('#routineExRpe').fill('10')
+    trainer.locator('#routineExSave').click();trainer.locator('#saveRoutine').click();settled(trainer)
+    routine=next(x for x in state(trainer)['routines'] if x['id']=='test-r')
+    assert routine['days'][0]['exercises'][0]['targetRir']==0 and routine['days'][0]['exercises'][0]['targetRpe']==10
     trainer.locator('#nav [data-page="more"]').click();trainer.locator('[data-go="coach"]').click()
     trainer.locator('#coachAlias').fill('Atleta A');trainer.locator('[data-action="coach-add-athlete"]').click();settled(trainer)
     trainer.locator('#coachSourceRoutine').select_option('test-r')
@@ -335,8 +354,14 @@ with sync_playwright() as p:
     athlete.locator('[data-action="start-day"][data-routine="'+r['id']+'"]').click()
     athlete.locator('#adClose').click()
     expect(athlete.locator('[data-action="finish-session"]')).to_be_visible()
+    expect(athlete.locator('#main')).to_contain_text('RIR objetivo 0')
+    expect(athlete.locator('#main')).to_contain_text('RPE objetivo 10')
+    athlete.locator('[data-action="toggle-set"]').click();settled(athlete)
+    assert not state(athlete)['activeSession']['exercises'][0]['sets'][0]['completed']
     athlete.locator('[data-set-field="weight"]').fill('60');athlete.locator('[data-set-field="weight"]').press('Tab');settled(athlete)
     athlete.locator('[data-set-field="reps"]').fill('10');athlete.locator('[data-set-field="reps"]').press('Tab');settled(athlete)
+    athlete.locator('[data-action="edit-set-tech"]').click()
+    athlete.locator('#setTechRir').fill('2');athlete.locator('#setTechRpe').fill('8');athlete.locator('#setTechSave').click();settled(athlete)
     athlete.locator('[data-action="toggle-set"]').click();settled(athlete)
     athlete.locator('[data-action="finish-session"]').click();settled(athlete)
     if athlete.locator('#backupReminderClose').count(): athlete.locator('#backupReminderClose').click()
@@ -348,6 +373,7 @@ with sync_playwright() as p:
     progress=json.loads(Path(downloaded.value.path()).read_text())
     assert len(progress['sessions'])==1 and progress['sessions'][0]['exercises'][0]['sets'][0]['weight']==60
     assert 'photos' not in progress and 'measurements' not in progress
+    assert progress['sessions'][0]['exercises'][0]['sets'][0]['rir']==2 and progress['sessions'][0]['exercises'][0]['sets'][0]['rpe']==8
     for i in range(2):
         trainer.locator('#coachProgressFile').set_input_files({'name':'progreso.gymprogress','mimeType':'application/json','buffer':json.dumps(progress).encode()})
         trainer.locator('[data-action="coach-import-progress"]').click()
@@ -355,6 +381,16 @@ with sync_playwright() as p:
         trainer.wait_for_timeout(250)
         assert len(state(trainer)['coachReports'])==1
     assert len(state(trainer)['sessions'])==2
+    trainer.locator('#nav [data-page="more"]').click();trainer.locator('[data-go="settings"]').click()
+    trainer.locator('[data-action="pro-clear"]').click()
+    trainer.locator('#nav [data-page="more"]').click();trainer.locator('[data-go="coach"]').click()
+    assert trainer.locator('#coachAlias').count()==0
+    assert len(state(trainer)['coachReports'])==1 and len(state(trainer)['athletes'])==1
+    trainer.locator('#nav [data-page="more"]').click();trainer.locator('[data-go="settings"]').click()
+    trainer.locator('#proPassword').fill(json.loads(Path('config/pro-config.json').read_text())['password'])
+    trainer.locator('[data-action="pro-apply"]').click()
+    trainer.locator('#nav [data-page="more"]').click();trainer.locator('[data-go="coach"]').click()
+    expect(trainer.locator('#main')).to_contain_text('1 sesiones recibidas')
     athlete_ctx.close();ctx.close()
     # Arranque offline real desde la caché instalada.
     offline_ctx=browser.new_context(service_workers="allow")
