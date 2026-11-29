@@ -5,8 +5,8 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 
 - [x] 01. Definición de requisitos
 - [ ] 02. Auditoría del código v1.15 (en curso)
-- [ ] 03. Corrección de errores existentes
-- [ ] 04. Almacenamiento y protección de datos
+- [ ] 03. Corrección de errores existentes (en curso: primer incremento verificado)
+- [ ] 04. Almacenamiento y protección de datos (en curso: guardado persistente protegido)
 - [ ] 05. Migración segura del historial y rutinas
 - [ ] 06. Modularización
 - [ ] 07. Rediseño de interfaz
@@ -57,3 +57,15 @@ Todo en castellano. GitHub Pages; sin cuentas, nube, telemetría ni comunidad. M
 - Pruebas antiguas usan rutas absolutas y versiones previas.
 - Calculadoras actuales: GET, TMB, IMC.
 - Pendiente ejecución de pruebas de regresión; no se ha verificado todavía ninguna mejora de código.
+
+## 2.0 alfa 1 — primer incremento
+- [x] Guardado del historial exclusivamente en almacenamiento persistente, sin falso éxito por memoria temporal.
+- [x] Bloqueo ante JSON dañado o estructura incompleta, sin reemplazar los datos originales.
+- [x] Recuperación de datos legados en sessionStorage cuando no hay copia persistente.
+- [x] Detección de cambios externos de la copia persistente antes de guardar (no equivale a bloqueo transaccional entre pestañas).
+- [x] Impedir borrar la última serie completada y detectar ejercicios con series completadas antes de borrar o sustituir.
+- [x] Reordenar sesión sin alterar la rutina.
+- [ ] Prueba de recuperación visual, importación fallida y restablecimiento en navegador real: código modificado, pendiente de verificar.
+- [ ] IndexedDB, migración transaccional, papelera, persistencia del temporizador y pruebas de regresión completas.
+
+Pruebas: 14 comprobaciones automatizadas de sintaxis y lógica con almacenamiento simulado, repetidas sobre la versión recuperada de GitHub. Archivo: tests/storage-safety.mjs. No se ha ejecutado Playwright ni probado en dispositivos físicos. Main permanece sin modificar. El porcentaje de tareas maestras completas se mantiene en 1/38.
