@@ -11,23 +11,23 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 - [ ] 06. Modularización (CSS, interfaz, catálogo y motor de series separados; resto pendiente)
 - [ ] 07. Rediseño de interfaz (en curso: navegación, portada y temas implementados)
 - [ ] 08. Catálogo único sin duplicados (Alfa 7: 350 seleccionables, 3 archivados, 14 pares ambiguos)
-- [ ] 09. Traducción y revisión de ejercicios (265 fichas iniciales)
+- [ ] 09. Traducción y revisión de ejercicios (353 fichas iniciales redactadas; validación lingüística y de variantes pendiente)
 - [ ] 10. Imágenes autorizadas y enlaces públicos a LYFTA (en curso: cuarentena de imágenes externas)
-- [ ] 11. Fichas técnicas y anatómicas (265 fichas iniciales)
+- [ ] 11. Fichas técnicas y anatómicas (350 seleccionables con ficha inicial; revisión independiente, errores frecuentes y alternativas pendientes)
 - [ ] 12. Registro avanzado (tipos de serie y copia de valores: pruebas de lógica superadas; faltan más flujos)
 - [ ] 13. Técnicas avanzadas (Alfa 7: rest-pause, cluster, negativas, unilateral y grupos de 2–4 implementados; validar flujos completos)
 - [ ] 14. RIR y RPE (registro real verificado; objetivos de rutina implementados, prueba completa pendiente)
 - [ ] 15. Temporizador automático y flotante (panel y persistencia verificados en Chromium; avisos y técnicas avanzadas pendientes)
 - [ ] 16. Cardio y movilidad (duración, distancia, resistencia, inclinación; pruebas en curso)
 - [ ] 17. Mapa muscular (recuento, frecuencia y fecha última por periodo; esquema pendiente de refinamiento)
-- [ ] 18. Estadísticas avanzadas (Alfa 8: volumen, frecuencia, cardio y comparación; faltan gráficas temporales, ritmo y revisión de unidades del gráfico legado)
-- [ ] 19. Récords (carga, repeticiones y 1RM estimada implementadas; faltan avisos y récords específicos)
-- [ ] 20. Resúmenes compartibles (texto y archivo TXT; pendientes imagen y PDF)
-- [ ] 21. Calendario y planificación (agenda local inicial; pendientes calendario futuro integrado, edición y descansos)
-- [ ] 22. Rutinas oficiales
-- [ ] 23. Generador de rutinas
-- [ ] 24. Sobrecarga progresiva
-- [ ] 25. 20 calculadoras deportivas
+- [ ] 18. Estadísticas avanzadas (unidades históricas separadas en gráficas, precarga/copia convertida con unidad conocida; ritmo/velocidad implementados; faltan gráficas temporales y más casos)
+- [ ] 19. Récords (avisos tras guardado, mejora respecto a marca previa y unidad conocida; pruebas de lógica superadas; faltan marcas adicionales y prueba de aviso real)
+- [ ] 20. Resúmenes compartibles (TXT y descarga PNG; pendiente confirmación binaria y PDF)
+- [ ] 21. Calendario y planificación (agenda y cuadrícula mensual con navegación y selección; faltan edición, descansos y estados completos)
+- [ ] 22. Rutinas oficiales (7 plantillas, 4 nuevas; revisión individual pendiente)
+- [ ] 23. Generador de rutinas (2–4 días, gimnasio, hipertrofia; faltan objetivos, equipamiento y restricciones)
+- [ ] 24. Sobrecarga progresiva (asistente manual de rango 8–12 y RIR; falta integración con historial)
+- [ ] 25. 20 calculadoras deportivas (17 disponibles: 3 anteriores + 14 nuevas; faltan nivel de fuerza, comparación y grasa corporal)
 - [ ] 26. Peso y medidas
 - [ ] 27. Fotografías
 - [ ] 28. Logros, objetivos y rachas
@@ -167,3 +167,14 @@ Resultado Alfa 7: 58/58 comprobaciones de lógica ejecutadas sobre el código de
 - [x] Integración Chromium ampliada: estadísticas, récords, descarga TXT y persistencia/eliminación de agenda verificadas: https://github.com/JMRB92/GYMLOG/actions/runs/46271725325 . Pruebas específicas de botón de pausa y edición de rutina aún pendientes.
 
 Estado Alfa 8: 65/65 comprobaciones de lógica ejecutadas sobre el código remoto (23 almacenamiento, 5 interfaz, 11 catálogo, 17 entrenamiento, 3 mapa, 6 estadísticas). 350 seleccionables, 265 fichas técnicas iniciales (262 seleccionables; faltan 88), 11 ilustraciones declaradas propias, 235 IDs antiguos y 95 posiciones oficiales conservados. Estado maestro 1/38 verificadas, 21 en curso (02–21 y 36), 16 pendientes. Las estadísticas nuevas separan unidades históricas desconocidas, kg y lb; quedan pendientes la gráfica antigua y la precarga de pesos tras cambio de unidad, además de edición completa de rutinas/agenda, ritmo/velocidad, imágenes compartibles, récords adicionales, revisión técnica independiente, otros navegadores y autorización LYFTA. No se publica main.
+
+## Alfa 9
+- [x] 88 fichas iniciales restantes redactadas y validadas estructuralmente: 353 registros, 350 seleccionables, tres archivados; 235 IDs legados conservados. Regresión https://github.com/JMRB92/GYMLOG/actions/runs/46272526230 .
+- [x] Cuatro rutinas oficiales nuevas en el fichero, conservando las tres anteriores; 155 posiciones totales, 95 históricas. Pruebas de referencias y lógica superadas. Revisión deportiva y de la interfaz pendiente de cierre maestro.
+- [x] 14 calculadoras adicionales con 15 pruebas numéricas y de validación; regresión https://github.com/JMRB92/GYMLOG/actions/runs/46272664048 .
+- [x] Lógica de precarga con unidades conocidas, avisos de mejora, ritmo/velocidad y mes bisiesto; pruebas superadas en la ejecución anterior.
+- [ ] Validar correcciones adicionales de unidades en detalle/copia y ritmo con distancia parcial; comprobar aviso real, temporizador interno y edición de rutina.
+- [ ] Prueba integral nueva: generador, progresión, calculadoras, calendario y descarga PNG. Ejecución 46272740559 falló al comparar una firma binaria doblemente escapada; corregida usando bytes.fromhex. Último estado observado in_progress / pendiente — https://api.github.com/repos/JMRB92/GYMLOG/actions/runs/46272850419 .
+- [ ] Completar tres calculadoras restantes (nivel de fuerza con referencias, comparación de ejercicios y estimación de grasa), estadísticas temporales, calendario completo, progresión desde historial, revisión anatómica independiente y autorización LYFTA. Sin publicación.
+
+Estado: 85 pruebas de lógica superadas en CI de 46272664048 (23 almacenamiento, 5 interfaz, 11 catálogo, 17 entrenamiento, 3 mapa, 9 estadísticas, 2 planificación, 15 calculadoras). Maestro 1/38 verificadas, 25 en curso (02–25 y 36), 12 pendientes. No tachar módulos completos mientras falten criterios de aceptación. 11 ilustraciones propias declaradas y 14 pares ambiguos permanecen pendientes.
