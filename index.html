@@ -662,7 +662,7 @@ else if(a==='save-settings'){if(db.activeSession&&$('#unit').value!==db.settings
 else if(a==='pro-apply'){if($('#proPassword').value===(window.GYMLOG_PRO_PASSWORD||'12345678')){writeStored('gymlog_pro_active','1');writeStored('gymlog_pro_signature',proPasswordSignature(window.GYMLOG_PRO_PASSWORD||'12345678'));alert('GYM LOG PRO activado en este dispositivo.');render()}else alert('Contraseña incorrecta.')}
 else if(a==='pro-clear'){removeStored('gymlog_pro_active');removeStored('gymlog_pro_signature');alert('GYM LOG PRO desactivado.');render()}
 else if(a==='show-privacy'){showPrivacyNotice(true)}
-else if(a==='backup'){download(JSON.stringify({...db,exportedAt:now(),format:'gymlog-backup'},null,2),'gymlog-copia-'+new Date().toISOString().slice(0,10)+'.json','application/json')}
+else if(a==='backup'){if(db.photos?.length&&!confirm('La copia completa incluye tus fotografías privadas sin cifrar. ¿Descargarla en este dispositivo?'))return;download(JSON.stringify({...db,exportedAt:now(),format:'gymlog-backup'},null,2),'gymlog-copia-'+new Date().toISOString().slice(0,10)+'.json','application/json')}
 else if(a==='restore')$('#restoreFile').click()
 else if(a==='import-excel')return
 else if(a==='reset'){if(confirm('Esto borrará rutinas, sesiones y ajustes de este navegador. ¿Continuar?')&&confirm('Última confirmación: ¿has guardado una copia?')){const previous=db,previousTimer={...timer};seed();Object.assign(timer,{running:false,end:0,remaining:120});if(!await save(true)){db=previous;Object.assign(timer,previousTimer);return}bootReady=false;try{await syncExternalCatalog();await syncExternalTemplates()}finally{bootReady=true;go('home')}}}
@@ -685,7 +685,7 @@ else if(a==='share-session'){const s=db.sessions.find(x=>x.id===id);if(!s)return
 else if(a==='view-session')viewSession(id)
 else if(a==='delete-session'){if(confirm('¿Mover este entrenamiento a la papelera?')){const previous=JSON.stringify(db);if(moveToTrash(db,'session',id)){if(!await save(true)){db=JSON.parse(previous);return}render()}}}
  else if(a==='trash-restore'){const previous=JSON.stringify(db);if(!restoreFromTrash(db,b.dataset.kind,id)){alert('No se puede restaurar: ya existe un registro con ese identificador.');return}if(!await save(true)){db=JSON.parse(previous);return}render()}
- else if(a==='backup-internal'){try{const saved=await readGymState(storeConnection,'backup-'+b.dataset.slot);if(!saved){alert('No hay copia en esta posición.');return}download(JSON.stringify({...validateGymData(saved.raw),format:'gymlog-backup',exportedAt:now()}),'gymlog-copia-interna-'+saved.revision+'.json','application/json')}catch(e){alert('No se pudo leer la copia interna.')}}
+ else if(a==='backup-internal'){try{const saved=await readGymState(storeConnection,'backup-'+b.dataset.slot);if(!saved){alert('No hay copia en esta posición.');return}if(validateGymData(saved.raw).photos?.length&&!confirm('La copia interna incluye fotografías privadas sin cifrar. ¿Descargarla?'))return;download(JSON.stringify({...validateGymData(saved.raw),format:'gymlog-backup',exportedAt:now()}),'gymlog-copia-interna-'+saved.revision+'.json','application/json')}catch(e){alert('No se pudo leer la copia interna.')}}
 }
 function editRoutine(r){if(r?.isTemplate){alert('Las rutinas de serie están protegidas. Duplica la rutina para editar la copia.');return}const isNew=!r;let copy=r?JSON.parse(JSON.stringify(r)):{id:uid(),name:'Nueva rutina',days:[{id:uid(),name:'Día 1',exercises:[]}]};const content=`<div class="title">${isNew?'Nueva rutina':'Editar rutina'}</div><div class="card"><label>Nombre</label><input id="rName" value="${esc(copy.name)}"><div id="daysEdit">${copy.days.map((d,i)=>dayEditor(d,i)).join('')}</div><div class="actions"><button type="button" class="secondary" id="addDay">＋ Añadir día</button><button type="button" id="saveRoutine">Guardar rutina</button><button type="button" class="ghost" id="cancelRoutine">Cancelar</button></div></div>`;$('#main').innerHTML=content;let days=copy.days;
  const redraw=()=>{$('#daysEdit').innerHTML=days.map((d,i)=>dayEditor(d,i)).join('');bindDayControls()};
@@ -787,6 +787,7 @@ function restoreFile(ev){
   const previous=JSON.stringify(db),previousTimer={...timer};
   try{
    const obj=JSON.parse(reader.result);
+   if(obj.format==='gymlog-backup'){for(const k of ['measurements','photos'])if(obj[k]!=null&&!Array.isArray(obj[k]))throw Error('Datos personales no válidos');if(obj.measurements)obj.measurements=GymPersonal.merge([],obj.measurements,x=>GymPersonal.measurement(x.id,x.date,x.values));if(obj.photos)obj.photos=GymPersonal.merge([],obj.photos,x=>GymPersonal.photo(x.id,x.date,x.view,x.data));}
    const remapRoutine=(source)=>{
     const r=JSON.parse(JSON.stringify(source));r.id=uid();r.isTemplate=false;r.active=true;r.createdAt=r.createdAt||now();
     if(!Array.isArray(r.days)||!r.days.length)throw Error('La rutina importada no contiene días.');
