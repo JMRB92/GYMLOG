@@ -248,6 +248,18 @@ with sync_playwright() as p:
     p10.locator('#restoreFile').set_input_files({'name':'backup.json','mimeType':'application/json','buffer':backup})
     expect(p10.locator('#main')).to_contain_text('Tu entrenamiento')
     assert len(state(p10)['photos'])==2 and len(state(p10)['measurements'])==1
+    p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="body"]').click()
+    measure_id=state(p10)['measurements'][0]['id']
+    p10.locator('[data-action="body-edit"]').click()
+    assert p10.locator('#body-weight').input_value()=='82'
+    p10.locator('#body-weight').fill('80');p10.locator('#body-fat').fill('20');p10.locator('#body-shoulders').fill('110')
+    p10.locator('[data-action="body-add"]').click();settled(p10)
+    assert len(state(p10)['measurements'])==1 and state(p10)['measurements'][0]['id']==measure_id
+    assert state(p10)['measurements'][0]['values']['weight']==80
+    expect(p10.locator('#main')).to_contain_text('Masa libre de grasa estimada: 64 kg')
+    p10.locator('#bodyMetric').select_option('fat')
+    expect(p10.locator('#main')).to_contain_text('20 (Grasa corporal registrada (%))')
+
     p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="goals"]').click();p10.locator('#weeklyGoal').fill('4')
     p10.locator('[data-action="goal-save"]').click();settled(p10)
     assert state(p10)['settings']['weeklyGoal']==4
@@ -279,7 +291,15 @@ with sync_playwright() as p:
                 assert z.testzip() is None
                 sheet=ET.fromstring(z.read('xl/worksheets/sheet1.xml'))
                 assert 'Press de prueba' in ''.join(sheet.itertext())
-        else: assert Path(f).read_bytes().startswith(b'%PDF-1.4')
+        else:
+            from pypdf import PdfReader
+            pdf=PdfReader(f)
+            assert 'GYM LOG' in ''.join(p.extract_text() for p in pdf.pages)
+        if suffix=='.xlsx':
+            from openpyxl import load_workbook
+            wb=load_workbook(f,read_only=True)
+            assert any('Press de prueba' in row for row in wb.active.values)
+            wb.close()
     csv='title,start_time,end_time,exercise_title,set_index,set_type,weight_kg,reps,distance_km,duration_seconds,rpe\nImportado,"5 Jan 2026, 17:00","5 Jan 2026, 18:00",Press,0,normal,60,10,,,8'
     for i in range(2):
         trainer.locator('#externalCsv').set_input_files({'name':'hevy.csv','mimeType':'text/csv','buffer':csv.encode()})
