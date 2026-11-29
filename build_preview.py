@@ -26,6 +26,6 @@ assets={p.relative_to(root).as_posix(): 'data:image/svg+xml;base64,'+base64.b64e
 injected='window.__GYMLOG_ASSETS__='+json.dumps(assets,ensure_ascii=False,separators=(',',':'))+';window.__GYMLOG_MASTER__='+json.dumps(master,ensure_ascii=False,separators=(',',':'))+';window.__GYMLOG_CATALOG__='+json.dumps(cat,ensure_ascii=False,separators=(',',':'))+';window.__GYMLOG_ROUTINES__='+json.dumps(routines,ensure_ascii=False,separators=(',',':'))+';window.GYMLOG_PRO_PASSWORD='+json.dumps(config.get('password',''))+';'
 s=s.replace('<script>\n(()=>{', '<script>'+injected+'</script>\n<script>\n(()=>{',1)
 s=s.replace("if('serviceWorker' in navigator&&location.protocol!=='file:')","if(false&&'serviceWorker' in navigator&&location.protocol!=='file:')")
-p=root/'GYM_LOG_v2.0_alfa9_prueba.html'
+p=root/'GYM_LOG_v2.0_alfa10_prueba.html'
 p.write_text(s)
 print(p,p.stat().st_size, 'embedded:',s.count('__GYMLOG_CATALOG__'))
