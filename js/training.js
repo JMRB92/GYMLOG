@@ -1,7 +1,7 @@
 /* Motor de series: sin DOM, red ni almacenamiento. */
 (function(root){
 'use strict';
-const labels=Object.freeze({normal:'Normal',warmup:'Calentamiento',failure:'Al fallo',drop:'Dropset'});
+const labels=Object.freeze({normal:'Normal',warmup:'Calentamiento',failure:'Al fallo',drop:'Dropset',restpause:'Rest-pause',cluster:'Cluster',negative:'Negativas',unilateral:'Unilateral'});
 const type=s=>Object.hasOwn(labels,s?.type)?s.type:'normal';
 function number(value,min,max,step=0){if(value===null||value===undefined||String(value).trim()==='')return '';const n=Number(value);if(!Number.isFinite(n)||n<min||n>max||(step&&Math.abs(n/step-Math.round(n/step))>1e-8))throw Error('Valor numérico fuera de rango');return n}
 function edit(set,input,metric='reps'){
@@ -17,20 +17,32 @@ function edit(set,input,metric='reps'){
   if(!Array.isArray(input.drops)||!input.drops.length||input.drops.length>6)throw Error('Añade entre 1 y 6 reducciones de carga.');
   drops=input.drops.map(d=>{const weight=number(d.weight,0,100000),reps=number(d.reps,1,10000,1);if(weight===''||reps===''||weight>=previous)throw Error('Cada reducción necesita repeticiones y una carga inferior a la anterior.');previous=weight;return {weight,reps}});
  }
- return {...set,type:input.type,rir,rpe,drops};
+ let blocks=[],eccentric='',side='';
+ if(['restpause','cluster'].includes(input.type)){
+  if((metric||'reps')!=='reps'||number(set.reps,1,10000,1)==='')throw Error('Introduce las repeticiones del bloque inicial.');
+  if(!Array.isArray(input.blocks)||!input.blocks.length||input.blocks.length>6)throw Error('Añade entre 1 y 6 bloques.');
+  blocks=input.blocks.map(b=>{const reps=number(b.reps,1,10000,1),pause=number(b.pause,1,600,1);if(reps===''||pause==='')throw Error('Cada bloque requiere repeticiones y pausa en segundos.');return {reps,pause}});
+ }
+ if(input.type==='negative'){eccentric=number(input.eccentric,1,60,1);if((metric||'reps')!=='reps'||eccentric==='')throw Error('Indica los segundos de fase excéntrica.')}
+ if(input.type==='unilateral'){side=input.side;if((metric||'reps')!=='reps'||!['left','right'].includes(side))throw Error('Selecciona el lado entrenado.')}
+ return {...set,type:input.type,rir,rpe,drops,blocks,eccentric,side};
 }
-function completionError(s,metric){if(type(s)!=='drop')return '';try{edit(s,{type:'drop',rir:s.rir,rpe:s.rpe,drops:s.drops},metric);return ''}catch(e){return e.message}}
+function completionError(s,metric){if(!['drop','restpause','cluster','negative','unilateral'].includes(type(s)))return '';try{edit(s,{...s,type:type(s)},metric);return ''}catch(e){return e.message}}
 function copyValues(target,source){if(!source||target.completed)return null;return {...target,weight:source.weight??'',reps:source.reps??'',duration:source.duration??'',distance:source.distance??''}}
-function groupPair(exercises,id,groupId){
- const i=exercises.findIndex(e=>e.id===id),a=exercises[i],b=exercises[i+1];
- if(!a||!b||a.supersetId||b.supersetId||a.sets.some(s=>s.completed)||b.sets.some(s=>s.completed))return false;
- if(!a.sets.length||!b.sets.length||a.sets.length!==b.sets.length)return false;
- a.supersetId=b.supersetId=groupId;return true;
+function groupMany(exercises,id,groupId,count=2){
+ if(!Number.isInteger(count)||count<2||count>6)return false;
+ const i=exercises.findIndex(e=>e.id===id);if(i<0)return false;const group=exercises.slice(i,i+count);
+ if(group.length!==count||group.some(e=>e.supersetId||!e.sets.length||e.sets.length!==group[0].sets.length||e.sets.some(s=>s.completed)))return false;
+ for(const e of group)e.supersetId=groupId;return true;
 }
+function groupPair(exercises,id,groupId){return groupMany(exercises,id,groupId,2)}
+function groupLabel(count){return count===2?'Superserie':count===3?'Triserie':'Serie gigante'}
+function sequenceError(exercises,ex,index){if(!ex.supersetId)return '';const group=exercises.filter(e=>e.supersetId===ex.supersetId),pos=group.indexOf(ex);if(group.some(e=>e.sets.slice(0,index).some(s=>!s.completed))||group.slice(0,pos).some(e=>!e.sets[index]?.completed))return 'Completa primero los ejercicios anteriores de la ronda.';return ''}
+function targets(rir,rpe){return {targetRir:number(rir,0,10,1),targetRpe:number(rpe,1,10,.5)}}
 function ungroup(exercises,id){const a=exercises.find(e=>e.id===id),g=a?.supersetId;if(!g)return false;for(const e of exercises)if(e.supersetId===g)delete e.supersetId;return true}
-function restAfter(exercises,ex,index){if(!ex.supersetId)return true;const pair=exercises.filter(e=>e.supersetId===ex.supersetId);return pair.length!==2||pair.every(e=>!e.sets[index]||e.sets[index].completed)}
+function restAfter(exercises,ex,index){if(!ex.supersetId)return true;const pair=exercises.filter(e=>e.supersetId===ex.supersetId);return pair.length<2||pair.every(e=>e.sets[index]?.completed)}
 function seriesCount(exercises){let total=0,warmup=0,work=0,dropBlocks=0;for(const e of exercises||[])for(const s of e.sets||[])if(s.completed){total++;if(type(s)==='warmup')warmup++;else work++;if(type(s)==='drop')dropBlocks+=(s.drops||[]).length}return {total,warmup,work,dropBlocks}}
 function loadRecords(s){if(!s.completed||type(s)==='warmup')return [];const entries=[{weight:s.weight,reps:s.reps,drop:false},...(type(s)==='drop'&&Array.isArray(s.drops)?s.drops.map(d=>({...d,drop:true})):[])];return entries.filter(p=>p.weight!==''&&p.weight!=null&&p.reps!==''&&p.reps!=null&&Number.isFinite(Number(p.weight))&&Number(p.weight)>=0&&Number.isFinite(Number(p.reps))&&Number(p.reps)>0).map(p=>({...p,weight:Number(p.weight),reps:Number(p.reps)}))}
-function summary(s){const parts=[labels[type(s)]];if(s.rir!==''&&s.rir!=null)parts.push('RIR '+s.rir);if(s.rpe!==''&&s.rpe!=null)parts.push('RPE '+s.rpe);if(type(s)==='drop'&&s.drops?.length)parts.push(s.drops.map(d=>d.weight+' × '+d.reps).join(' → '));return parts.join(' · ')}
-root.GymTraining=Object.freeze({labels,type,number,edit,completionError,copyValues,groupPair,ungroup,restAfter,seriesCount,loadRecords,summary});
+function summary(s){const parts=[labels[type(s)]];if(s.rir!==''&&s.rir!=null)parts.push('RIR '+s.rir);if(s.rpe!==''&&s.rpe!=null)parts.push('RPE '+s.rpe);if(type(s)==='drop'&&s.drops?.length)parts.push(s.drops.map(d=>d.weight+' × '+d.reps).join(' → '));if(['restpause','cluster'].includes(type(s))&&s.blocks?.length)parts.push(s.blocks.map(b=>b.pause+' s / '+b.reps+' reps').join(' → '));if(type(s)==='negative'&&s.eccentric)parts.push(s.eccentric+' s excéntrica');if(type(s)==='unilateral'&&s.side)parts.push(s.side==='left'?'Izquierda':'Derecha');return parts.join(' · ')}
+root.GymTraining=Object.freeze({labels,type,number,edit,completionError,copyValues,groupPair,groupMany,groupLabel,sequenceError,targets,ungroup,restAfter,seriesCount,loadRecords,summary});
 })(typeof window==='undefined'?globalThis:window);
