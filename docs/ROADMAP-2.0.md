@@ -19,11 +19,11 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 - [ ] 14. RIR y RPE (registro real verificado; objetivos de rutina implementados, prueba completa pendiente)
 - [ ] 15. Temporizador automático y flotante (panel y persistencia verificados en Chromium; avisos y técnicas avanzadas pendientes)
 - [ ] 16. Cardio y movilidad (duración, distancia, resistencia, inclinación; pruebas en curso)
-- [ ] 17. Mapa muscular (esquema y recuento inicial por periodo; pruebas en curso)
-- [ ] 18. Estadísticas avanzadas (escala de repeticiones dinámica y tratamiento de calentamiento/dropset incorporados; validación visual pendiente)
-- [ ] 19. Récords
-- [ ] 20. Resúmenes compartibles
-- [ ] 21. Calendario y planificación
+- [ ] 17. Mapa muscular (recuento, frecuencia y fecha última por periodo; esquema pendiente de refinamiento)
+- [ ] 18. Estadísticas avanzadas (Alfa 8: volumen, frecuencia, cardio y comparación; faltan gráficas temporales, ritmo y revisión de unidades del gráfico legado)
+- [ ] 19. Récords (carga, repeticiones y 1RM estimada implementadas; faltan avisos y récords específicos)
+- [ ] 20. Resúmenes compartibles (texto y archivo TXT; pendientes imagen y PDF)
+- [ ] 21. Calendario y planificación (agenda local inicial; pendientes calendario futuro integrado, edición y descansos)
 - [ ] 22. Rutinas oficiales
 - [ ] 23. Generador de rutinas
 - [ ] 24. Sobrecarga progresiva
@@ -149,16 +149,21 @@ Estado maestro Alfa 6: 1/38 verificadas, 16 en desarrollo/validación (02–15, 
 - [x] Dos esquemas SVG originales adicionales incorporados y registrados; validación de catálogo y correspondencia de rutas superada. Revisión visual y carga individual pendientes.
 
 - [x] Regresión intermedia con técnicas, cardio y mapa: https://github.com/JMRB92/GYMLOG/actions/runs/46270711357 . 57 comprobaciones de lógica (23 almacenamiento, 5 interfaz, 11 catálogo, 16 entrenamiento, 2 mapa). El primer CI falló por selector de superserie duplicado; corregido en la ejecución siguiente.
-- [ ] Prueba adicional de escala gráfica, triserie real y flujos completos de las nuevas técnicas en Chromium.
+- [x] Regresión de escala gráfica, lógica de triseries y flujos de técnicas/cardio/mapa de Alfa 7 superada en Chromium.
 
-- [ ] Detectado fallo de clic en SVG bilateral (centro geométrico cae sobre la espalda). Separadas las regiones simétricas en elementos independientes; repetición de prueba pendiente.
+- [x] Corrección del clic en SVG bilateral verificada en Chromium: https://github.com/JMRB92/GYMLOG/actions/runs/46271030874 .
 
 Resultado Alfa 7: 58/58 comprobaciones de lógica ejecutadas sobre el código de la rama (23 almacenamiento, 5 interfaz, 11 catálogo, 17 entrenamiento, 2 mapa). Última integración Chromium: in_progress — https://github.com/JMRB92/GYMLOG/actions/runs/46271030874 . 353 registros, 350 seleccionables, 225 fichas iniciales (222 seleccionables y 3 archivadas); 128 fichas seleccionables pendientes. 11 ilustraciones declaradas propias. Objetivos de planificación implementados, edición completa de rutina pendiente de pruebas. Rest-pause/cluster guardan bloques, su agregación estadística y temporizador interno pendientes; faltan más pruebas de series negativas/unilaterales y gráficos. 14 pares ambiguos y autorización LYFTA pendientes. Estado maestro: 1/38 verificadas, 18 en desarrollo/validación (02–18 y 36), 19 pendientes; main intacta.
 
 ## Alfa 8
 - [x] Validación final Alfa 7 superada: https://github.com/JMRB92/GYMLOG/actions/runs/46271030874 .
-- [ ] Estadísticas, récords, comparación, resumen de texto compartible y agenda local implementados; pruebas pendientes.
+- [x] Seis pruebas de lógica de estadísticas, récords, comparación, resumen y agenda superadas; regresión anterior en Chromium: https://github.com/JMRB92/GYMLOG/actions/runs/46271521902 . Flujos de usuario nuevos sujetos a validación ampliada.
 
-- [ ] Alfa 8: 40 fichas históricas ampliadas, total 265. Sin modificar IDs ni añadir medios externos. Validación pendiente.
+- [x] Alfa 8: 40 fichas históricas ampliadas, total 265, de ellas 262 seleccionables. Sin modificar IDs ni añadir medios externos. Regresión superada: https://github.com/JMRB92/GYMLOG/actions/runs/46271628561 .
 
-- [ ] Frecuencia y última fecha por músculo, intensidad de color por volumen directo, temporizador manual por bloque y bloqueo de cambio de unidad durante sesión activa. Pruebas ampliadas pendientes.
+- [x] Lógica de frecuencia y última fecha muscular superada.
+- [ ] Validación ampliada de mapa, temporizador manual por bloque, bloqueo de cambio de unidad durante sesión activa, agenda y resumen. Implementados; no cerrar hasta verificar cada flujo.
+
+- [x] Integración Chromium ampliada: estadísticas, récords, descarga TXT y persistencia/eliminación de agenda verificadas: https://github.com/JMRB92/GYMLOG/actions/runs/46271725325 . Pruebas específicas de botón de pausa y edición de rutina aún pendientes.
+
+Estado Alfa 8: 65/65 comprobaciones de lógica ejecutadas sobre el código remoto (23 almacenamiento, 5 interfaz, 11 catálogo, 17 entrenamiento, 3 mapa, 6 estadísticas). 350 seleccionables, 265 fichas técnicas iniciales (262 seleccionables; faltan 88), 11 ilustraciones declaradas propias, 235 IDs antiguos y 95 posiciones oficiales conservados. Estado maestro 1/38 verificadas, 21 en curso (02–21 y 36), 16 pendientes. Las estadísticas nuevas separan unidades históricas desconocidas, kg y lb; quedan pendientes la gráfica antigua y la precarga de pesos tras cambio de unidad, además de edición completa de rutinas/agenda, ritmo/velocidad, imágenes compartibles, récords adicionales, revisión técnica independiente, otros navegadores y autorización LYFTA. No se publica main.
