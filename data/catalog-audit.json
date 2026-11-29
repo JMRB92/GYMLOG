@@ -1440,6 +1440,114 @@
       "slot": "gl-official-7-2-4",
       "legacyExerciseId": "excel-69",
       "reference": "excel-69"
+    },
+    {
+      "routine": "gl-official-8",
+      "slot": "gl-official-8-0-0",
+      "legacyExerciseId": "excel-101",
+      "reference": "excel-101"
+    },
+    {
+      "routine": "gl-official-8",
+      "slot": "gl-official-8-0-1",
+      "legacyExerciseId": "excel-1",
+      "reference": "excel-1"
+    },
+    {
+      "routine": "gl-official-8",
+      "slot": "gl-official-8-0-2",
+      "legacyExerciseId": "excel-32",
+      "reference": "excel-32"
+    },
+    {
+      "routine": "gl-official-8",
+      "slot": "gl-official-8-1-0",
+      "legacyExerciseId": "excel-45",
+      "reference": "excel-45"
+    },
+    {
+      "routine": "gl-official-8",
+      "slot": "gl-official-8-1-1",
+      "legacyExerciseId": "excel-189",
+      "reference": "excel-189"
+    },
+    {
+      "routine": "gl-official-8",
+      "slot": "gl-official-8-1-2",
+      "legacyExerciseId": "excel-29",
+      "reference": "excel-29"
+    },
+    {
+      "routine": "gl-official-8",
+      "slot": "gl-official-8-2-0",
+      "legacyExerciseId": "excel-101",
+      "reference": "excel-101"
+    },
+    {
+      "routine": "gl-official-8",
+      "slot": "gl-official-8-2-1",
+      "legacyExerciseId": "excel-1",
+      "reference": "excel-1"
+    },
+    {
+      "routine": "gl-official-8",
+      "slot": "gl-official-8-2-2",
+      "legacyExerciseId": "excel-161",
+      "reference": "excel-161"
+    },
+    {
+      "routine": "gl-official-9",
+      "slot": "gl-official-9-0-0",
+      "legacyExerciseId": "excel-206",
+      "reference": "excel-206"
+    },
+    {
+      "routine": "gl-official-9",
+      "slot": "gl-official-9-0-1",
+      "legacyExerciseId": "excel-6",
+      "reference": "excel-6"
+    },
+    {
+      "routine": "gl-official-9",
+      "slot": "gl-official-9-0-2",
+      "legacyExerciseId": "excel-29",
+      "reference": "excel-29"
+    },
+    {
+      "routine": "gl-official-9",
+      "slot": "gl-official-9-1-0",
+      "legacyExerciseId": "excel-214",
+      "reference": "excel-214"
+    },
+    {
+      "routine": "gl-official-9",
+      "slot": "gl-official-9-1-1",
+      "legacyExerciseId": "excel-189",
+      "reference": "excel-189"
+    },
+    {
+      "routine": "gl-official-9",
+      "slot": "gl-official-9-1-2",
+      "legacyExerciseId": "excel-161",
+      "reference": "excel-161"
+    },
+    {
+      "routine": "gl-official-9",
+      "slot": "gl-official-9-2-0",
+      "legacyExerciseId": "excel-219",
+      "reference": "excel-219"
+    },
+    {
+      "routine": "gl-official-9",
+      "slot": "gl-official-9-2-1",
+      "legacyExerciseId": "excel-12",
+      "reference": "excel-12"
+    },
+    {
+      "routine": "gl-official-9",
+      "slot": "gl-official-9-2-2",
+      "legacyExerciseId": "excel-28",
+      "reference": "excel-28"
     }
   ],
   "candidates": [
@@ -1600,6 +1708,6 @@
       "canonical": "excel-172"
     }
   ],
-  "officialUnique": 77,
-  "officialTechnical": 200
+  "officialUnique": 80,
+  "officialTechnical": 218
 }

@@ -2957,5 +2957,257 @@
       }
     ],
     "proOnly": false
+  },
+  {
+    "id": "gl-official-8",
+    "name": "GYM LOG — Fuerza básica 3 días",
+    "isTemplate": true,
+    "active": false,
+    "proOnly": false,
+    "days": [
+      {
+        "id": "gl-official-8-d0",
+        "name": "Día 1",
+        "exercises": [
+          {
+            "id": "gl-official-8-0-0",
+            "exerciseId": "excel-101",
+            "referenceExerciseId": "excel-101",
+            "name": "Sentadilla frontal",
+            "sets": 3,
+            "reps": "5–8",
+            "rest": 180,
+            "targetRir": 3,
+            "metric": "reps"
+          },
+          {
+            "id": "gl-official-8-0-1",
+            "exerciseId": "excel-1",
+            "referenceExerciseId": "excel-1",
+            "name": "Press de banca plano con barra",
+            "sets": 3,
+            "reps": "5–8",
+            "rest": 180,
+            "targetRir": 3,
+            "metric": "reps"
+          },
+          {
+            "id": "gl-official-8-0-2",
+            "exerciseId": "excel-32",
+            "referenceExerciseId": "excel-32",
+            "name": "Remo con barra",
+            "sets": 3,
+            "reps": "5–8",
+            "rest": 180,
+            "targetRir": 3,
+            "metric": "reps"
+          }
+        ]
+      },
+      {
+        "id": "gl-official-8-d1",
+        "name": "Día 2",
+        "exercises": [
+          {
+            "id": "gl-official-8-1-0",
+            "exerciseId": "excel-45",
+            "referenceExerciseId": "excel-45",
+            "name": "Peso muerto convencional con barra",
+            "sets": 3,
+            "reps": "5–8",
+            "rest": 180,
+            "targetRir": 3,
+            "metric": "reps"
+          },
+          {
+            "id": "gl-official-8-1-1",
+            "exerciseId": "excel-189",
+            "referenceExerciseId": "excel-189",
+            "name": "Press militar de pie con barra",
+            "sets": 3,
+            "reps": "5–8",
+            "rest": 180,
+            "targetRir": 3,
+            "metric": "reps"
+          },
+          {
+            "id": "gl-official-8-1-2",
+            "exerciseId": "excel-29",
+            "referenceExerciseId": "excel-29",
+            "name": "Jalón al pecho con agarre ancho",
+            "sets": 3,
+            "reps": "5–8",
+            "rest": 180,
+            "targetRir": 3,
+            "metric": "reps"
+          }
+        ]
+      },
+      {
+        "id": "gl-official-8-d2",
+        "name": "Día 3",
+        "exercises": [
+          {
+            "id": "gl-official-8-2-0",
+            "exerciseId": "excel-101",
+            "referenceExerciseId": "excel-101",
+            "name": "Sentadilla frontal",
+            "sets": 3,
+            "reps": "5–8",
+            "rest": 180,
+            "targetRir": 3,
+            "metric": "reps"
+          },
+          {
+            "id": "gl-official-8-2-1",
+            "exerciseId": "excel-1",
+            "referenceExerciseId": "excel-1",
+            "name": "Press de banca plano con barra",
+            "sets": 3,
+            "reps": "5–8",
+            "rest": 180,
+            "targetRir": 3,
+            "metric": "reps"
+          },
+          {
+            "id": "gl-official-8-2-2",
+            "exerciseId": "excel-161",
+            "referenceExerciseId": "excel-161",
+            "name": "Remo sentado en polea baja",
+            "sets": 3,
+            "reps": "5–8",
+            "rest": 180,
+            "targetRir": 3,
+            "metric": "reps"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gl-official-9",
+    "name": "GYM LOG — Sesiones breves 3 días",
+    "isTemplate": true,
+    "active": false,
+    "proOnly": false,
+    "days": [
+      {
+        "id": "gl-official-9-d0",
+        "name": "Día 1",
+        "exercises": [
+          {
+            "id": "gl-official-9-0-0",
+            "exerciseId": "excel-206",
+            "referenceExerciseId": "excel-206",
+            "name": "Prensa de piernas inclinada a 45°",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 90,
+            "targetRir": 3,
+            "metric": "reps"
+          },
+          {
+            "id": "gl-official-9-0-1",
+            "exerciseId": "excel-6",
+            "referenceExerciseId": "excel-6",
+            "name": "Press de banca plano con mancuernas",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 90,
+            "targetRir": 3,
+            "metric": "reps"
+          },
+          {
+            "id": "gl-official-9-0-2",
+            "exerciseId": "excel-29",
+            "referenceExerciseId": "excel-29",
+            "name": "Jalón al pecho con agarre ancho",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 90,
+            "targetRir": 3,
+            "metric": "reps"
+          }
+        ]
+      },
+      {
+        "id": "gl-official-9-d1",
+        "name": "Día 2",
+        "exercises": [
+          {
+            "id": "gl-official-9-1-0",
+            "exerciseId": "excel-214",
+            "referenceExerciseId": "excel-214",
+            "name": "Peso muerto rumano con barra",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 90,
+            "targetRir": 3,
+            "metric": "reps"
+          },
+          {
+            "id": "gl-official-9-1-1",
+            "exerciseId": "excel-189",
+            "referenceExerciseId": "excel-189",
+            "name": "Press militar de pie con barra",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 90,
+            "targetRir": 3,
+            "metric": "reps"
+          },
+          {
+            "id": "gl-official-9-1-2",
+            "exerciseId": "excel-161",
+            "referenceExerciseId": "excel-161",
+            "name": "Remo sentado en polea baja",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 90,
+            "targetRir": 3,
+            "metric": "reps"
+          }
+        ]
+      },
+      {
+        "id": "gl-official-9-d2",
+        "name": "Día 3",
+        "exercises": [
+          {
+            "id": "gl-official-9-2-0",
+            "exerciseId": "excel-219",
+            "referenceExerciseId": "excel-219",
+            "name": "Sentadilla búlgara con mancuernas",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 90,
+            "targetRir": 3,
+            "metric": "reps"
+          },
+          {
+            "id": "gl-official-9-2-1",
+            "exerciseId": "excel-12",
+            "referenceExerciseId": "excel-12",
+            "name": "Flexiones de brazos",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 90,
+            "targetRir": 3,
+            "metric": "reps"
+          },
+          {
+            "id": "gl-official-9-2-2",
+            "exerciseId": "excel-28",
+            "referenceExerciseId": "excel-28",
+            "name": "Remo unilateral con mancuerna",
+            "sets": 2,
+            "reps": "8–12",
+            "rest": 90,
+            "targetRir": 3,
+            "metric": "reps"
+          }
+        ]
+      }
+    ]
   }
 ]

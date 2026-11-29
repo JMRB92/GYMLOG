@@ -183,7 +183,7 @@ with sync_playwright() as p:
     data9["sessions"][0]["weightUnit"]="kg"
     ctx.add_init_script("if(localStorage.getItem('gymlog_db')===null)localStorage.setItem('gymlog_db',"+json.dumps(json.dumps(data9))+");")
     p9=ctx.new_page();p9.on("dialog",lambda d:d.accept());p9.goto(BASE);ready(p9)
-    assert len([r for r in state(p9)['routines'] if r.get('isTemplate')])==10
+    assert len([r for r in state(p9)['routines'] if r.get('isTemplate')])==12
     p9.locator('#nav [data-page="routines"]').click()
     p9.locator('[data-go="generator"]').click()
     p9.locator('#genDays').select_option('4')
@@ -231,7 +231,7 @@ with sync_playwright() as p:
     p10.locator('[data-action="goal-save"]').click();settled(p10)
     assert state(p10)['settings']['weeklyGoal']==4
     p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="academy"]').click()
-    assert p10.locator('#main details').count()==5
+    assert p10.locator('#main details').count()==10
     p10.locator('#nav [data-page="home"]').click();p10.locator('[data-go="planner"]').click()
     p10.locator('#planDate').fill('2026-12-03');p10.locator('[data-action="add-rest"]').click();settled(p10)
     assert state(p10)['plans'][0]['kind']=='rest'
