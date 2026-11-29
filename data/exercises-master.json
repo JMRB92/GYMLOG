@@ -7045,5 +7045,897 @@
     "source": "Redacción original GYM LOG",
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": []
+  },
+  {
+    "id": "gl-chest-007",
+    "name": "Press de pecho con kettlebells en suelo",
+    "english": "Kettlebell floor press",
+    "group": "Pectorales",
+    "equipment": "Kettlebells",
+    "primary": [
+      "Pectoral mayor"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides anterior"
+    ],
+    "pattern": "Empuje horizontal",
+    "instructions": "Tumbado, baja los brazos hasta el suelo con control y empuja manteniendo las muñecas estables.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-chest-008",
+    "name": "Flexiones con pausa abajo",
+    "english": "Paused push-up",
+    "group": "Pectorales",
+    "equipment": "Peso corporal",
+    "primary": [
+      "Pectoral mayor"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides anterior"
+    ],
+    "pattern": "Empuje horizontal",
+    "instructions": "Mantén el cuerpo alineado, pausa cerca del suelo sin apoyarte y vuelve a extender los brazos.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-chest-009",
+    "name": "Press de pecho unilateral con mancuerna en banco plano",
+    "english": "Single-arm dumbbell bench press",
+    "group": "Pectorales",
+    "equipment": "Mancuerna",
+    "primary": [
+      "Pectoral mayor"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides anterior",
+      "Abdominales"
+    ],
+    "pattern": "Empuje horizontal",
+    "instructions": "Con ambos pies apoyados, empuja una mancuerna sin rotar el tronco; cambia de lado.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-chest-010",
+    "name": "Press de pecho con mancuernas y agarre neutro",
+    "english": "Neutral-grip dumbbell bench press",
+    "group": "Pectorales",
+    "equipment": "Mancuernas",
+    "primary": [
+      "Pectoral mayor"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides anterior"
+    ],
+    "pattern": "Empuje horizontal",
+    "instructions": "Mantén las palmas enfrentadas y controla el descenso antes de empujar.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-back-008",
+    "name": "Remo unilateral con barra anclada",
+    "english": "Single-arm landmine row",
+    "group": "Espalda",
+    "equipment": "Barra con anclaje",
+    "primary": [
+      "Dorsal ancho",
+      "Romboides"
+    ],
+    "secondary": [
+      "Bíceps"
+    ],
+    "pattern": "Tirón horizontal",
+    "instructions": "Desde una base firme, tira del extremo de la barra hacia el tronco sin rotar.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-back-009",
+    "name": "Remo con kettlebells inclinado",
+    "english": "Bent-over kettlebell row",
+    "group": "Espalda",
+    "equipment": "Kettlebells",
+    "primary": [
+      "Dorsal ancho",
+      "Romboides"
+    ],
+    "secondary": [
+      "Bíceps"
+    ],
+    "pattern": "Tirón horizontal",
+    "instructions": "Inclina el torso mediante la cadera y lleva los codos atrás manteniendo estabilidad.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-back-010",
+    "name": "Dominada isométrica en posición alta",
+    "english": "Top-position pull-up hold",
+    "group": "Espalda",
+    "equipment": "Barra fija",
+    "primary": [
+      "Dorsal ancho",
+      "Bíceps braquial"
+    ],
+    "secondary": [
+      "Romboides"
+    ],
+    "pattern": "Isometría de tirón",
+    "instructions": "Mantén la posición alta sin encoger los hombros y desciende con control.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-back-011",
+    "name": "Depresión escapular colgado de barra",
+    "english": "Scapular pull-up",
+    "group": "Espalda",
+    "equipment": "Barra fija",
+    "primary": [
+      "Trapecio inferior",
+      "Dorsal ancho"
+    ],
+    "secondary": [
+      "Romboides"
+    ],
+    "pattern": "Depresión escapular",
+    "instructions": "Con codos extendidos, baja los hombros para elevar ligeramente el tronco; retorna lentamente.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-back-012",
+    "name": "Remo invertido con pies elevados",
+    "english": "Feet-elevated inverted row",
+    "group": "Espalda",
+    "equipment": "Barra fija",
+    "primary": [
+      "Romboides",
+      "Dorsal ancho"
+    ],
+    "secondary": [
+      "Bíceps",
+      "Deltoides posterior"
+    ],
+    "pattern": "Tirón horizontal",
+    "instructions": "Apoya los pies en un soporte firme y acerca el pecho a la barra sin perder alineación.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-shoulder-008",
+    "name": "Press de hombro unilateral con kettlebell",
+    "english": "Single-arm kettlebell overhead press",
+    "group": "Hombros",
+    "equipment": "Kettlebell",
+    "primary": [
+      "Deltoides anterior"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides lateral"
+    ],
+    "pattern": "Empuje vertical",
+    "instructions": "Desde la pesa junto al hombro, empuja hacia arriba sin inclinar el tronco.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-shoulder-009",
+    "name": "Elevación lateral tumbado de lado con mancuerna",
+    "english": "Side-lying dumbbell lateral raise",
+    "group": "Hombros",
+    "equipment": "Mancuerna",
+    "primary": [
+      "Deltoides lateral"
+    ],
+    "secondary": [
+      "Supraespinoso"
+    ],
+    "pattern": "Abducción de hombro",
+    "instructions": "Tumbado de lado, eleva el brazo superior en un rango controlable.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-shoulder-010",
+    "name": "Rotación externa de hombro tumbado con mancuerna",
+    "english": "Side-lying dumbbell external rotation",
+    "group": "Hombros",
+    "equipment": "Mancuerna",
+    "primary": [
+      "Infraespinoso",
+      "Redondo menor"
+    ],
+    "secondary": [],
+    "pattern": "Rotación externa",
+    "instructions": "Con el codo flexionado junto al costado, gira el antebrazo hacia arriba usando carga ligera.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-shoulder-011",
+    "name": "Elevación en Y con pecho apoyado",
+    "english": "Chest-supported Y raise",
+    "group": "Hombros",
+    "equipment": "Mancuernas",
+    "primary": [
+      "Trapecio inferior"
+    ],
+    "secondary": [
+      "Deltoides posterior"
+    ],
+    "pattern": "Elevación escapular",
+    "instructions": "Apoya el pecho en banco inclinado y eleva los brazos formando una Y sin impulso.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-biceps-006",
+    "name": "Curl de bíceps con kettlebell bilateral",
+    "english": "Two-handed kettlebell curl",
+    "group": "Bíceps",
+    "equipment": "Kettlebell",
+    "primary": [
+      "Bíceps braquial"
+    ],
+    "secondary": [
+      "Braquial"
+    ],
+    "pattern": "Flexión de codo",
+    "instructions": "Sujeta la pesa con ambas manos y flexiona los codos sin balancear el cuerpo.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-biceps-007",
+    "name": "Curl Zottman con mancuernas",
+    "english": "Zottman curl",
+    "group": "Bíceps",
+    "equipment": "Mancuernas",
+    "primary": [
+      "Bíceps braquial",
+      "Braquial"
+    ],
+    "secondary": [
+      "Braquiorradial"
+    ],
+    "pattern": "Flexión de codo",
+    "instructions": "Sube con palmas hacia arriba, gira arriba y baja con palmas hacia abajo.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-biceps-008",
+    "name": "Curl de arrastre con barra",
+    "english": "Barbell drag curl",
+    "group": "Bíceps",
+    "equipment": "Barra",
+    "primary": [
+      "Bíceps braquial"
+    ],
+    "secondary": [
+      "Braquial"
+    ],
+    "pattern": "Flexión de codo",
+    "instructions": "Acerca la barra al cuerpo mientras flexionas los codos y los desplazas ligeramente atrás.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-triceps-004",
+    "name": "Extensión unilateral sobre la cabeza en polea",
+    "english": "Single-arm overhead cable triceps extension",
+    "group": "Tríceps",
+    "equipment": "Polea",
+    "primary": [
+      "Tríceps braquial"
+    ],
+    "secondary": [],
+    "pattern": "Extensión de codo",
+    "instructions": "Mantén el brazo elevado y extiende el codo contra la resistencia; alterna lados.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-triceps-005",
+    "name": "Flexiones de tríceps en suspensión",
+    "english": "Suspension close-grip push-up",
+    "group": "Tríceps",
+    "equipment": "TRX",
+    "primary": [
+      "Tríceps braquial",
+      "Pectoral mayor"
+    ],
+    "secondary": [
+      "Deltoides anterior"
+    ],
+    "pattern": "Empuje horizontal",
+    "instructions": "Con las asas cerca del cuerpo, flexiona los codos y empuja sin perder alineación.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-legs-013",
+    "name": "Sentadilla frontal con dos kettlebells",
+    "english": "Double kettlebell front squat",
+    "group": "Cuádriceps",
+    "equipment": "Kettlebells",
+    "primary": [
+      "Cuádriceps",
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Aductores"
+    ],
+    "pattern": "Sentadilla",
+    "instructions": "Sostén las pesas junto al pecho y flexiona cadera y rodillas manteniendo el apoyo.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-legs-014",
+    "name": "Sentadilla a cajón con barra",
+    "english": "Barbell box squat",
+    "group": "Cuádriceps",
+    "equipment": "Barra",
+    "primary": [
+      "Cuádriceps",
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Aductores"
+    ],
+    "pattern": "Sentadilla",
+    "instructions": "Desciende hasta un cajón estable sin dejarte caer y vuelve a levantarte con control.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-legs-015",
+    "name": "Sentadilla dividida con kettlebell en posición frontal",
+    "english": "Kettlebell rack split squat",
+    "group": "Cuádriceps",
+    "equipment": "Kettlebell",
+    "primary": [
+      "Cuádriceps",
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Aductores"
+    ],
+    "pattern": "Sentadilla unilateral",
+    "instructions": "Mantén una posición escalonada y la pesa junto al pecho; flexiona ambas piernas.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-legs-016",
+    "name": "Zancada atrás con barra",
+    "english": "Barbell reverse lunge",
+    "group": "Cuádriceps",
+    "equipment": "Barra",
+    "primary": [
+      "Cuádriceps",
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Aductores"
+    ],
+    "pattern": "Zancada",
+    "instructions": "Con barra estable, da un paso atrás, flexiona ambas piernas y retorna al apoyo inicial.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-legs-017",
+    "name": "Subida a cajón con kettlebell unilateral",
+    "english": "Single-arm kettlebell step-up",
+    "group": "Cuádriceps",
+    "equipment": "Kettlebell",
+    "primary": [
+      "Cuádriceps",
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Oblicuos"
+    ],
+    "pattern": "Subida de escalón",
+    "instructions": "Sube a un cajón firme mediante la pierna apoyada sin inclinar el tronco.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-legs-018",
+    "name": "Sentadilla ciclista con talones elevados",
+    "english": "Heels-elevated cyclist squat",
+    "group": "Cuádriceps",
+    "equipment": "Peso corporal",
+    "primary": [
+      "Cuádriceps"
+    ],
+    "secondary": [
+      "Glúteo mayor"
+    ],
+    "pattern": "Sentadilla",
+    "instructions": "Usa un soporte firme para los talones y flexiona rodillas y cadera con control.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-legs-019",
+    "name": "Buenos días con banda elástica",
+    "english": "Resistance band good morning",
+    "group": "Femoral o isquiotibiales",
+    "equipment": "Banda elástica",
+    "primary": [
+      "Isquiotibiales",
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Erectores espinales"
+    ],
+    "pattern": "Bisagra de cadera",
+    "instructions": "Con la banda bajo los pies y sobre los hombros, lleva la cadera atrás y vuelve.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-legs-020",
+    "name": "Peso muerto rumano con dos kettlebells",
+    "english": "Double kettlebell Romanian deadlift",
+    "group": "Femoral o isquiotibiales",
+    "equipment": "Kettlebells",
+    "primary": [
+      "Isquiotibiales",
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Erectores espinales"
+    ],
+    "pattern": "Bisagra de cadera",
+    "instructions": "Mantén ligera flexión de rodillas y desciende las pesas junto a las piernas llevando la cadera atrás.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-legs-021",
+    "name": "Curl femoral sentado con banda elástica",
+    "english": "Seated band leg curl",
+    "group": "Femoral o isquiotibiales",
+    "equipment": "Banda elástica",
+    "primary": [
+      "Isquiotibiales"
+    ],
+    "secondary": [
+      "Gemelos"
+    ],
+    "pattern": "Flexión de rodilla",
+    "instructions": "Ancla la banda delante de forma segura y flexiona la rodilla sentado.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-glute-006",
+    "name": "Abducción de cadera de pie con minibanda",
+    "english": "Standing mini-band hip abduction",
+    "group": "Glúteos",
+    "equipment": "Minibanda",
+    "primary": [
+      "Glúteo medio",
+      "Glúteo menor"
+    ],
+    "secondary": [],
+    "pattern": "Abducción de cadera",
+    "instructions": "Con apoyo estable, separa una pierna sin inclinar el tronco.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-glute-007",
+    "name": "Puente de glúteos con pies elevados",
+    "english": "Feet-elevated glute bridge",
+    "group": "Glúteos",
+    "equipment": "Peso corporal",
+    "primary": [
+      "Glúteo mayor"
+    ],
+    "secondary": [
+      "Isquiotibiales"
+    ],
+    "pattern": "Extensión de cadera",
+    "instructions": "Apoya los pies en un soporte firme y eleva la pelvis sin arquear la espalda.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-glute-008",
+    "name": "Plancha Copenhague con tobillo apoyado",
+    "english": "Long-lever Copenhagen plank",
+    "group": "Aductores",
+    "equipment": "Peso corporal",
+    "primary": [
+      "Aductores de cadera"
+    ],
+    "secondary": [
+      "Oblicuos"
+    ],
+    "pattern": "Isometría lateral",
+    "instructions": "Apoya el tobillo superior en un banco firme y mantén la pelvis elevada en un rango tolerable.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-calf-003",
+    "name": "Elevación de gemelos de pie con mancuernas",
+    "english": "Standing dumbbell calf raise",
+    "group": "Gemelos",
+    "equipment": "Mancuernas",
+    "primary": [
+      "Gastrocnemio"
+    ],
+    "secondary": [
+      "Sóleo"
+    ],
+    "pattern": "Flexión plantar",
+    "instructions": "Sostén las mancuernas y eleva ambos talones de forma controlada.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-calf-004",
+    "name": "Elevación de gemelos sentado con mancuerna sobre muslo",
+    "english": "Seated dumbbell calf raise",
+    "group": "Gemelos",
+    "equipment": "Mancuerna",
+    "primary": [
+      "Sóleo"
+    ],
+    "secondary": [
+      "Gastrocnemio"
+    ],
+    "pattern": "Flexión plantar",
+    "instructions": "Sentado, coloca la carga estable sobre el muslo y eleva el talón.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-core-010",
+    "name": "Plancha lateral con rodillas apoyadas",
+    "english": "Kneeling side plank",
+    "group": "Abdominales",
+    "equipment": "Peso corporal",
+    "primary": [
+      "Oblicuos"
+    ],
+    "secondary": [
+      "Glúteo medio"
+    ],
+    "pattern": "Antiflexión lateral",
+    "instructions": "Apoya antebrazo y rodillas, eleva la pelvis y mantén el tronco alineado.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-core-011",
+    "name": "Plancha lateral con elevación de pierna",
+    "english": "Side plank with leg lift",
+    "group": "Abdominales",
+    "equipment": "Peso corporal",
+    "primary": [
+      "Oblicuos",
+      "Glúteo medio"
+    ],
+    "secondary": [
+      "Deltoides"
+    ],
+    "pattern": "Antiflexión lateral",
+    "instructions": "Mantén la plancha lateral y eleva la pierna superior sin girar la pelvis.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-core-012",
+    "name": "Dead bug con banda elástica anclada",
+    "english": "Band-resisted dead bug",
+    "group": "Abdominales",
+    "equipment": "Banda elástica",
+    "primary": [
+      "Abdominales"
+    ],
+    "secondary": [
+      "Oblicuos"
+    ],
+    "pattern": "Antiextensión",
+    "instructions": "Sostén una banda anclada de forma segura y alterna la extensión de piernas sin arquear la zona lumbar.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-core-013",
+    "name": "Paseo con kettlebell sobre la cabeza",
+    "english": "Overhead kettlebell carry",
+    "group": "Abdominales",
+    "equipment": "Kettlebell",
+    "primary": [
+      "Abdominales",
+      "Deltoides"
+    ],
+    "secondary": [
+      "Trapecio"
+    ],
+    "pattern": "Transporte de carga",
+    "instructions": "Con una carga ligera estable sobre la cabeza, camina sin inclinar el cuerpo.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-core-014",
+    "name": "Plancha con antebrazos sobre balón suizo",
+    "english": "Swiss ball forearm plank",
+    "group": "Abdominales",
+    "equipment": "Balón suizo",
+    "primary": [
+      "Abdominales"
+    ],
+    "secondary": [
+      "Deltoides"
+    ],
+    "pattern": "Antiextensión",
+    "instructions": "Apoya los antebrazos sobre el balón y mantén el cuerpo alineado.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-mob-005",
+    "name": "Deslizamiento de brazos en pared",
+    "english": "Wall slide",
+    "group": "Movilidad",
+    "equipment": "Peso corporal",
+    "primary": [],
+    "secondary": [],
+    "pattern": "Movilidad escapular",
+    "instructions": "Desliza los brazos hacia arriba en la pared dentro de un rango cómodo.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-mob-006",
+    "name": "Movilidad de flexores de cadera en media rodilla",
+    "english": "Half-kneeling hip flexor mobility",
+    "group": "Movilidad",
+    "equipment": "Peso corporal",
+    "primary": [],
+    "secondary": [],
+    "pattern": "Movilidad de cadera",
+    "instructions": "Desde media rodilla, desplaza ligeramente la pelvis hacia delante sin arquear la espalda.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-mob-007",
+    "name": "Balanceo de aductores en cuadrupedia",
+    "english": "Adductor rock-back",
+    "group": "Movilidad",
+    "equipment": "Peso corporal",
+    "primary": [],
+    "secondary": [],
+    "pattern": "Movilidad de cadera",
+    "instructions": "Extiende una pierna hacia el lado y lleva la pelvis atrás lentamente.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-cardio-011",
+    "name": "Bicicleta de aire",
+    "english": "Air bike",
+    "group": "Cardio",
+    "equipment": "Bicicleta de aire",
+    "primary": [
+      "Cuádriceps",
+      "Glúteos"
+    ],
+    "secondary": [
+      "Deltoides",
+      "Bíceps"
+    ],
+    "pattern": "Pedaleo y empuje",
+    "instructions": "Ajusta el sillín y coordina brazos y piernas a un ritmo sostenible.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-cardio-012",
+    "name": "Ergómetro de esquí",
+    "english": "Ski ergometer",
+    "group": "Cardio",
+    "equipment": "Ergómetro de esquí",
+    "primary": [
+      "Dorsal ancho",
+      "Abdominales"
+    ],
+    "secondary": [
+      "Tríceps"
+    ],
+    "pattern": "Tirón cíclico",
+    "instructions": "Tira de los agarres hacia abajo coordinando brazos y cadera con control.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
   }
 ]

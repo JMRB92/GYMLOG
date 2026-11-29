@@ -10,10 +10,10 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 - [ ] 05. Migración segura del historial y rutinas (validación Chromium de datos v1.15 superada; ampliar casos históricos)
 - [ ] 06. Modularización (CSS, interfaz, catálogo y motor de series separados; resto pendiente)
 - [ ] 07. Rediseño de interfaz (en curso: navegación, portada y temas implementados)
-- [ ] 08. Catálogo único sin duplicados (Alfa 6: 308 seleccionables, 3 archivados, 14 pares ambiguos)
-- [ ] 09. Traducción y revisión de ejercicios (183 fichas iniciales)
+- [ ] 08. Catálogo único sin duplicados (Alfa 7: 350 seleccionables, 3 archivados, 14 pares ambiguos)
+- [ ] 09. Traducción y revisión de ejercicios (225 fichas iniciales)
 - [ ] 10. Imágenes autorizadas y enlaces públicos a LYFTA (en curso: cuarentena de imágenes externas)
-- [ ] 11. Fichas técnicas y anatómicas (183 fichas iniciales)
+- [ ] 11. Fichas técnicas y anatómicas (225 fichas iniciales)
 - [ ] 12. Registro avanzado (tipos de serie y copia de valores: pruebas de lógica superadas; faltan más flujos)
 - [ ] 13. Técnicas avanzadas (dropsets y superseries de dos ejercicios verificados en Chromium; resto pendiente)
 - [ ] 14. RIR y RPE (registro real verificado; objetivos de rutina pendientes)
@@ -133,6 +133,9 @@ La prueba adicional de carga de SVG y alias archivado queda in_progress al cierr
 - [ ] Validación visual de las gráficas y eje dinámico; más pruebas de copia de series y calentamiento en navegador.
 - [ ] Completar técnicas restantes, objetivos de esfuerzo, descansos especiales, pruebas de errores y revisiones de catálogo.
 
-- [x] Lote Alfa 6: 35 ejercicios nuevos y 39 fichas antiguas ampliadas; 311 registros / 308 seleccionables / 183 fichas iniciales. Sin eliminar IDs ni añadir material externo. 50 pruebas de lógica y regresión Chromium superadas: https://github.com/JMRB92/GYMLOG/actions/runs/46269790797 .
+- [x] Lote Alfa 6: 35 ejercicios nuevos y 39 fichas antiguas ampliadas; 311 registros / 308 seleccionables / 225 fichas iniciales. Sin eliminar IDs ni añadir material externo. 50 pruebas de lógica y regresión Chromium superadas: https://github.com/JMRB92/GYMLOG/actions/runs/46269790797 .
 
 Estado maestro Alfa 6: 1/38 verificadas, 16 en desarrollo/validación (02–15, 18, 36), 21 pendientes. Los 14 pares ambiguos permanecen separados. Enlaces LYFTA desactivados, nueve ilustraciones propias declaradas. Faltan 42 ejercicios seleccionables para el objetivo de 350, revisión técnica independiente, nuevas técnicas (triseries, gigantes, rest-pause, cluster, negativas, unilateral), objetivos RIR/RPE, reglas de secuencia de superseries, validación de gráficas, otros navegadores y dispositivos físicos. No se publica main.
+
+## Alfa 7 — catálogo
+- [ ] 350 seleccionables, 225 fichas iniciales, 235 IDs antiguos conservados; validar CI y revisar contenido técnico.

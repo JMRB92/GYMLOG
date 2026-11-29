@@ -69,7 +69,7 @@ with sync_playwright() as p:
     expect(page.locator('[data-exercise-id="excel-194"]').first).to_be_visible()
     assert page.locator('[data-exercise-id="excel-59"]').count()==0
     assert any(x['id']=='excel-59' and x.get('legacyOnly') for x in state(page)['library'])
-    assert len([x for x in state(page)['library'] if x.get('isExcel') and not x.get('legacyOnly')])==308
+    assert len([x for x in state(page)['library'] if x.get('isExcel') and not x.get('legacyOnly')])==350
     assert not errors,errors
     ctx.close()
     # Registro avanzado: migrar sesión activa, registrar dropset y conservar datos tras recargar.
