@@ -285,8 +285,25 @@ with sync_playwright() as p:
     expect(athlete.locator('#coachReceived option')).to_have_count(1)
     r=next(r for r in state(athlete)['routines'] if r.get('coachAssignment'))
     assert r['coachAssignment']['id']==plan['assignmentId']
-    # Un informe sintético validado por el mismo motor, sin copiar datos privados.
-    progress={'format':'gymprogress','schema':1,'assignmentId':plan['assignmentId'],'athleteId':plan['athleteId'],'sessions':[{'id':'coach-test-session','status':'completed','completedAt':'2026-11-28T12:00:00Z','weightUnit':'kg','assignmentVersion':1,'routineNameSnapshot':'Rutina','exercises':[{'exerciseId':'test-ex','name':'Press','sets':[{'id':'coach-set','completed':True,'weight':60,'reps':10}]}]}]}
+    # Entrenamiento real del deportista sin PRO, exportación desde su propio historial.
+    athlete.locator('#nav [data-page="routines"]').click()
+    athlete.locator('[data-action="choose-start"][data-id="'+r['id']+'"]').click()
+    athlete.locator('[data-action="start-day"][data-routine="'+r['id']+'"]').click()
+    athlete.locator('#adClose').click()
+    expect(athlete.locator('[data-action="finish-session"]')).to_be_visible()
+    athlete.locator('[data-set-field="weight"]').fill('60');athlete.locator('[data-set-field="weight"]').press('Tab');settled(athlete)
+    athlete.locator('[data-set-field="reps"]').fill('10');athlete.locator('[data-set-field="reps"]').press('Tab');settled(athlete)
+    athlete.locator('[data-action="toggle-set"]').click();settled(athlete)
+    athlete.locator('[data-action="finish-session"]').click();settled(athlete)
+    if athlete.locator('#backupReminderClose').count(): athlete.locator('#backupReminderClose').click()
+    assert state(athlete)['sessions'][0]['coachAssignmentId']==plan['assignmentId']
+    athlete.locator('#nav [data-page="more"]').click();athlete.locator('[data-go="coach"]').click()
+    athlete.evaluate("Object.defineProperty(navigator,'canShare',{value:()=>false,configurable:true})")
+    with athlete.expect_download() as downloaded:
+        athlete.locator('[data-action="coach-export-progress"]').click()
+    progress=json.loads(Path(downloaded.value.path()).read_text())
+    assert len(progress['sessions'])==1 and progress['sessions'][0]['exercises'][0]['sets'][0]['weight']==60
+    assert 'photos' not in progress and 'measurements' not in progress
     for i in range(2):
         trainer.locator('#coachProgressFile').set_input_files({'name':'progreso.gymprogress','mimeType':'application/json','buffer':json.dumps(progress).encode()})
         trainer.locator('[data-action="coach-import-progress"]').click()
