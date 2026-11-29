@@ -29,7 +29,7 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 - [ ] 24. Sobrecarga progresiva (sugerencias desde historial comparable; faltan rangos personalizados, análisis de varias sesiones y prueba de interfaz)
 - [ ] 25. 20 calculadoras deportivas — 20 disponibles; las 17 nuevas tienen pruebas numéricas y las 3 heredadas se han verificado por interfaz, incluidos tres modelos TMB, edad y unidades. Falta baremo poblacional fiable de fuerza y revisión completa de referencias.
 - [x] 26. Peso y medidas: 12 campos opcionales, edición y borrado, gráfica temporal, masa libre de grasa estimada, objetivo y media semanal; recuperación de copia y navegador verificados.
-- [ ] 27. Fotografías de evolución — Comparación y recuperación probadas; copias cifradas y sin fotos verificadas; limpieza de fotos en copias internas implementada, CI pendiente. Base local sin cifrar y copias descargadas no modificables.
+- [ ] 27. Fotografías de evolución — Comparación y recuperación probadas; copias cifradas y sin fotos verificadas; limpieza de fotos en copias internas verificada. Base local sin cifrar y copias descargadas no modificables.
 - [ ] 28. Logros, objetivos y rachas (objetivo semanal, racha sin penalizar descansos y logros por sesiones; falta ampliar objetivos)
 - [ ] 29. Academy (10 artículos iniciales propios; revisión bibliográfica y ampliación pendientes)
 - [ ] 30. Importación de otras aplicaciones — Hevy/Strong inicial, detección de conflictos y regresión superadas; faltan archivos externos reales variados y resolución manual.
@@ -223,7 +223,7 @@ Estado maestro Alfa 12: 3/38 cerradas (01,14,26), 33 en curso, 2 pendientes fina
 - [x] 119 pruebas y aceptación de copia cifrada, restauración de fotografías, copia sin fotos, tres calculadoras heredadas, tres fórmulas TMB, edad y unidades, exportaciones de rutinas/estadísticas/medidas y validación de cardio/temporizador: https://github.com/JMRB92/GYMLOG/actions/runs/46289574371 .
 - [x] 120 pruebas y exportación de récords personales e informes Coach por deportista. Seis ámbitos por tres formatos (18 combinaciones) comprobados en navegador: https://github.com/JMRB92/GYMLOG/actions/runs/46289834345 . Cierra la tarea 31.
 - [x] 121 pruebas de lógica (23 almacenamiento + 98 Node), entrenamiento libre reanudable y registro retrospectivo real sin alterar rutinas ni inventar duración: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456 . El primer intento de commit falló; el posterior se guardó correctamente.
-- [ ] Limpieza de fotos en cinco copias internas, sin modificar la base actual: in_progress / pendiente — https://github.com/JMRB92/GYMLOG/actions/runs/46290057063 .
+- [x] Limpieza selectiva de fotos en las cinco copias internas existentes sin alterar las fotos ni sesiones actuales; regresión completa 121 pruebas de lógica + Chromium superada: https://github.com/JMRB92/GYMLOG/actions/runs/46290057063 .
 - [ ] Cifrado en reposo de la base local, migración con copias reales diversas, edición completa de historial, aceptación de sustitución, temporizador sonoro, cardio adicional, baremos de fuerza fiables, importaciones reales Hevy/Strong y auditoría de red. La contraseña se solicita mediante diálogo de navegador; pendiente campo enmascarado. No se puede recuperar contraseña perdida. Copias de seguridad antiguas descargadas permanecen intactas. Límite cifrado 59 MB de JSON UTF-8 y 80 MB de importación.
 
 Estado maestro Alfa 13: 4/38 cerradas (01,14,26,31), 32 en curso, 2 pendientes finales. No publicar main. 

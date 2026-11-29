@@ -1,6 +1,6 @@
 # Matriz de aceptación — GYM LOG 2.0 Alfa 13
 
-Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. Criterios de cierre específicos; una prueba parcial no cierra un módulo completo. Última validación de limpieza de copias: https://github.com/JMRB92/GYMLOG/actions/runs/46290057063 (in_progress / pendiente).
+Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. Criterios de cierre específicos; una prueba parcial no cierra un módulo completo. Última validación de limpieza de copias: https://github.com/JMRB92/GYMLOG/actions/runs/46290057063 (completed / success).
 
 | Nº | Módulo | Estado | Criterio / evidencia pendiente |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 | 24 | Progresión | PARCIAL | Rangos individualizados, varias sesiones y prueba de sugerencia en interfaz. |
 | 25 | 20 calculadoras deportivas | PARCIAL | 20 disponibles; las 17 nuevas tienen pruebas numéricas y las 3 heredadas se han verificado por interfaz, incluidos tres modelos TMB, edad y unidades. Falta baremo poblacional fiable de fuerza y revisión completa de referencias. |
 | 26 | Medidas | CERRADA | 12 campos, edición, borrado, gráfica temporal, objetivo, media semanal y masa libre de grasa estimada; recuperación verificada. |
-| 27 | Fotografías de evolución | PARCIAL | Comparación y recuperación probadas; copias cifradas y sin fotos verificadas; limpieza de fotos en copias internas implementada, CI pendiente. Base local sin cifrar y copias descargadas no modificables. |
+| 27 | Fotografías de evolución | PARCIAL | Comparación y recuperación probadas; copias cifradas y sin fotos verificadas; limpieza de fotos en copias internas verificada. Base local sin cifrar y copias descargadas no modificables. |
 | 28 | Objetivos | PARCIAL | Objetivo semanal y rachas; ampliar objetivos y logros de rendimiento. |
 | 29 | Academy | PARCIAL | 10 artículos; completar contenidos y contrastar fuentes. |
 | 30 | Importación de otras aplicaciones | PARCIAL | Hevy/Strong inicial, detección de conflictos y regresión superadas; faltan archivos externos reales variados y resolución manual. |
