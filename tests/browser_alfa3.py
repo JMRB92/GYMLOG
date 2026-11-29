@@ -96,6 +96,49 @@ with sync_playwright() as p:
     assert saved['exercises'][0]['sets'][0]['drops'][0]['weight']==40
     assert any(s['id']=='test-s' for s in state(p2)['sessions'])
     ctx.close()
+    # Alfa 7: técnicas adicionales, cardio, movilidad y mapa en navegador.
+    ctx=browser.new_context(service_workers="block")
+    fresh=json.loads(json.dumps(FIXTURE))
+    fresh["activeSession"]={"id":"alfa7","routineId":"test-r","routineNameSnapshot":"Alfa 7","dayId":"d1","dayNameSnapshot":"Día de prueba","status":"active","startedAt":"2026-10-15T17:00:00.000Z","exercises":[]}
+    for i,exercise in enumerate(["excel-1","excel-54","excel-75","excel-69","gl-cardio-001","gl-mob-001"]):
+        fresh["activeSession"]["exercises"].append({"id":"a7-"+str(i),"exerciseId":exercise,"name":exercise,"exerciseNameSnapshot":exercise,"sets":[{"id":"s-"+str(i),"weight":60 if i<4 else "","reps":35 if i<4 else "","duration":600 if i>=4 else "","distance":2 if i==4 else "","completed":False}],"targetRir":2,"targetRpe":8,"rest":120,"metric":"cardio" if i==4 else "duration" if i==5 else "reps"})
+    ctx.add_init_script("if(localStorage.getItem('gymlog_db')===null)localStorage.setItem('gymlog_db',"+json.dumps(json.dumps(fresh))+");")
+    p7=ctx.new_page();p7.on("dialog",lambda d:d.accept());p7.goto(BASE);ready(p7);p7.locator('#quickResume').click()
+    expect(p7.locator('[data-session-exercise="a7-0"]')).to_contain_text('RIR objetivo 2')
+    p7.locator('[data-action="group-superset"][data-ex="a7-0"][data-count="4"]').click();settled(p7)
+    assert len(set(e['supersetId'] for e in state(p7)['activeSession']['exercises'][:4]))==1
+    p7.locator('[data-action="toggle-set"][data-ex="a7-1"]').click();settled(p7)
+    assert not state(p7)['activeSession']['exercises'][1]['sets'][0]['completed']
+    for i,typ in enumerate(['restpause','cluster','negative','unilateral']):
+        ex="a7-"+str(i)
+        p7.locator('[data-action="edit-set-tech"][data-ex="'+ex+'"]').click()
+        p7.locator('#setTechType').select_option(typ)
+        if i<2: p7.locator('#techBlocks').fill('3:20,2:20')
+        elif i==2: p7.locator('#techEccentric').fill('5')
+        else: p7.locator('#techSide').select_option('left')
+        p7.locator('#setTechSave').click();settled(p7)
+        assert state(p7)['activeSession']['exercises'][i]['sets'][0]['type']==typ
+        p7.locator('[data-action="toggle-set"][data-ex="'+ex+'"]').click();settled(p7)
+    assert state(p7)['restTimer']['running']
+    expect(p7.locator('[data-session-exercise="a7-4"]')).to_contain_text('Distancia (km)')
+    p7.locator('[data-ex="a7-4"][data-set-field="incline"]').fill('5.5')
+    p7.locator('[data-ex="a7-4"][data-set-field="incline"]').press('Tab');settled(p7)
+    assert state(p7)['activeSession']['exercises'][4]['sets'][0]['incline']==5.5
+    p7.locator('[data-action="toggle-set"][data-ex="a7-4"]').click();settled(p7)
+    p7.locator('[data-action="toggle-set"][data-ex="a7-5"]').click();settled(p7)
+    p7.locator('[data-action="finish-session"]').click();settled(p7)
+    saved=[s for s in state(p7)['sessions'] if s['id']=='alfa7'][0]
+    assert saved['exercises'][4]['sets'][0]['distance']==2 and saved['exercises'][5]['sets'][0]['duration']==600
+    p7.locator('#nav [data-page="progress"]').click()
+    p7.locator('[data-go="muscle"]').click()
+    expect(p7.locator('#main')).to_contain_text('Mapa muscular')
+    p7.locator('#muscleZone').select_option('pecho')
+    expect(p7.locator('#main')).to_contain_text('Directas: 1')
+    p7.locator('[data-muscle-zone="triceps"]').click()
+    expect(p7.locator('#muscleZone')).to_have_value('triceps')
+    p7.locator('#muscleDays').select_option('30')
+    expect(p7.locator('#muscleDays')).to_have_value('30')
+    ctx.close()
     # Datos dañados: recuperación sin destruir LocalStorage ni crear estado vacío.
     ctx=browser.new_context(service_workers="block")
     ctx.add_init_script("localStorage.setItem('gymlog_db','{corrupto');")

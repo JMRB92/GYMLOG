@@ -1705,9 +1705,9 @@
       "Plancha"
     ],
     "status": "Ficha técnica inicial",
-    "image": "",
-    "source": "Ficha propia GYM LOG",
-    "mediaStatus": "Sin recurso autorizado",
+    "image": "assets/exercises/gl-plancha-frontal.svg",
+    "source": "Ilustración esquemática original GYM LOG Alfa 7",
+    "mediaStatus": "Original; revisión visual pendiente",
     "legacyIds": [
       "excel-69"
     ]
@@ -2671,9 +2671,9 @@
       "Sentadilla isométrica apoyado sobre la pared"
     ],
     "status": "Ficha técnica inicial",
-    "image": "",
-    "source": "Redacción original GYM LOG",
-    "mediaStatus": "Sin recurso autorizado",
+    "image": "assets/exercises/gl-sentadilla-pared.svg",
+    "source": "Ilustración esquemática original GYM LOG Alfa 7",
+    "mediaStatus": "Original; revisión visual pendiente",
     "legacyIds": [
       "excel-114"
     ]

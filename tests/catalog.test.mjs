@@ -4,7 +4,7 @@ test('Catálogo válido y 235 identificadores antiguos conservados',()=>{C.valid
 test('95 posiciones oficiales siguen resolviendo su referencia',()=>{const slots=r.flatMap(x=>x.days.flatMap(d=>d.exercises));assert.equal(slots.length,95);for(const s of slots)assert.equal(C.match(s,lib)?.id,s.referenceExerciseId)});
 test('Alias antiguo y búsqueda inglesa',()=>{assert.equal(C.match({name:'Press de banca con barra'},lib).id,'excel-1');assert.ok(C.search(lib[0],'barbell bench press'))});
 test('No fusiona variantes o coincidencias ambiguas',()=>{assert.equal(C.match({name:'ambiguo'},[{isExcel:true,id:'a',name:'ambiguo'},{isExcel:true,id:'b',name:'ambiguo'}]),null);assert.notEqual(C.match({referenceExerciseId:'excel-1'},lib).id,C.match({referenceExerciseId:'excel-6'},lib).id)});
-test('Solo nueve ilustraciones propias declaradas y sin URLs externas',()=>{assert.equal(m.filter(x=>C.media(x)).length,9);assert.equal(C.media({id:'excel-1',image:'https://example.com/image.png'}),'');assert.ok(lib.every(x=>!x.referenceVideoUrl&&!x.pageUrl));});
+test('Solo once ilustraciones propias declaradas y sin URLs externas',()=>{assert.equal(m.filter(x=>C.media(x)).length,11);assert.equal(C.media({id:'excel-1',image:'https://example.com/image.png'}),'');assert.ok(lib.every(x=>!x.referenceVideoUrl&&!x.pageUrl));});
 test('Rechaza identificadores duplicados y catálogo vacío',()=>{assert.throws(()=>C.validate([m[0],m[0]]));assert.throws(()=>C.validate([]))});
 test('225 fichas técnicas iniciales originales',()=>assert.equal(m.filter(x=>x.instructions&&x.english&&x.pattern).length,225));
 

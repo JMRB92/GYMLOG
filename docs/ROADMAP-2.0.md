@@ -145,3 +145,5 @@ Estado maestro Alfa 6: 1/38 verificadas, 16 en desarrollo/validación (02–15, 
 - [ ] Registro de duración, distancia, resistencia e inclinación; selector de métrica en rutinas. Pendiente integración y métricas adicionales.
 
 - [ ] Mapa muscular inicial con zonas interactivas y cálculo por periodo, directo e indirecto. Pendiente validar.
+
+- [ ] Dos esquemas SVG originales adicionales y prueba de navegador para técnicas, métricas y mapa muscular. Pendiente resultado CI.
