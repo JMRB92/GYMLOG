@@ -291,7 +291,7 @@ async function load(){
   Object.assign(timer,timerFromRecord(db.restTimer));
   if(!await save())return false;
   return true;
- }catch(e){storageProblem='No se pueden abrir los datos guardados. Se han conservado sin sustituirlos. '+(e?.message||'');return false}
+ }catch(e){if(recoveryRaw===null&&!storeConnection){try{recoveryRaw=localStorage.getItem('gymlog_db')}catch(_){} }storageProblem='No se pueden abrir los datos guardados. Se han conservado sin sustituirlos. '+(e?.message||'');if(!storeConnection&&recoveryRaw!==null)storageProblem+=' La copia disponible es la antigua de LocalStorage, no necesariamente la última revisión.';return false}
 }
 async function save(backup=false){
  if(saveBusy){alert('Hay un guardado en curso. Espera a que termine antes de cambiar datos.');return false}
@@ -883,7 +883,8 @@ function restoreFile(ev){
  const f=ev.target.files?.[0];if(!f)return;
  const reader=new FileReader();
  reader.onload=async()=>{
-  const previous=JSON.stringify(db);
+  if(saveBusy||!bootReady){alert('Espera a que termine el guardado e inténtalo de nuevo.');ev.target.value='';return}
+  const previous=JSON.stringify(db),previousTimer={...timer};
   try{
    const obj=JSON.parse(reader.result);
    const remapRoutine=(source)=>{
@@ -896,11 +897,11 @@ function restoreFile(ev){
    else if(obj.format==='gymlog-backup'&&Array.isArray(obj.library)&&Array.isArray(obj.routines)&&Array.isArray(obj.sessions)){
     if(!confirm('¿Fusionar la copia con los datos actuales? Aceptar = fusionar, Cancelar = reemplazar.')){
      if(!confirm('¿Seguro que quieres reemplazar todos los datos actuales?'))return;
-     db=JSON.parse(JSON.stringify(obj));delete db.exportedAt;
+     db=JSON.parse(JSON.stringify(obj));delete db.exportedAt;Object.assign(timer,timerFromRecord(db.restTimer));
     }else{
-     const existingIds=new Set(db.routines.map(r=>r.id));
+     const existingIds=new Set([...db.routines.map(r=>r.id),...(db.trash||[]).filter(x=>x.kind==='routine').map(x=>x.item.id)]);
      obj.routines.forEach(source=>{if(!source.id)throw Error('Rutina sin identificador');if(!existingIds.has(source.id)){const r=JSON.parse(JSON.stringify(source));db.routines.push(r);existingIds.add(r.id)}});
-     const sessionIds=new Set(db.sessions.map(s=>s.id));for(const s of obj.sessions){if(!s.id)throw Error('Sesión sin identificador');if(!sessionIds.has(s.id)){db.sessions.push(s);sessionIds.add(s.id)}}
+     const sessionIds=new Set([...db.sessions.map(s=>s.id),...(db.trash||[]).filter(x=>x.kind==='session').map(x=>x.item.id)]);for(const s of obj.sessions){if(!s.id)throw Error('Sesión sin identificador');if(!sessionIds.has(s.id)){db.sessions.push(s);sessionIds.add(s.id)}}
      const exerciseIds=new Set(db.library.map(e=>e.id));for(const e of obj.library){if(!e.id)throw Error('Ejercicio sin identificador');if(!exerciseIds.has(e.id)){db.library.push(e);exerciseIds.add(e.id)}}
      if(!db.activeSession&&obj.activeSession)db.activeSession=JSON.parse(JSON.stringify(obj.activeSession));
      if(!Array.isArray(db.trash))db.trash=[];
@@ -908,8 +909,8 @@ function restoreFile(ev){
     }
    }else if(obj.format==='gymlog-routines'&&Array.isArray(obj.routines)){obj.routines.forEach(r=>db.routines.push(remapRoutine(r)))}
    else throw Error('Formato no reconocido');
-   normalizeDatabase();if(!await save(true)){db=JSON.parse(previous);return}alert('Importación completada.');go('home');
-  }catch(e){db=JSON.parse(previous);alert('No se pudo importar el archivo: '+(e?.message||'archivo no válido'))}
+   normalizeDatabase();if(!await save(true)){db=JSON.parse(previous);Object.assign(timer,previousTimer);return}alert('Importación completada.');go('home');
+  }catch(e){db=JSON.parse(previous);Object.assign(timer,previousTimer);alert('No se pudo importar el archivo: '+(e?.message||'archivo no válido'))}
   ev.target.value='';
  };
  reader.onerror=()=>{alert('No se pudo leer el archivo seleccionado.');ev.target.value=''};
@@ -920,6 +921,6 @@ function getRemaining(){return timer.running?Math.max(0,(timer.end-Date.now())/1
 function formatTime(sec){sec=Math.max(0,Math.ceil(sec));return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`}
 function tick(){if(!bootReady)return;if(timer.running){timer.remaining=getRemaining();if(timer.remaining<=0){timer.running=false;timer.remaining=0;try{if(navigator.vibrate)navigator.vibrate([250,120,250])}catch(e){}if(page==='timer')render();else{const btn=$('[data-action="open-timer"]');if(btn)btn.textContent='⏱ Descanso terminado'}}else if(page==='timer'){let d=$('#timerDigits');if(d)d.textContent=formatTime(timer.remaining);let sub=$('#topSub');if(sub)sub.textContent='Descanso: '+formatTime(timer.remaining)}}}
 function editUnused(){}
-$('#quickResume').onclick=()=>{if(!bootReady)return;page='workout';render()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});(async()=>{if(!await load()){showStorageRecovery();return}await loadProConfig();await syncExternalCatalog();await syncExternalTemplates();bootReady=true;render();showPrivacyNotice()})().catch(e=>{storageProblem=String(e);showStorageRecovery()});if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('No se pudo registrar el modo instalable:',e)))}setInterval(tick,250);
+$('#quickResume').onclick=()=>{if(!bootReady)return;page='workout';render()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});(async()=>{if(!await load()){showStorageRecovery();return}await loadProConfig();await syncExternalCatalog();await syncExternalTemplates();if(storageProblem){showStorageRecovery();return}bootReady=true;render();showPrivacyNotice()})().catch(e=>{storageProblem=String(e);showStorageRecovery()});if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('No se pudo registrar el modo instalable:',e)))}setInterval(tick,250);
 })();
 </script></body></html>
