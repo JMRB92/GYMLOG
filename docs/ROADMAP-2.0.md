@@ -154,3 +154,7 @@ Estado maestro Alfa 6: 1/38 verificadas, 16 en desarrollo/validación (02–15, 
 - [ ] Detectado fallo de clic en SVG bilateral (centro geométrico cae sobre la espalda). Separadas las regiones simétricas en elementos independientes; repetición de prueba pendiente.
 
 Resultado Alfa 7: 58/58 comprobaciones de lógica ejecutadas sobre el código de la rama (23 almacenamiento, 5 interfaz, 11 catálogo, 17 entrenamiento, 2 mapa). Última integración Chromium: in_progress — https://github.com/JMRB92/GYMLOG/actions/runs/46271030874 . 353 registros, 350 seleccionables, 225 fichas iniciales (222 seleccionables y 3 archivadas); 128 fichas seleccionables pendientes. 11 ilustraciones declaradas propias. Objetivos de planificación implementados, edición completa de rutina pendiente de pruebas. Rest-pause/cluster guardan bloques, su agregación estadística y temporizador interno pendientes; faltan más pruebas de series negativas/unilaterales y gráficos. 14 pares ambiguos y autorización LYFTA pendientes. Estado maestro: 1/38 verificadas, 18 en desarrollo/validación (02–18 y 36), 19 pendientes; main intacta.
+
+## Alfa 8
+- [x] Validación final Alfa 7 superada: https://github.com/JMRB92/GYMLOG/actions/runs/46271030874 .
+- [ ] Estadísticas, récords, comparación, resumen de texto compartible y agenda local implementados; pruebas pendientes.
