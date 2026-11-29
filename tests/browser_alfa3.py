@@ -30,6 +30,23 @@ with sync_playwright() as p:
         expect(page.locator('#nav [data-page="'+destination+'"]')).to_have_attribute("aria-current","page")
     page.locator('#nav [data-page="more"]').click();page.locator('[data-go="calculators"]').click()
     expect(page.locator('#main')).to_contain_text("Calculadoras")
+    # Alfa 13: tres calculadoras heredadas, tres fórmulas y cambio de unidades.
+    page.locator('#calcWeight').fill('80');page.locator('#calcHeight').fill('200');page.locator('#calcAge').fill('40')
+    page.locator('#calcActivity').select_option('1.55')
+    expect(page.locator('.calc-number')).to_have_text('2875 kcal/día')
+    page.locator('[data-calc-type="tmb"]').click()
+    expect(page.locator('.calc-number')).to_have_text('1855 kcal/día')
+    page.locator('#calcFormula').select_option('harris')
+    expect(page.locator('.calc-number')).to_have_text('1893 kcal/día')
+    page.locator('#calcFormula').select_option('katch');page.locator('#calcFat').fill('20')
+    expect(page.locator('.calc-number')).to_have_text('1752 kcal/día')
+    page.locator('[data-calc-type="imc"]').click()
+    expect(page.locator('.calc-number')).to_have_text('20,0')
+    page.locator('#calcAge').fill('15')
+    expect(page.locator('#calcResult')).to_contain_text('percentiles')
+    page.locator('#calcAge').fill('40');page.locator('#calcUnit').select_option('imperial')
+    expect(page.locator('.calc-number')).to_have_text('20,0')
+
     page.locator('#nav [data-page="more"]').click();page.locator('[data-go="settings"]').click()
     page.locator('#themeSelect').select_option("dark");page.locator('[data-action="save-settings"]').click();settled(page)
     expect(page.locator('html')).to_have_attribute("data-theme","dark")
@@ -217,7 +234,7 @@ with sync_playwright() as p:
     # Alfa 10: datos personales, imagen comprimida local y racha.
     ctx=browser.new_context(service_workers="block",accept_downloads=True)
     ctx.add_init_script("if(localStorage.getItem('gymlog_db')===null)localStorage.setItem('gymlog_db',"+json.dumps(json.dumps(FIXTURE))+");")
-    p10=ctx.new_page();p10.on("dialog",lambda d:d.accept());p10.goto(BASE);ready(p10)
+    p10=ctx.new_page();accept10=lambda d:d.accept();p10.on("dialog",accept10);p10.goto(BASE);ready(p10)
     p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="body"]').click()
     p10.locator('#body-weight').fill('82');p10.locator('#body-waist').fill('90')
     p10.locator('[data-action="body-add"]').click();settled(p10)
@@ -268,6 +285,47 @@ with sync_playwright() as p:
     p10.locator('[data-action="body-goal-save"]').click();settled(p10)
     assert state(p10)['settings']['bodyWeightGoal']==78
     expect(p10.locator('#main')).to_contain_text('Diferencia respecto al objetivo: 2 kg')
+    # Copia cifrada: lectura real, contraseña errónea y recuperación de foto.
+    p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="settings"]').click()
+    def password_dialog(dialog):
+        if dialog.type=='prompt': dialog.accept('clave de prueba larga 2026')
+        else: dialog.accept()
+    p10.remove_listener("dialog",accept10)
+    p10.on("dialog",password_dialog)
+    with p10.expect_download() as downloaded:
+        p10.locator('[data-action="backup-private"]').click()
+    encrypted=Path(downloaded.value.path()).read_bytes()
+    obj=json.loads(encrypted)
+    assert obj['format']=='gymlog-encrypted' and 'photos' not in obj and 'data:image' not in encrypted.decode()
+    with p10.expect_download() as downloaded:
+        p10.locator('[data-action="backup-no-photos"]').click()
+    plain=json.loads(Path(downloaded.value.path()).read_bytes())
+    assert 'photos' not in plain and len(plain['measurements'])==1 and len(plain['sessions'])==1
+    p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="body"]').click()
+    p10.locator('[data-action="photo-delete"]').first.click();settled(p10)
+    assert len(state(p10)['photos'])==1
+    p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="settings"]').click()
+    p10.locator('#restoreFile').set_input_files({'name':'cifrado.gymlog','mimeType':'application/json','buffer':encrypted})
+    expect(p10.locator('#main')).to_contain_text('Tu entrenamiento')
+    assert len(state(p10)['photos'])==2 and len(state(p10)['sessions'])==1
+    p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="exchange"]').click()
+    for scope,word in [('routines','Rutina'),('statistics','Series de fuerza'),('measurements','Masa libre de grasa')]:
+        p10.locator('#exportScope').select_option(scope)
+        for action in ['export-csv','export-xlsx','export-pdf']:
+            with p10.expect_download() as downloaded:
+                p10.locator('[data-action="'+action+'"]').click()
+            content=Path(downloaded.value.path()).read_bytes()
+            if action=='export-csv': assert word in content.decode('utf-8-sig')
+            elif action=='export-xlsx':
+                from openpyxl import load_workbook
+                from io import BytesIO
+                wb=load_workbook(BytesIO(content),read_only=True)
+                assert word in str(list(wb.active.values));wb.close()
+            else:
+                from pypdf import PdfReader
+                from io import BytesIO
+                assert word in ''.join(x.extract_text() for x in PdfReader(BytesIO(content)).pages)
+
 
 
     p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="goals"]').click();p10.locator('#weeklyGoal').fill('4')
