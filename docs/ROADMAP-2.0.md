@@ -100,9 +100,13 @@ La aplicación de desarrollo utiliza IndexedDB como fuente principal; la copia a
 Estado: 1/38 tareas maestras verificadas; 7 en desarrollo/validación (02,03,04,05,06,07,15), 30 sin iniciar. No se cierran aún los módulos completos. Main intacta.
 
 ## Alfa 4 — catálogo maestro inicial
-- [ ] Verificar integración y regresiones de la biblioteca de 247 registros, 235 IDs antiguos, 12 nuevos, 30 fichas iniciales y 95 posiciones oficiales.
+- [x] Verificación de lógica: 247 registros, 235 IDs antiguos, 12 nuevos, 30 fichas iniciales y 95 posiciones oficiales. Siete pruebas de catálogo superadas; 35 comprobaciones en total (23 almacenamiento + 5 interfaz + 7 catálogo). CI de la primera integración del catálogo: https://github.com/JMRB92/GYMLOG/actions/runs/46267176723 .
 - [ ] Resolver individualmente los 20 pares candidatos de duplicidad; no se ha fusionado ningún registro ambiguo.
 - [ ] Revisar licencias y correspondencia gráfica; se conservan 7 recursos declarados propios y no se muestran imágenes externas oficiales pendientes de autorización.
 - [ ] Enlaces públicos a LYFTA y revisión técnica del catálogo restante.
 
 - [ ] Temporizador flotante, controles y persistencia implementados; pruebas ampliadas de integración pendientes de resultado.
+
+- [ ] Prueba Chromium ampliada con sesión activa legada, conflicto real entre dos pestañas y descarga de cambios no guardados. Pendiente de resultado CI.
+
+Estado maestro Alfa 4: 1/38 verificadas; 11 en desarrollo/validación (02–11, 15); 26 pendientes. No se ha publicado ni modificado main.

@@ -67,5 +67,25 @@ with sync_playwright() as p:
     expect(page.locator('#recoverDownload')).to_be_visible(timeout=30000)
     assert page.evaluate("localStorage.getItem('gymlog_db')")=="{corrupto"
     ctx.close()
+    # Sesión activa migrada y conflicto entre dos pestañas reales del mismo origen.
+    ctx=browser.new_context(service_workers="block",accept_downloads=True)
+    active=json.loads(json.dumps(FIXTURE))
+    active["activeSession"]={"id":"test-active","routineId":"test-r","routineNameSnapshot":"Rutina de prueba","dayId":"d1","dayNameSnapshot":"Día de prueba","status":"active","startedAt":"2026-10-15T17:00:00.000Z","exercises":[{"id":"test-active-ex","exerciseId":"test-ex","name":"Press de prueba","exerciseNameSnapshot":"Press de prueba","sets":[{"id":"active-set","weight":55,"reps":9,"completed":True}],"rest":120,"metric":"reps"}]}
+    ctx.add_init_script("if(localStorage.getItem('gymlog_db')===null)localStorage.setItem('gymlog_db',"+json.dumps(json.dumps(active))+");")
+    first=ctx.new_page();first.on("dialog",lambda d:d.accept());first.goto(BASE);ready(first)
+    assert state(first)["activeSession"]["exercises"][0]["sets"][0]["weight"]==55
+    expect(first.locator('#quickResume')).to_be_visible()
+    second=ctx.new_page();second.on("dialog",lambda d:d.accept());second.goto(BASE);ready(second)
+    assert state(second)["activeSession"]["id"]=="test-active"
+    first.locator('#nav [data-page="more"]').click();first.locator('[data-go="settings"]').click()
+    first.locator('#themeSelect').select_option("dark");first.locator('[data-action="save-settings"]').click();settled(first)
+    expect(first.locator('#saveProblemBanner')).to_be_visible()
+    assert state(second)["settings"].get("theme")!="dark"
+    with first.expect_download() as downloaded:
+        first.locator('#saveProblemBanner button').click()
+    recovery=json.loads(Path(downloaded.value.path()).read_text())
+    assert recovery["format"]=="gymlog-backup" and recovery["activeSession"]["id"]=="test-active"
+    assert recovery["activeSession"]["exercises"][0]["sets"][0]["reps"]==9
+    ctx.close()
     browser.close()
 print("OK: arranque, navegación, migración real, tema, papelera, temporizador, datos dañados")
