@@ -150,3 +150,5 @@ Estado maestro Alfa 6: 1/38 verificadas, 16 en desarrollo/validación (02–15, 
 
 - [x] Regresión intermedia con técnicas, cardio y mapa: https://github.com/JMRB92/GYMLOG/actions/runs/46270711357 . 57 comprobaciones de lógica (23 almacenamiento, 5 interfaz, 11 catálogo, 16 entrenamiento, 2 mapa). El primer CI falló por selector de superserie duplicado; corregido en la ejecución siguiente.
 - [ ] Prueba adicional de escala gráfica, triserie real y flujos completos de las nuevas técnicas en Chromium.
+
+- [ ] Detectado fallo de clic en SVG bilateral (centro geométrico cae sobre la espalda). Separadas las regiones simétricas en elementos independientes; repetición de prueba pendiente.

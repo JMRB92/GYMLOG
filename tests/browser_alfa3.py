@@ -137,7 +137,7 @@ with sync_playwright() as p:
     expect(p7.locator('#main')).to_contain_text('Mapa muscular')
     p7.locator('#muscleZone').select_option('pecho')
     expect(p7.locator('#main')).to_contain_text('Directas: 1')
-    p7.locator('[data-muscle-zone="triceps"]').click()
+    p7.locator('[data-muscle-zone="triceps"]').first.click()
     expect(p7.locator('#muscleZone')).to_have_value('triceps')
     p7.locator('#muscleDays').select_option('30')
     expect(p7.locator('#muscleDays')).to_have_value('30')
