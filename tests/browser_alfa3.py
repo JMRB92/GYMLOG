@@ -227,6 +227,27 @@ with sync_playwright() as p:
     assert state(p10)['photos'][0]['data'].startswith('data:image/jpeg;base64,')
     p10.reload();ready(p10);p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="body"]').click()
     assert len(state(p10)['photos'])==1 and len(state(p10)['measurements'])==1
+    expect(p10.locator('#bodyMetric')).to_be_visible()
+    p10.locator('#bodyMetric').select_option('waist')
+    expect(p10.locator('#main')).to_contain_text('90 (Cintura (cm))')
+    p10.locator('#photoFile').set_input_files({'name':'test2.png','mimeType':'image/png','buffer':base64.b64decode(image)})
+    p10.locator('#photoView').select_option('side')
+    p10.locator('[data-action="photo-add"]').click()
+    expect(p10.locator('[data-action="photo-delete"]')).to_have_count(2)
+    p10.locator('#photoA').select_option(state(p10)['photos'][0]['id'])
+    p10.locator('#photoB').select_option(state(p10)['photos'][1]['id'])
+    assert p10.locator('#photoA').input_value()!=p10.locator('#photoB').input_value()
+    p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="settings"]').click()
+    with p10.expect_download() as downloaded:
+        p10.locator('[data-action="backup"]').click()
+    backup=Path(downloaded.value.path()).read_bytes()
+    p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="body"]').click()
+    p10.locator('[data-action="photo-delete"]').first.click();settled(p10)
+    assert len(state(p10)['photos'])==1
+    p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="settings"]').click()
+    p10.locator('#restoreFile').set_input_files({'name':'backup.json','mimeType':'application/json','buffer':backup})
+    expect(p10.locator('#main')).to_contain_text('Tu entrenamiento')
+    assert len(state(p10)['photos'])==2 and len(state(p10)['measurements'])==1
     p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="goals"]').click();p10.locator('#weeklyGoal').fill('4')
     p10.locator('[data-action="goal-save"]').click();settled(p10)
     assert state(p10)['settings']['weeklyGoal']==4
@@ -267,6 +288,9 @@ with sync_playwright() as p:
         expect(trainer.locator('#externalCsv')).to_be_visible()
         trainer.wait_for_timeout(250)
         assert len(state(trainer)['sessions'])==2
+    trainer.locator('#nav [data-page="more"]').click();trainer.locator('[data-go="settings"]').click()
+    trainer.locator('#proPassword').fill(json.loads(Path('config/pro-config.json').read_text())['password'])
+    trainer.locator('[data-action="pro-apply"]').click()
     trainer.locator('#nav [data-page="more"]').click();trainer.locator('[data-go="coach"]').click()
     trainer.locator('#coachAlias').fill('Atleta A');trainer.locator('[data-action="coach-add-athlete"]').click();settled(trainer)
     trainer.locator('#coachSourceRoutine').select_option('test-r')
