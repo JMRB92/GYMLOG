@@ -6,8 +6,8 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 - [x] 01. Definición de requisitos
 - [ ] 02. Auditoría del código v1.15 (en curso)
 - [ ] 03. Corrección de errores existentes (en curso: primer incremento verificado)
-- [ ] 04. Almacenamiento y protección de datos (en curso: IndexedDB, copias y papelera implementados; faltan pruebas reales)
-- [ ] 05. Migración segura del historial y rutinas (implementada; pruebas simuladas superadas, navegador real pendiente)
+- [ ] 04. Almacenamiento y protección de datos (en validación: flujo básico Chromium superado; faltan casos límite)
+- [ ] 05. Migración segura del historial y rutinas (validación Chromium de datos v1.15 superada; ampliar casos históricos)
 - [ ] 06. Modularización (en curso: CSS y módulo de interfaz separados)
 - [ ] 07. Rediseño de interfaz (en curso: navegación, portada y temas implementados)
 - [ ] 08. Catálogo único sin duplicados
@@ -93,7 +93,8 @@ La aplicación de desarrollo utiliza IndexedDB como fuente principal; la copia a
 - [x] Preferencias de tema claro, oscuro y automático (validación de valores; persistencia y aspecto visual pendientes de prueba de navegador).
 - [x] Manifiesto y caché actualizados para los nuevos recursos; generador HTML ajustado a las rutas relativas y recursos separados (prueba de integración pendiente).
 - [x] 23 pruebas de almacenamiento simuladas y cinco de lógica/estructura de interfaz superadas sobre archivos recuperados del repositorio.
-- [ ] Validación integral en Chromium: script tests/browser_alfa3.py y flujo .github/workflows/validate-2.0.yml incorporados; no consta ejecución todavía. El contenedor no puede resolver GitHub y Chromium bloquea la navegación incluso en las páginas de prueba local (ERR_BLOCKED_BY_ADMINISTRATOR). El núcleo de IndexedDB recuperado coincide en longitud y hash FNV-1a con la copia de prueba, pero no se pudo ejecutar en navegador.
+- [x] Validación de integración Chromium en GitHub Actions: arranque, navegación, migración de datos de prueba, conservación de copia legada, tema y persistencia, papelera/restauración, temporizador persistente y datos corruptos. Ejecución exitosa https://github.com/JMRB92/GYMLOG/actions/runs/46261835989 sobre 34b049d1aa93e587c30cfcffb44626c01719b350; registro confirma 23 pruebas de almacenamiento, cinco de interfaz y script browser_alfa3.py.
+- [ ] Ampliar casos reales de cuota, importación de copias, conflictos simultáneos, sesión activa durante migración, versiones históricas, Firefox/WebKit y dispositivos. La descarga directa y navegación local del contenedor están bloqueadas; CI permitió validar Chromium.
 - [ ] Completar modularización de negocio, temas de todas las pantallas, revisión visual y accesibilidad, pruebas de PWA y regresión en navegador. No publicar.
 
-Estado: 1/38 tareas maestras verificadas; 7 en desarrollo/validación (02,03,04,05,06,07,15), 30 sin iniciar. Main intacta.
+Estado: 1/38 tareas maestras verificadas; 7 en desarrollo/validación (02,03,04,05,06,07,15), 30 sin iniciar. No se cierran aún los módulos completos. Main intacta.
