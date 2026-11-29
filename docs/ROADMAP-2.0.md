@@ -10,10 +10,10 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 - [ ] 05. Migración segura del historial y rutinas (validación Chromium de datos v1.15 superada; ampliar casos históricos)
 - [ ] 06. Modularización (en curso: CSS y módulo de interfaz separados)
 - [ ] 07. Rediseño de interfaz (en curso: navegación, portada y temas implementados)
-- [ ] 08. Catálogo único sin duplicados (en curso: catálogo maestro de 276 registros, 273 seleccionables; 20 pares revisados, 14 ambiguos pendientes)
-- [ ] 09. Traducción y revisión de ejercicios (en curso: 109 fichas iniciales)
+- [ ] 08. Catálogo único sin duplicados (Alfa 6: 308 seleccionables, 3 archivados, 14 pares ambiguos)
+- [ ] 09. Traducción y revisión de ejercicios (183 fichas iniciales)
 - [ ] 10. Imágenes autorizadas y enlaces públicos a LYFTA (en curso: cuarentena de imágenes externas)
-- [ ] 11. Fichas técnicas y anatómicas (en curso: primeras 30 fichas)
+- [ ] 11. Fichas técnicas y anatómicas (183 fichas iniciales)
 - [ ] 12. Registro avanzado (tipos de serie y copia de valores implementados; validación pendiente)
 - [ ] 13. Técnicas avanzadas (dropsets y superseries iniciales; validación pendiente)
 - [ ] 14. RIR y RPE (por serie real; objetivos de rutina pendientes)
@@ -131,3 +131,5 @@ La prueba adicional de carga de SVG y alias archivado queda in_progress al cierr
 - [ ] Motor de series independiente, calentamiento, fallo, dropset, RIR/RPE, copia de valores y superserie de dos ejercicios. Pruebas unitarias e integración añadidas; resultado pendiente.
 - [ ] Historial conserva técnicas y gráficas incluyen reducciones reales, excluyen calentamiento y amplían eje de repeticiones. Pruebas pendientes.
 - [ ] Completar técnicas restantes, objetivos de esfuerzo, descansos especiales, pruebas de errores y revisiones de catálogo.
+
+- [ ] Lote Alfa 6: 35 ejercicios nuevos y 39 fichas antiguas ampliadas; 311 registros / 308 seleccionables / 183 fichas iniciales. Sin eliminar IDs ni añadir material externo. Pendiente validación CI.
