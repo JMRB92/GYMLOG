@@ -2,7 +2,7 @@
   "base": 235,
   "total": 353,
   "technical": 353,
-  "ownMedia": 11,
+  "ownMedia": 15,
   "legacyIds": [
     "excel-1",
     "excel-2",
@@ -1709,5 +1709,6 @@
     }
   ],
   "officialUnique": 80,
-  "officialTechnical": 218
+  "officialTechnical": 218,
+  "editorialExpanded": 12
 }

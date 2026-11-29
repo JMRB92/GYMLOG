@@ -18,12 +18,23 @@
       "Press de banca con barra"
     ],
     "status": "Ficha técnica inicial",
-    "image": "",
-    "source": "Ficha propia GYM LOG",
-    "mediaStatus": "Sin recurso autorizado",
+    "image": "assets/exercises/gl-press-barra.svg",
+    "source": "Redacción e ilustración originales GYM LOG",
+    "mediaStatus": "Esquema original GYM LOG Alfa 12; no es una demostración fotográfica",
     "legacyIds": [
       "excel-1"
-    ]
+    ],
+    "commonErrors": [
+      "Rebotar la barra sobre el pecho",
+      "Perder el apoyo de los pies",
+      "Bajar sin control"
+    ],
+    "alternatives": [
+      "excel-6",
+      "excel-9",
+      "excel-12"
+    ],
+    "reviewStatus": "Revisión editorial inicial Alfa 12; pendiente contraste independiente"
   },
   {
     "id": "excel-2",
@@ -151,7 +162,18 @@
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-6"
-    ]
+    ],
+    "commonErrors": [
+      "Golpear las mancuernas entre sí",
+      "Perder el apoyo en el banco",
+      "Descender más allá de un rango cómodo"
+    ],
+    "alternatives": [
+      "excel-1",
+      "excel-9",
+      "excel-12"
+    ],
+    "reviewStatus": "Revisión editorial inicial Alfa 12; pendiente contraste independiente"
   },
   {
     "id": "excel-7",
@@ -300,12 +322,22 @@
       "Flexiones"
     ],
     "status": "Ficha técnica inicial",
-    "image": "",
-    "source": "Redacción original GYM LOG",
-    "mediaStatus": "Sin recurso autorizado",
+    "image": "assets/exercises/gl-flexiones.svg",
+    "source": "Redacción e ilustración originales GYM LOG",
+    "mediaStatus": "Esquema original GYM LOG Alfa 12; no es una demostración fotográfica",
     "legacyIds": [
       "excel-12"
-    ]
+    ],
+    "commonErrors": [
+      "Hundir la cadera",
+      "Acortar el recorrido de forma involuntaria",
+      "Elevar la cabeza para compensar"
+    ],
+    "alternatives": [
+      "excel-1",
+      "excel-6"
+    ],
+    "reviewStatus": "Revisión editorial inicial Alfa 12; pendiente contraste independiente"
   },
   {
     "id": "excel-13",
@@ -690,7 +722,17 @@
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-28"
-    ]
+    ],
+    "commonErrors": [
+      "Rotar el tronco para levantar la carga",
+      "Tirar solo con el antebrazo",
+      "Soltar la mancuerna en el descenso"
+    ],
+    "alternatives": [
+      "excel-32",
+      "excel-161"
+    ],
+    "reviewStatus": "Revisión editorial inicial Alfa 12; pendiente contraste independiente"
   },
   {
     "id": "excel-29",
@@ -796,7 +838,17 @@
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-32"
-    ]
+    ],
+    "commonErrors": [
+      "Balancear el tronco",
+      "Separar la barra del cuerpo",
+      "Perder estabilidad lumbar"
+    ],
+    "alternatives": [
+      "excel-28",
+      "excel-161"
+    ],
+    "reviewStatus": "Revisión editorial inicial Alfa 12; pendiente contraste independiente"
   },
   {
     "id": "excel-33",
@@ -1138,7 +1190,17 @@
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-45"
-    ]
+    ],
+    "commonErrors": [
+      "Alejar la barra de las piernas",
+      "Perder la tensión antes de despegar",
+      "Hiperextender la espalda al terminar"
+    ],
+    "alternatives": [
+      "excel-214",
+      "excel-215"
+    ],
+    "reviewStatus": "Revisión editorial inicial Alfa 12; pendiente contraste independiente"
   },
   {
     "id": "excel-46",
@@ -1297,7 +1359,16 @@
     "mediaStatus": "Original; revisión visual pendiente",
     "legacyIds": [
       "excel-51"
-    ]
+    ],
+    "commonErrors": [
+      "Impulsar la barra con la cadera",
+      "Flexionar las muñecas bajo carga",
+      "Soltar la fase de descenso"
+    ],
+    "alternatives": [
+      "excel-54"
+    ],
+    "reviewStatus": "Revisión editorial inicial Alfa 12; pendiente contraste independiente"
   },
   {
     "id": "excel-52",
@@ -1897,7 +1968,17 @@
     "mediaStatus": "Original; revisión visual pendiente",
     "legacyIds": [
       "excel-75"
-    ]
+    ],
+    "commonErrors": [
+      "Balancear el cuerpo",
+      "Encoger los hombros para compensar",
+      "Dejar caer las mancuernas"
+    ],
+    "alternatives": [
+      "excel-181",
+      "excel-183"
+    ],
+    "reviewStatus": "Revisión editorial inicial Alfa 12; pendiente contraste independiente"
   },
   {
     "id": "excel-76",
@@ -2557,7 +2638,17 @@
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-101"
-    ]
+    ],
+    "commonErrors": [
+      "Dejar caer los codos",
+      "Perder el apoyo del pie",
+      "Forzar una profundidad que no se controla"
+    ],
+    "alternatives": [
+      "excel-107",
+      "excel-206"
+    ],
+    "reviewStatus": "Revisión editorial inicial Alfa 12; pendiente contraste independiente"
   },
   {
     "id": "excel-102",
@@ -2709,12 +2800,22 @@
       "Sentadillas con propio peso"
     ],
     "status": "Ficha técnica inicial",
-    "image": "",
-    "source": "Redacción original GYM LOG",
-    "mediaStatus": "Sin recurso autorizado",
+    "image": "assets/exercises/gl-sentadilla-libre.svg",
+    "source": "Redacción e ilustración originales GYM LOG",
+    "mediaStatus": "Esquema original GYM LOG Alfa 12; no es una demostración fotográfica",
     "legacyIds": [
       "excel-107"
-    ]
+    ],
+    "commonErrors": [
+      "Levantar talones involuntariamente",
+      "Colapsar las rodillas hacia dentro",
+      "Rebotar al final del descenso"
+    ],
+    "alternatives": [
+      "excel-101",
+      "excel-206"
+    ],
+    "reviewStatus": "Revisión editorial inicial Alfa 12; pendiente contraste independiente"
   },
   {
     "id": "excel-108",
@@ -3018,12 +3119,21 @@
       "Puente con propio peso"
     ],
     "status": "Ficha técnica inicial",
-    "image": "",
-    "source": "Redacción original GYM LOG",
-    "mediaStatus": "Sin recurso autorizado",
+    "image": "assets/exercises/gl-puente-gluteos.svg",
+    "source": "Redacción e ilustración originales GYM LOG",
+    "mediaStatus": "Esquema original GYM LOG Alfa 12; no es una demostración fotográfica",
     "legacyIds": [
       "excel-119"
-    ]
+    ],
+    "commonErrors": [
+      "Arquear la zona lumbar al final",
+      "Empujar solo con los dedos",
+      "Elevar la pelvis de forma asimétrica"
+    ],
+    "alternatives": [
+      "excel-217"
+    ],
+    "reviewStatus": "Revisión editorial inicial Alfa 12; pendiente contraste independiente"
   },
   {
     "id": "excel-120",
@@ -5443,7 +5553,17 @@
     "mediaStatus": "Sin recurso autorizado",
     "legacyIds": [
       "excel-214"
-    ]
+    ],
+    "commonErrors": [
+      "Convertir el gesto en una sentadilla",
+      "Separar la barra del cuerpo",
+      "Descender después de perder la posición del tronco"
+    ],
+    "alternatives": [
+      "excel-215",
+      "excel-45"
+    ],
+    "reviewStatus": "Revisión editorial inicial Alfa 12; pendiente contraste independiente"
   },
   {
     "id": "excel-215",
