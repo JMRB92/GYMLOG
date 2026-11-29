@@ -72,6 +72,30 @@ with sync_playwright() as p:
     assert len([x for x in state(page)['library'] if x.get('isExcel') and not x.get('legacyOnly')])==273
     assert not errors,errors
     ctx.close()
+    # Registro avanzado: migrar sesión activa, registrar dropset y conservar datos tras recargar.
+    ctx=browser.new_context(service_workers="block",accept_downloads=True)
+    advanced=json.loads(json.dumps(FIXTURE))
+    advanced["activeSession"]={"id":"advanced","routineId":"test-r","routineNameSnapshot":"Prueba avanzada","dayId":"d1","dayNameSnapshot":"Día de prueba","status":"active","startedAt":"2026-10-15T17:00:00.000Z","exercises":[{"id":"adv-a","exerciseId":"excel-1","name":"Press","exerciseNameSnapshot":"Press","sets":[{"id":"as1","weight":60,"reps":10,"completed":False}],"rest":120,"metric":"reps"},{"id":"adv-b","exerciseId":"excel-54","name":"Curl","exerciseNameSnapshot":"Curl","sets":[{"id":"bs1","weight":20,"reps":12,"completed":False}],"rest":120,"metric":"reps"}]}
+    ctx.add_init_script("if(localStorage.getItem('gymlog_db')===null)localStorage.setItem('gymlog_db',"+json.dumps(json.dumps(advanced))+");")
+    p2=ctx.new_page();p2.on("dialog",lambda d:d.accept());p2.goto(BASE);ready(p2);p2.locator('#quickResume').click()
+    p2.locator('[data-action="group-superset"][data-ex="adv-a"]').click();settled(p2)
+    assert state(p2)['activeSession']['exercises'][0]['supersetId']==state(p2)['activeSession']['exercises'][1]['supersetId']
+    p2.locator('[data-action="edit-set-tech"][data-ex="adv-a"]').click()
+    p2.locator('#setTechType').select_option('drop');p2.locator('#setTechRir').fill('1');p2.locator('#setTechRpe').fill('9')
+    p2.locator('.drop-weight').fill('40');p2.locator('.drop-reps').fill('8');p2.locator('#setTechSave').click();settled(p2)
+    assert state(p2)['activeSession']['exercises'][0]['sets'][0]['drops']==[{'weight':40,'reps':8}]
+    p2.locator('[data-action="toggle-set"][data-ex="adv-a"]').click();settled(p2)
+    assert not state(p2)['restTimer']['running']
+    p2.locator('[data-action="toggle-set"][data-ex="adv-b"]').click();settled(p2)
+    assert state(p2)['restTimer']['running']
+    p2.reload();ready(p2);p2.locator('#quickResume').click()
+    assert state(p2)['activeSession']['exercises'][0]['sets'][0]['rir']==1
+    assert state(p2)['activeSession']['exercises'][0]['sets'][0]['completed']
+    p2.locator('[data-action="finish-session"]').click();settled(p2)
+    saved=[s for s in state(p2)['sessions'] if s['id']=='advanced'][0]
+    assert saved['exercises'][0]['sets'][0]['drops'][0]['weight']==40
+    assert any(s['id']=='test-s' for s in state(p2)['sessions'])
+    ctx.close()
     # Datos dañados: recuperación sin destruir LocalStorage ni crear estado vacío.
     ctx=browser.new_context(service_workers="block")
     ctx.add_init_script("localStorage.setItem('gymlog_db','{corrupto');")

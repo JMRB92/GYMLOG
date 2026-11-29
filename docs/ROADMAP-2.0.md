@@ -14,9 +14,9 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 - [ ] 09. Traducción y revisión de ejercicios (en curso: 109 fichas iniciales)
 - [ ] 10. Imágenes autorizadas y enlaces públicos a LYFTA (en curso: cuarentena de imágenes externas)
 - [ ] 11. Fichas técnicas y anatómicas (en curso: primeras 30 fichas)
-- [ ] 12. Registro avanzado
-- [ ] 13. Técnicas avanzadas
-- [ ] 14. RIR y RPE
+- [ ] 12. Registro avanzado (tipos de serie y copia de valores implementados; validación pendiente)
+- [ ] 13. Técnicas avanzadas (dropsets y superseries iniciales; validación pendiente)
+- [ ] 14. RIR y RPE (por serie real; objetivos de rutina pendientes)
 - [ ] 15. Temporizador automático y flotante (panel y persistencia verificados en Chromium; avisos y técnicas avanzadas pendientes)
 - [ ] 16. Cardio y movilidad
 - [ ] 17. Mapa muscular
@@ -38,7 +38,7 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 - [ ] 33. Coach local PRO
 - [ ] 34. Intercambio de rutinas y progreso por WhatsApp
 - [ ] 35. Offline y PWA
-- [ ] 36. Auditoría legal y privacidad
+- [ ] 36. Auditoría legal y privacidad (inventario de medios y revisión de enlaces en curso)
 - [ ] 37. Pruebas y correcciones integrales
 - [ ] 38. ZIP y HTML autónomo de prueba
 
@@ -125,3 +125,9 @@ Estado maestro Alfa 4: 1/38 verificadas; 11 en desarrollo/validación (02–11, 
 
 - [x] Regresión Chromium de Alfa 5 con los 276 registros superada: https://github.com/JMRB92/GYMLOG/actions/runs/46268468953 .
 La prueba adicional de carga de SVG y alias archivado queda in_progress al cierre; no contabilizar como superada. https://github.com/JMRB92/GYMLOG/actions/runs/46268555122
+
+## Alfa 6 — motor de entrenamiento inicial
+- [x] Confirmada ejecución anterior de carga SVG y alias archivado: https://github.com/JMRB92/GYMLOG/actions/runs/46268555122 .
+- [ ] Motor de series independiente, calentamiento, fallo, dropset, RIR/RPE, copia de valores y superserie de dos ejercicios. Pruebas unitarias e integración añadidas; resultado pendiente.
+- [ ] Historial conserva técnicas y gráficas incluyen reducciones reales, excluyen calentamiento y amplían eje de repeticiones. Pruebas pendientes.
+- [ ] Completar técnicas restantes, objetivos de esfuerzo, descansos especiales, pruebas de errores y revisiones de catálogo.
