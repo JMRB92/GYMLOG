@@ -310,7 +310,7 @@ async function save(backup=false){
    let banner=document.getElementById('saveProblemBanner');
    if(!banner){banner=document.createElement('div');banner.id='saveProblemBanner';banner.className='card';banner.setAttribute('role','alert');document.querySelector('.app').prepend(banner)}
    banner.textContent=storageProblem;
-   const btn=document.createElement('button');btn.textContent='Descargar cambios no guardados';btn.onclick=()=>download(failedRaw||JSON.stringify(db),'gymlog-cambios-no-guardados.json','application/json');banner.appendChild(btn);
+   const btn=document.createElement('button');btn.textContent='Descargar cambios no guardados';btn.onclick=()=>download(JSON.stringify({...validateGymData(failedRaw||JSON.stringify(db)),format:'gymlog-backup',exportedAt:now()}),'gymlog-cambios-no-guardados.json','application/json');banner.appendChild(btn);
   }
   alert(storageProblem);return false;
  }finally{saveBusy=false;document.body.inert=wasInert}
@@ -540,7 +540,7 @@ async function syncExternalTemplates(){
    });
    Object.assign(dst,{name:src.name,sourceTemplateId:src.id||src.name,isTemplate:true,proOnly:!!src.proOnly,days});
   }
-  normalizeDatabase();await save();if(['routines','home','library'].includes(page))render();
+  normalizeDatabase();if(!await save())throw Error('No se pudieron guardar las rutinas');if(['routines','home','library'].includes(page))render();
  }catch(error){console.warn('No se pudieron leer data/routines.json:',error);}
 }
 function showPrivacyNotice(force=false){if(!force&&readStored('gymlog_privacy_hide')==='1')return;const wrap=document.createElement('div');wrap.className='modal-backdrop';wrap.innerHTML=`<section class="modal-panel" role="dialog" aria-modal="true"><div class="modal-head">Aviso de privacidad</div><div class="modal-scroll privacy-copy"><p><b>Tus datos son solo tuyos.</b></p><p>GYM LOG no solicita registro ni guarda información personal identificativa. Tus rutinas y progresos se guardan localmente en este dispositivo, sin sincronización en la nube.</p><p>Si borras los datos del navegador o del sitio web, puedes perder toda tu información.</p><p>Haz copias de seguridad periódicas desde Ajustes para conservar y recuperar tu progreso.</p></div><div class="modal-actions"><button id="privacyAccept">Aceptar</button><button class="secondary" id="privacyHide">No volver a mostrar más</button></div></section>`;document.body.appendChild(wrap);$('#privacyAccept').onclick=()=>wrap.remove();$('#privacyHide').onclick=()=>{writeStored('gymlog_privacy_hide','1');wrap.remove()}}
@@ -738,7 +738,7 @@ function openSessionReplaceModal(exId){
  };
  $('#replaceSearch').oninput=update;$('#replaceGroup').onchange=update;update();$('#replaceSearch').focus()
 }
-async function action(b){const a=b.dataset.action,id=b.dataset.id;
+async function action(b){if(!bootReady||saveBusy)return;const a=b.dataset.action,id=b.dataset.id;
 if(a==='resume'){page='workout';render()}
 else if(a==='discard-session'){if(confirm('¿Descartar la sesión sin terminar? Se guardará una copia interna.')){const old=db.activeSession;db.activeSession=null;if(!await save(true)){db.activeSession=old;return}render()}}
 else if(a==='view-template'){const r=findRoutine(id);if(r?.proOnly&&readStored('gymlog_pro_active')!=='1'){alert('Esta rutina está disponible exclusivamente con GYM LOG PRO.');return}viewTemplate(r)}
@@ -780,12 +780,12 @@ else if(a==='show-privacy'){showPrivacyNotice(true)}
 else if(a==='backup'){download(JSON.stringify({...db,exportedAt:now(),format:'gymlog-backup'},null,2),'gymlog-copia-'+new Date().toISOString().slice(0,10)+'.json','application/json')}
 else if(a==='restore')$('#restoreFile').click()
 else if(a==='import-excel')return
-else if(a==='reset'){if(confirm('Esto borrará rutinas, sesiones y ajustes de este navegador. ¿Continuar?')&&confirm('Última confirmación: ¿has guardado una copia?')){const previous=db;seed();if(!await save(true)){db=previous;return}go('home');syncExternalCatalog().then(()=>syncExternalTemplates())}}
+else if(a==='reset'){if(confirm('Esto borrará rutinas, sesiones y ajustes de este navegador. ¿Continuar?')&&confirm('Última confirmación: ¿has guardado una copia?')){const previous=db,previousTimer={...timer};seed();Object.assign(timer,{running:false,end:0,remaining:120});if(!await save(true)){db=previous;Object.assign(timer,previousTimer);return}bootReady=false;try{await syncExternalCatalog();await syncExternalTemplates()}finally{bootReady=true;go('home')}}}
 else if(a==='export-all-routines')download(JSON.stringify({format:'gymlog-routines',version:1,routines:db.routines},null,2),'gymlog-rutinas.json','application/json')
 else if(a==='view-session')viewSession(id)
 else if(a==='delete-session'){if(confirm('¿Mover este entrenamiento a la papelera?')){const previous=JSON.stringify(db);if(moveToTrash(db,'session',id)){if(!await save(true)){db=JSON.parse(previous);return}render()}}}
  else if(a==='trash-restore'){const previous=JSON.stringify(db);if(!restoreFromTrash(db,b.dataset.kind,id)){alert('No se puede restaurar: ya existe un registro con ese identificador.');return}if(!await save(true)){db=JSON.parse(previous);return}render()}
- else if(a==='backup-internal'){try{const saved=await readGymState(storeConnection,'backup-'+b.dataset.slot);if(!saved){alert('No hay copia en esta posición.');return}download(saved.raw,'gymlog-copia-interna-'+saved.revision+'.json','application/json')}catch(e){alert('No se pudo leer la copia interna.')}}
+ else if(a==='backup-internal'){try{const saved=await readGymState(storeConnection,'backup-'+b.dataset.slot);if(!saved){alert('No hay copia en esta posición.');return}download(JSON.stringify({...validateGymData(saved.raw),format:'gymlog-backup',exportedAt:now()}),'gymlog-copia-interna-'+saved.revision+'.json','application/json')}catch(e){alert('No se pudo leer la copia interna.')}}
 }
 function editRoutine(r){if(r?.isTemplate){alert('Las rutinas de serie están protegidas. Duplica la rutina para editar la copia.');return}const isNew=!r;let copy=r?JSON.parse(JSON.stringify(r)):{id:uid(),name:'Nueva rutina',days:[{id:uid(),name:'Día 1',exercises:[]}]};const content=`<div class="title">${isNew?'Nueva rutina':'Editar rutina'}</div><div class="card"><label>Nombre</label><input id="rName" value="${esc(copy.name)}"><div id="daysEdit">${copy.days.map((d,i)=>dayEditor(d,i)).join('')}</div><div class="actions"><button type="button" class="secondary" id="addDay">＋ Añadir día</button><button type="button" id="saveRoutine">Guardar rutina</button><button type="button" class="ghost" id="cancelRoutine">Cancelar</button></div></div>`;$('#main').innerHTML=content;let days=copy.days;
  const redraw=()=>{$('#daysEdit').innerHTML=days.map((d,i)=>dayEditor(d,i)).join('');bindDayControls()};
@@ -898,11 +898,13 @@ function restoreFile(ev){
      if(!confirm('¿Seguro que quieres reemplazar todos los datos actuales?'))return;
      db=JSON.parse(JSON.stringify(obj));delete db.exportedAt;
     }else{
-     const existingNames=new Set(db.routines.map(r=>r.name));
-     obj.routines.forEach(source=>{if(!existingNames.has(source.name)){const r=JSON.parse(JSON.stringify(source));db.routines.push(r);existingNames.add(r.name)}});
-     const sessionIds=new Set(db.sessions.map(s=>s.id));db.sessions.push(...obj.sessions.filter(s=>!sessionIds.has(s.id)));
-     const exerciseIds=new Set(db.library.map(e=>e.id));db.library.push(...obj.library.filter(e=>!exerciseIds.has(e.id)));
+     const existingIds=new Set(db.routines.map(r=>r.id));
+     obj.routines.forEach(source=>{if(!source.id)throw Error('Rutina sin identificador');if(!existingIds.has(source.id)){const r=JSON.parse(JSON.stringify(source));db.routines.push(r);existingIds.add(r.id)}});
+     const sessionIds=new Set(db.sessions.map(s=>s.id));for(const s of obj.sessions){if(!s.id)throw Error('Sesión sin identificador');if(!sessionIds.has(s.id)){db.sessions.push(s);sessionIds.add(s.id)}}
+     const exerciseIds=new Set(db.library.map(e=>e.id));for(const e of obj.library){if(!e.id)throw Error('Ejercicio sin identificador');if(!exerciseIds.has(e.id)){db.library.push(e);exerciseIds.add(e.id)}}
      if(!db.activeSession&&obj.activeSession)db.activeSession=JSON.parse(JSON.stringify(obj.activeSession));
+     if(!Array.isArray(db.trash))db.trash=[];
+     for(const x of (Array.isArray(obj.trash)?obj.trash:[])){if(!x.item?.id||!['session','routine'].includes(x.kind))throw Error('Papelera no válida');const key=x.kind==='session'?'sessions':'routines';if(!db[key].some(y=>y.id===x.item.id)&&!db.trash.some(y=>y.kind===x.kind&&y.item.id===x.item.id))db.trash.push(x)}
     }
    }else if(obj.format==='gymlog-routines'&&Array.isArray(obj.routines)){obj.routines.forEach(r=>db.routines.push(remapRoutine(r)))}
    else throw Error('Formato no reconocido');
@@ -916,8 +918,8 @@ function restoreFile(ev){
 
 function getRemaining(){return timer.running?Math.max(0,(timer.end-Date.now())/1000):timer.remaining}
 function formatTime(sec){sec=Math.max(0,Math.ceil(sec));return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`}
-function tick(){if(timer.running){timer.remaining=getRemaining();if(timer.remaining<=0){timer.running=false;timer.remaining=0;try{if(navigator.vibrate)navigator.vibrate([250,120,250])}catch(e){}if(page==='timer')render();else{const btn=$('[data-action="open-timer"]');if(btn)btn.textContent='⏱ Descanso terminado'}}else if(page==='timer'){let d=$('#timerDigits');if(d)d.textContent=formatTime(timer.remaining);let sub=$('#topSub');if(sub)sub.textContent='Descanso: '+formatTime(timer.remaining)}}}
+function tick(){if(!bootReady)return;if(timer.running){timer.remaining=getRemaining();if(timer.remaining<=0){timer.running=false;timer.remaining=0;try{if(navigator.vibrate)navigator.vibrate([250,120,250])}catch(e){}if(page==='timer')render();else{const btn=$('[data-action="open-timer"]');if(btn)btn.textContent='⏱ Descanso terminado'}}else if(page==='timer'){let d=$('#timerDigits');if(d)d.textContent=formatTime(timer.remaining);let sub=$('#topSub');if(sub)sub.textContent='Descanso: '+formatTime(timer.remaining)}}}
 function editUnused(){}
-$('#quickResume').onclick=()=>{page='workout';render()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});(async()=>{if(!await load()){showStorageRecovery();return}await loadProConfig();await syncExternalCatalog();await syncExternalTemplates();bootReady=true;render();showPrivacyNotice()})().catch(e=>{storageProblem=String(e);showStorageRecovery()});if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('No se pudo registrar el modo instalable:',e)))}setInterval(tick,250);
+$('#quickResume').onclick=()=>{if(!bootReady)return;page='workout';render()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});(async()=>{if(!await load()){showStorageRecovery();return}await loadProConfig();await syncExternalCatalog();await syncExternalTemplates();bootReady=true;render();showPrivacyNotice()})().catch(e=>{storageProblem=String(e);showStorageRecovery()});if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('No se pudo registrar el modo instalable:',e)))}setInterval(tick,250);
 })();
 </script></body></html>
