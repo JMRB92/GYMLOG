@@ -1,0 +1,5267 @@
+[
+  {
+    "id": "excel-1",
+    "name": "Press de banca plano con barra",
+    "english": "Barbell bench press",
+    "group": "Pectorales",
+    "equipment": "Barra",
+    "primary": [
+      "Pectoral mayor"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides anterior"
+    ],
+    "pattern": "Empuje horizontal",
+    "instructions": "Apoya los pies y baja la barra con control; empuja manteniendo el apoyo.",
+    "aliases": [
+      "Press de banca con barra"
+    ],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-1"
+    ]
+  },
+  {
+    "id": "excel-2",
+    "name": "Press de banca inclinado con mancuernas",
+    "english": "Incline dumbbell bench press",
+    "group": "Pectorales",
+    "equipment": "Mancuernas",
+    "primary": [
+      "Pectoral mayor (porción clavicular)"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides anterior"
+    ],
+    "pattern": "Empuje inclinado",
+    "instructions": "Ajusta el respaldo y controla el descenso de cada mancuerna antes de empujar.",
+    "aliases": [
+      "Press banca inclinado con mancuernas"
+    ],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-2"
+    ]
+  },
+  {
+    "id": "excel-3",
+    "name": "Aperturas en máquina (pec deck)",
+    "english": "Pec deck fly",
+    "group": "Pectorales",
+    "equipment": "Máquina",
+    "primary": [
+      "Pectoral mayor"
+    ],
+    "secondary": [
+      "Deltoides anterior"
+    ],
+    "pattern": "Aducción horizontal",
+    "instructions": "Ajusta el asiento y aproxima los brazos con el pecho estable; vuelve lentamente.",
+    "aliases": [
+      "Aperturas en máquina Peck Deck o Contractora"
+    ],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-3"
+    ]
+  },
+  {
+    "id": "excel-4",
+    "name": "Cruce de poleas",
+    "english": "",
+    "group": "Pectorales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Cruce de poleas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-4"
+    ]
+  },
+  {
+    "id": "excel-5",
+    "name": "Press de banca inclinado con barra",
+    "english": "Incline barbell bench press",
+    "group": "Pectorales",
+    "equipment": "Barra",
+    "primary": [
+      "Pectoral mayor (porción clavicular)"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides anterior"
+    ],
+    "pattern": "Empuje inclinado",
+    "instructions": "Baja la barra con control y extiende los brazos sin perder estabilidad.",
+    "aliases": [
+      "Press de banca inclinado con barra"
+    ],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-5"
+    ]
+  },
+  {
+    "id": "excel-6",
+    "name": "Press de banca plano con mancuernas",
+    "english": "Dumbbell bench press",
+    "group": "Pectorales",
+    "equipment": "Mancuernas",
+    "primary": [
+      "Pectoral mayor"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides anterior"
+    ],
+    "pattern": "Empuje horizontal",
+    "instructions": "Con los pies apoyados, baja ambas mancuernas de forma controlada y empuja.",
+    "aliases": [
+      "Press de banca con mancuernas"
+    ],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-6"
+    ]
+  },
+  {
+    "id": "excel-7",
+    "name": "Aperturas con mancuernas",
+    "english": "",
+    "group": "Pectorales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Aperturas con mancuernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-7"
+    ]
+  },
+  {
+    "id": "excel-8",
+    "name": "Aperturas Inclinadas con mancuernas",
+    "english": "",
+    "group": "Pectorales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Aperturas Inclinadas con mancuernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-8"
+    ]
+  },
+  {
+    "id": "excel-9",
+    "name": "Press de pecho sentado en máquina",
+    "english": "Seated chest press",
+    "group": "Pectorales",
+    "equipment": "Máquina",
+    "primary": [
+      "Pectoral mayor"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides anterior"
+    ],
+    "pattern": "Empuje horizontal",
+    "instructions": "Ajusta el asiento y empuja con la espalda apoyada.",
+    "aliases": [
+      "Press de banca en máquina sentado"
+    ],
+    "status": "Ficha técnica inicial",
+    "image": "assets/exercises/press-plano-maquina.svg",
+    "source": "Ilustración original GYM LOG (declarada en el catálogo anterior)",
+    "mediaStatus": "Revisión visual pendiente",
+    "legacyIds": [
+      "excel-9"
+    ]
+  },
+  {
+    "id": "excel-10",
+    "name": "Press de banca declinado con barra",
+    "english": "",
+    "group": "Pectorales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press de banca declinado con barra"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-10"
+    ]
+  },
+  {
+    "id": "excel-11",
+    "name": "Press de banca declinado con mancuernas",
+    "english": "",
+    "group": "Pectorales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press de banca declinado con mancuernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-11"
+    ]
+  },
+  {
+    "id": "excel-12",
+    "name": "Flexiones",
+    "english": "",
+    "group": "Pectorales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Flexiones"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-12"
+    ]
+  },
+  {
+    "id": "excel-13",
+    "name": "Extensión de tríceps tumbado",
+    "english": "",
+    "group": "Tríceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Extensión de tríceps tumbado"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-13"
+    ]
+  },
+  {
+    "id": "excel-14",
+    "name": "Extensión de tríceps en polea",
+    "english": "",
+    "group": "Tríceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Extensión de tríceps en polea"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-14"
+    ]
+  },
+  {
+    "id": "excel-15",
+    "name": "Extensión de tríceps en polea con cuerda",
+    "english": "Rope triceps pushdown",
+    "group": "Tríceps",
+    "equipment": "Polea",
+    "primary": [
+      "Tríceps braquial"
+    ],
+    "secondary": [],
+    "pattern": "Extensión de codo",
+    "instructions": "Mantén los brazos próximos al tronco y extiende los codos; controla el retorno.",
+    "aliases": [
+      "Extensión de tríceps en polea con cuerda"
+    ],
+    "status": "Ficha técnica inicial",
+    "image": "assets/exercises/triceps-polea-cuerda.svg",
+    "source": "Ilustración original GYM LOG (declarada en el catálogo anterior)",
+    "mediaStatus": "Revisión visual pendiente",
+    "legacyIds": [
+      "excel-15"
+    ]
+  },
+  {
+    "id": "excel-16",
+    "name": "Extensión de tríceps con mancuernas por encima de la cabeza",
+    "english": "",
+    "group": "Tríceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Extensión de tríceps con mancuernas por encima de la cabeza"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-16"
+    ]
+  },
+  {
+    "id": "excel-17",
+    "name": "Press Banca con agarre cerrado",
+    "english": "",
+    "group": "Tríceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press Banca con agarre cerrado"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-17"
+    ]
+  },
+  {
+    "id": "excel-18",
+    "name": "Patadas traseras",
+    "english": "",
+    "group": "Tríceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Patadas traseras"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-18"
+    ]
+  },
+  {
+    "id": "excel-19",
+    "name": "Extensión de tríceps con cable de agarre inverso con barra",
+    "english": "",
+    "group": "Tríceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Extensión de tríceps con cable de agarre inverso con barra"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-19"
+    ]
+  },
+  {
+    "id": "excel-20",
+    "name": "Extensión de tríceps con cable a una mano",
+    "english": "",
+    "group": "Tríceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Extensión de tríceps con cable a una mano"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-20"
+    ]
+  },
+  {
+    "id": "excel-21",
+    "name": "Extensión de tríceps con cable a una mano con agarre supinado",
+    "english": "",
+    "group": "Tríceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Extensión de tríceps con cable a una mano con agarre supinado"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-21"
+    ]
+  },
+  {
+    "id": "excel-22",
+    "name": "Extensión de tríceps con mancuernas tumbado",
+    "english": "",
+    "group": "Tríceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Extensión de tríceps con mancuernas tumbado"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-22"
+    ]
+  },
+  {
+    "id": "excel-23",
+    "name": "Press francés sentado con barra",
+    "english": "",
+    "group": "Tríceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press francés sentado con barra"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-23"
+    ]
+  },
+  {
+    "id": "excel-24",
+    "name": "Fondos en banco",
+    "english": "",
+    "group": "Tríceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Fondos en banco"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-24"
+    ]
+  },
+  {
+    "id": "excel-25",
+    "name": "Fondos en barras paralelas",
+    "english": "",
+    "group": "Tríceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Fondos en barras paralelas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-25"
+    ]
+  },
+  {
+    "id": "excel-26",
+    "name": "Elevación de gemelos sentado",
+    "english": "",
+    "group": "Gemelos",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevación de gemelos sentado"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-26"
+    ]
+  },
+  {
+    "id": "excel-27",
+    "name": "Elevación de gemelos de pie",
+    "english": "",
+    "group": "Gemelos",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevación de gemelos de pie"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-27"
+    ]
+  },
+  {
+    "id": "excel-28",
+    "name": "Remo unilateral con mancuerna",
+    "english": "One-arm dumbbell row",
+    "group": "Espalda",
+    "equipment": "Mancuernas",
+    "primary": [
+      "Dorsal ancho",
+      "Romboides"
+    ],
+    "secondary": [
+      "Bíceps",
+      "Deltoides posterior"
+    ],
+    "pattern": "Tirón horizontal",
+    "instructions": "Con el tronco estable, lleva el codo hacia atrás y baja la mancuerna sin rotar el cuerpo.",
+    "aliases": [
+      "Remo con mancuerna a una mano"
+    ],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-28"
+    ]
+  },
+  {
+    "id": "excel-29",
+    "name": "Jalón al pecho con agarre ancho",
+    "english": "Wide-grip lat pulldown",
+    "group": "Espalda",
+    "equipment": "Polea",
+    "primary": [
+      "Dorsal ancho"
+    ],
+    "secondary": [
+      "Bíceps",
+      "Redondo mayor"
+    ],
+    "pattern": "Tirón vertical",
+    "instructions": "Dirige los codos hacia abajo hasta acercar la barra al pecho; retorna con control.",
+    "aliases": [
+      "Jalón con agarre ancho"
+    ],
+    "status": "Ficha técnica inicial",
+    "image": "assets/exercises/jalon-bilateral.svg",
+    "source": "Ilustración original GYM LOG (declarada en el catálogo anterior)",
+    "mediaStatus": "Revisión visual pendiente",
+    "legacyIds": [
+      "excel-29"
+    ]
+  },
+  {
+    "id": "excel-30",
+    "name": "Remo en máquina",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Remo en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-30"
+    ]
+  },
+  {
+    "id": "excel-31",
+    "name": "Jalón al pecho con agarre cerrado",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Jalón al pecho con agarre cerrado"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-31"
+    ]
+  },
+  {
+    "id": "excel-32",
+    "name": "Remo con barra",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Remo con barra"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-32"
+    ]
+  },
+  {
+    "id": "excel-33",
+    "name": "Jalón tras nuca",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Jalón tras nuca"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-33"
+    ]
+  },
+  {
+    "id": "excel-34",
+    "name": "Jalón al pecho con agarre invertido",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Jalón al pecho con agarre invertido"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-34"
+    ]
+  },
+  {
+    "id": "excel-35",
+    "name": "Jalón en polea con cuerda",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Jalón en polea con cuerda"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-35"
+    ]
+  },
+  {
+    "id": "excel-36",
+    "name": "Remo en barra T",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Remo en barra T"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-36"
+    ]
+  },
+  {
+    "id": "excel-37",
+    "name": "Remo inclinado con barra con agarre supinado",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Remo inclinado con barra con agarre supinado"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-37"
+    ]
+  },
+  {
+    "id": "excel-38",
+    "name": "Elevaciones en barra fija",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevaciones en barra fija"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-38"
+    ]
+  },
+  {
+    "id": "excel-39",
+    "name": "Elevaciones tras nuca en barra fija",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevaciones tras nuca en barra fija"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-39"
+    ]
+  },
+  {
+    "id": "excel-40",
+    "name": "Elevaciones en barra fija con agarre supinado",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevaciones en barra fija con agarre supinado"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-40"
+    ]
+  },
+  {
+    "id": "excel-41",
+    "name": "Jalón dorsal con brazos rectos",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Jalón dorsal con brazos rectos"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-41"
+    ]
+  },
+  {
+    "id": "excel-42",
+    "name": "Remo inclinado con mancuernas",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Remo inclinado con mancuernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-42"
+    ]
+  },
+  {
+    "id": "excel-43",
+    "name": "Pullover con mancuerna",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Pullover con mancuerna"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-43"
+    ]
+  },
+  {
+    "id": "excel-44",
+    "name": "Pullover con barra",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Pullover con barra"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-44"
+    ]
+  },
+  {
+    "id": "excel-45",
+    "name": "Peso muerto con barra",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Peso muerto con barra"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-45"
+    ]
+  },
+  {
+    "id": "excel-46",
+    "name": "Peso muerto sumo con barra",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Peso muerto sumo con barra"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-46"
+    ]
+  },
+  {
+    "id": "excel-47",
+    "name": "Peso muerto con barra hexagonal",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Peso muerto con barra hexagonal"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-47"
+    ]
+  },
+  {
+    "id": "excel-48",
+    "name": "Peso muerto con mancuernas",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Peso muerto con mancuernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-48"
+    ]
+  },
+  {
+    "id": "excel-49",
+    "name": "Encogimiento de hombros con barra",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Encogimiento de hombros con barra"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-49"
+    ]
+  },
+  {
+    "id": "excel-50",
+    "name": "Encogimiento de hombros con mancuernas",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Encogimiento de hombros con mancuernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-50"
+    ]
+  },
+  {
+    "id": "excel-51",
+    "name": "Curl con barra",
+    "english": "",
+    "group": "Bíceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl con barra"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-51"
+    ]
+  },
+  {
+    "id": "excel-52",
+    "name": "Curl alterno con mancuernas",
+    "english": "",
+    "group": "Bíceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl alterno con mancuernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-52"
+    ]
+  },
+  {
+    "id": "excel-53",
+    "name": "Curl con cuerda en polea",
+    "english": "",
+    "group": "Bíceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl con cuerda en polea"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-53"
+    ]
+  },
+  {
+    "id": "excel-54",
+    "name": "Curl de bíceps con barra Z",
+    "english": "EZ bar curl",
+    "group": "Bíceps",
+    "equipment": "Barra Z",
+    "primary": [
+      "Bíceps braquial"
+    ],
+    "secondary": [
+      "Braquial",
+      "Braquiorradial"
+    ],
+    "pattern": "Flexión de codo",
+    "instructions": "Flexiona los codos manteniendo el tronco estable y desciende despacio.",
+    "aliases": [
+      "Curl con barra EZ"
+    ],
+    "status": "Ficha técnica inicial",
+    "image": "assets/exercises/curl-barra-z.svg",
+    "source": "Ilustración original GYM LOG (declarada en el catálogo anterior)",
+    "mediaStatus": "Revisión visual pendiente",
+    "legacyIds": [
+      "excel-54"
+    ]
+  },
+  {
+    "id": "excel-55",
+    "name": "Curl de predicador con barra EZ",
+    "english": "",
+    "group": "Bíceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl de predicador con barra EZ"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-55"
+    ]
+  },
+  {
+    "id": "excel-56",
+    "name": "Curl alterno de martillo con mancuernas",
+    "english": "",
+    "group": "Bíceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl alterno de martillo con mancuernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-56"
+    ]
+  },
+  {
+    "id": "excel-57",
+    "name": "Curl inclinado con mancuernas",
+    "english": "",
+    "group": "Bíceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl inclinado con mancuernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-57"
+    ]
+  },
+  {
+    "id": "excel-58",
+    "name": "Curl concentrado con mancuernas",
+    "english": "",
+    "group": "Bíceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl concentrado con mancuernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-58"
+    ]
+  },
+  {
+    "id": "excel-59",
+    "name": "Curl de cable en polea baja a una mano",
+    "english": "",
+    "group": "Bíceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl de cable en polea baja a una mano"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-59"
+    ]
+  },
+  {
+    "id": "excel-60",
+    "name": "Curl de cable con barra recta en polea baja",
+    "english": "",
+    "group": "Bíceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl de cable con barra recta en polea baja"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-60"
+    ]
+  },
+  {
+    "id": "excel-61",
+    "name": "Curl de cable en polea alta de pie",
+    "english": "",
+    "group": "Bíceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl de cable en polea alta de pie"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-61"
+    ]
+  },
+  {
+    "id": "excel-62",
+    "name": "Curl de muñeca con barra sentado",
+    "english": "",
+    "group": "Antebrazos",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl de muñeca con barra sentado"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-62"
+    ]
+  },
+  {
+    "id": "excel-63",
+    "name": "Extensión de muñeca con barra sentado",
+    "english": "",
+    "group": "Antebrazos",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Extensión de muñeca con barra sentado"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-63"
+    ]
+  },
+  {
+    "id": "excel-64",
+    "name": "Curl de barra invertido",
+    "english": "",
+    "group": "Bíceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl de barra invertido"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-64"
+    ]
+  },
+  {
+    "id": "excel-65",
+    "name": "Crunch",
+    "english": "",
+    "group": "Abdominales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Crunch"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-65"
+    ]
+  },
+  {
+    "id": "excel-66",
+    "name": "Crunch oblicuo",
+    "english": "",
+    "group": "Abdominales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Crunch oblicuo"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-66"
+    ]
+  },
+  {
+    "id": "excel-67",
+    "name": "Abdominales en máquina",
+    "english": "",
+    "group": "Abdominales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Abdominales en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-67"
+    ]
+  },
+  {
+    "id": "excel-68",
+    "name": "Abdominales con cuerda en polea alta",
+    "english": "",
+    "group": "Abdominales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Abdominales con cuerda en polea alta"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-68"
+    ]
+  },
+  {
+    "id": "excel-69",
+    "name": "Plancha frontal",
+    "english": "Forearm plank",
+    "group": "Abdominales",
+    "equipment": "Peso corporal",
+    "primary": [
+      "Abdominales"
+    ],
+    "secondary": [
+      "Glúteos"
+    ],
+    "pattern": "Antiextensión",
+    "instructions": "Apoya antebrazos y pies; conserva la alineación del tronco y respira con normalidad.",
+    "aliases": [
+      "Plancha"
+    ],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-69"
+    ]
+  },
+  {
+    "id": "excel-70",
+    "name": "Elevación de piernas",
+    "english": "",
+    "group": "Abdominales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevación de piernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-70"
+    ]
+  },
+  {
+    "id": "excel-71",
+    "name": "Encogimientos de rodillas para abdominales",
+    "english": "",
+    "group": "Abdominales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Encogimientos de rodillas para abdominales"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-71"
+    ]
+  },
+  {
+    "id": "excel-72",
+    "name": "Abdominales con brazos estirados",
+    "english": "",
+    "group": "Abdominales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Abdominales con brazos estirados"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-72"
+    ]
+  },
+  {
+    "id": "excel-73",
+    "name": "Plancha con flexión",
+    "english": "",
+    "group": "Abdominales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Plancha con flexión"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-73"
+    ]
+  },
+  {
+    "id": "excel-74",
+    "name": "Press de hombro con mancuernas",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press de hombro con mancuernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-74"
+    ]
+  },
+  {
+    "id": "excel-75",
+    "name": "Elevaciones laterales con mancuernas",
+    "english": "Dumbbell lateral raise",
+    "group": "Hombros",
+    "equipment": "Mancuernas",
+    "primary": [
+      "Deltoides lateral"
+    ],
+    "secondary": [
+      "Supraespinoso"
+    ],
+    "pattern": "Abducción de hombro",
+    "instructions": "Eleva los brazos lateralmente con ligera flexión de codos y controla el descenso.",
+    "aliases": [
+      "Elevación lateral con mancuernas"
+    ],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-75"
+    ]
+  },
+  {
+    "id": "excel-76",
+    "name": "Elevación frontal con mancuernas",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevación frontal con mancuernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-76"
+    ]
+  },
+  {
+    "id": "excel-77",
+    "name": "Cruces inversos en polea alta",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Cruces inversos en polea alta"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-77"
+    ]
+  },
+  {
+    "id": "excel-78",
+    "name": "Press de hombros en Máquina Smith",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press de hombros en Máquina Smith"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-78"
+    ]
+  },
+  {
+    "id": "excel-79",
+    "name": "Remo alto con barra",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Remo alto con barra"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-79"
+    ]
+  },
+  {
+    "id": "excel-80",
+    "name": "Elevaciones posteriores para hombros \"Pájaro\"",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevaciones posteriores para hombros \"Pájaro\""
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-80"
+    ]
+  },
+  {
+    "id": "excel-81",
+    "name": "Elevación lateral con cable a una mano",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevación lateral con cable a una mano"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-81"
+    ]
+  },
+  {
+    "id": "excel-82",
+    "name": "Press Militar con mancuernas",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press Militar con mancuernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-82"
+    ]
+  },
+  {
+    "id": "excel-83",
+    "name": "Press Militar",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press Militar"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-83"
+    ]
+  },
+  {
+    "id": "excel-84",
+    "name": "Elevaciones frontales con cable a una mano",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevaciones frontales con cable a una mano"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-84"
+    ]
+  },
+  {
+    "id": "excel-85",
+    "name": "Elevaciones frontales con barra",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevaciones frontales con barra"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-85"
+    ]
+  },
+  {
+    "id": "excel-86",
+    "name": "Press militar sentado con barra",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press militar sentado con barra"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-86"
+    ]
+  },
+  {
+    "id": "excel-87",
+    "name": "Press tras nuca sentado",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press tras nuca sentado"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-87"
+    ]
+  },
+  {
+    "id": "excel-88",
+    "name": "Press militar de pie",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press militar de pie"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-88"
+    ]
+  },
+  {
+    "id": "excel-89",
+    "name": "Press militar de pie tras nuca",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press militar de pie tras nuca"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-89"
+    ]
+  },
+  {
+    "id": "excel-90",
+    "name": "Elevación frontal con mancuernas alternas agarre neutro",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevación frontal con mancuernas alternas agarre neutro"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-90"
+    ]
+  },
+  {
+    "id": "excel-91",
+    "name": "Elevación frontal con un brazo en polea baja agarre neutro",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevación frontal con un brazo en polea baja agarre neutro"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-91"
+    ]
+  },
+  {
+    "id": "excel-92",
+    "name": "Elevación frontal con mancuerna a dos manos",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevación frontal con mancuerna a dos manos"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-92"
+    ]
+  },
+  {
+    "id": "excel-93",
+    "name": "Sentadilla",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Sentadilla"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-93"
+    ]
+  },
+  {
+    "id": "excel-94",
+    "name": "Prensa de piernas",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Prensa de piernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-94"
+    ]
+  },
+  {
+    "id": "excel-95",
+    "name": "Extensión de piernas",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Extensión de piernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-95"
+    ]
+  },
+  {
+    "id": "excel-96",
+    "name": "Zancada",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Zancada"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-96"
+    ]
+  },
+  {
+    "id": "excel-97",
+    "name": "Curl de pierna tumbado en máquina de femoral",
+    "english": "",
+    "group": "Femoral o isquiotibiales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl de pierna tumbado en máquina de femoral"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-97"
+    ]
+  },
+  {
+    "id": "excel-98",
+    "name": "Sentadilla Hack",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Sentadilla Hack"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-98"
+    ]
+  },
+  {
+    "id": "excel-99",
+    "name": "Curl de piernas sentado",
+    "english": "",
+    "group": "Femoral o isquiotibiales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl de piernas sentado"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-99"
+    ]
+  },
+  {
+    "id": "excel-100",
+    "name": "Extensión a una pierna",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Extensión a una pierna"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-100"
+    ]
+  },
+  {
+    "id": "excel-101",
+    "name": "Sentadilla frontal",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Sentadilla frontal"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-101"
+    ]
+  },
+  {
+    "id": "excel-102",
+    "name": "Peso muerto rumano (piernas rectas) con mancuernas",
+    "english": "",
+    "group": "Femoral o isquiotibiales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Peso muerto rumano (piernas rectas) con mancuernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-102"
+    ]
+  },
+  {
+    "id": "excel-103",
+    "name": "Peso muerto rumano (piernas rectas) con barra",
+    "english": "",
+    "group": "Femoral o isquiotibiales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Peso muerto rumano (piernas rectas) con barra"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-103"
+    ]
+  },
+  {
+    "id": "excel-104",
+    "name": "Sentadilla Goblet con mancuerna",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Sentadilla Goblet con mancuerna"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-104"
+    ]
+  },
+  {
+    "id": "excel-105",
+    "name": "Salto Rodillas al Pecho",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Salto Rodillas al Pecho"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-105"
+    ]
+  },
+  {
+    "id": "excel-106",
+    "name": "Burpees",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Burpees"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-106"
+    ]
+  },
+  {
+    "id": "excel-107",
+    "name": "Sentadillas con propio peso",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Sentadillas con propio peso"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-107"
+    ]
+  },
+  {
+    "id": "excel-108",
+    "name": "1.5 repeticiones de sentadillas con propio peso",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "1.5 repeticiones de sentadillas con propio peso"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-108"
+    ]
+  },
+  {
+    "id": "excel-109",
+    "name": "Sentadillas con balón medicinal",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Sentadillas con balón medicinal"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-109"
+    ]
+  },
+  {
+    "id": "excel-110",
+    "name": "Sentadilla búlgara con barra",
+    "english": "",
+    "group": "Glúteos",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Sentadilla búlgara con barra"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-110"
+    ]
+  },
+  {
+    "id": "excel-111",
+    "name": "Sentadilla búlgara con propio peso",
+    "english": "",
+    "group": "Glúteos",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Sentadilla búlgara con propio peso"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-111"
+    ]
+  },
+  {
+    "id": "excel-112",
+    "name": "Sentadilla con mini banda",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Sentadilla con mini banda"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-112"
+    ]
+  },
+  {
+    "id": "excel-113",
+    "name": "Sentadilla con salto",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Sentadilla con salto"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-113"
+    ]
+  },
+  {
+    "id": "excel-114",
+    "name": "Sentadilla isométrica apoyado sobre la pared",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Sentadilla isométrica apoyado sobre la pared"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-114"
+    ]
+  },
+  {
+    "id": "excel-115",
+    "name": "Peso muerto con balón medicinal",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Peso muerto con balón medicinal"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-115"
+    ]
+  },
+  {
+    "id": "excel-116",
+    "name": "Peso muerto a una pierna",
+    "english": "",
+    "group": "Femoral o isquiotibiales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Peso muerto a una pierna"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-116"
+    ]
+  },
+  {
+    "id": "excel-117",
+    "name": "Sentadilla sumo con kettlebell",
+    "english": "",
+    "group": "Glúteos",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Sentadilla sumo con kettlebell"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-117"
+    ]
+  },
+  {
+    "id": "excel-118",
+    "name": "Ejercicio “buenos días” con barra",
+    "english": "",
+    "group": "Femoral o isquiotibiales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Ejercicio “buenos días” con barra"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-118"
+    ]
+  },
+  {
+    "id": "excel-119",
+    "name": "Puente con propio peso",
+    "english": "",
+    "group": "Glúteos",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Puente con propio peso"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-119"
+    ]
+  },
+  {
+    "id": "excel-120",
+    "name": "Puentes a una pierna",
+    "english": "",
+    "group": "Glúteos",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Puentes a una pierna"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-120"
+    ]
+  },
+  {
+    "id": "excel-121",
+    "name": "Puente con bandas",
+    "english": "",
+    "group": "Glúteos",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Puente con bandas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-121"
+    ]
+  },
+  {
+    "id": "excel-122",
+    "name": "Caminata de pato",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Caminata de pato"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-122"
+    ]
+  },
+  {
+    "id": "excel-123",
+    "name": "Ejercicio Superman en cuadrupedia",
+    "english": "",
+    "group": "Abdominales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Ejercicio Superman en cuadrupedia"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-123"
+    ]
+  },
+  {
+    "id": "excel-124",
+    "name": "Los Groiners",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Los Groiners"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-124"
+    ]
+  },
+  {
+    "id": "excel-125",
+    "name": "Hidrantes",
+    "english": "",
+    "group": "Abductores",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Hidrantes"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-125"
+    ]
+  },
+  {
+    "id": "excel-126",
+    "name": "Elevaciones de cadera con maquina Smith",
+    "english": "",
+    "group": "Glúteos",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevaciones de cadera con maquina Smith"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-126"
+    ]
+  },
+  {
+    "id": "excel-127",
+    "name": "Elevaciones de cadera con barra",
+    "english": "",
+    "group": "Glúteos",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevaciones de cadera con barra"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-127"
+    ]
+  },
+  {
+    "id": "excel-128",
+    "name": "Abducciones de cadera sentado con banda",
+    "english": "",
+    "group": "Abductores",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Abducciones de cadera sentado con banda"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-128"
+    ]
+  },
+  {
+    "id": "excel-129",
+    "name": "Abducción de cadera con máquina de abducción de cadera",
+    "english": "",
+    "group": "Abductores",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Abducción de cadera con máquina de abducción de cadera"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-129"
+    ]
+  },
+  {
+    "id": "excel-130",
+    "name": "Abducción con polea",
+    "english": "",
+    "group": "Abductores",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Abducción con polea"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-130"
+    ]
+  },
+  {
+    "id": "excel-131",
+    "name": "Elevaciones en posición de rana con propio peso",
+    "english": "",
+    "group": "Glúteos",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevaciones en posición de rana con propio peso"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-131"
+    ]
+  },
+  {
+    "id": "excel-132",
+    "name": "Elevaciones cortas en posición de rana con maquina Smith",
+    "english": "",
+    "group": "Glúteos",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevaciones cortas en posición de rana con maquina Smith"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-132"
+    ]
+  },
+  {
+    "id": "excel-133",
+    "name": "Almejas laterales con banda",
+    "english": "",
+    "group": "Abductores",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Almejas laterales con banda"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-133"
+    ]
+  },
+  {
+    "id": "excel-134",
+    "name": "Levantamiento de pierna acostado de lado",
+    "english": "",
+    "group": "Abductores",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Levantamiento de pierna acostado de lado"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-134"
+    ]
+  },
+  {
+    "id": "excel-135",
+    "name": "Elevaciones de bíceps femoral con máquina GHD",
+    "english": "",
+    "group": "Femoral o isquiotibiales",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevaciones de bíceps femoral con máquina GHD"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-135"
+    ]
+  },
+  {
+    "id": "excel-136",
+    "name": "Step Up con mancuernas",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Step Up con mancuernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-136"
+    ]
+  },
+  {
+    "id": "excel-137",
+    "name": "Caminata lateral con minibanda",
+    "english": "",
+    "group": "Abductores",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Caminata lateral con minibanda"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-137"
+    ]
+  },
+  {
+    "id": "excel-138",
+    "name": "Elevaciones de rodilla",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevaciones de rodilla"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-138"
+    ]
+  },
+  {
+    "id": "excel-139",
+    "name": "Columpios con kettlebell",
+    "english": "",
+    "group": "Glúteos",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Columpios con kettlebell"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-139"
+    ]
+  },
+  {
+    "id": "excel-140",
+    "name": "Contragolpe con cable",
+    "english": "",
+    "group": "Glúteos",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Contragolpe con cable"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-140"
+    ]
+  },
+  {
+    "id": "excel-141",
+    "name": "Patadas de burro",
+    "english": "",
+    "group": "Glúteos",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Patadas de burro"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-141"
+    ]
+  },
+  {
+    "id": "excel-142",
+    "name": "Elevaciones de cadera acostado lateralmente",
+    "english": "",
+    "group": "Abductores",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevaciones de cadera acostado lateralmente"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-142"
+    ]
+  },
+  {
+    "id": "excel-143",
+    "name": "Sentadilla Posturas funcionales",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Sin especificar",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Sentadilla Posturas funcionales"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-143"
+    ]
+  },
+  {
+    "id": "excel-144",
+    "name": "Press inclinado en máquina",
+    "english": "Incline machine chest press",
+    "group": "Pectorales",
+    "equipment": "Máquina",
+    "primary": [
+      "Pectoral mayor (porción clavicular)"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides anterior"
+    ],
+    "pattern": "Empuje inclinado",
+    "instructions": "Ajusta asiento y agarres, empuja y vuelve sin despegar la espalda.",
+    "aliases": [
+      "Press inclinado en máquina"
+    ],
+    "status": "Ficha técnica inicial",
+    "image": "assets/exercises/press-inclinado-maquina.svg",
+    "source": "Ilustración original GYM LOG (declarada en el catálogo anterior)",
+    "mediaStatus": "Revisión visual pendiente",
+    "legacyIds": [
+      "excel-144"
+    ]
+  },
+  {
+    "id": "excel-145",
+    "name": "Press declinado en máquina",
+    "english": "Decline machine chest press",
+    "group": "Pectorales",
+    "equipment": "Máquina",
+    "primary": [
+      "Pectoral mayor"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides anterior"
+    ],
+    "pattern": "Empuje declinado",
+    "instructions": "Ajusta la máquina a tu alcance; empuja y regresa controlando el recorrido.",
+    "aliases": [
+      "Press declinado en máquina"
+    ],
+    "status": "Ficha técnica inicial",
+    "image": "assets/exercises/press-declinado-maquina.svg",
+    "source": "Ilustración original GYM LOG (declarada en el catálogo anterior)",
+    "mediaStatus": "Revisión visual pendiente",
+    "legacyIds": [
+      "excel-145"
+    ]
+  },
+  {
+    "id": "excel-146",
+    "name": "Press de pecho en polea baja",
+    "english": "",
+    "group": "Pectorales",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press de pecho en polea baja"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-146"
+    ]
+  },
+  {
+    "id": "excel-147",
+    "name": "Press plano en multipower",
+    "english": "",
+    "group": "Pectorales",
+    "equipment": "Máquina Smith / multipower",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press plano en multipower"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-147"
+    ]
+  },
+  {
+    "id": "excel-148",
+    "name": "Press inclinado en multipower",
+    "english": "",
+    "group": "Pectorales",
+    "equipment": "Máquina Smith / multipower",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press inclinado en multipower"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-148"
+    ]
+  },
+  {
+    "id": "excel-149",
+    "name": "Press declinado en multipower",
+    "english": "",
+    "group": "Pectorales",
+    "equipment": "Máquina Smith / multipower",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press declinado en multipower"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-149"
+    ]
+  },
+  {
+    "id": "excel-150",
+    "name": "Aperturas en polea alta",
+    "english": "",
+    "group": "Pectorales",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Aperturas en polea alta"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-150"
+    ]
+  },
+  {
+    "id": "excel-151",
+    "name": "Aperturas en polea media",
+    "english": "",
+    "group": "Pectorales",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Aperturas en polea media"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-151"
+    ]
+  },
+  {
+    "id": "excel-152",
+    "name": "Aperturas en polea baja",
+    "english": "",
+    "group": "Pectorales",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Aperturas en polea baja"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-152"
+    ]
+  },
+  {
+    "id": "excel-153",
+    "name": "Aperturas declinadas con mancuernas",
+    "english": "",
+    "group": "Pectorales",
+    "equipment": "Mancuernas",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Aperturas declinadas con mancuernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-153"
+    ]
+  },
+  {
+    "id": "excel-154",
+    "name": "Press de pecho en máquina convergente",
+    "english": "",
+    "group": "Pectorales",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press de pecho en máquina convergente"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-154"
+    ]
+  },
+  {
+    "id": "excel-155",
+    "name": "Press de pecho unilateral en máquina",
+    "english": "",
+    "group": "Pectorales",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press de pecho unilateral en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-155"
+    ]
+  },
+  {
+    "id": "excel-156",
+    "name": "Press de pecho en polea media",
+    "english": "",
+    "group": "Pectorales",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press de pecho en polea media"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-156"
+    ]
+  },
+  {
+    "id": "excel-157",
+    "name": "Fondos en paralelas con énfasis en pecho",
+    "english": "",
+    "group": "Pectorales",
+    "equipment": "Variable / propio peso",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Fondos en paralelas con énfasis en pecho"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-157"
+    ]
+  },
+  {
+    "id": "excel-158",
+    "name": "Aperturas de pecho con banda elástica",
+    "english": "",
+    "group": "Pectorales",
+    "equipment": "Banda elástica",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Aperturas de pecho con banda elástica"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-158"
+    ]
+  },
+  {
+    "id": "excel-159",
+    "name": "Pulldown en máquina",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Pulldown en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-159"
+    ]
+  },
+  {
+    "id": "excel-160",
+    "name": "Pulldown unilateral en máquina",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Pulldown unilateral en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-160"
+    ]
+  },
+  {
+    "id": "excel-161",
+    "name": "Remo sentado en polea baja",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Remo sentado en polea baja"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-161"
+    ]
+  },
+  {
+    "id": "excel-162",
+    "name": "Remo sentado en polea con agarre ancho",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Remo sentado en polea con agarre ancho"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-162"
+    ]
+  },
+  {
+    "id": "excel-163",
+    "name": "Remo sentado en polea con agarre cerrado",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Remo sentado en polea con agarre cerrado"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-163"
+    ]
+  },
+  {
+    "id": "excel-164",
+    "name": "Remo unilateral sentado en polea baja",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Remo unilateral sentado en polea baja"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-164"
+    ]
+  },
+  {
+    "id": "excel-165",
+    "name": "Remo abierto en máquina",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Remo abierto en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-165"
+    ]
+  },
+  {
+    "id": "excel-166",
+    "name": "Remo cerrado en máquina",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Remo cerrado en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-166"
+    ]
+  },
+  {
+    "id": "excel-167",
+    "name": "Remo unilateral en máquina",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Remo unilateral en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-167"
+    ]
+  },
+  {
+    "id": "excel-168",
+    "name": "Remo alto en máquina (High Row)",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Remo alto en máquina (High Row)"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-168"
+    ]
+  },
+  {
+    "id": "excel-169",
+    "name": "Remo en máquina con apoyo de pecho",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Remo en máquina con apoyo de pecho"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-169"
+    ]
+  },
+  {
+    "id": "excel-170",
+    "name": "Remo en máquina T con agarre superior",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Remo en máquina T con agarre superior"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-170"
+    ]
+  },
+  {
+    "id": "excel-171",
+    "name": "Jalón unilateral en polea",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Jalón unilateral en polea"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-171"
+    ]
+  },
+  {
+    "id": "excel-172",
+    "name": "Jalón unilateral en máquina",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Jalón unilateral en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-172"
+    ]
+  },
+  {
+    "id": "excel-173",
+    "name": "Dominadas asistidas en máquina",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Dominadas asistidas en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-173"
+    ]
+  },
+  {
+    "id": "excel-174",
+    "name": "Dominadas neutras",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Variable / propio peso",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Dominadas neutras"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-174"
+    ]
+  },
+  {
+    "id": "excel-175",
+    "name": "Dominadas lastradas",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Variable / propio peso",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Dominadas lastradas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-175"
+    ]
+  },
+  {
+    "id": "excel-176",
+    "name": "Pullover en polea",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Pullover en polea"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-176"
+    ]
+  },
+  {
+    "id": "excel-177",
+    "name": "Pullover en polea con cuerda",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Pullover en polea con cuerda"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-177"
+    ]
+  },
+  {
+    "id": "excel-178",
+    "name": "Hiperextensiones lumbares con lastre",
+    "english": "",
+    "group": "Espalda",
+    "equipment": "Variable / propio peso",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Hiperextensiones lumbares con lastre"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-178"
+    ]
+  },
+  {
+    "id": "excel-179",
+    "name": "Pájaros en máquina",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Pájaros en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-179"
+    ]
+  },
+  {
+    "id": "excel-180",
+    "name": "Aperturas inversas en máquina (Peck Deck invertido)",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Aperturas inversas en máquina (Peck Deck invertido)"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-180"
+    ]
+  },
+  {
+    "id": "excel-181",
+    "name": "Elevaciones laterales en máquina",
+    "english": "Machine lateral raise",
+    "group": "Hombros",
+    "equipment": "Máquina",
+    "primary": [
+      "Deltoides lateral"
+    ],
+    "secondary": [
+      "Supraespinoso"
+    ],
+    "pattern": "Abducción de hombro",
+    "instructions": "Ajusta asiento y almohadillas. Eleva los brazos sin encoger los hombros y baja con control.",
+    "aliases": [
+      "Elevaciones laterales en máquina"
+    ],
+    "status": "Ficha técnica inicial",
+    "image": "assets/exercises/elevaciones-laterales-maquina.svg",
+    "source": "Ilustración original GYM LOG (declarada en el catálogo anterior)",
+    "mediaStatus": "Revisión visual pendiente",
+    "legacyIds": [
+      "excel-181"
+    ]
+  },
+  {
+    "id": "excel-182",
+    "name": "Elevaciones laterales en máquina de discos",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevaciones laterales en máquina de discos"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-182"
+    ]
+  },
+  {
+    "id": "excel-183",
+    "name": "Elevaciones laterales en polea bilateral",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevaciones laterales en polea bilateral"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-183"
+    ]
+  },
+  {
+    "id": "excel-184",
+    "name": "Press de hombros en máquina",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press de hombros en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-184"
+    ]
+  },
+  {
+    "id": "excel-185",
+    "name": "Press de hombros en máquina con agarre frontal",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press de hombros en máquina con agarre frontal"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-185"
+    ]
+  },
+  {
+    "id": "excel-186",
+    "name": "Elevación frontal en máquina",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevación frontal en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-186"
+    ]
+  },
+  {
+    "id": "excel-187",
+    "name": "Elevación frontal en polea con barra recta",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevación frontal en polea con barra recta"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-187"
+    ]
+  },
+  {
+    "id": "excel-188",
+    "name": "Face pull en polea con cuerda",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Face pull en polea con cuerda"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-188"
+    ]
+  },
+  {
+    "id": "excel-189",
+    "name": "Press militar de pie con barra",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Barra",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Press militar de pie con barra"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-189"
+    ]
+  },
+  {
+    "id": "excel-190",
+    "name": "Encogimientos de hombros en máquina",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Encogimientos de hombros en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-190"
+    ]
+  },
+  {
+    "id": "excel-191",
+    "name": "Encogimientos de hombros en multipower",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Máquina Smith / multipower",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Encogimientos de hombros en multipower"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-191"
+    ]
+  },
+  {
+    "id": "excel-192",
+    "name": "Pájaros con mancuernas inclinado",
+    "english": "",
+    "group": "Hombros",
+    "equipment": "Mancuernas",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Pájaros con mancuernas inclinado"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-192"
+    ]
+  },
+  {
+    "id": "excel-193",
+    "name": "Curl de bíceps en polea baja con barra Z",
+    "english": "",
+    "group": "Bíceps",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl de bíceps en polea baja con barra Z"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-193"
+    ]
+  },
+  {
+    "id": "excel-194",
+    "name": "Curl de bíceps unilateral en polea baja",
+    "english": "",
+    "group": "Bíceps",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl de bíceps unilateral en polea baja"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-194"
+    ]
+  },
+  {
+    "id": "excel-195",
+    "name": "Curl de bíceps en máquina",
+    "english": "",
+    "group": "Bíceps",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl de bíceps en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-195"
+    ]
+  },
+  {
+    "id": "excel-196",
+    "name": "Curl de bíceps en máquina de discos",
+    "english": "",
+    "group": "Bíceps",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl de bíceps en máquina de discos"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-196"
+    ]
+  },
+  {
+    "id": "excel-197",
+    "name": "Curl de predicador en máquina",
+    "english": "",
+    "group": "Bíceps",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl de predicador en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-197"
+    ]
+  },
+  {
+    "id": "excel-198",
+    "name": "Extensión de tríceps en polea alta con barra Z",
+    "english": "",
+    "group": "Tríceps",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Extensión de tríceps en polea alta con barra Z"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-198"
+    ]
+  },
+  {
+    "id": "excel-199",
+    "name": "Fondos de tríceps en máquina sentado",
+    "english": "",
+    "group": "Tríceps",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Fondos de tríceps en máquina sentado"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-199"
+    ]
+  },
+  {
+    "id": "excel-200",
+    "name": "Fondos de tríceps en máquina de discos",
+    "english": "",
+    "group": "Tríceps",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Fondos de tríceps en máquina de discos"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-200"
+    ]
+  },
+  {
+    "id": "excel-201",
+    "name": "Extensión de tríceps sobre la cabeza en polea con cuerda",
+    "english": "",
+    "group": "Tríceps",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Extensión de tríceps sobre la cabeza en polea con cuerda"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-201"
+    ]
+  },
+  {
+    "id": "excel-202",
+    "name": "Extensión de tríceps en máquina",
+    "english": "",
+    "group": "Tríceps",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Extensión de tríceps en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-202"
+    ]
+  },
+  {
+    "id": "excel-203",
+    "name": "Extensión de cuádriceps en máquina",
+    "english": "Leg extension",
+    "group": "Cuádriceps",
+    "equipment": "Máquina",
+    "primary": [
+      "Cuádriceps"
+    ],
+    "secondary": [],
+    "pattern": "Extensión de rodilla",
+    "instructions": "Alinea la rodilla con el eje de la máquina y extiéndela sin impulso.",
+    "aliases": [
+      "Extensión de piernas en máquina"
+    ],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-203"
+    ]
+  },
+  {
+    "id": "excel-204",
+    "name": "Sentadilla Hack en máquina",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Sentadilla Hack en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-204"
+    ]
+  },
+  {
+    "id": "excel-205",
+    "name": "Prensa pendular de piernas",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Prensa pendular de piernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-205"
+    ]
+  },
+  {
+    "id": "excel-206",
+    "name": "Prensa de piernas inclinada a 45°",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Prensa de piernas inclinada a 45°"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-206"
+    ]
+  },
+  {
+    "id": "excel-207",
+    "name": "Prensa de piernas horizontal",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Prensa de piernas horizontal"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-207"
+    ]
+  },
+  {
+    "id": "excel-208",
+    "name": "Prensa de piernas vertical",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Prensa de piernas vertical"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-208"
+    ]
+  },
+  {
+    "id": "excel-209",
+    "name": "Zancadas caminando con mancuernas",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Mancuernas",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Zancadas caminando con mancuernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-209"
+    ]
+  },
+  {
+    "id": "excel-210",
+    "name": "Zancadas caminando con barra",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Barra",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Zancadas caminando con barra"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-210"
+    ]
+  },
+  {
+    "id": "excel-211",
+    "name": "Sentadilla pendular en máquina",
+    "english": "",
+    "group": "Cuádriceps",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Sentadilla pendular en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-211"
+    ]
+  },
+  {
+    "id": "excel-212",
+    "name": "Curl femoral sentado en máquina de discos",
+    "english": "",
+    "group": "Femoral o isquiotibiales",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl femoral sentado en máquina de discos"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-212"
+    ]
+  },
+  {
+    "id": "excel-213",
+    "name": "Curl femoral sentado unilateral",
+    "english": "",
+    "group": "Femoral o isquiotibiales",
+    "equipment": "Variable / propio peso",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl femoral sentado unilateral"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-213"
+    ]
+  },
+  {
+    "id": "excel-214",
+    "name": "Peso muerto rumano con barra",
+    "english": "",
+    "group": "Femoral o isquiotibiales",
+    "equipment": "Barra",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Peso muerto rumano con barra"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-214"
+    ]
+  },
+  {
+    "id": "excel-215",
+    "name": "Peso muerto rumano con mancuernas",
+    "english": "",
+    "group": "Femoral o isquiotibiales",
+    "equipment": "Mancuernas",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Peso muerto rumano con mancuernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-215"
+    ]
+  },
+  {
+    "id": "excel-216",
+    "name": "Curl femoral tumbado unilateral en máquina",
+    "english": "",
+    "group": "Femoral o isquiotibiales",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl femoral tumbado unilateral en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-216"
+    ]
+  },
+  {
+    "id": "excel-217",
+    "name": "Hip thrust en máquina específica",
+    "english": "",
+    "group": "Glúteos",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Hip thrust en máquina específica"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-217"
+    ]
+  },
+  {
+    "id": "excel-218",
+    "name": "Patada de glúteo en máquina tumbada",
+    "english": "",
+    "group": "Glúteos",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Patada de glúteo en máquina tumbada"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-218"
+    ]
+  },
+  {
+    "id": "excel-219",
+    "name": "Sentadilla búlgara con mancuernas",
+    "english": "",
+    "group": "Glúteos",
+    "equipment": "Mancuernas",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Sentadilla búlgara con mancuernas"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-219"
+    ]
+  },
+  {
+    "id": "excel-220",
+    "name": "Hip thrust en multipower",
+    "english": "",
+    "group": "Glúteos",
+    "equipment": "Máquina Smith / multipower",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Hip thrust en multipower"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-220"
+    ]
+  },
+  {
+    "id": "excel-221",
+    "name": "Patada de glúteo en máquina de pie",
+    "english": "",
+    "group": "Glúteos",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Patada de glúteo en máquina de pie"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-221"
+    ]
+  },
+  {
+    "id": "excel-222",
+    "name": "Patada de glúteo con polea",
+    "english": "",
+    "group": "Glúteos",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Patada de glúteo con polea"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-222"
+    ]
+  },
+  {
+    "id": "excel-223",
+    "name": "Aducción de cadera en máquina",
+    "english": "Machine hip adduction",
+    "group": "Aductores",
+    "equipment": "Máquina",
+    "primary": [
+      "Aductores de cadera"
+    ],
+    "secondary": [],
+    "pattern": "Aducción de cadera",
+    "instructions": "Ajusta la apertura a un recorrido cómodo y aproxima las piernas sin impulso.",
+    "aliases": [
+      "Aducción de cadera en máquina"
+    ],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-223"
+    ]
+  },
+  {
+    "id": "excel-224",
+    "name": "Aducción de cadera en polea baja",
+    "english": "",
+    "group": "Aductores",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Aducción de cadera en polea baja"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-224"
+    ]
+  },
+  {
+    "id": "excel-225",
+    "name": "Abducción de cadera en máquina",
+    "english": "Machine hip abduction",
+    "group": "Abductores",
+    "equipment": "Máquina",
+    "primary": [
+      "Glúteo medio",
+      "Glúteo menor"
+    ],
+    "secondary": [
+      "Tensor de la fascia lata"
+    ],
+    "pattern": "Abducción de cadera",
+    "instructions": "Abre las piernas manteniendo la pelvis estable y vuelve lentamente.",
+    "aliases": [
+      "Abducción de cadera en máquina"
+    ],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-225"
+    ]
+  },
+  {
+    "id": "excel-226",
+    "name": "Abducción de cadera en polea baja",
+    "english": "",
+    "group": "Abductores",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Abducción de cadera en polea baja"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-226"
+    ]
+  },
+  {
+    "id": "excel-227",
+    "name": "Elevación de gemelos de pie en máquina",
+    "english": "",
+    "group": "Gemelos",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevación de gemelos de pie en máquina"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-227"
+    ]
+  },
+  {
+    "id": "excel-228",
+    "name": "Elevación de gemelos en prensa",
+    "english": "",
+    "group": "Gemelos",
+    "equipment": "Máquina",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevación de gemelos en prensa"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-228"
+    ]
+  },
+  {
+    "id": "excel-229",
+    "name": "Elevación de gemelos en multipower",
+    "english": "",
+    "group": "Gemelos",
+    "equipment": "Máquina Smith / multipower",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Elevación de gemelos en multipower"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-229"
+    ]
+  },
+  {
+    "id": "excel-230",
+    "name": "Abdominales con rueda",
+    "english": "",
+    "group": "Abdominales",
+    "equipment": "Rueda abdominal",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Abdominales con rueda"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-230"
+    ]
+  },
+  {
+    "id": "excel-231",
+    "name": "Pallof press en polea",
+    "english": "",
+    "group": "Abdominales",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Pallof press en polea"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-231"
+    ]
+  },
+  {
+    "id": "excel-232",
+    "name": "Plancha lateral",
+    "english": "",
+    "group": "Abdominales",
+    "equipment": "Variable / propio peso",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Plancha lateral"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-232"
+    ]
+  },
+  {
+    "id": "excel-233",
+    "name": "Crunch en polea alta",
+    "english": "",
+    "group": "Abdominales",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Crunch en polea alta"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-233"
+    ]
+  },
+  {
+    "id": "excel-234",
+    "name": "Curl de muñeca en polea",
+    "english": "",
+    "group": "Antebrazos",
+    "equipment": "Polea",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl de muñeca en polea"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-234"
+    ]
+  },
+  {
+    "id": "excel-235",
+    "name": "Curl inverso con barra Z",
+    "english": "",
+    "group": "Antebrazos",
+    "equipment": "Barra",
+    "primary": [],
+    "secondary": [],
+    "pattern": "",
+    "instructions": "",
+    "aliases": [
+      "Curl inverso con barra Z"
+    ],
+    "status": "Pendiente de revisión técnica",
+    "image": "",
+    "source": "Ficha propia GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": [
+      "excel-235"
+    ]
+  },
+  {
+    "id": "gl-cardio-001",
+    "name": "Caminar en cinta",
+    "english": "Treadmill walking",
+    "group": "Cardio",
+    "equipment": "Cinta",
+    "primary": [
+      "Cuádriceps",
+      "Glúteos",
+      "Gemelos"
+    ],
+    "secondary": [],
+    "pattern": "Locomoción",
+    "instructions": "Camina a ritmo cómodo y ajusta la velocidad antes de aumentar la inclinación.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-cardio-002",
+    "name": "Correr en cinta",
+    "english": "Treadmill running",
+    "group": "Cardio",
+    "equipment": "Cinta",
+    "primary": [
+      "Cuádriceps",
+      "Glúteos",
+      "Gemelos"
+    ],
+    "secondary": [
+      "Isquiotibiales"
+    ],
+    "pattern": "Locomoción",
+    "instructions": "Aumenta la velocidad gradualmente y conserva una zancada natural.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-cardio-003",
+    "name": "Bicicleta estática",
+    "english": "Stationary cycling",
+    "group": "Cardio",
+    "equipment": "Bicicleta",
+    "primary": [
+      "Cuádriceps"
+    ],
+    "secondary": [
+      "Glúteos",
+      "Isquiotibiales"
+    ],
+    "pattern": "Pedaleo",
+    "instructions": "Ajusta el sillín para permitir una ligera flexión de rodilla al extender la pierna.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-cardio-004",
+    "name": "Remo ergómetro",
+    "english": "Rowing ergometer",
+    "group": "Cardio",
+    "equipment": "Remo ergómetro",
+    "primary": [
+      "Cuádriceps",
+      "Glúteos",
+      "Espalda"
+    ],
+    "secondary": [
+      "Bíceps"
+    ],
+    "pattern": "Tirón y extensión",
+    "instructions": "Empuja con las piernas, acompaña con el tronco y termina el tirón con los brazos; invierte el orden al volver.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-cardio-005",
+    "name": "Elíptica",
+    "english": "Elliptical trainer",
+    "group": "Cardio",
+    "equipment": "Elíptica",
+    "primary": [
+      "Cuádriceps",
+      "Glúteos"
+    ],
+    "secondary": [
+      "Gemelos"
+    ],
+    "pattern": "Locomoción",
+    "instructions": "Mantén los pies sobre los pedales y ajusta la resistencia a un ritmo sostenible.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-cardio-006",
+    "name": "Escaladora",
+    "english": "Stair climber",
+    "group": "Cardio",
+    "equipment": "Escaladora",
+    "primary": [
+      "Cuádriceps",
+      "Glúteos"
+    ],
+    "secondary": [
+      "Gemelos"
+    ],
+    "pattern": "Subida de escalones",
+    "instructions": "Sube de forma estable sin descargar todo el peso en los pasamanos.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-core-001",
+    "name": "Dead bug",
+    "english": "Dead bug",
+    "group": "Abdominales",
+    "equipment": "Peso corporal",
+    "primary": [
+      "Abdominales"
+    ],
+    "secondary": [],
+    "pattern": "Antiextensión",
+    "instructions": "Tumbado boca arriba, extiende brazo y pierna contrarios sin arquear la zona lumbar; alterna.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-core-002",
+    "name": "Paseo del granjero",
+    "english": "Farmer's walk",
+    "group": "Antebrazos",
+    "equipment": "Mancuernas",
+    "primary": [
+      "Antebrazos",
+      "Trapecio"
+    ],
+    "secondary": [
+      "Abdominales"
+    ],
+    "pattern": "Transporte de carga",
+    "instructions": "Sostén una carga a cada lado y camina con postura estable.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-mob-001",
+    "name": "Rotación torácica en cuadrupedia",
+    "english": "Quadruped thoracic rotation",
+    "group": "Movilidad",
+    "equipment": "Peso corporal",
+    "primary": [],
+    "secondary": [],
+    "pattern": "Rotación torácica",
+    "instructions": "Desde cuadrupedia, rota el pecho hacia un lado manteniendo la pelvis estable; cambia de lado.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-mob-002",
+    "name": "Movilidad de tobillo hacia la pared",
+    "english": "Knee-to-wall ankle mobilization",
+    "group": "Movilidad",
+    "equipment": "Peso corporal",
+    "primary": [],
+    "secondary": [],
+    "pattern": "Dorsiflexión",
+    "instructions": "Acerca la rodilla a la pared sin levantar el talón, dentro de un recorrido cómodo.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-trx-001",
+    "name": "Remo en suspensión",
+    "english": "Suspension row",
+    "group": "Espalda",
+    "equipment": "TRX",
+    "primary": [
+      "Dorsal ancho",
+      "Romboides"
+    ],
+    "secondary": [
+      "Bíceps"
+    ],
+    "pattern": "Tirón horizontal",
+    "instructions": "Con pies apoyados y cuerpo alineado, acerca el pecho a las asas y vuelve con control.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  },
+  {
+    "id": "gl-trx-002",
+    "name": "Press de pecho en suspensión",
+    "english": "Suspension chest press",
+    "group": "Pectorales",
+    "equipment": "TRX",
+    "primary": [
+      "Pectoral mayor"
+    ],
+    "secondary": [
+      "Tríceps",
+      "Deltoides anterior"
+    ],
+    "pattern": "Empuje horizontal",
+    "instructions": "Inclina el cuerpo de forma estable, flexiona los codos y empuja las asas sin arquear la espalda.",
+    "aliases": [],
+    "status": "Ficha técnica inicial",
+    "image": "",
+    "source": "Redacción original GYM LOG",
+    "mediaStatus": "Sin recurso autorizado",
+    "legacyIds": []
+  }
+]

@@ -10,10 +10,10 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 - [ ] 05. Migración segura del historial y rutinas (validación Chromium de datos v1.15 superada; ampliar casos históricos)
 - [ ] 06. Modularización (en curso: CSS y módulo de interfaz separados)
 - [ ] 07. Rediseño de interfaz (en curso: navegación, portada y temas implementados)
-- [ ] 08. Catálogo único sin duplicados
-- [ ] 09. Traducción y revisión de ejercicios
-- [ ] 10. Imágenes autorizadas y enlaces públicos a LYFTA
-- [ ] 11. Fichas técnicas y anatómicas
+- [ ] 08. Catálogo único sin duplicados (en curso: catálogo maestro de 247 registros; 20 pares candidatos pendientes)
+- [ ] 09. Traducción y revisión de ejercicios (en curso: 30 fichas iniciales)
+- [ ] 10. Imágenes autorizadas y enlaces públicos a LYFTA (en curso: cuarentena de imágenes externas)
+- [ ] 11. Fichas técnicas y anatómicas (en curso: primeras 30 fichas)
 - [ ] 12. Registro avanzado
 - [ ] 13. Técnicas avanzadas
 - [ ] 14. RIR y RPE
@@ -98,3 +98,9 @@ La aplicación de desarrollo utiliza IndexedDB como fuente principal; la copia a
 - [ ] Completar modularización de negocio, temas de todas las pantallas, revisión visual y accesibilidad, pruebas de PWA y regresión en navegador. No publicar.
 
 Estado: 1/38 tareas maestras verificadas; 7 en desarrollo/validación (02,03,04,05,06,07,15), 30 sin iniciar. No se cierran aún los módulos completos. Main intacta.
+
+## Alfa 4 — catálogo maestro inicial
+- [ ] Verificar integración y regresiones de la biblioteca de 247 registros, 235 IDs antiguos, 12 nuevos, 30 fichas iniciales y 95 posiciones oficiales.
+- [ ] Resolver individualmente los 20 pares candidatos de duplicidad; no se ha fusionado ningún registro ambiguo.
+- [ ] Revisar licencias y correspondencia gráfica; se conservan 7 recursos declarados propios y no se muestran imágenes externas oficiales pendientes de autorización.
+- [ ] Enlaces públicos a LYFTA y revisión técnica del catálogo restante.

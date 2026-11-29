@@ -2,12 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffcc00"><meta name="description" content="GYM LOG: registra tus entrenamientos, rutinas, series, cargas y progreso de forma local."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GYM LOG"><title>GYM LOG 2.0 alfa 3</title>
+<meta name="theme-color" content="#ffcc00"><meta name="description" content="GYM LOG: registra tus entrenamientos, rutinas, series, cargas y progreso de forma local."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GYM LOG"><title>GYM LOG 2.0 alfa 4</title>
 <link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/ui.css"></head>
 <body><div class="app">
-<header class="top"><div class="brandlockup"><img class="brand-logo" src="gym-log-logo.png" alt="Logotipo GYM LOG"><div class="brandtext"><div class="brand">GYM <span>LOG</span></div></div></div><div class="row top-actions"><button class="ghost small" data-action="share-link">Compartir Gymlog</button><button id="quickResume" class="secondary hidden">Reanudar</button></div><small id="topSub" class="top-tagline">Tu entrenamiento, sin complicaciones</small></header><div class="version-tag" aria-label="Versión de desarrollo 2.0 alfa 3">v2.0 alfa 3</div>
+<header class="top"><div class="brandlockup"><img class="brand-logo" src="gym-log-logo.png" alt="Logotipo GYM LOG"><div class="brandtext"><div class="brand">GYM <span>LOG</span></div></div></div><div class="row top-actions"><button class="ghost small" data-action="share-link">Compartir Gymlog</button><button id="quickResume" class="secondary hidden">Reanudar</button></div><small id="topSub" class="top-tagline">Tu entrenamiento, sin complicaciones</small></header><div class="version-tag" aria-label="Versión de desarrollo 2.0 alfa 4">v2.0 alfa 4</div>
 <nav class="nav" id="nav" aria-label="Navegación principal"></nav><main id="main"></main></div>
 <script src="js/ui.js"></script>
+<script src="js/catalog.js"></script>
 <script>
 (()=>{'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -209,16 +210,7 @@ let catalogStatus='';
 function findReference(ex){return null} // La vinculación por parecido de nombre está desactivada.
 const normalizeLabel=x=>String(x||'').trim().toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
 function eligibleExercises(){return db.library.filter(e=>!e.legacyOnly)}
-function matchedCatalogExercise(e){
- const byCanon=e.referenceExerciseId&&db.library.find(x=>x.isExcel&&x.id===e.referenceExerciseId);
- if(byCanon)return byCanon;
- const byCatalogName=e.catalogName&&db.library.find(x=>x.isExcel&&normalizeLabel(x.name)===normalizeLabel(e.catalogName));
- if(byCatalogName)return byCatalogName;
- const byId=db.library.find(x=>x.isExcel&&x.id===e.exerciseId);
- if(byId)return byId;
- const name=normalizeLabel(e.name||e.exerciseNameSnapshot);
- return db.library.find(x=>x.isExcel&&(normalizeLabel(x.name)===name||(x.aliases||[]).some(a=>normalizeLabel(a)===name)))||null;
-}
+function matchedCatalogExercise(e){return GymCatalog.match(e,db.library)}
 function safeMediaUrl(x){const t=String(x||'').trim();if(/^https:\/\//i.test(t))return t;if(/^assets\/exercises\/[a-z0-9_-]+\.svg$/i.test(t))return window.__GYMLOG_ASSETS__?.[t]||t;if(t.startsWith('data:image/svg+xml;base64,')&&Object.values(window.__GYMLOG_ASSETS__||{}).includes(t))return t;return ''; }
 const FALLBACK_IMAGE=()=>safeMediaUrl('assets/exercises/sin-imagen.svg');
 function viewTemplate(r){if(!r)return;const body=`<div class="exercise-modal-backdrop" id="templateBackdrop"><section class="exercise-modal"><div class="row between"><div class="exercise-modal-title">${esc(r.name)}</div><button class="ghost" id="templateClose">✕</button></div><p class="small muted">Rutina predefinida · Solo lectura</p>${r.days.map((d,i)=>`<div class="readonly-day"><h4>${esc(d.name||`Día ${i+1}`)}</h4>${d.exercises.map(e=>`<div class="small"><button type="button" class="exercise-open" data-exercise-detail="template" data-exercise-id="${esc(e.id)}" data-exercise-name="${esc(e.name)}">${esc(e.name)} <span class="exercise-open-icon">ⓘ</span></button> — ${e.sets!=null&&e.reps?`${esc(e.sets)} series × ${esc(e.reps)}`:(e.reps==='—'?'—':(e.reps?esc(e.reps):'Sin esquema indicado'))}${e.rir?' · RIR':''}${e.notes?' · '+esc(e.notes):''}</div>`).join('')}</div>`).join('')}${r.sourceNotes?`<p class="small muted"><b>Notas:</b> ${esc(r.sourceNotes)}</p>`:''}</section></div>`;document.body.insertAdjacentHTML('beforeend',body);$('#templateClose').onclick=()=>$('#templateBackdrop').remove();$('#templateBackdrop').onclick=e=>{if(e.target.id==='templateBackdrop')e.currentTarget.remove()}}
@@ -326,6 +318,7 @@ function catalogFromEmbedded(items){return items.map((r,i)=>({id:r.id||'excel-'+
  variant:'',isExcel:true,isCustom:false}));}
 async function applyCatalog(newExercises,status){
  if(!Array.isArray(newExercises)||!newExercises.length)throw Error('Catálogo vacío.');
+ const previousLibrary=db.library;
  const retained=db.library.filter(x=>x.isCustom);
  const idsReferenced=new Set();
  for(const r of db.routines){if(r.isTemplate)continue;for(const d of r.days||[])for(const ex of d.exercises||[])if(ex.exerciseId)idsReferenced.add(ex.exerciseId)}
@@ -336,28 +329,24 @@ async function applyCatalog(newExercises,status){
  // Esas fichas se guardan como legado y no se muestran en el catálogo de selección.
  const legacy=db.library.filter(x=>!x.isCustom&&!allIds.has(x.id)&&idsReferenced.has(x.id)).map(x=>({...x,legacyOnly:true}));
  db.library=[...newExercises,...retained.filter(x=>!allIds.has(x.id)),...legacy.filter(x=>!allIds.has(x.id))];
- catalogStatus=status+' · '+newExercises.length+' ejercicios';if(!await save())throw Error('No se pudo guardar el catálogo');render();
+ catalogStatus=status+' · '+newExercises.length+' ejercicios';if(!await save()){db.library=previousLibrary;throw Error('No se pudo guardar el catálogo')}render();
 }
 async function syncExternalCatalog(){
  try{
-  if(Array.isArray(window.__GYMLOG_CATALOG__)){await applyCatalog(catalogFromEmbedded(window.__GYMLOG_CATALOG__),'Catálogo cargado');return;}
-  const response=await fetch('data/ejercicios.xlsx',{cache:'no-store'});
-  if(!response.ok)throw Error('HTTP '+response.status);
-  const rows=await xlsxRows(await response.arrayBuffer());
-  await applyCatalog(mapCatalogRows(rows),'Catálogo cargado');
+  const rows=Array.isArray(window.__GYMLOG_MASTER__)?window.__GYMLOG_MASTER__:await (async()=>{const r=await fetch('data/exercises-master.json');if(!r.ok)throw Error('HTTP '+r.status);return r.json()})();
+  await applyCatalog(GymCatalog.validate(rows).map(GymCatalog.toApp),'Biblioteca maestra');
  }catch(error){
-  console.error('No se pudo cargar el Excel:',error);
-  try{
-   const response=await fetch('data/exercises-fallback.json',{cache:'no-store'});
-   if(!response.ok)throw Error('Sin copia alternativa');
-   await applyCatalog(catalogFromEmbedded(await response.json()),'Catálogo cargado');
-  }catch(e){catalogStatus='ERROR al cargar el Excel: '+(error.message||error);render();}
+  console.warn('Catálogo maestro no disponible:',error);
+  if(storageProblem)return;
+  if(db.library.some(e=>e.isExcel)){catalogStatus='Biblioteca local conservada';return}
+  try{const rows=Array.isArray(window.__GYMLOG_CATALOG__)?window.__GYMLOG_CATALOG__:await (await fetch('data/exercises-fallback.json')).json();await applyCatalog(GymCatalog.validate(rows).map(GymCatalog.toApp),'Biblioteca de recuperación')}
+  catch(e){catalogStatus='Biblioteca no disponible. Los datos personales se conservan.'}
  }
 }
 async function importCatalogFile(event){
  const file=event.target.files?.[0];if(!file)return;
  try{
-  const parsed=mapCatalogRows(await xlsxRows(await file.arrayBuffer()));
+  const parsed=mapCatalogRows(await xlsxRows(await file.arrayBuffer())).map(r=>({...r,imageUrl:"",imageFinalUrl:"",referenceVideoUrl:"",pageUrl:""}));
   await applyCatalog(parsed,'Excel local para pruebas (hasta recargar)');
   alert('Excel cargado: '+parsed.length+' ejercicios. Para actualizar la versión publicada, sustituye data/ejercicios.xlsx en GitHub.');
  }catch(err){alert('No se pudo abrir el Excel: '+err.message)}
@@ -399,7 +388,7 @@ function routinesView(){
 }
 function workoutView(){const s=db.activeSession;if(!s)return `<div class="empty">No hay entrenamiento activo.<br><button data-go="home">Volver al inicio</button></div>`;return `<div class="stickytools"><div class="row between"><button class="secondary" data-action="show-routine">← Rutina</button><button data-action="open-timer">⏱ Temporizador ${timer.running?formatTime(getRemaining()):''}</button></div><div class="row between" style="margin-top:10px"><div><div class="title" style="font-size:21px;margin:0">${esc(s.routineNameSnapshot)}</div><div class="muted small">${esc(s.dayNameSnapshot)} · iniciado ${new Date(s.startedAt).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}</div></div></div></div><div class="card"><div class="section-head"><div class="subtitle">Ejercicios</div><button class="secondary" data-action="add-session-ex">＋ Añadir</button></div>${s.exercises.map((e,i)=>exerciseSessionView(e,i)).join('')}<div class="actions"><button data-action="finish-session">Finalizar y guardar</button></div></div>`}
 function localizedExerciseName(e){return String(e?.name||'Ejercicio')}
-function exerciseSessionView(e,i){let prev=latestFor(e), item=matchedCatalogExercise(e);let video='';let image=item?.imageUrl||'';return `<div class="exercise" data-session-exercise="${e.id}"><div class="row between"><div style="min-width:0">${image?`<button type="button" class="exercise-thumb-btn" data-exercise-detail="session" data-exercise-id="${esc(e.id)}" aria-label="Ver imagen de ${esc(e.name)}"><img class="exercise-inline-image" src="${esc(image)}" alt="${esc(e.name)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(FALLBACK_IMAGE())}'"></button>`:''}<div class="exercise-title">${i+1}. <button type="button" class="exercise-open" data-exercise-detail="session" data-exercise-id="${esc(e.id)}">${esc(localizedExerciseName(e))} <span class="exercise-open-icon">ⓘ</span></button></div><div class="tag">${esc(e.variant||equipmentEs(findExercise(e.exerciseId)?.equipment||''))}</div></div><div class="actions" style="margin:0"><div class="reorder"><button class="ghost" data-action="move-session-ex" data-ex="${e.id}" data-dir="-1" aria-label="Subir ejercicio" ${i===0?'disabled':''}>↑</button><button class="ghost" data-action="move-session-ex" data-ex="${e.id}" data-dir="1" aria-label="Bajar ejercicio" ${i===db.activeSession.exercises.length-1?'disabled':''}>↓</button></div><button class="ghost" data-action="session-replace-ex" data-ex="${e.id}">Cambiar</button><button class="ghost" data-action="session-ex-notes" data-id="${e.id}">Notas</button></div></div><div class="small muted" style="margin:5px 0 8px">Objetivo: ${esc(e.reps||'sin esquema indicado')}${e.rir?' · RIR':''} · Anterior: ${prev?prev.sets.map(s=>`${s.weight!==''?s.weight+' '+db.settings.unit+' × ':''}${s.reps||s.duration||'—'}`).join(' · '):'sin registros previos'}${e.notes?' · '+esc(e.notes):''}</div><div class="sethead"><span>Serie</span><span>Peso (${db.settings.unit})</span><span>${e.metric==='duration'?'Segundos':'Reps'}</span><span>Hecha</span></div>${e.sets.map((s,j)=>`<div class="setrow"><span class="small">${j+1}</span><input aria-label="Peso serie ${j+1}" type="number" min="0" step="any" placeholder="—" value="${esc(s.weight)}" data-set-field="weight" data-ex="${e.id}" data-index="${j}"><input aria-label="Repeticiones serie ${j+1}" type="number" min="0" step="1" placeholder="${esc((String(e.reps||'').split(/[,;]+/)[j]||String(e.reps||'').split(/[,;]+/).slice(-1)[0]|| (e.metric==='duration'?'seg':'reps')).trim())}" value="${esc(e.metric==='duration'?s.duration:s.reps)}" data-set-field="${e.metric==='duration'?'duration':'reps'}" data-ex="${e.id}" data-index="${j}"><button class="${s.completed?'done':'secondary'}" data-action="toggle-set" data-ex="${e.id}" data-index="${j}">${s.completed?'✓':'○'}</button></div>`).join('')}<div class="actions"><button class="ghost" data-action="add-set" data-ex="${e.id}">＋ Serie</button><button class="ghost" data-action="remove-set" data-ex="${e.id}">− Serie</button><button class="ghost" data-action="remove-session-ex" data-ex="${e.id}">Quitar ejercicio</button></div></div>`}
+function exerciseSessionView(e,i){let prev=latestFor(e), item=matchedCatalogExercise(e);let video='';let image=item?(item.isExcel?GymCatalog.media(item):item.imageUrl||''):'';return `<div class="exercise" data-session-exercise="${e.id}"><div class="row between"><div style="min-width:0">${image?`<button type="button" class="exercise-thumb-btn" data-exercise-detail="session" data-exercise-id="${esc(e.id)}" aria-label="Ver imagen de ${esc(e.name)}"><img class="exercise-inline-image" src="${esc(image)}" alt="${esc(e.name)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(FALLBACK_IMAGE())}'"></button>`:''}<div class="exercise-title">${i+1}. <button type="button" class="exercise-open" data-exercise-detail="session" data-exercise-id="${esc(e.id)}">${esc(localizedExerciseName(e))} <span class="exercise-open-icon">ⓘ</span></button></div><div class="tag">${esc(e.variant||equipmentEs(findExercise(e.exerciseId)?.equipment||''))}</div></div><div class="actions" style="margin:0"><div class="reorder"><button class="ghost" data-action="move-session-ex" data-ex="${e.id}" data-dir="-1" aria-label="Subir ejercicio" ${i===0?'disabled':''}>↑</button><button class="ghost" data-action="move-session-ex" data-ex="${e.id}" data-dir="1" aria-label="Bajar ejercicio" ${i===db.activeSession.exercises.length-1?'disabled':''}>↓</button></div><button class="ghost" data-action="session-replace-ex" data-ex="${e.id}">Cambiar</button><button class="ghost" data-action="session-ex-notes" data-id="${e.id}">Notas</button></div></div><div class="small muted" style="margin:5px 0 8px">Objetivo: ${esc(e.reps||'sin esquema indicado')}${e.rir?' · RIR':''} · Anterior: ${prev?prev.sets.map(s=>`${s.weight!==''?s.weight+' '+db.settings.unit+' × ':''}${s.reps||s.duration||'—'}`).join(' · '):'sin registros previos'}${e.notes?' · '+esc(e.notes):''}</div><div class="sethead"><span>Serie</span><span>Peso (${db.settings.unit})</span><span>${e.metric==='duration'?'Segundos':'Reps'}</span><span>Hecha</span></div>${e.sets.map((s,j)=>`<div class="setrow"><span class="small">${j+1}</span><input aria-label="Peso serie ${j+1}" type="number" min="0" step="any" placeholder="—" value="${esc(s.weight)}" data-set-field="weight" data-ex="${e.id}" data-index="${j}"><input aria-label="Repeticiones serie ${j+1}" type="number" min="0" step="1" placeholder="${esc((String(e.reps||'').split(/[,;]+/)[j]||String(e.reps||'').split(/[,;]+/).slice(-1)[0]|| (e.metric==='duration'?'seg':'reps')).trim())}" value="${esc(e.metric==='duration'?s.duration:s.reps)}" data-set-field="${e.metric==='duration'?'duration':'reps'}" data-ex="${e.id}" data-index="${j}"><button class="${s.completed?'done':'secondary'}" data-action="toggle-set" data-ex="${e.id}" data-index="${j}">${s.completed?'✓':'○'}</button></div>`).join('')}<div class="actions"><button class="ghost" data-action="add-set" data-ex="${e.id}">＋ Serie</button><button class="ghost" data-action="remove-set" data-ex="${e.id}">− Serie</button><button class="ghost" data-action="remove-session-ex" data-ex="${e.id}">Quitar ejercicio</button></div></div>`}
 function timerView(){return `<div class="title">Temporizador</div><div class="card"><div class="timer" id="timerDigits">${formatTime(getRemaining())}</div><div class="row" style="justify-content:center"><button data-action="timer-toggle">${timer.running?'Pausar':'Iniciar'}</button><button class="secondary" data-action="timer-reset">Reiniciar</button></div><div class="actions" style="justify-content:center"><button class="secondary" data-action="timer-add" data-seconds="15">+15 s</button><button class="secondary" data-action="timer-add" data-seconds="30">+30 s</button><button class="secondary" data-action="timer-add" data-seconds="60">+1 min</button></div><hr class="hr"><div class="fieldgrid"><div><label>Duración (segundos)</label><input type="number" id="timerCustom" min="1" value="${Math.max(1,Math.round(getRemaining()))}"></div><div style="display:flex;align-items:end"><button class="secondary" data-action="timer-set">Configurar</button></div></div><div class="actions"><button class="secondary" data-action="back-workout">Volver al entrenamiento</button><button class="ghost" data-go="home">Inicio</button></div></div><p class="muted small">El temporizador se calcula mediante marcas de tiempo. Algunos navegadores pueden suspender avisos cuando la aplicación está en segundo plano.</p>`}
 function chooseDayView(r){return `<div class="title">Elegir día</div><div class="card"><div class="subtitle">${esc(r.name)}</div><p class="muted">Selecciona un día para iniciar el registro. Si todavía no has añadido ejercicios, podrás añadirlos dentro del entrenamiento.</p>${r.days.map(d=>`<div class="row between" style="padding:8px 0;border-top:1px solid var(--line)"><div><b>Día ${r.days.indexOf(d)+1}</b><div class="small muted">${(Array.isArray(d.exercises)?d.exercises.length:0)} ejercicios</div></div><button data-action="start-day" data-routine="${r.id}" data-day="${d.id}">Empezar</button></div>`).join('')}<div class="actions"><button class="secondary" data-go="routines">Volver a mis rutinas</button></div></div>`}
 // Nomenclatura española de ejercicios, musculatura y material.
@@ -421,16 +410,16 @@ function libraryView(){
  const q=window.__GYMLOG_LIB_Q||'',group=window.__GYMLOG_LIB_GROUP||'Todos';
  const source=eligibleExercises();
  const fold=t=>normalizeLabel(t);
- const items=source.filter(e=>(group==='Todos'||e.group===group)&&(!q||fold([e.name,e.group,e.subgroup,e.equipment,e.variant].join(' ')).includes(fold(q))));
+ const items=source.filter(e=>(group==='Todos'||e.group===group)&&(!q||GymCatalog.search(e,q)));
  return `<div class="title">Biblioteca de ejercicios</div>
- <div class="card"><p class="small muted">Ilustraciones de ejercicios: <a href="https://repdb.co" target="_blank" rel="nofollow noopener">RepDB</a>.</p>
+ <div class="card"><p class="small muted">Biblioteca maestra en revisión. Las imágenes externas pendientes de autorización no se muestran.</p>
  <div class="fieldgrid"><div><label>Buscar ejercicio</label><input id="libSearch" placeholder="Nombre o músculo" value="${esc(q)}"></div>
  <div><label>Grupo muscular</label><select id="libGroup"><option>Todos</option>${[...new Set(source.map(e=>e.group))].sort((a,b)=>a.localeCompare(b,'es')).map(g=>`<option ${g===group?'selected':''}>${esc(g)}</option>`).join('')}</select></div></div>
  <div class="actions"><button data-action="new-exercise">＋ Crear ejercicio personal</button>
  </div></div>
  <div class="muted small">${items.length} ejercicios</div>
  ${items.map(e=>`<div class="card"><div class="row" style="gap:13px;align-items:flex-start">
- <button type="button" class="exercise-thumb-btn" data-exercise-detail="catalog" data-exercise-id="${esc(e.id)}" aria-label="Ver imagen de ${esc(e.name)}"><img class="exercise-cover" src="${esc(e.imageUrl||FALLBACK_IMAGE())}" alt="Ilustración de ${esc(e.name)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(FALLBACK_IMAGE())}'"></button>
+ <button type="button" class="exercise-thumb-btn" data-exercise-detail="catalog" data-exercise-id="${esc(e.id)}" aria-label="Ver imagen de ${esc(e.name)}"><img class="exercise-cover" src="${esc((e.isExcel?GymCatalog.media(e):e.imageUrl)||FALLBACK_IMAGE())}" alt="Ilustración de ${esc(e.name)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(FALLBACK_IMAGE())}'"></button>
  <div style="min-width:0;flex:1"><button type="button" class="exercise-open" data-exercise-detail="catalog" data-exercise-id="${esc(e.id)}"><b>${esc(e.name)}</b> <span class="exercise-open-icon">ⓘ</span></button><div class="small muted">${esc(e.group)}${e.isCustom?' · Personalizado':''}</div>
  <div class="small media-links">${e.pageUrl?`<a href="${esc(e.pageUrl)}" target="_blank" rel="noopener">Ficha de ejercicio</a>`:''}
  </div></div>
@@ -456,19 +445,19 @@ function openExerciseDetail(ex){
  const originalName=String(ex.name||ex.exerciseNameSnapshot||'Ejercicio');
  const matched=matchedCatalogExercise(ex);
  const ref=matched||ex;
- const image=safeMediaUrl(ref.imageUrl||ex.imageUrl);
+ const image=safeMediaUrl(ref.isExcel?GymCatalog.media(ref):ref.imageUrl||ex.imageUrl);
  const video=safeMediaUrl(ref.referenceVideoUrl||ex.referenceVideoUrl);
- const imageEnd=safeMediaUrl(ref.imageFinalUrl||ex.imageFinalUrl);
+ const imageEnd=safeMediaUrl(ref.isExcel?'':ref.imageFinalUrl||ex.imageFinalUrl);
  const group=ref.group||ex.group||'Sin grupo asignado';
  const gif=/\.(gif)(?:[?#]|$)/i.test(video),movie=/\.(mp4|webm|ogg)(?:[?#]|$)/i.test(video);
  const overlay=document.createElement('div');overlay.className='exercise-modal-backdrop';overlay.id='exerciseDetailBackdrop';
  overlay.style.zIndex='2100';
  overlay.innerHTML=`<section class="exercise-modal exercise-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="exDetailTitle">
-   <div class="row between"><div style="min-width:0"><h2 class="exercise-modal-title" id="exDetailTitle">${esc(originalName)}</h2><div class="muted small">${esc(group)}</div></div><button type="button" class="ghost" id="exerciseDetailClose" aria-label="Cerrar ficha">✕</button></div>
+   <div class="row between"><div style="min-width:0"><h2 class="exercise-modal-title" id="exDetailTitle">${esc(originalName)}</h2><div class="muted small">${esc(group)}${ref.english?' · '+esc(ref.english):''}</div></div><button type="button" class="ghost" id="exerciseDetailClose" aria-label="Cerrar ficha">✕</button></div>
    <div class="exercise-detail-label">Imagen del ejercicio</div>
    ${image?`<img class="exercise-detail-image" src="${esc(image)}" alt="Ilustración: ${esc(originalName)}" id="exerciseDetailImage" loading="eager">`:'<div class="exercise-detail-placeholder">Sin imagen asignada</div>'}
    ${imageEnd?`<div class="exercise-detail-label">Otra posición del movimiento</div><img class="exercise-detail-image" src="${esc(imageEnd)}" alt="Otra posición: ${esc(originalName)}" loading="lazy" onerror="this.style.display='none'">`:''}
-   ${ref.instructions?`<div class="exercise-detail-label">Ejecución</div><p class="small">${esc(ref.instructions)}</p>`:''}
+   ${ref.primary?.length?`<div class="exercise-detail-label">Músculos principales</div><p>${esc(ref.primary.join(", "))}</p>`:''}${ref.secondary?.length?`<div class="exercise-detail-label">Músculos secundarios</div><p>${esc(ref.secondary.join(", "))}</p>`:''}${ref.pattern?`<p class="small muted">${esc(ref.pattern)} · ${esc(ref.equipment)}</p>`:''}${ref.instructions?`<div class="exercise-detail-label">Ejecución</div><p class="small">${esc(ref.instructions)}</p>`:'<p class="small muted">Ficha técnica pendiente de revisión.</p>'}
    <div class="actions">${image?`<a class="ghost" style="display:inline-flex;align-items:center;border:1px solid #ccc;border-radius:10px;padding:10px 14px;text-decoration:none;color:#171717" href="${esc(image)}" target="_blank" rel="noopener noreferrer">Ampliar imagen</a>`:''}<button class="secondary" type="button" id="exerciseDetailDone">Cerrar</button></div>
   </section>`;
  document.getElementById('exerciseDetailBackdrop')?.remove();document.body.appendChild(overlay);
