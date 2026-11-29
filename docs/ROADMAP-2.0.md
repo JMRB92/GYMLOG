@@ -20,18 +20,18 @@ Base: v1.15. Rama de desarrollo aislada; no publicar en main hasta completar pru
 - [ ] 15. Temporizador automático y flotante (panel y persistencia verificados en Chromium; avisos y técnicas avanzadas pendientes)
 - [ ] 16. Cardio y movilidad (duración, distancia, resistencia, inclinación; pruebas en curso)
 - [ ] 17. Mapa muscular (recuento, frecuencia y fecha última por periodo; esquema pendiente de refinamiento)
-- [ ] 18. Estadísticas avanzadas (unidades históricas separadas en gráficas, precarga/copia convertida con unidad conocida; ritmo/velocidad implementados; faltan gráficas temporales y más casos)
+- [ ] 18. Estadísticas avanzadas (gráfica temporal diaria y unidades separadas; faltan más gráficas y casos límite)
 - [ ] 19. Récords (avisos tras guardado, mejora respecto a marca previa y unidad conocida; pruebas de lógica superadas; faltan marcas adicionales y prueba de aviso real)
-- [ ] 20. Resúmenes compartibles (TXT y descarga PNG; pendiente confirmación binaria y PDF)
-- [ ] 21. Calendario y planificación (agenda y cuadrícula mensual con navegación y selección; faltan edición, descansos y estados completos)
-- [ ] 22. Rutinas oficiales (7 plantillas, 4 nuevas; revisión individual pendiente)
-- [ ] 23. Generador de rutinas (2–4 días, gimnasio, hipertrofia; faltan objetivos, equipamiento y restricciones)
-- [ ] 24. Sobrecarga progresiva (asistente manual de rango 8–12 y RIR; falta integración con historial)
-- [ ] 25. 20 calculadoras deportivas (17 disponibles: 3 anteriores + 14 nuevas; faltan nivel de fuerza, comparación y grasa corporal)
-- [ ] 26. Peso y medidas
-- [ ] 27. Fotografías
-- [ ] 28. Logros, objetivos y rachas
-- [ ] 29. Academy
+- [ ] 20. Resúmenes compartibles (TXT y PNG verificados; PDF y periodos pendientes)
+- [ ] 21. Calendario y planificación (agenda, navegación, descansos y cambios de fecha verificados; faltan estados parciales y edición avanzada)
+- [ ] 22. Rutinas oficiales (10 plantillas, 200 posiciones; 3 originales conservadas; revisión deportiva y ampliación pendientes)
+- [ ] 23. Generador de rutinas (objetivo, equipo y experiencia iniciales; faltan restricciones, prioridades y más configuraciones)
+- [ ] 24. Sobrecarga progresiva (sugerencias desde historial comparable; faltan rangos personalizados, análisis de varias sesiones y prueba de interfaz)
+- [ ] 25. 20 calculadoras deportivas (20 disponibles; 17 nuevas con pruebas numéricas; fuerza relativa y objetivo personal, falta baremo poblacional fiable y auditoría de las 3 heredadas)
+- [ ] 26. Peso y medidas (registro de nueve medidas y persistencia; faltan gráficas y edición)
+- [ ] 27. Fotografías (compresión local JPEG y persistencia verificada; faltan comparación, cifrado opcional y pruebas de recuperación)
+- [ ] 28. Logros, objetivos y rachas (objetivo semanal, racha sin penalizar descansos y logros por sesiones; falta ampliar objetivos)
+- [ ] 29. Academy (cinco artículos iniciales propios; ampliar referencias, contenidos y revisión)
 - [ ] 30. Importación de otras aplicaciones
 - [ ] 31. Exportación CSV, XLSX y PDF
 - [ ] 32. Modo PRO
@@ -174,7 +174,18 @@ Estado Alfa 8: 65/65 comprobaciones de lógica ejecutadas sobre el código remot
 - [x] 14 calculadoras adicionales con 15 pruebas numéricas y de validación; regresión https://github.com/JMRB92/GYMLOG/actions/runs/46272664048 .
 - [x] Lógica de precarga con unidades conocidas, avisos de mejora, ritmo/velocidad y mes bisiesto; pruebas superadas en la ejecución anterior.
 - [ ] Validar correcciones adicionales de unidades en detalle/copia y ritmo con distancia parcial; comprobar aviso real, temporizador interno y edición de rutina.
-- [ ] Prueba integral nueva: generador, progresión, calculadoras, calendario y descarga PNG. Ejecución 46272740559 falló al comparar una firma binaria doblemente escapada; corregida usando bytes.fromhex. Último estado observado in_progress / pendiente — https://api.github.com/repos/JMRB92/GYMLOG/actions/runs/46272850419 .
+- [x] Prueba integral Alfa 9 de generador, progresión, calculadoras, calendario y firma PNG superada: https://github.com/JMRB92/GYMLOG/actions/runs/46272850419 .
 - [ ] Completar tres calculadoras restantes (nivel de fuerza con referencias, comparación de ejercicios y estimación de grasa), estadísticas temporales, calendario completo, progresión desde historial, revisión anatómica independiente y autorización LYFTA. Sin publicación.
 
 Estado: 85 pruebas de lógica superadas en CI de 46272664048 (23 almacenamiento, 5 interfaz, 11 catálogo, 17 entrenamiento, 3 mapa, 9 estadísticas, 2 planificación, 15 calculadoras). Maestro 1/38 verificadas, 25 en curso (02–25 y 36), 12 pendientes. No tachar módulos completos mientras falten criterios de aceptación. 11 ilustraciones propias declaradas y 14 pares ambiguos permanecen pendientes.
+
+## Alfa 10
+- [x] Cierre de la regresión pendiente Alfa 9, incluida firma PNG: https://github.com/JMRB92/GYMLOG/actions/runs/46272903762 .
+- [x] Añadidas tres herramientas: fuerza relativa frente a objetivo personal (no baremo poblacional), comparación aritmética (no equivalencias), grasa estimada Deurenberg (PMID 2043597). 20 herramientas disponibles; 17 nuevas con 19 pruebas de calculadoras. Falta validar exhaustivamente las tres heredadas.
+- [x] Tres rutinas oficiales nuevas (mancuernas, calistenia y TRX). Total 10 rutinas y 200 posiciones, 95 originales conservadas. Generador con equipo, objetivo y experiencia, sugerencia histórica con unidad y variante coincidentes: lógica y regresión superadas https://github.com/JMRB92/GYMLOG/actions/runs/46276446008 .
+- [x] Medidas, foto comprimida local y recuperación tras recarga, objetivo semanal, cinco artículos Academy, descanso y cambio de fecha comprobados en Chromium: https://github.com/JMRB92/GYMLOG/actions/runs/46276558766 .
+- [x] Lógica de gráfica temporal diaria y estados de agenda comprobada.
+- [ ] Validación de importación personal y avisos al descargar copias con fotografías. Cambio fa908ed80f64c3f766fbc6b0773449c5c903f1c4; CI completed / success — https://api.github.com/repos/JMRB92/GYMLOG/actions/runs/46276632524. Falta prueba específica de importación y recuperación de fotos.
+- [ ] Comparación visual de fotos, cifrado opcional, gráficas de medidas, ampliar Academy, revisar fuentes, eliminar fotos también de copias según elección explícita, ampliar objetivos y estadísticas, validar progresión en pantalla y los temporizadores pendientes.
+
+Estado maestro Alfa 10: 1/38 verificadas, 29 en curso (02–29 y 36), 8 pendientes. 97 pruebas de lógica (23 almacenamiento + 74 Node), CI Chromium superada en 46276558766. El límite inicial es 30 fotos comprimidas en la base local; copias completas e internas pueden incluirlas, sin cifrar. No se toca main. Pendientes 14 pares ambiguos, revisión anatómica, autorización LYFTA y pruebas multinavegador.
