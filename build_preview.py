@@ -1,7 +1,10 @@
 from pathlib import Path
 import re,json,base64
-root=Path('/mnt/data/gymlog_v114_build')
-s=(root/'index.html').read_text()
+root=Path(__file__).resolve().parent
+s=(root/'index.html').read_text(encoding='utf-8')
+for css in ['css/base.css','css/ui.css']:
+ s=s.replace('<link rel="stylesheet" href="'+css+'">','<style>'+(root/css).read_text(encoding='utf-8')+'</style>')
+s=s.replace('<script src="js/ui.js"></script>','<script data-module="ui">'+(root/'js/ui.js').read_text(encoding='utf-8')+'</script>')
 for name in ['favicon-32.png','apple-touch-icon.png','gym-log-logo.png','assets-gymlog247-qr.png','doblejota-logo.png','icon-192.png','icon-512.png','icon-512-maskable.png']:
  path=root/name
  data='data:image/png;base64,'+base64.b64encode(path.read_bytes()).decode()
@@ -14,6 +17,6 @@ config=json.loads((root/'config/pro-config.json').read_text())
 injected='window.__GYMLOG_CATALOG__='+json.dumps(cat,ensure_ascii=False,separators=(',',':'))+';window.__GYMLOG_ROUTINES__='+json.dumps(routines,ensure_ascii=False,separators=(',',':'))+';window.GYMLOG_PRO_PASSWORD='+json.dumps(config.get('password',''))+';'
 s=s.replace('<script>\n(()=>{', '<script>'+injected+'</script>\n<script>\n(()=>{',1)
 s=s.replace("if('serviceWorker' in navigator&&location.protocol!=='file:')","if(false&&'serviceWorker' in navigator&&location.protocol!=='file:')")
-p=root/'GYM_LOG_v1.14_prueba.html'
+p=root/'GYM_LOG_v2.0_alfa3_prueba.html'
 p.write_text(s)
 print(p,p.stat().st_size, 'embedded:',s.count('__GYMLOG_CATALOG__'))

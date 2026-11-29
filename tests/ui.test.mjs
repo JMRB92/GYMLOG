@@ -1,0 +1,10 @@
+import {readFileSync} from 'node:fs';
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+await import('../js/ui.js');
+const ui=globalThis.GymUI;
+test('Cinco destinos de navegación, sin duplicados',()=>{assert.equal(ui.navigation.length,5);assert.equal(new Set(ui.navigation.map(x=>x[0])).size,5);assert.equal(ui.activePage('history'),'progress');assert.equal(ui.activePage('settings'),'more');assert.equal(ui.activePage('workout'),'routines')});
+test('Preferencias válidas y valor por defecto',()=>{assert.equal(ui.theme('dark'),'dark');assert.equal(ui.theme('light'),'light');assert.equal(ui.theme('wrong'),'auto')});
+test('Resumen semanal usa solo sesiones completadas dentro de la semana',()=>{const at=new Date(2026,10,26,12);const completedAt=new Date(2026,10,23,12).toISOString();const sessions=[{status:'completed',completedAt,exercises:[{sets:[{completed:true},{completed:false}]}]},{status:'active',completedAt},{status:'completed',completedAt:new Date(2026,10,22,12).toISOString()},{status:'completed',completedAt:new Date(2026,10,28,12).toISOString()}];assert.deepEqual(ui.weeklySummary(sessions,at),{count:1,sets:1,days:[1,0,0,0,0,0,0]})});
+test('Pantalla inicial no inventa sesiones y conserva destinos',()=>{const html=ui.dashboard({sessions:[]},String,new Date(2026,10,26));assert.match(html,/Entrenamientos<\/span><strong>0/);assert.match(html,/data-go="history"/);for(const x of ['calculators','history','timer','settings'])assert.match(ui.moreMarkup(),new RegExp('data-go="'+x+'"'))});
+test('Render utiliza selector múltiple y carga los componentes',()=>{const h=readFileSync(new URL('../index.html',import.meta.url),'utf8');assert.ok(h.includes("$$('.nav button').forEach"));assert.match(h,/src="js\/ui.js"/);assert.match(h,/href="css\/ui.css"/);assert.ok(h.includes('GymUI.navMarkup()'))});

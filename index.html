@@ -2,164 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffcc00"><meta name="description" content="GYM LOG: registra tus entrenamientos, rutinas, series, cargas y progreso de forma local."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GYM LOG"><title>GYM LOG v1.15</title>
-<style>
-:root{
- --accent:#ffcc00;--accent2:#fff1a6;--accent-dark:#e31b23;
- --bg:#f4f4f4;--card:#fff;--ink:#171717;--muted:#666;--line:#dedede;
- --danger:#c9151e;--black:#080808;--red:#ed1c24;--yellow:#ffd400;
- --shadow:0 5px 18px rgba(0,0,0,.055)
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,select,textarea{font:inherit}
-button{border:0;border-radius:10px;padding:11px 15px;background:var(--black);color:#fff;font-weight:750;cursor:pointer;transition:transform .12s,background .12s,box-shadow .12s}
-button:hover{background:#292929;box-shadow:0 3px 10px #0002}
-button:active{transform:scale(.98)}
-button.secondary{background:#fff0a3;color:#191919;border:1px solid #e6c300}
-button.ghost{background:transparent;color:#171717;border:1px solid #c9c9c9}
-button.danger{background:var(--danger);color:#fff}
-button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cfcfcf;border-radius:10px;background:#fff;color:var(--ink);outline:none}
-input:focus,select:focus,textarea:focus{border-color:#e0b500;box-shadow:0 0 0 3px #ffcc003d}
-label{font-size:13px;color:#555;display:block;margin-bottom:6px;font-weight:650}
-.app{max-width:1100px;margin:auto;padding-bottom:86px}
-.top{position:sticky;top:0;background:#0b0b0bf5;color:white;backdrop-filter:blur(12px);z-index:5;border-bottom:3px solid var(--yellow);padding:10px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px}
-.brandlockup{display:flex;align-items:center;gap:11px;min-width:0}
-.brand-logo{width:48px;height:48px;object-fit:cover;border-radius:12px;border:1px solid #ffcc00;box-shadow:0 0 0 2px #ed1c242b}
-.brandtext{min-width:0}
-.brand{font-size:22px;line-height:1.05;font-weight:950;letter-spacing:1.1px;color:#fff}
-.brand span{color:var(--yellow)}
-.top small{color:#d2d2d2;font-size:12px}.top-tagline{grid-column:1/-1;display:block;text-align:left;font-size:12px!important;line-height:1.35;padding:2px 8px 1px;white-space:normal}.top-actions{justify-content:flex-end;min-width:0}
-.top .row{gap:7px}
-.top button{font-size:12px;padding:9px 11px;white-space:nowrap}
-.top button[data-action="share-link"]{background:#ffd400!important;color:#111!important;border:2px solid #ffd400!important;font-weight:900;text-shadow:none;box-shadow:0 2px 8px #ffd40030}
-.top button[data-action="share-link"]:hover{background:#fff!important;color:#111!important;border-color:#fff!important}
-main{padding:16px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#101010;border-top:2px solid var(--yellow);display:flex;justify-content:center;z-index:10;padding:7px max(4px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom));gap:3px;box-shadow:0 -6px 22px #00000012}
-.nav button{flex:1;max-width:170px;background:transparent;color:#c9c9c9;padding:8px 2px;font-size:12px;border-radius:9px}
-.nav button.active{color:#111;background:var(--yellow)}
-.nav .ico{display:block;font-size:19px;margin-bottom:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid #e0e0e0;border-radius:16px;padding:17px;margin-bottom:13px;box-shadow:var(--shadow)}
-.row{display:flex;align-items:center;gap:8px}
-.between{justify-content:space-between}
-.wrap{flex-wrap:wrap}
-.muted{color:var(--muted)}
-.small{font-size:12px}
-.title{font-size:clamp(23px,4vw,29px);line-height:1.2;font-weight:900;letter-spacing:-.5px;margin:7px 0 17px}
-.subtitle{font-weight:850;font-size:18px;margin:4px 0 11px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.actions button{flex:0 0 auto}
-.pill{border-radius:99px;background:#fff1a6;color:#302700;padding:5px 10px;font-size:12px;font-weight:750}
-.daystrip{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}
-.daystrip button{white-space:nowrap;flex-shrink:0}
-.daystrip button.selected{background:var(--yellow);color:#111}
-.exercise{padding:14px 0;border-top:1px solid var(--line)}
-.exercise:first-child{border-top:0}
-.sethead,.setrow{display:grid;grid-template-columns:32px minmax(62px,1fr) minmax(62px,1fr) 54px;gap:7px;align-items:center}
-.sethead{font-size:11px;color:var(--muted);padding:6px 0;font-weight:700}
-.setrow{margin:5px 0}
-.setrow input{padding:9px 5px;text-align:center}
-.setrow button{padding:9px 0}
-.done{background:#dcfce7!important;color:#166534!important}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
-.empty{padding:32px 16px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #ccc;border-radius:14px}
-.fieldgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:11px}
-.timer{font-size:52px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;padding:20px 0}
-.progressbar{height:9px;background:#e7e7e7;border-radius:10px;overflow:hidden}
-.progressbar div{height:100%;background:linear-gradient(90deg,var(--red),var(--yellow))}
-.notice{background:#fff6c7;border:1px solid #f1d34f;color:#3f3200;padding:12px;border-radius:11px;margin-bottom:13px}
-.hidden{display:none!important}
-.tag{font-size:12px;color:var(--muted)}
-.stickytools{position:sticky;top:60px;z-index:4;background:var(--bg);padding:7px 0 10px}
-.exercise-title{font-weight:800}
-.backupbox{border:1px dashed #b7a03c;background:#fffdf2;padding:14px;border-radius:12px}
-.version-tag{position:fixed;right:8px;bottom:76px;font-size:10px;color:#777;opacity:.8;z-index:9;pointer-events:none;background:#fff;padding:3px 6px;border:1px solid #e5e5e5;border-radius:6px}
-.hr{border:0;border-top:1px solid var(--line);margin:15px 0}
-h3{margin:0 0 5px}
-p{margin:6px 0 10px}
-a{color:#a30e16}
-
-/* v1.08: selección de rutinas y calendario de actividad */
-.routine-state{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;border-radius:99px;padding:5px 9px;background:#f0f0f0;color:#333}
-.routine-state.active{background:#dcfce7;color:#166534}
-.template-note{border-left:4px solid var(--yellow);padding:9px 11px;background:#fff9d8;border-radius:8px;font-size:12px;color:#4a3b00;margin:8px 0}
-.calendar-scroll{height:365px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:12px;background:#fff;padding:7px}
-.calendar-weekdays,.calendar-week{display:grid;grid-template-columns:28px repeat(7,minmax(0,1fr));gap:4px;align-items:stretch}
-.calendar-weekdays{position:sticky;top:-7px;background:#fff;z-index:2;padding:5px 0 8px;font-size:10px;text-align:center;color:var(--muted);font-weight:800}
-.calendar-week{min-height:39px;margin-bottom:4px}
-.calendar-month{display:flex;align-items:center;justify-content:center;overflow:hidden;color:#666;font-size:9px;font-weight:850;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;border-right:1px solid #eee}
-.calendar-day{border-radius:7px;min-width:0;width:100%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#171717;background:#ffcc00;border:1px solid #e7b900;position:relative;padding:0;min-height:35px}.calendar-day:focus-visible{outline:3px solid #111;outline-offset:1px;z-index:1}.calendar-day.trained{background:#39a852;border-color:#27883d;color:#fff}
-.calendar-day.trained{background:#39a852;border-color:#27883d;color:#fff}
-.calendar-day.today{outline:3px solid #171717;outline-offset:-3px}
-.calendar-day.future{opacity:.68}
-.calendar-day.empty-day{background:transparent;border-color:transparent}
-.calendar-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#555;margin-top:10px}
-.legend-dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.exercise-modal-backdrop{position:fixed;inset:0;background:#0009;z-index:100;display:flex;align-items:center;justify-content:center;padding:14px}
-.exercise-modal{width:min(100%,520px);max-height:88dvh;overflow:auto;background:#fff;border-radius:18px;padding:18px;box-shadow:0 18px 60px #0005}
-.exercise-modal-title{font-size:21px;font-weight:900;margin:0 0 4px}
-.progress-chart{width:100%;height:auto;display:block;overflow:visible;max-height:280px}.progress-chart text{font-family:Arial,sans-serif;font-weight:400}.chart-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:8px 0}.chart-legend span{display:flex;align-items:center;gap:5px}.chart-swatch{width:18px;height:3px;display:inline-block;border-radius:3px}
-@media(max-width:520px){.calendar-scroll{height:330px;padding:5px}.calendar-weekdays,.calendar-week{grid-template-columns:22px repeat(7,minmax(0,1fr));gap:3px}.calendar-week{min-height:35px}.calendar-day{font-size:11px}.calendar-month{font-size:8px}.routine-state{font-size:11px}}
-
-@media(max-width:520px){
- .top{padding:9px 10px;gap:7px 6px;grid-template-columns:minmax(0,1fr) auto}.brandlockup{gap:7px}.brand-logo{width:40px;height:40px}.brand{font-size:19px}.top-tagline{font-size:12px!important;padding:3px 4px 1px}.top button{padding:8px 9px;font-size:11px}
- main{padding:13px}.card{padding:14px}.nav button{font-size:11px}
-}
-@media(min-width:700px){
- .version-tag{bottom:8px}main{padding:24px}
- .nav{top:0;bottom:auto;position:sticky;justify-content:flex-end;padding:0 16px;border-top:0;border-bottom:1px solid #2c2c2c}
- .nav button{flex:0 0 95px}
- .top{top:0}.app{padding-bottom:20px}.stickytools{top:50px}
-}
-
-/* Ajustes v1.10: herramientas de rutinas siempre accesibles y alineadas */
-.top{position:sticky;top:0;isolation:isolate}
-.top-tagline{justify-self:stretch;text-align:left;grid-column:1/-1;margin:0;padding:2px 0 1px}
-.routines-toolbar{position:sticky;top:82px;z-index:4;background:var(--bg);padding:8px 0 10px;margin:-3px 0 8px;border-bottom:1px solid #dedede}
-.routines-toolbar .title{margin:0 0 9px}
-.routines-toolbar-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.routines-toolbar-actions button{width:100%;min-width:0}
-@media(max-width:520px){.routines-toolbar{top:92px}.routines-toolbar .title{font-size:22px}.routines-toolbar-actions button{padding:10px 8px;font-size:13px}}
-@media(min-width:700px){.routines-toolbar{top:82px;display:flex;align-items:center;justify-content:space-between;gap:16px}.routines-toolbar .title{margin:0}.routines-toolbar-actions{display:flex}.routines-toolbar-actions button{width:auto;min-width:150px}}
-
-
-/* v1.10 additions */
-.modal-backdrop{position:fixed;inset:0;background:#000b;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}.modal-panel{background:#fff;color:#171717;border-radius:18px;width:min(560px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 70px #0008}.modal-head{padding:16px 18px;border-bottom:1px solid #ddd;font-weight:900;font-size:19px}.modal-scroll{padding:16px 18px;overflow:auto;line-height:1.5}.modal-actions{padding:12px 16px;display:grid;gap:8px;border-top:1px solid #ddd}.modal-actions button{width:100%}.ad-qr{display:block;width:min(100%,390px);max-height:52vh;object-fit:contain;margin:8px auto;border-radius:10px}.ad-follow{font-weight:900;text-align:center;font-size:22px;color:#d83d75;margin:6px 0}.exercise-link{color:inherit;text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:3px}.reorder{display:flex;gap:5px}.reorder button{padding:6px 9px}.ref-video{font-size:12px;margin-left:5px}.chart-wrap{width:100%;overflow:hidden}.readonly-day{border-top:1px solid var(--line);padding:10px 0}.readonly-day h4{margin:0 0 6px}.privacy-copy{max-height:190px;overflow:auto;padding:0 2px}.ad-qr{cursor:pointer}.pro-active{background:#e8f8eb;border:1px solid #9bd3a5;padding:9px;border-radius:9px;color:#14532d;font-weight:800}
-.exercise-cover{width:108px;height:94px;object-fit:contain;background:#f8f8f8;border:1px solid #e7e7e7;border-radius:10px;flex-shrink:0}.exercise-inline-image{width:64px;height:64px;object-fit:contain;background:#fff;border:1px solid #e7e7e7;border-radius:8px;float:left;margin:1px 12px 7px 0}.media-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}.media-links a{color:#a71919;text-decoration:underline}@media(max-width:520px){.exercise-cover{width:80px;height:78px}}
-
-/* v1.14: siete secciones, accesibles también en pantallas estrechas */
-.nav{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;justify-content:safe center}
-.nav button{min-width:64px;max-width:140px;flex:1 0 auto;white-space:nowrap}
-@media(max-width:600px){.nav{overflow-x:hidden;justify-content:space-between;gap:0;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}.nav button{flex:1 1 0;min-width:0;max-width:none;font-size:clamp(8px,2.2vw,10px);padding:6px 0}.nav button[data-page="calculators"]{flex:1.25 1 0}.nav .ico{font-size:18px}.app{padding-bottom:100px}.version-tag{bottom:88px}}
-/* Ficha de ejercicio mostrada al pulsar nombre o imagen */
-.exercise-open{display:inline;border:0;background:transparent;color:inherit;box-shadow:none;padding:0;text-decoration:underline;text-decoration-color:#c7a500;text-decoration-thickness:2px;text-underline-offset:3px;text-align:left;font:inherit;font-weight:inherit;white-space:normal}
-.exercise-open:hover,.exercise-open:focus-visible{background:#fff3b6;color:#151515;box-shadow:none}
-.exercise-thumb-btn{background:transparent;border:0;padding:0;box-shadow:none;flex:0 0 auto}
-.exercise-thumb-btn:hover,.exercise-thumb-btn:focus-visible{background:transparent;box-shadow:0 0 0 3px #ffd400;border-radius:10px}
-.exercise-detail-image{width:100%;max-height:370px;object-fit:contain;border:1px solid #e5e5e5;background:#fafafa;border-radius:12px}
-.exercise-detail-gif{max-height:340px}
-.exercise-detail-placeholder{border:1px dashed #d1d5db;background:#f9fafb;border-radius:12px;padding:18px;text-align:center;color:#666}
-.exercise-detail-dialog{max-width:600px;max-height:min(88dvh,810px)}
-.exercise-detail-label{font-size:12px;font-weight:850;color:#585858;margin-top:14px;margin-bottom:6px}
-.exercise-open-icon{font-size:12px;font-weight:500;color:#805600}
-.calc-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.calc-tab{min-width:0;text-align:left;background:white;border:1px solid #d7d7d7;color:#222;padding:12px;border-radius:12px;box-shadow:none;white-space:normal;font-size:14px}
-.calc-tab small{display:block;font-size:11px;color:#666;font-weight:500;margin-top:4px;line-height:1.35}
-.calc-tab.selected{background:#fff1ab;border:2px solid #cfa800;color:#111;padding:11px}
-.calc-result{background:#101010;color:white;border-radius:14px;padding:17px;margin-top:15px}
-.calc-number{font-size:32px;font-weight:900;color:#ffd400;line-height:1.2}
-.calc-result .muted{color:#ddd}
-.calc-hint{font-size:12px;color:#777}
-@media(max-width:500px){.calc-tab{font-size:12px;padding:8px}.calc-tab small{font-size:10px}.calc-tab.selected{padding:7px}}
-.calc-explain{margin-top:12px;padding:13px;border-radius:12px;background:#fffdf5;border:1px solid #e5dec7;line-height:1.55;text-align:left;color:#232323;font-size:13px}.calc-explain p{margin:8px 0}.calc-scale{display:grid;gap:5px;margin:8px 0}.calc-scale span{font-size:12px;background:#f2f2f2;padding:7px 9px;border-radius:7px}.calc-scale .calc-current{background:#fff0a3;border:1px solid #dfb91a;font-weight:750}.calc-result .calc-number{font-variant-numeric:tabular-nums}
-</style></head>
+<meta name="theme-color" content="#ffcc00"><meta name="description" content="GYM LOG: registra tus entrenamientos, rutinas, series, cargas y progreso de forma local."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GYM LOG"><title>GYM LOG 2.0 alfa 3</title>
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/ui.css"></head>
 <body><div class="app">
-<header class="top"><div class="brandlockup"><img class="brand-logo" src="gym-log-logo.png" alt="Logotipo GYM LOG"><div class="brandtext"><div class="brand">GYM <span>LOG</span></div></div></div><div class="row top-actions"><button class="ghost small" data-action="share-link">Compartir Gymlog</button><button id="quickResume" class="secondary hidden">Reanudar</button></div><small id="topSub" class="top-tagline">Tu entrenamiento, sin complicaciones</small></header><div class="version-tag" aria-label="Versión de desarrollo 2.0 alpha 2">v2.0 alfa 2</div>
-<nav class="nav" id="nav">
-<button data-page="home" class="active"><span class="ico">⌂</span>Inicio</button><button data-page="routines"><span class="ico">▤</span>Rutinas</button><button data-page="library"><span class="ico">＋</span>Biblioteca</button><button data-page="calculators"><span class="ico">▦</span>Calculadoras</button><button data-page="history"><span class="ico">◷</span>Historial</button><button data-page="progress"><span class="ico">↗</span>Progreso</button><button data-page="settings"><span class="ico">⚙</span>Ajustes</button>
-</nav><main id="main"></main></div>
+<header class="top"><div class="brandlockup"><img class="brand-logo" src="gym-log-logo.png" alt="Logotipo GYM LOG"><div class="brandtext"><div class="brand">GYM <span>LOG</span></div></div></div><div class="row top-actions"><button class="ghost small" data-action="share-link">Compartir Gymlog</button><button id="quickResume" class="secondary hidden">Reanudar</button></div><small id="topSub" class="top-tagline">Tu entrenamiento, sin complicaciones</small></header><div class="version-tag" aria-label="Versión de desarrollo 2.0 alfa 3">v2.0 alfa 3</div>
+<nav class="nav" id="nav" aria-label="Navegación principal"></nav><main id="main"></main></div>
+<script src="js/ui.js"></script>
 <script>
 (()=>{'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -340,11 +188,11 @@ async function startSession(routine,day){
  if(!await save()){db.activeSession=previousSession;return}
  page='workout';render();window.scrollTo(0,0);
 }
-function go(p){page=p;render();}
-function render(){ if(!bootReady)return; $('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#quickResume').classList.toggle('hidden',!(db.activeSession&&db.activeSession.status==='active')||page==='workout');let main=$('#main');if(page==='home')main.innerHTML=homeView();if(page==='routines')main.innerHTML=routinesView();if(page==='library')main.innerHTML=libraryView();if(page==='calculators')main.innerHTML=calculatorsView();if(page==='history')main.innerHTML=historyView();if(page==='progress')main.innerHTML=progressView();if(page==='settings')main.innerHTML=settingsView();if(page==='workout')main.innerHTML=workoutView();if(page==='timer')main.innerHTML=timerView();bind();if(page==='calculators')bindCalculator();if(page==='home'){const cal=$('#calendarScroll');if(cal)cal.scrollTop=cal.scrollHeight;}}
+function go(p){page=p;render();window.scrollTo(0,0)}
+function render(){if(!bootReady)return;document.documentElement.dataset.theme=GymUI.theme(db.settings.theme);const active=GymUI.activePage(page);$$('.nav button').forEach(b=>{const selected=b.dataset.page===active;b.classList.toggle('active',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('#quickResume').classList.toggle('hidden',!(db.activeSession&&db.activeSession.status==='active')||page==='workout');const main=$('#main');const views={home:homeView,routines:routinesView,library:libraryView,calculators:calculatorsView,history:historyView,progress:()=>'<div class="actions"><button class="secondary" data-go="history">Ver historial</button></div>'+progressView(),settings:settingsView,workout:workoutView,timer:timerView,more:GymUI.moreMarkup};main.innerHTML=(views[page]||views.home)();bind();if(page==='calculators')bindCalculator();if(page==='home'){const cal=$('#calendarScroll');if(cal)cal.scrollTop=cal.scrollHeight}}
 function homeView(){
  const orderedRoutines=[...db.routines].filter(r=>r.active&&!(r.proOnly&&readStored('gymlog_pro_active')!=='1')).sort((a,b)=>(a.id===db.lastRoutine?-1:b.id===db.lastRoutine?1:0));
- return `<div class="title">¿Qué entrenamos hoy?</div>${db.activeSession?`<div class="card"><div class="row between"><div><div class="subtitle">Entrenamiento pendiente</div><div class="muted small">${esc(db.activeSession.routineNameSnapshot)} · ${esc(db.activeSession.dayNameSnapshot)}</div></div><span class="pill">En curso</span></div><div class="actions"><button data-action="resume">Reanudar entrenamiento</button><button class="secondary" data-action="discard-session">Descartar</button></div></div>`:''}
+ return `${GymUI.dashboard(db,esc)}${db.activeSession?`<div class="card"><div class="row between"><div><div class="subtitle">Entrenamiento pendiente</div><div class="muted small">${esc(db.activeSession.routineNameSnapshot)} · ${esc(db.activeSession.dayNameSnapshot)}</div></div><span class="pill">En curso</span></div><div class="actions"><button data-action="resume">Reanudar entrenamiento</button><button class="secondary" data-action="discard-session">Descartar</button></div></div>`:''}
  <div class="section-head"><div class="subtitle">Rutinas activas</div><button class="secondary" data-go="routines">Gestionar rutinas</button></div>
  ${orderedRoutines.length?`<div class="grid">${orderedRoutines.map(r=>`<div class="card"><div class="row between"><div class="subtitle">${esc(r.name)}${r.id===db.lastRoutine?'<span class="pill" style="margin-left:8px">Última rutina</span>':''}</div><span class="routine-state active">Activa</span></div><div class="muted small">${r.days.length} días · ${r.days.map((d,i)=>'Día '+(i+1)).join(' · ')}</div><div class="actions"><button data-action="choose-start" data-id="${r.id}">Empezar</button><button class="secondary" data-action="routine-edit" data-id="${r.id}" ${r.isTemplate?'disabled title="Duplica esta rutina para editarla"':''}>Editar</button></div>${r.isTemplate?'<div class="template-note">Rutina de serie protegida. Puedes duplicarla desde «Rutinas» para personalizarla.</div>':''}</div>`).join('')}</div>`:'<div class="empty">No tienes rutinas activas. Entra en «Rutinas» y activa una.</div>'}
  <div class="card" style="margin-top:14px"><div class="section-head"><div class="subtitle">Calendario de entrenamiento</div><span class="small muted">Últimas 12 semanas</span></div><div class="calendar-weekdays"><span></span>${['L','M','X','J','V','S','D'].map(x=>`<span>${x}</span>`).join('')}</div><div class="calendar-scroll" id="calendarScroll">${calendarWeeks()}</div><div class="calendar-legend"><span><i class="legend-dot" style="background:#39a852"></i>Realizado</span><span><i class="legend-dot" style="background:#ffcc00"></i>No realizado</span><span class="muted">Pulsa un día para ver el entrenamiento del historial.</span></div></div>
@@ -600,7 +448,7 @@ function recoveryToolsView(){
  const trash=Array.isArray(db.trash)?db.trash:[];
  return '<div class="card"><div class="subtitle">Recuperación local</div><p class="small muted">Papelera: '+trash.length+' elementos. Las copias internas no sustituyen una copia descargada.</p>'+trash.map(x=>'<div class="row between"><span>'+esc(x.item.routineNameSnapshot||x.item.name||'Entrenamiento')+' · '+esc(x.kind==='session'?'Sesión':'Rutina')+'</span><button class="secondary" data-action="trash-restore" data-kind="'+esc(x.kind)+'" data-id="'+esc(x.item.id)+'">Restaurar</button></div>').join('')+'<p class="small muted">Descargar una de las cinco copias internas rotatorias:</p><div class="actions">'+[0,1,2,3,4].map(i=>'<button class="secondary" data-action="backup-internal" data-slot="'+i+'">Copia '+(i+1)+'</button>').join('')+'</div></div>';
 }
-function settingsView(){return `${recoveryToolsView()}<div class="title">Ajustes y datos</div><div class="card"><div class="subtitle">Preferencias</div><div class="fieldgrid"><div><label>Unidad de peso</label><select id="unit"><option value="kg" ${db.settings.unit==='kg'?'selected':''}>Kilogramos (kg)</option><option value="lb" ${db.settings.unit==='lb'?'selected':''}>Libras (lb)</option></select></div><div><label>Descanso compuesto (segundos)</label><input id="compound" type="number" min="1" value="${db.settings.compound||150}"></div><div><label>Descanso aislamiento (segundos)</label><input id="isolation" type="number" min="1" value="${db.settings.isolation||90}"></div></div><label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input id="autoTimer" type="checkbox" style="width:auto" ${db.settings.autoTimer?'checked':''}> Iniciar descanso automáticamente al completar una serie</label><div class="actions"><button data-action="save-settings">Guardar preferencias</button></div></div><div class="card"><div class="subtitle">Copias de seguridad</div><p class="muted small">Después de guardar una rutina o terminar un entrenamiento, GYM LOG puede sugerirte descargar una copia local. Puedes silenciar el aviso una semana o para siempre. Los datos se guardan en este dispositivo. Las copias son responsabilidad tuya; borrar los datos del navegador puede eliminarlos.</p><div class="actions"><button data-action="backup">Crear copia de seguridad</button><button class="secondary" data-action="restore">Restaurar copia</button><input id="restoreFile" type="file" accept=".json,.gymlog,application/json" class="hidden"></div><hr class="hr"><button class="ghost" data-action="export-all-routines">Exportar rutinas</button></div><div class="card"><div class="subtitle">GYM LOG PRO</div><div class="card">${readStored('gymlog_pro_active')==='1'?'<div class="pro-active">GYM LOG PRO está activado en este dispositivo.</div>':''}<p class="small muted">Desbloqueo local en este dispositivo. No es una protección de seguridad frente a inspección o modificación de archivos.</p><div class="fieldgrid"><input id="proPassword" type="password" placeholder="Contraseña PRO"><button data-action="pro-apply">Aplicar</button><button class="secondary" data-action="pro-clear">Borrar activación</button></div></div><div class="subtitle">Privacidad</div><button class="secondary" data-action="show-privacy">Volver a ver el aviso de privacidad</button><p>GYM LOG funciona localmente y no requiere cuenta. La publicidad puede aparecer al iniciar entrenamientos, salvo que GYM LOG PRO esté activado. Los datos permanecen en el almacenamiento del navegador de este dispositivo; no se sincronizan automáticamente.</p><p class="small muted">Para usarla sin conexión, abre la aplicación una vez desde el dispositivo. La versión HTML independiente no garantiza instalación PWA ni alarmas cuando el navegador está cerrado.</p><button class="danger" data-action="reset">Restablecer todos los datos</button></div>`}
+function settingsView(){return `${recoveryToolsView()}<div class="title">Ajustes y datos</div><div class="card"><div class="subtitle">Preferencias</div><label for="themeSelect">Apariencia</label><select id="themeSelect"><option value="auto" ${GymUI.theme(db.settings.theme)==='auto'?'selected':''}>Automática</option><option value="light" ${db.settings.theme==='light'?'selected':''}>Clara</option><option value="dark" ${db.settings.theme==='dark'?'selected':''}>Oscura</option></select><div class="fieldgrid"><div><label>Unidad de peso</label><select id="unit"><option value="kg" ${db.settings.unit==='kg'?'selected':''}>Kilogramos (kg)</option><option value="lb" ${db.settings.unit==='lb'?'selected':''}>Libras (lb)</option></select></div><div><label>Descanso compuesto (segundos)</label><input id="compound" type="number" min="1" value="${db.settings.compound||150}"></div><div><label>Descanso aislamiento (segundos)</label><input id="isolation" type="number" min="1" value="${db.settings.isolation||90}"></div></div><label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input id="autoTimer" type="checkbox" style="width:auto" ${db.settings.autoTimer?'checked':''}> Iniciar descanso automáticamente al completar una serie</label><div class="actions"><button data-action="save-settings">Guardar preferencias</button></div></div><div class="card"><div class="subtitle">Copias de seguridad</div><p class="muted small">Después de guardar una rutina o terminar un entrenamiento, GYM LOG puede sugerirte descargar una copia local. Puedes silenciar el aviso una semana o para siempre. Los datos se guardan en este dispositivo. Las copias son responsabilidad tuya; borrar los datos del navegador puede eliminarlos.</p><div class="actions"><button data-action="backup">Crear copia de seguridad</button><button class="secondary" data-action="restore">Restaurar copia</button><input id="restoreFile" type="file" accept=".json,.gymlog,application/json" class="hidden"></div><hr class="hr"><button class="ghost" data-action="export-all-routines">Exportar rutinas</button></div><div class="card"><div class="subtitle">GYM LOG PRO</div><div class="card">${readStored('gymlog_pro_active')==='1'?'<div class="pro-active">GYM LOG PRO está activado en este dispositivo.</div>':''}<p class="small muted">Desbloqueo local en este dispositivo. No es una protección de seguridad frente a inspección o modificación de archivos.</p><div class="fieldgrid"><input id="proPassword" type="password" placeholder="Contraseña PRO"><button data-action="pro-apply">Aplicar</button><button class="secondary" data-action="pro-clear">Borrar activación</button></div></div><div class="subtitle">Privacidad</div><button class="secondary" data-action="show-privacy">Volver a ver el aviso de privacidad</button><p>GYM LOG funciona localmente y no requiere cuenta. La publicidad puede aparecer al iniciar entrenamientos, salvo que GYM LOG PRO esté activado. Los datos permanecen en el almacenamiento del navegador de este dispositivo; no se sincronizan automáticamente.</p><p class="small muted">Para usarla sin conexión, abre la aplicación una vez desde el dispositivo. La versión HTML independiente no garantiza instalación PWA ni alarmas cuando el navegador está cerrado.</p><button class="danger" data-action="reset">Restablecer todos los datos</button></div>`}
 
 // Ficha simplificada: imagen y descripción del movimiento.
 function openExerciseDetail(ex){
@@ -773,7 +621,7 @@ else if(a==='timer-toggle'){if(timer.running){timer.remaining=getRemaining();tim
 else if(a==='timer-reset'){timer.running=false;timer.remaining=120;timer.end=0;await save();render()}
 else if(a==='timer-add'){timer.remaining=getRemaining()+Number(b.dataset.seconds);if(timer.running)timer.end=Date.now()+timer.remaining*1000;await save();render()}
 else if(a==='timer-set'){timer.remaining=Math.max(1,Number($('#timerCustom').value)||120);timer.running=false;timer.end=0;await save();render()}
-else if(a==='save-settings'){db.settings.unit=$('#unit').value;db.settings.compound=Math.max(1,Number($('#compound').value)||150);db.settings.isolation=Math.max(1,Number($('#isolation').value)||90);db.settings.autoTimer=$('#autoTimer').checked;await save();render()}
+else if(a==='save-settings'){const old={...db.settings};db.settings.theme=GymUI.theme($('#themeSelect').value);db.settings.unit=$('#unit').value;db.settings.compound=Math.max(1,Number($('#compound').value)||150);db.settings.isolation=Math.max(1,Number($('#isolation').value)||90);db.settings.autoTimer=$('#autoTimer').checked;if(!await save()){db.settings=old;return}render()}
 else if(a==='pro-apply'){if($('#proPassword').value===(window.GYMLOG_PRO_PASSWORD||'12345678')){writeStored('gymlog_pro_active','1');writeStored('gymlog_pro_signature',proPasswordSignature(window.GYMLOG_PRO_PASSWORD||'12345678'));alert('GYM LOG PRO activado en este dispositivo.');render()}else alert('Contraseña incorrecta.')}
 else if(a==='pro-clear'){removeStored('gymlog_pro_active');removeStored('gymlog_pro_signature');alert('GYM LOG PRO desactivado.');render()}
 else if(a==='show-privacy'){showPrivacyNotice(true)}
@@ -921,6 +769,6 @@ function getRemaining(){return timer.running?Math.max(0,(timer.end-Date.now())/1
 function formatTime(sec){sec=Math.max(0,Math.ceil(sec));return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`}
 function tick(){if(!bootReady)return;if(timer.running){timer.remaining=getRemaining();if(timer.remaining<=0){timer.running=false;timer.remaining=0;try{if(navigator.vibrate)navigator.vibrate([250,120,250])}catch(e){}if(page==='timer')render();else{const btn=$('[data-action="open-timer"]');if(btn)btn.textContent='⏱ Descanso terminado'}}else if(page==='timer'){let d=$('#timerDigits');if(d)d.textContent=formatTime(timer.remaining);let sub=$('#topSub');if(sub)sub.textContent='Descanso: '+formatTime(timer.remaining)}}}
 function editUnused(){}
-$('#quickResume').onclick=()=>{if(!bootReady)return;page='workout';render()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});(async()=>{if(!await load()){showStorageRecovery();return}await loadProConfig();await syncExternalCatalog();await syncExternalTemplates();if(storageProblem){showStorageRecovery();return}bootReady=true;render();showPrivacyNotice()})().catch(e=>{storageProblem=String(e);showStorageRecovery()});if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('No se pudo registrar el modo instalable:',e)))}setInterval(tick,250);
+$('#quickResume').onclick=()=>{if(!bootReady)return;page='workout';render()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});(async()=>{if(!await load()){showStorageRecovery();return}await loadProConfig();await syncExternalCatalog();await syncExternalTemplates();if(storageProblem){showStorageRecovery();return}$('#nav').innerHTML=GymUI.navMarkup();bootReady=true;render();showPrivacyNotice()})().catch(e=>{storageProblem=String(e);showStorageRecovery()});if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('No se pudo registrar el modo instalable:',e)))}setInterval(tick,250);
 })();
 </script></body></html>

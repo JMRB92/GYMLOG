@@ -1,0 +1,21 @@
+/* GYM LOG 2.0 — sistema visual alfa 3 */
+:root{--surface-soft:#f0f1f3;--gl-strong:#161719;--gl-accent:#ffcc00;--gl-button:#151515;--gl-button-ink:#fff;--gl-link:#8c171a;--gl-outline:#8c6b00}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101114;--card:#1c1e23;--ink:#f1f2f4;--muted:#b7bac2;--line:#393b42;--surface-soft:#282b31;--gl-button:#ffcc00;--gl-button-ink:#171717;--gl-link:#ffd866;--gl-outline:#ffd400;--shadow:0 6px 20px #0003}
+@media(prefers-color-scheme:dark){:root[data-theme="auto"]{color-scheme:dark;--bg:#101114;--card:#1c1e23;--ink:#f1f2f4;--muted:#b7bac2;--line:#393b42;--surface-soft:#282b31;--gl-button:#ffcc00;--gl-button-ink:#171717;--gl-link:#ffd866;--gl-outline:#ffd400;--shadow:0 6px 20px #0003}}
+:root[data-theme="light"]{color-scheme:light}
+body{background:var(--bg);color:var(--ink)}.card,.empty,.exercise-modal,.modal-panel,.calendar-scroll,.calendar-weekdays{background:var(--card);color:var(--ink);border-color:var(--line)}
+input,select,textarea{background:var(--card);color:var(--ink);border-color:var(--line)}label,.tag,.muted,.calendar-legend,.calendar-month{color:var(--muted)}
+button{background:var(--gl-button);color:var(--gl-button-ink);min-height:44px}button:hover{filter:brightness(.93);background:var(--gl-button)}button.ghost{color:var(--ink);border-color:var(--line)}button.ghost:hover{background:var(--surface-soft)}button.secondary{color:#191919;background:#fff0a3}button.danger{color:#fff;background:#b91c26}
+a,.media-links a{color:var(--gl-link)}:focus-visible{outline:2px solid var(--gl-outline);outline-offset:3px}
+.modal-head,.modal-actions,.routines-toolbar,.calendar-month{border-color:var(--line)}
+.version-tag{background:var(--card);color:var(--muted);border-color:var(--line)}
+.calc-explain,.calc-scale span,.backupbox{background:var(--surface-soft);color:var(--ink);border-color:var(--line)}
+.calc-scale .calc-current{color:#211800;background:#fff0a3}
+.nav{justify-content:space-around;overflow-x:hidden}.nav button{min-width:0;max-width:160px;flex:1 1 0;display:grid;justify-items:center;gap:4px;padding:8px 2px;font-size:12px;line-height:1.2;color:#d9d9d9;background:transparent}.nav button.active{background:#ffcc00;color:#171717}.gl-icon{display:inline-block;width:22px;height:22px;vertical-align:middle;flex-shrink:0}.nav .gl-icon{width:24px;height:24px}
+.gl-hero{background:#1b1d22;color:#fff;padding:22px;border-radius:20px;margin:0 0 15px;border:1px solid #393b40}.gl-hero h1{margin:4px 0;font-size:clamp(25px,6vw,36px);line-height:1.15;letter-spacing:-.6px}.gl-hero p{color:#c8cbd1;margin:7px 0 16px}.gl-hero button{background:#ffcc00;color:#171717;display:inline-flex;align-items:center;gap:9px}.gl-eyebrow{font-size:11px;font-weight:800;letter-spacing:1px;color:#ffcc00}
+.gl-week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.gl-day{display:grid;justify-items:center;gap:6px;color:var(--muted);font-size:12px}.gl-day-dot{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--surface-soft);color:var(--ink);font-weight:700}.gl-day-dot.is-done{background:#ffcc00;color:#111}
+.gl-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.gl-stats>div{background:var(--surface-soft);border-radius:12px;padding:13px;display:grid;gap:3px}.gl-stats span{color:var(--muted);font-size:12px}.gl-stats strong{font-size:25px;font-variant-numeric:tabular-nums}
+.gl-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.gl-shortcut{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:15px;display:flex;align-items:center;gap:10px;text-align:left;padding:16px;min-height:76px}.gl-shortcut:hover{background:var(--surface-soft)}.gl-shortcut .gl-icon{color:var(--gl-link)}
+@media(max-width:600px){.nav button{font-size:11px}.nav button[data-page="calculators"]{flex:1 1 0}.gl-hero{padding:18px}.gl-shortcut{font-size:13px;padding:12px}.gl-day-dot{width:30px;height:30px}}
+@media(min-width:700px){.nav{top:0;justify-content:center;padding:5px 16px}.nav button{flex:1 1 0;max-width:160px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
