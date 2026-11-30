@@ -58,6 +58,9 @@ with sync_playwright() as p:
     page.locator('[data-action="trash-restore"][data-id="test-s"]').click();settled(page)
     assert state(page)["sessions"][0]["id"]=="test-s"
     page.locator('#nav [data-page="more"]').click();page.locator('[data-go="timer"]').click()
+    page.evaluate("""()=>{window.__soundStarts=0;const proto=window.AudioScheduledSourceNode?.prototype;if(proto){const start=proto.start;proto.start=function(...args){window.__soundStarts++;return start.apply(this,args)}}}""")
+    page.locator('[data-action="test-rest-sound"]').click()
+    page.wait_for_function("window.__soundStarts>=2")
     page.locator('[data-action="timer-toggle"]').click();settled(page)
     assert state(page)["restTimer"]["running"] is True
     page.reload();ready(page)
@@ -243,7 +246,9 @@ with sync_playwright() as p:
     ctx.close()
     # Alfa 10: datos personales, imagen comprimida local y racha.
     ctx=browser.new_context(service_workers="block",accept_downloads=True)
-    ctx.add_init_script("if(localStorage.getItem('gymlog_db')===null)localStorage.setItem('gymlog_db',"+json.dumps(json.dumps(FIXTURE))+");")
+    goal_fixture=json.loads(json.dumps(FIXTURE))
+    goal_fixture['sessions'][0]['weightUnit']='kg'
+    ctx.add_init_script("if(localStorage.getItem('gymlog_db')===null)localStorage.setItem('gymlog_db',"+json.dumps(json.dumps(goal_fixture))+");")
     p10=ctx.new_page();accept10=lambda d:d.accept();p10.on("dialog",accept10);p10.goto(BASE);ready(p10)
     p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="body"]').click()
     p10.locator('#body-weight').fill('82');p10.locator('#body-waist').fill('90')

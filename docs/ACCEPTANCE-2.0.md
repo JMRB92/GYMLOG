@@ -150,3 +150,9 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 - CI 46513493737 success: cierre 24. Generador filtrado y rango personalizado verificados.
 - 30: resolución manual de conflictos por copia independiente o rechazo, sin sobrescribir originales; prueba de colisión con papelera.
 - 23/28: pruebas de navegador de filtros y objetivo de rendimiento persistente. Pendiente resultado del nuevo lote; no se amplían criterios.
+
+## Alfa 28 — lote de corrección e integración
+- CI 46514974435: 120/120 unitarias; navegador falló por fixture sin unidad conocida. Fixture de objetivos corregido sin atribuir unidad a historial real. Interfaz explica ausencia de marcas comparables.
+- 30: detección de copias de conflicto idénticas para evitar reimportación repetida; prueba unitaria.
+- 15: prueba de generación real de dos tonos mediante instrumentación de Web Audio en Chromium; no acredita audición física.
+- Nuevas pruebas pendientes de CI. Se conserva la versión y los cierres previos.
