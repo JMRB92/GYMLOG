@@ -508,7 +508,13 @@ with sync_playwright() as p:
     p13.locator('#hist-reps').fill('0');p13.locator('#historyEditSave').click()
     expect(p13.locator('#historyEditError')).not_to_be_empty()
     p13.locator('#hist-reps').fill('9');p13.locator('#historyEditSave').click();settled(p13)
+    p13.locator('[data-action="edit-history-meta"]').click()
+    p13.locator('#histName').fill('Sesión corregida')
+    p13.locator('#histDate').fill('2026-11-20T16:00')
+    p13.locator('#histMetaSave').click();settled(p13)
     corrected=next(x for x in state(p13)['sessions'] if x['id']==saved['id'])
+    assert corrected['routineNameSnapshot']=='Sesión corregida'
+    assert corrected['completedAt']==corrected['retrospectiveAt']
     assert corrected['exercises'][0]['sets'][0]['reps']==9
     p13.reload();ready(p13)
     assert next(x for x in state(p13)['sessions'] if x['id']==saved['id'])['exercises'][0]['sets'][0]['reps']==9
