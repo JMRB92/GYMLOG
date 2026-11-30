@@ -516,6 +516,35 @@ with sync_playwright() as p:
     p13.locator('#restSound').uncheck();p13.locator('[data-action="save-settings"]').click();settled(p13)
     assert state(p13)['settings']['restSound'] is False
     ctx.close()
+    # Alfa 17: sustitución permanente desde navegador, con historial intacto y recarga.
+    ctx=browser.new_context(service_workers="block")
+    sample=json.loads(json.dumps(FIXTURE))
+    sample['routines'][0]['days'][0]['exercises']=[{'id':'slot17','exerciseId':'test-ex','name':'Press de prueba','sets':2,'reps':'8–12','rest':90,'metric':'reps'}]
+    ctx.add_init_script("if(localStorage.getItem('gymlog_db')===null)localStorage.setItem('gymlog_db',"+json.dumps(json.dumps(sample))+");")
+    p17=ctx.new_page();p17.on("dialog",lambda d:d.accept());p17.goto(BASE);ready(p17)
+    historical=state(p17)['sessions']
+    p17.locator('#nav [data-page="routines"]').click()
+    p17.locator('[data-action="routine-edit"][data-id="test-r"]').click()
+    p17.locator('[data-edit-ex]').first.click()
+    p17.locator('#routineExTechnique').select_option('cluster')
+    p17.locator('#routineExSave').click();p17.locator('#saveRoutine').click();settled(p17)
+    p17.locator('#nav [data-page="routines"]').click()
+    p17.locator('[data-action="choose-start"][data-id="test-r"]').click()
+    p17.locator('[data-action="start-day"][data-routine="test-r"]').click()
+    p17.locator('#adClose').click();settled(p17)
+    expect(p17.locator('#main')).to_contain_text('Técnica prevista: Cluster')
+    p17.locator('[data-action="session-replace-ex"]').first.click()
+    p17.locator('#replacePermanent').check()
+    p17.locator('#replaceSearch').fill('Press de banca')
+    p17.locator('[data-replace-id="excel-1"]').click();settled(p17)
+    data17=state(p17)
+    assert data17['sessions']==historical
+    assert next(r for r in data17['routines'] if r['id']=='test-r')['days'][0]['exercises'][0]['exerciseId']=='excel-1'
+    assert data17['activeSession']['exercises'][0]['rest']==90
+    p17.reload();ready(p17)
+    assert state(p17)['sessions']==historical
+    assert state(p17)['activeSession']['exercises'][0]['exerciseId']=='excel-1'
+    ctx.close()
     # Datos dañados: recuperación sin destruir LocalStorage ni crear estado vacío.
     ctx=browser.new_context(service_workers="block")
     ctx.add_init_script("localStorage.setItem('gymlog_db','{corrupto');")

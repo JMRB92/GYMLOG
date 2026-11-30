@@ -1,4 +1,4 @@
-# Matriz de aceptación — GYM LOG 2.0 Alfa 16 — validación en curso
+# Matriz de aceptación — GYM LOG 2.0 Alfa 17 — validación en curso
 
 Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. Criterios de cierre específicos; una prueba parcial no cierra un módulo completo. Última validación de limpieza de copias: https://github.com/JMRB92/GYMLOG/actions/runs/46290057063 (completed / success).
 
@@ -69,3 +69,10 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 - 15: preferencia persistente de sonido y botón de prueba.
 - Nuevas pruebas de lógica de sustitución y navegador de edición histórica, persistencia y preferencia sonora.
 - Sin nuevos cierres: faltan aceptación completa de sustitución en navegador, planificación de técnicas, modalidades adicionales y audio en dispositivos físicos.
+
+## Alfa 17 — criterios finitos de aceptación
+- 12: crear libre y pasado, editar serie válida/rechazar inválida, persistir y recuperar copia, sustituir temporal y permanentemente en rutina propia, proteger historial y plantillas; pendiente verificar flujo completo de sustitución y edición de metadatos de sesión.
+- 13: planificar técnica sin confundir objetivo con registro real, transferirla a sesión, ejecutar cada tipo y rondas 2–6 con orden y pausa; pendiente planificar agrupaciones y parámetros específicos por serie.
+- 15: inicio, pausa, reinicio, ampliación, flotante, persistencia, preferencia y dos tonos al finalizar; pendiente verificar salida sonora real en dispositivos y restricciones de segundo plano.
+- 16: registrar y editar duración, distancia, resistencia, inclinación; clasificar modalidades; pendiente modalidad en entrenamiento libre, asistencia, validación de interfaz por modalidad.
+- Alfa 16 CI success 46386620718. Alfa 17 añade selector de técnica prevista y modalidad en rutina, conservación en sustitución y prueba de navegador con historial intacto. No se cierran tareas hasta evidencia completa.
