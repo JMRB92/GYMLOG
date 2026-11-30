@@ -217,7 +217,10 @@ with sync_playwright() as p:
     p9.locator('#progMin').fill('5');p9.locator('#progMax').fill('8');p9.locator('#progReps').fill('8')
     p9.locator('[data-action="suggest-progression"]').click()
     expect(p9.locator('#progResult')).to_contain_text('62.5')
+    p9.locator('#genMinutes').fill('30')
+    p9.locator('#genExclude').select_option('excel-1')
     p9.locator('[data-action="generate-routine"]').click();settled(p9)
+    assert all(x['exerciseId']!='excel-1' for d in next(r for r in state(p9)['routines'] if r['name']=='Rutina generada')['days'] for x in d['exercises'])
     assert len(next(r for r in state(p9)['routines'] if r['name']=='Rutina generada')['days'])==4
     p9.locator('#nav [data-page="more"]').click()
     p9.locator('[data-go="calculators"]').click()
@@ -341,6 +344,14 @@ with sync_playwright() as p:
 
     p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="goals"]').click();p10.locator('#weeklyGoal').fill('4')
     p10.locator('[data-action="goal-save"]').click();settled(p10)
+    p10.locator('#goalExercise').select_option(index=1)
+    p10.locator('#goalLoad').fill('50')
+    p10.locator('[data-action="performance-goal-save"]').click();settled(p10)
+    expect(p10.locator('#main')).to_contain_text('Objetivo alcanzado')
+    assert state(p10)['settings']['performanceGoal']['weight']==50
+    p10.reload();ready(p10)
+    p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="goals"]').click()
+    expect(p10.locator('#main')).to_contain_text('Objetivo alcanzado')
     assert state(p10)['settings']['weeklyGoal']==4
     p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="academy"]').click()
     assert p10.locator('#main details').count()==10

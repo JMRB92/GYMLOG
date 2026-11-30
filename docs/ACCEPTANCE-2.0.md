@@ -27,7 +27,7 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 | 21 | Calendario | CERRADA | Agenda mensual, planificación y descanso, traslado, edición, eliminación y estados parciales verificados hasta CI 46511033203. |
 | 22 | Rutinas | PARCIAL | 12 plantillas / 218 referencias válidas; revisión deportiva y más plantillas previstas. |
 | 23 | Generador | PARCIAL | Prioridades, exclusiones, tiempo y equipamiento más granular. |
-| 24 | Progresión | PARCIAL | Rangos individualizados, varias sesiones y prueba de sugerencia en interfaz. |
+| 24 | Progresión | CERRADA | Rangos individualizados, contraste de sesiones anteriores y sugerencia en interfaz verificados hasta CI 46513493737. |
 | 25 | 20 calculadoras deportivas | PARCIAL | 20 disponibles; las 17 nuevas tienen pruebas numéricas y las 3 heredadas se han verificado por interfaz, incluidos tres modelos TMB, edad y unidades. Falta baremo poblacional fiable de fuerza y revisión completa de referencias. |
 | 26 | Medidas | CERRADA | 12 campos, edición, borrado, gráfica temporal, objetivo, media semanal y masa libre de grasa estimada; recuperación verificada. |
 | 27 | Fotografías de evolución | PARCIAL | Comparación y recuperación probadas; copias cifradas y sin fotos verificadas; limpieza de fotos en copias internas verificada. Base local sin cifrar y copias descargadas no modificables. |
@@ -145,3 +145,8 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 - 24: rango individual en calculadora manual y prueba de navegador.
 - 28: objetivo de carga por ejercicio y unidad, calculado desde récords comparables, persistencia con rollback.
 - Pendientes CI y restantes criterios originales; no se declara 100%.
+
+## Alfa 28 — lote adicional (misma versión)
+- CI 46513493737 success: cierre 24. Generador filtrado y rango personalizado verificados.
+- 30: resolución manual de conflictos por copia independiente o rechazo, sin sobrescribir originales; prueba de colisión con papelera.
+- 23/28: pruebas de navegador de filtros y objetivo de rendimiento persistente. Pendiente resultado del nuevo lote; no se amplían criterios.
