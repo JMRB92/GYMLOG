@@ -22,3 +22,5 @@ test('Alfa 23: estadísticas acumulan asistencia separada',()=>{const a=structur
 test('Alfa 24: evolución diaria distingue asistencia y duración',()=>{const a=structuredClone(session);a.exercises[0].sets[0].assistance=15;const d=S.timeline([a],7,new Date('2026-11-29T12:00:00Z')).find(x=>x.sessions);assert.equal(d.assistedSets,1);assert.equal(d.cardioSeconds,600);assert.equal(d.mobilitySeconds,60);assert.equal(d.volumeKg,480)});
 
 test('Alfa 25: agenda distingue sesiones parciales y completas',()=>{const p={date:S.dateKey(session.completedAt),routineId:'r',dayId:'d'};const a=structuredClone(session);a.exercises[0].sets[0].completed=false;assert.equal(S.planStatus(p,[a],p.date),'Realizado parcialmente');assert.equal(S.planStatus(p,[a,session],p.date),'Realizado ese día')});
+
+test('Alfa 26: periodos de exportación excluyen sesiones futuras y antiguas',()=>{const old={...session,id:'old',completedAt:'2026-10-01T12:00:00Z'},future={...session,id:'future',completedAt:'2026-12-01T12:00:00Z'};assert.deepEqual(S.periodSessions([old,session,future],7,new Date('2026-11-30T12:00:00Z')).map(x=>x.id),['a']);assert.equal(S.periodSessions([old,session,future],0).length,3)});

@@ -1,4 +1,4 @@
-# Matriz de aceptación — GYM LOG 2.0 Alfa 25 — validación en curso
+# Matriz de aceptación — GYM LOG 2.0 Alfa 26 — validación en curso
 
 Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. Criterios de cierre específicos; una prueba parcial no cierra un módulo completo. Última validación de limpieza de copias: https://github.com/JMRB92/GYMLOG/actions/runs/46290057063 (completed / success).
 
@@ -19,7 +19,7 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 | 13 | Técnicas | PARCIAL | Validar planificación, rondas y flujos completos restantes. |
 | 14 | RIR/RPE | CERRADA | Límites y fallo; objetivos editados, transferidos e independientes del esfuerzo real; histórico conservado. |
 | 15 | Temporizador automático y flotante | PARCIAL | Validación de segundos enteros 1–3600 y rollback en cambios; avisos sonoros y otros navegadores pendientes. |
-| 16 | Cardio y movilidad | PARCIAL | Validación de duración positiva entera, distancia, resistencia, inclinación y técnicas compatibles; faltan más modalidades, asistencia y edición. |
+| 16 | Cardio y movilidad | CERRADA | Duración, distancia, resistencia, inclinación, modalidades, asistencia y edición histórica verificadas en pruebas acumuladas hasta CI 46508701918. |
 | 17 | Mapa | PARCIAL | Revisión anatómica y visual; ampliar casos directos/indirectos. |
 | 18 | Estadísticas | PARCIAL | Gráficas de evolución, filtros, comparaciones y casos extremos. |
 | 19 | Récords | PARCIAL | Prueba del aviso real, marcas específicas y correcciones por edición. |
@@ -128,3 +128,10 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 - 16: prueba de registro y persistencia de asistencia en interfaz.
 - 21: edición de rutina/día/fecha y estado parcial de sesión.
 - 24: rango individual y confirmación de todas las series antes de sugerir aumento. Pruebas nuevas pendientes CI.
+
+## Alfa 26
+- Alfa 25 CI 46508701918 success. Cierre 16 por criterios originales, con asistencia y modalidades verificadas.
+- 20: exportación por periodos de sesiones y estadísticas, incluyendo PDF; conserva opción historial completo.
+- 21: prueba de edición real y eliminación de entrada de agenda.
+- 24: contraste de sesiones anteriores comparables antes de subir carga; nueva prueba unitaria.
+- Nuevas actuaciones pendientes CI; 13, 18, 20, 21, 24 siguen parciales hasta completar evidencia original.

@@ -341,6 +341,13 @@ with sync_playwright() as p:
     p10.locator('#planDate').fill('2026-12-03');p10.locator('[data-action="add-rest"]').click();settled(p10)
     assert state(p10)['plans'][0]['kind']=='rest'
     p10.locator('#planDate').fill('2026-12-04');p10.locator('[data-action="move-plan"]').click();settled(p10)
+    p10.locator('#planRoutine').select_option('test-r')
+    p10.locator('#planDate').fill('2026-12-05');p10.locator('[data-action="add-plan"]').click();settled(p10)
+    plan=next(x for x in state(p10)['plans'] if x['date']=='2026-12-05')
+    p10.locator('#planDate').fill('2026-12-06')
+    p10.locator('[data-action="edit-plan"][data-id="'+plan['id']+'"]').click();settled(p10)
+    assert next(x for x in state(p10)['plans'] if x['id']==plan['id'])['date']=='2026-12-06'
+    p10.locator('[data-action="delete-plan"][data-id="'+plan['id']+'"]').click();settled(p10)
     assert state(p10)['plans'][0]['date']=='2026-12-04'
     assert state(p10)['sessions'][0]['id']=='test-s'
     ctx.close()
