@@ -20,3 +20,5 @@ test('Alfa 21: asistencia no equivale a carga levantada ni récord convencional'
 test('Alfa 23: estadísticas acumulan asistencia separada',()=>{const a=structuredClone(session);a.exercises[0].sets[0].assistance=15;const v=S.overview([a],7,new Date('2026-11-29T12:00:00Z'));assert.equal(v.assistedSets,1);assert.equal(v.volume.kg,480)});
 
 test('Alfa 24: evolución diaria distingue asistencia y duración',()=>{const a=structuredClone(session);a.exercises[0].sets[0].assistance=15;const d=S.timeline([a],7,new Date('2026-11-29T12:00:00Z')).find(x=>x.sessions);assert.equal(d.assistedSets,1);assert.equal(d.cardioSeconds,600);assert.equal(d.mobilitySeconds,60);assert.equal(d.volumeKg,480)});
+
+test('Alfa 25: agenda distingue sesiones parciales y completas',()=>{const p={date:S.dateKey(session.completedAt),routineId:'r',dayId:'d'};const a=structuredClone(session);a.exercises[0].sets[0].completed=false;assert.equal(S.planStatus(p,[a],p.date),'Realizado parcialmente');assert.equal(S.planStatus(p,[a,session],p.date),'Realizado ese día')});

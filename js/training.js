@@ -32,7 +32,7 @@ function copyValues(target,source){if(!source||target.completed)return null;retu
 function groupMany(exercises,id,groupId,count=2){
  if(!Number.isInteger(count)||count<2||count>6||typeof groupId!=='string'||!groupId.trim()||exercises.some(e=>e.supersetId===groupId))return false;
  const i=exercises.findIndex(e=>e.id===id);if(i<0)return false;const group=exercises.slice(i,i+count);
- if(group.length!==count||group.some(e=>e.supersetId||!e.sets.length||e.sets.length!==group[0].sets.length||e.sets.some(s=>s.completed)))return false;
+ if(group.length!==count||group.some(e=>e.supersetId||(e.metric||'reps')!=='reps'||!e.sets.length||e.sets.length!==group[0].sets.length||e.sets.some(s=>s.completed)))return false;
  for(const e of group)e.supersetId=groupId;return true;
 }
 function groupPair(exercises,id,groupId){return groupMany(exercises,id,groupId,2)}

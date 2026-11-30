@@ -625,6 +625,17 @@ with sync_playwright() as p:
     p20.locator('#adClose').click();settled(p20)
     es=state(p20)['activeSession']['exercises']
     assert es[0]['supersetId']==es[1]['supersetId']==es[2]['supersetId']
+    for eid in ['g0','g1','g2']:
+        f=p20.locator('[data-set-field="reps"][data-ex="'+eid+'"]').first
+        f.fill('8');f.press('Tab');settled(p20)
+    f=p20.locator('[data-set-field="assistance"][data-ex="g0"]').first
+    f.fill('10');f.press('Tab');settled(p20)
+    p20.locator('[data-action="toggle-set"][data-ex="g1"]').first.click();settled(p20)
+    assert not state(p20)['activeSession']['exercises'][1]['sets'][0]['completed']
+    for eid in ['g0','g1','g2']:
+        p20.locator('[data-action="toggle-set"][data-ex="'+eid+'"]').first.click();settled(p20)
+    assert all(x['sets'][0]['completed'] for x in state(p20)['activeSession']['exercises'][:3])
+    assert state(p20)['activeSession']['exercises'][0]['sets'][0]['assistance']==10
     for eid,mode in [('card20','Bicicleta'),('mob20','Equilibrio')]:
         p20.locator('[data-action="session-mode"][data-ex="'+eid+'"]').click()
         p20.locator('#sessionMode').select_option(mode)
