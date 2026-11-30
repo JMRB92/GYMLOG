@@ -103,3 +103,5 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 - 12: prueba de restauración real de copia histórica a otro contexto, conservando sesión previa. Rollback específico aún pendiente.
 - 13/16: comprobación de grupo persistido antes de iniciar; asistencia excluida de volumen y récords convencionales, incluida en resumen y exportación de detalles técnicos y detección de conflictos.
 - 15: limitaciones físicas documentadas; no se amplían criterios. Sin cierres nuevos hasta evidencia.
+
+- Alfa 21 primera CI 46415467525: 110/111 unitarias; corregida expectativa de volumen residual de serie cluster no asistida (480), sin relajar exclusión del dropset asistido (920). Navegador pendiente de nueva ejecución.
