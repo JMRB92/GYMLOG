@@ -1,4 +1,4 @@
-# Matriz de aceptación — GYM LOG 2.0 Alfa 14 — validación en curso
+# Matriz de aceptación — GYM LOG 2.0 Alfa 15 — validación en curso
 
 Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. Criterios de cierre específicos; una prueba parcial no cierra un módulo completo. Última validación de limpieza de copias: https://github.com/JMRB92/GYMLOG/actions/runs/46290057063 (completed / success).
 
@@ -56,3 +56,9 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 - 18–20: impedir comparación de sesiones libres sin identidad de rutina/día; regresión de recálculo de récords tras edición y eliminación; redondeo de distancia con ritmo.
 - 30: detectar conflictos adicionales de fecha de inicio, agrupación externa y técnicas avanzadas.
 - No se cambia ningún estado maestro hasta obtener evidencia completa. Las demás prioridades mantienen sus criterios anteriores.
+
+## Alfa 15
+- Alfa 14: CI completada con éxito (46382426458).
+- 12/16: edición de valores de series históricas completadas, fuerza y duración/cardio, con validación y copia interna; sustitución temporal con rollback ante fallo de guardado.
+- 15: aviso Web Audio desbloqueado mediante interacción, sujeto a políticas del navegador. Audición física y ajustes pendientes.
+- 12/16/15 siguen parciales: no se acredita edición integral, sustitución permanente ni compatibilidad sonora completa. Sin nuevos cierres.
