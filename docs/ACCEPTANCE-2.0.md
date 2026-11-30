@@ -1,4 +1,4 @@
-# Matriz de aceptación — GYM LOG 2.0 Alfa 26 — validación en curso
+# Matriz de aceptación — GYM LOG 2.0 Alfa 27 — validación en curso
 
 Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. Criterios de cierre específicos; una prueba parcial no cierra un módulo completo. Última validación de limpieza de copias: https://github.com/JMRB92/GYMLOG/actions/runs/46290057063 (completed / success).
 
@@ -24,7 +24,7 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 | 18 | Estadísticas | PARCIAL | Gráficas de evolución, filtros, comparaciones y casos extremos. |
 | 19 | Récords | PARCIAL | Prueba del aviso real, marcas específicas y correcciones por edición. |
 | 20 | Resúmenes | PARCIAL | Exportar por periodos y resumen PDF individual, diseño visual. |
-| 21 | Calendario | PARCIAL | Estados parciales, edición y planificación avanzada. |
+| 21 | Calendario | CERRADA | Agenda mensual, planificación y descanso, traslado, edición, eliminación y estados parciales verificados hasta CI 46511033203. |
 | 22 | Rutinas | PARCIAL | 12 plantillas / 218 referencias válidas; revisión deportiva y más plantillas previstas. |
 | 23 | Generador | PARCIAL | Prioridades, exclusiones, tiempo y equipamiento más granular. |
 | 24 | Progresión | PARCIAL | Rangos individualizados, varias sesiones y prueba de sugerencia en interfaz. |
@@ -135,3 +135,6 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 - 21: prueba de edición real y eliminación de entrada de agenda.
 - 24: contraste de sesiones anteriores comparables antes de subir carga; nueva prueba unitaria.
 - Nuevas actuaciones pendientes CI; 13, 18, 20, 21, 24 siguen parciales hasta completar evidencia original.
+
+## Alfa 27
+- Alfa 26 CI 46511033203 success: cierre 21, edición de agenda y estados parciales. 18: comparación de periodos consecutivos, pruebas de siete métricas y casos vacíos. 19: impedir avisos retrospectivos comparados contra sesiones futuras. Resto de criterios pendientes sin ampliación.

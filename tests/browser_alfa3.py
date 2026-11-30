@@ -173,6 +173,10 @@ with sync_playwright() as p:
     p8.locator('#nav [data-page="progress"]').click()
     p8.locator('[data-go="stats"]').click()
     p8.locator('#statsDays').select_option('365')
+    expect(p8.locator('#main')).to_contain_text('Comparación con el periodo anterior')
+    for metric in ['volumeKg','volumeLb','sessions','assistedSets','cardioSeconds','mobilitySeconds','work']:
+        p8.locator('#statsMetric').select_option(metric)
+        assert p8.locator('#main svg').count()==1
     expect(p8.locator('#main')).to_contain_text('720 kg × rep')
     p8.locator('#nav [data-page="progress"]').click()
     p8.locator('[data-go="records"]').click()
