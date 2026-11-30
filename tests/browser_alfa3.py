@@ -540,6 +540,20 @@ with sync_playwright() as p:
     recovered.wait_for_function("""async id=>{const db=await new Promise(r=>{const q=indexedDB.open('gymlog-v2',1);q.onsuccess=()=>r(q.result)});const row=await new Promise(r=>{const q=db.transaction('records').objectStore('records').get('current');q.onsuccess=()=>r(q.result)});db.close();return JSON.parse(row.raw).sessions.some(s=>s.id===id)}""",arg=saved['id'])
     assert next(x for x in state(recovered)['sessions'] if x['id']==saved['id'])==saved
     assert any(x['id']=='test-s' for x in state(recovered)['sessions'])
+    # Conflicto real de revisión durante edición histórica.
+    stale=recovery_ctx.new_page();stale.on("dialog",lambda d:d.accept());stale.goto(BASE);ready(stale)
+    stale.locator('#nav [data-page="more"]').click();stale.locator('[data-go="history"]').click()
+    stale.locator('[data-action="view-session"][data-id="'+saved['id']+'"]').click()
+    stale.locator('[data-action="edit-history-set"]').first.click()
+    stale.locator('#hist-reps').fill('77')
+    # La otra pestaña ha avanzado la revisión al abrirse: provocar una escritura adicional sin cambiar historial.
+    stale.evaluate("""async()=>{const db=await new Promise(r=>{const q=indexedDB.open('gymlog-v2',1);q.onsuccess=()=>r(q.result)});await new Promise((resolve,reject)=>{const tx=db.transaction('records','readwrite'),store=tx.objectStore('records'),q=store.get('current');q.onsuccess=()=>store.put({...q.result,revision:q.result.revision+1},'current');tx.oncomplete=resolve;tx.onabort=reject});db.close()}""")
+    before_conflict=state(stale)['sessions']
+    stale.locator('#historyEditSave').click();settled(stale)
+    expect(stale.locator('#historyEditError')).to_contain_text('El historial original se conserva')
+    assert state(stale)['sessions']==before_conflict
+    stale.locator('#historyEditCancel').click()
+    expect(stale.locator('#main')).not_to_contain_text('77')
     recovery_ctx.close()
     # Alfa 17: sustitución permanente desde navegador, con historial intacto y recarga.
     ctx=browser.new_context(service_workers="block")

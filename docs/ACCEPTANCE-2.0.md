@@ -1,4 +1,4 @@
-# Matriz de aceptación — GYM LOG 2.0 Alfa 21 — validación en curso
+# Matriz de aceptación — GYM LOG 2.0 Alfa 22 — validación en curso
 
 Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. Criterios de cierre específicos; una prueba parcial no cierra un módulo completo. Última validación de limpieza de copias: https://github.com/JMRB92/GYMLOG/actions/runs/46290057063 (completed / success).
 
@@ -105,3 +105,7 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 - 15: limitaciones físicas documentadas; no se amplían criterios. Sin cierres nuevos hasta evidencia.
 
 - Alfa 21 primera CI 46415467525: 110/111 unitarias; corregida expectativa de volumen residual de serie cluster no asistida (480), sin relajar exclusión del dropset asistido (920). Navegador pendiente de nueva ejecución.
+
+## Alfa 22
+- Alfa 21 CI 46415594494: 111/111 unitarias; navegador supera cancelación y recuperación histórica, falla agrupación. Causa: reemplazo previo interpretó $$ como un solo dólar. Corrección literal verificada para los tres selectores.
+- 12: prueba de conflicto de revisión real en IndexedDB durante edición histórica, conservación de datos persistidos y mensaje de rollback; pendiente resultado de CI. No se amplían criterios.
