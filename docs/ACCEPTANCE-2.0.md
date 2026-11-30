@@ -1,4 +1,4 @@
-# Matriz de aceptación — GYM LOG 2.0 Alfa 23 — validación en curso
+# Matriz de aceptación — GYM LOG 2.0 Alfa 24 — validación en curso
 
 Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. Criterios de cierre específicos; una prueba parcial no cierra un módulo completo. Última validación de limpieza de copias: https://github.com/JMRB92/GYMLOG/actions/runs/46290057063 (completed / success).
 
@@ -115,3 +115,9 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 - 13: carga explícita de parámetros previstos al editor de series, sin registrar valores ejecutados hasta confirmar.
 - 18/20/24/31: asistencia agregada en estadísticas y exportaciones; excluir asistencia de progresión convencional; PDF individual desde historial.
 - 15: permanece pendiente comprobación física; sin ampliar requisitos. Nuevas funciones pendientes CI.
+
+## Alfa 24
+- Alfa 23 CI 46497520932 success. 13: carga de técnica prevista verificada; nueva prueba de guardar y completar cluster planificado.
+- 18: selector de siete métricas de evolución diaria y prueba de acumulación.
+- 20: prueba de descarga y lectura de PDF individual.
+- 24: sugerencia usa rango real de repeticiones de la rutina (si inequívoco), excluye métricas temporales. Pendientes nuevas pruebas de regresión; no se certifican cierres adicionales todavía.

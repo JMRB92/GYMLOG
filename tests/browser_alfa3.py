@@ -523,6 +523,10 @@ with sync_playwright() as p:
     assert corrected['completedAt']==corrected['retrospectiveAt']
     assert corrected['exercises'][0]['sets'][0]['reps']==9
     assert corrected['exercises'][0]['sets'][0]['assistance']==12.5
+    with p13.expect_download() as individual:
+        p13.locator('[data-action="session-pdf"]').click()
+    from pypdf import PdfReader
+    assert 'GYM LOG' in ''.join(x.extract_text() for x in PdfReader(individual.value.path()).pages)
     p13.reload();ready(p13)
     assert next(x for x in state(p13)['sessions'] if x['id']==saved['id'])['exercises'][0]['sets'][0]['reps']==9
     p13.locator('#nav [data-page="more"]').click();p13.locator('[data-go="settings"]').click()
@@ -594,6 +598,14 @@ with sync_playwright() as p:
     expect(p17.locator('#techBlocks')).to_have_value('3:20,2:15')
     p17.locator('#setTechCancel').click()
     assert not state(p17)['activeSession']['exercises'][0]['sets'][0].get('type')
+    f=p17.locator('[data-set-field="reps"]').first
+    f.fill('8');f.press('Tab');settled(p17)
+    p17.locator('[data-action="edit-set-tech"]').first.click()
+    p17.locator('#applyTechPlan').click()
+    p17.locator('#setTechSave').click();settled(p17)
+    assert state(p17)['activeSession']['exercises'][0]['sets'][0]['blocks']==[{'reps':3,'pause':20},{'reps':2,'pause':15}]
+    p17.locator('[data-action="toggle-set"]').first.click();settled(p17)
+    assert state(p17)['activeSession']['exercises'][0]['sets'][0]['completed']
     ctx.close()
     # Alfa 20: agrupación planificada y modalidad de actividad desde navegador.
     ctx=browser.new_context(service_workers="block")
