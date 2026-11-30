@@ -1,4 +1,4 @@
-# Matriz de aceptación — GYM LOG 2.0 Alfa 27 — validación en curso
+# Matriz de aceptación — GYM LOG 2.0 Alfa 28 — validación en curso
 
 Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. Criterios de cierre específicos; una prueba parcial no cierra un módulo completo. Última validación de limpieza de copias: https://github.com/JMRB92/GYMLOG/actions/runs/46290057063 (completed / success).
 
@@ -21,7 +21,7 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 | 15 | Temporizador automático y flotante | PARCIAL | Validación de segundos enteros 1–3600 y rollback en cambios; avisos sonoros y otros navegadores pendientes. |
 | 16 | Cardio y movilidad | CERRADA | Duración, distancia, resistencia, inclinación, modalidades, asistencia y edición histórica verificadas en pruebas acumuladas hasta CI 46508701918. |
 | 17 | Mapa | PARCIAL | Revisión anatómica y visual; ampliar casos directos/indirectos. |
-| 18 | Estadísticas | PARCIAL | Gráficas de evolución, filtros, comparaciones y casos extremos. |
+| 18 | Estadísticas | CERRADA | Siete gráficas, filtros, comparación de periodos no solapados, unidades independientes y casos vacíos verificados hasta CI 46512990367. |
 | 19 | Récords | PARCIAL | Prueba del aviso real, marcas específicas y correcciones por edición. |
 | 20 | Resúmenes | PARCIAL | Exportar por periodos y resumen PDF individual, diseño visual. |
 | 21 | Calendario | CERRADA | Agenda mensual, planificación y descanso, traslado, edición, eliminación y estados parciales verificados hasta CI 46511033203. |
@@ -138,3 +138,10 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 
 ## Alfa 27
 - Alfa 26 CI 46511033203 success: cierre 21, edición de agenda y estados parciales. 18: comparación de periodos consecutivos, pruebas de siete métricas y casos vacíos. 19: impedir avisos retrospectivos comparados contra sesiones futuras. Resto de criterios pendientes sin ampliación.
+
+## Alfa 28
+- Alfa 27 CI 46512990367 success: cierre 18.
+- 23: generador con exclusiones explícitas, prioridad y límite orientativo de tiempo, sin sustituir equipamiento incompatible.
+- 24: rango individual en calculadora manual y prueba de navegador.
+- 28: objetivo de carga por ejercicio y unidad, calculado desde récords comparables, persistencia con rollback.
+- Pendientes CI y restantes criterios originales; no se declara 100%.

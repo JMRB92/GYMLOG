@@ -214,6 +214,9 @@ with sync_playwright() as p:
     p9.locator('#progWeight').fill('60');p9.locator('#progReps').fill('12');p9.locator('#progRir').fill('2')
     p9.locator('[data-action="suggest-progression"]').click()
     expect(p9.locator('#progResult')).to_contain_text('62.5')
+    p9.locator('#progMin').fill('5');p9.locator('#progMax').fill('8');p9.locator('#progReps').fill('8')
+    p9.locator('[data-action="suggest-progression"]').click()
+    expect(p9.locator('#progResult')).to_contain_text('62.5')
     p9.locator('[data-action="generate-routine"]').click();settled(p9)
     assert len(next(r for r in state(p9)['routines'] if r['name']=='Rutina generada')['days'])==4
     p9.locator('#nav [data-page="more"]').click()
