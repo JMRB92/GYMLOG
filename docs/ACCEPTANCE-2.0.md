@@ -1,4 +1,4 @@
-# Matriz de aceptación — GYM LOG 2.0 Alfa 19 — validación en curso
+# Matriz de aceptación — GYM LOG 2.0 Alfa 20 — validación en curso
 
 Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. Criterios de cierre específicos; una prueba parcial no cierra un módulo completo. Última validación de limpieza de copias: https://github.com/JMRB92/GYMLOG/actions/runs/46290057063 (completed / success).
 
@@ -90,3 +90,10 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 - 12: corregir orden de precarga tras editar fechas históricas.
 - 16: validador de asistencia añadido; interfaz y pruebas de modalidad pendientes.
 - 15: sin comprobación física. Sin nuevos cierres todavía.
+
+## Alfa 20
+- Alfa 19 CI success 46408568167.
+- 12: prueba de cancelación histórica y lectura real de copia previa en IndexedDB; resta validar rollback específico y restauración de la copia sin pérdida.
+- 13/16: pruebas Chromium de agrupación planificada, modalidades y persistencia de cardio/movilidad; asistencia de fuerza en registro, copia y edición histórica (unidad de carga). Pendiente segregación estadística y exportación específica de asistencia.
+- 15: lógica y persistencia verificables en software; audición física, suspensión del navegador y sistema operativo no certificadas.
+- Sin nuevos cierres hasta obtener resultado y completar criterios.

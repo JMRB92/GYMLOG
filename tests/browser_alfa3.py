@@ -505,9 +505,15 @@ with sync_playwright() as p:
     if p13.locator('#backupReminderClose').count(): p13.locator('#backupReminderClose').click()
     p13.locator('[data-action="view-session"][data-id="'+saved['id']+'"]').click()
     p13.locator('[data-action="edit-history-set"]').first.click()
+    p13.locator('#hist-reps').fill('99');p13.locator('#historyEditCancel').click()
+    assert next(x for x in state(p13)['sessions'] if x['id']==saved['id'])==saved
+    p13.locator('[data-action="edit-history-set"]').first.click()
     p13.locator('#hist-reps').fill('0');p13.locator('#historyEditSave').click()
     expect(p13.locator('#historyEditError')).not_to_be_empty()
-    p13.locator('#hist-reps').fill('9');p13.locator('#historyEditSave').click();settled(p13)
+    p13.locator('#hist-reps').fill('9');p13.locator('#hist-assistance').fill('12.5');p13.locator('#historyEditSave').click();settled(p13)
+    # La copia anterior a la edición se lee realmente de IndexedDB.
+    copies=p13.evaluate("""async()=>{const db=await new Promise(r=>{const q=indexedDB.open('gymlog-v2',1);q.onsuccess=()=>r(q.result)});const rows=await Promise.all(Array.from({length:5},(_,i)=>new Promise(r=>{const q=db.transaction('records').objectStore('records').get('backup-'+i);q.onsuccess=()=>r(q.result)})));db.close();return rows.filter(Boolean).map(x=>JSON.parse(x.raw))}""")
+    assert any(saved in c['sessions'] for c in copies)
     p13.locator('[data-action="edit-history-meta"]').click()
     p13.locator('#histName').fill('Sesión corregida')
     p13.locator('#histDate').fill('2026-11-20T16:00')
@@ -516,6 +522,7 @@ with sync_playwright() as p:
     assert corrected['routineNameSnapshot']=='Sesión corregida'
     assert corrected['completedAt']==corrected['retrospectiveAt']
     assert corrected['exercises'][0]['sets'][0]['reps']==9
+    assert corrected['exercises'][0]['sets'][0]['assistance']==12.5
     p13.reload();ready(p13)
     assert next(x for x in state(p13)['sessions'] if x['id']==saved['id'])['exercises'][0]['sets'][0]['reps']==9
     p13.locator('#nav [data-page="more"]').click();p13.locator('[data-go="settings"]').click()
@@ -554,6 +561,34 @@ with sync_playwright() as p:
     p17.reload();ready(p17)
     assert state(p17)['sessions']==historical
     assert state(p17)['activeSession']['exercises'][0]['exerciseId']=='excel-1'
+    ctx.close()
+    # Alfa 20: agrupación planificada y modalidad de actividad desde navegador.
+    ctx=browser.new_context(service_workers="block")
+    sample=json.loads(json.dumps(FIXTURE))
+    sample['routines'][0]['days'][0]['exercises']=[{'id':'g'+str(i),'exerciseId':'test-ex','name':'Press de prueba','sets':2,'reps':'8–12','rest':90,'metric':'reps'} for i in range(3)]+[{'id':'card20','exerciseId':'test-ex','name':'Cardio de prueba','sets':1,'reps':'60 s','rest':90,'metric':'cardio'},{'id':'mob20','exerciseId':'test-ex','name':'Movilidad de prueba','sets':1,'reps':'60 s','rest':90,'metric':'duration'}]
+    ctx.add_init_script("if(localStorage.getItem('gymlog_db')===null)localStorage.setItem('gymlog_db',"+json.dumps(json.dumps(sample))+");")
+    p20=ctx.new_page();p20.on("dialog",lambda d:d.accept());p20.goto(BASE);ready(p20)
+    p20.locator('#nav [data-page="routines"]').click()
+    p20.locator('[data-action="routine-edit"][data-id="test-r"]').click()
+    p20.locator('[data-plan-group="0"][data-count="3"]').click()
+    p20.locator('#saveRoutine').click();settled(p20)
+    p20.locator('#nav [data-page="routines"]').click()
+    p20.locator('[data-action="choose-start"][data-id="test-r"]').click()
+    p20.locator('[data-action="start-day"][data-routine="test-r"]').click()
+    p20.locator('#adClose').click();settled(p20)
+    es=state(p20)['activeSession']['exercises']
+    assert es[0]['supersetId']==es[1]['supersetId']==es[2]['supersetId']
+    for eid,mode in [('card20','Bicicleta'),('mob20','Equilibrio')]:
+        p20.locator('[data-action="session-mode"][data-ex="'+eid+'"]').click()
+        p20.locator('#sessionMode').select_option(mode)
+        p20.locator('#sessionModeSave').click();settled(p20)
+        field=p20.locator('[data-set-field="duration"][data-ex="'+eid+'"]')
+        field.fill('60');field.press('Tab');settled(p20)
+        p20.locator('[data-action="toggle-set"][data-ex="'+eid+'"]').click();settled(p20)
+    p20.reload();ready(p20)
+    es=state(p20)['activeSession']['exercises']
+    assert es[3]['activityMode']=='Bicicleta' and es[4]['activityMode']=='Equilibrio'
+    assert es[3]['sets'][0]['completed'] and es[4]['sets'][0]['completed']
     ctx.close()
     # Datos dañados: recuperación sin destruir LocalStorage ni crear estado vacío.
     ctx=browser.new_context(service_workers="block")
