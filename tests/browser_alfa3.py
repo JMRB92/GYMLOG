@@ -533,6 +533,7 @@ with sync_playwright() as p:
     p17.locator('[data-action="routine-edit"][data-id="test-r"]').click()
     p17.locator('[data-edit-ex]').first.click()
     p17.locator('#routineExTechnique').select_option('cluster')
+    p17.locator('#planBlocks').fill('3:20,2:15')
     p17.locator('#routineExSave').click();p17.locator('#saveRoutine').click();settled(p17)
     p17.locator('#nav [data-page="routines"]').click()
     p17.locator('[data-action="choose-start"][data-id="test-r"]').click()
@@ -547,6 +548,9 @@ with sync_playwright() as p:
     assert data17['sessions']==historical
     assert next(r for r in data17['routines'] if r['id']=='test-r')['days'][0]['exercises'][0]['exerciseId']=='excel-1'
     assert data17['activeSession']['exercises'][0]['rest']==90
+    assert data17['activeSession']['exercises'][0]['techniquePlan']['blocks']==[{'reps':3,'pause':20},{'reps':2,'pause':15}]
+    assert not data17['activeSession']['exercises'][0]['sets'][0].get('completed')
+    assert not data17['activeSession']['exercises'][0]['sets'][0].get('type')
     p17.reload();ready(p17)
     assert state(p17)['sessions']==historical
     assert state(p17)['activeSession']['exercises'][0]['exerciseId']=='excel-1'

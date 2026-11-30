@@ -1,4 +1,4 @@
-# Matriz de aceptación — GYM LOG 2.0 Alfa 18 — validación en curso
+# Matriz de aceptación — GYM LOG 2.0 Alfa 19 — validación en curso
 
 Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. Criterios de cierre específicos; una prueba parcial no cierra un módulo completo. Última validación de limpieza de copias: https://github.com/JMRB92/GYMLOG/actions/runs/46290057063 (completed / success).
 
@@ -83,3 +83,10 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 - 13: agrupaciones consecutivas de 2–6 ejercicios de fuerza, con igual número de series, desvinculación y protección ante cambios incompatibles; parámetros previstos como texto (no ejecución automática). Pruebas de lógica; pendiente navegador de agrupaciones y parámetros estructurados.
 - 16: selector de modalidad dentro de sesión activa, incluidas libres. Pendiente asistencia y prueba de navegador.
 - 15: sin cambios; prueba física pendiente. Sin nuevos cierres hasta obtener evidencia completa.
+
+## Alfa 19
+- Alfa 18 CI success 46407590468. Tarea 12: libre reanudable, retrospectiva, edición de series y metadatos, sustitución permanente con historial intacto, protección de plantillas y persistencia cuentan con evidencia acumulada. Se mantiene parcial hasta comprobar cancelación, rollback y recuperación de copia de edición histórica individualmente.
+- 13: parámetros estructurados opcionales de reducción porcentual, bloques reps/pausa, excéntrica y lado; se mantienen separados de series ejecutadas. Prueba de transferencia y sustitución añadida.
+- 12: corregir orden de precarga tras editar fechas históricas.
+- 16: validador de asistencia añadido; interfaz y pruebas de modalidad pendientes.
+- 15: sin comprobación física. Sin nuevos cierres todavía.
