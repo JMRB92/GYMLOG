@@ -16,3 +16,5 @@ test('Alfa 14: sesiones libres no se comparan como si fueran el mismo día de ru
 test('Alfa 14: edición de carga y eliminación recalculan récord sin mutar historial',()=>{const next=structuredClone(session);next.exercises[0].sets[0].weight=45;assert.equal(S.records([next])[0].maxWeight.weight,45);assert.equal(S.records([session])[0].maxWeight.weight,60);assert.deepEqual(S.records([]),[])});
 
 test('Alfa 21: asistencia no equivale a carga levantada ni récord convencional',()=>{const a=structuredClone(session);a.exercises[0].sets[0].assistance=15;const v=S.sessionSummary(a);assert.equal(v.assistedSets,1);assert.equal(S.records([a]).length,0);assert.equal(v.volume,480);assert.equal(S.sessionSummary(session).volume-v.volume,920);assert.ok(S.report(a,null).includes('Series asistidas'))});
+
+test('Alfa 23: estadísticas acumulan asistencia separada',()=>{const a=structuredClone(session);a.exercises[0].sets[0].assistance=15;const v=S.overview([a],7,new Date('2026-11-29T12:00:00Z'));assert.equal(v.assistedSets,1);assert.equal(v.volume.kg,480)});

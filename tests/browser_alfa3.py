@@ -587,6 +587,13 @@ with sync_playwright() as p:
     p17.reload();ready(p17)
     assert state(p17)['sessions']==historical
     assert state(p17)['activeSession']['exercises'][0]['exerciseId']=='excel-1'
+    p17.locator('#quickResume').click()
+    p17.locator('[data-action="edit-set-tech"]').first.click()
+    p17.locator('#applyTechPlan').click()
+    expect(p17.locator('#setTechType')).to_have_value('cluster')
+    expect(p17.locator('#techBlocks')).to_have_value('3:20,2:15')
+    p17.locator('#setTechCancel').click()
+    assert not state(p17)['activeSession']['exercises'][0]['sets'][0].get('type')
     ctx.close()
     # Alfa 20: agrupación planificada y modalidad de actividad desde navegador.
     ctx=browser.new_context(service_workers="block")

@@ -1,4 +1,4 @@
-# Matriz de aceptación — GYM LOG 2.0 Alfa 22 — validación en curso
+# Matriz de aceptación — GYM LOG 2.0 Alfa 23 — validación en curso
 
 Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. Criterios de cierre específicos; una prueba parcial no cierra un módulo completo. Última validación de limpieza de copias: https://github.com/JMRB92/GYMLOG/actions/runs/46290057063 (completed / success).
 
@@ -15,7 +15,7 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 | 09 | Traducción | PARCIAL | Revisión lingüística y técnica de las 353 fichas. |
 | 10 | Medios | PARCIAL | 15 esquemas propios declarados; ampliar, revisar visualmente y resolver autorización LYFTA. |
 | 11 | Fichas | PARCIAL | 350 fichas seleccionables iniciales; 12 enriquecidas; revisar anatomía y alternativas de todas. |
-| 12 | Registro avanzado | PARCIAL | Entrenamiento libre reanudable y registro retrospectivo con series reales verificados; faltan edición de historial y sustitución permanente con aceptación completa. |
+| 12 | Registro avanzado | CERRADA | Libre, retrospectiva, edición de series y metadatos, sustitución permanente, cancelación, copia, restauración y rollback verificados en CI 46496357429. |
 | 13 | Técnicas | PARCIAL | Validar planificación, rondas y flujos completos restantes. |
 | 14 | RIR/RPE | CERRADA | Límites y fallo; objetivos editados, transferidos e independientes del esfuerzo real; histórico conservado. |
 | 15 | Temporizador automático y flotante | PARCIAL | Validación de segundos enteros 1–3600 y rollback en cambios; avisos sonoros y otros navegadores pendientes. |
@@ -109,3 +109,9 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 ## Alfa 22
 - Alfa 21 CI 46415594494: 111/111 unitarias; navegador supera cancelación y recuperación histórica, falla agrupación. Causa: reemplazo previo interpretó $$ como un solo dólar. Corrección literal verificada para los tres selectores.
 - 12: prueba de conflicto de revisión real en IndexedDB durante edición histórica, conservación de datos persistidos y mensaje de rollback; pendiente resultado de CI. No se amplían criterios.
+
+## Alfa 23
+- CI 46496357429 success: cierre 12; agrupaciones y modalidades verificadas.
+- 13: carga explícita de parámetros previstos al editor de series, sin registrar valores ejecutados hasta confirmar.
+- 18/20/24/31: asistencia agregada en estadísticas y exportaciones; excluir asistencia de progresión convencional; PDF individual desde historial.
+- 15: permanece pendiente comprobación física; sin ampliar requisitos. Nuevas funciones pendientes CI.
