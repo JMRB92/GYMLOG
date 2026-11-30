@@ -502,6 +502,19 @@ with sync_playwright() as p:
     assert saved['completedAt']==saved['retrospectiveAt'] and saved['startedAt'] is None
     assert saved['exercises'][0]['sets'][0]['reps']==8 and saved['exercises'][0]['sets'][0]['completed']
     assert len(state(p13)['routines'])==routines_before and len(state(p13)['sessions'])==2
+    if p13.locator('#backupReminderClose').count(): p13.locator('#backupReminderClose').click()
+    p13.locator('[data-action="view-session"][data-id="'+saved['id']+'"]').click()
+    p13.locator('[data-action="edit-history-set"]').first.click()
+    p13.locator('#hist-reps').fill('0');p13.locator('#historyEditSave').click()
+    expect(p13.locator('#historyEditError')).not_to_be_empty()
+    p13.locator('#hist-reps').fill('9');p13.locator('#historyEditSave').click();settled(p13)
+    corrected=next(x for x in state(p13)['sessions'] if x['id']==saved['id'])
+    assert corrected['exercises'][0]['sets'][0]['reps']==9
+    p13.reload();ready(p13)
+    assert next(x for x in state(p13)['sessions'] if x['id']==saved['id'])['exercises'][0]['sets'][0]['reps']==9
+    p13.locator('#nav [data-page="more"]').click();p13.locator('[data-go="settings"]').click()
+    p13.locator('#restSound').uncheck();p13.locator('[data-action="save-settings"]').click();settled(p13)
+    assert state(p13)['settings']['restSound'] is False
     ctx.close()
     # Datos dañados: recuperación sin destruir LocalStorage ni crear estado vacío.
     ctx=browser.new_context(service_workers="block")
