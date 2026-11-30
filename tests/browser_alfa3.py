@@ -528,7 +528,19 @@ with sync_playwright() as p:
     p13.locator('#nav [data-page="more"]').click();p13.locator('[data-go="settings"]').click()
     p13.locator('#restSound').uncheck();p13.locator('[data-action="save-settings"]').click();settled(p13)
     assert state(p13)['settings']['restSound'] is False
+    # Restauración real de la copia anterior mediante el importador, sin perder las otras sesiones.
+    original_copy=next(c for c in copies if saved in c['sessions'])
+    original_copy['format']='gymlog-backup'
     ctx.close()
+    recovery_ctx=browser.new_context(service_workers="block")
+    recovery_ctx.add_init_script("if(localStorage.getItem('gymlog_db')===null)localStorage.setItem('gymlog_db',"+json.dumps(json.dumps(FIXTURE))+");")
+    recovered=recovery_ctx.new_page();recovered.on("dialog",lambda d:d.accept());recovered.goto(BASE);ready(recovered)
+    recovered.locator('#nav [data-page="more"]').click();recovered.locator('[data-go="settings"]').click()
+    recovered.locator('#restoreFile').set_input_files({'name':'historica.json','mimeType':'application/json','buffer':json.dumps(original_copy).encode()})
+    recovered.wait_for_function("""async id=>{const db=await new Promise(r=>{const q=indexedDB.open('gymlog-v2',1);q.onsuccess=()=>r(q.result)});const row=await new Promise(r=>{const q=db.transaction('records').objectStore('records').get('current');q.onsuccess=()=>r(q.result)});db.close();return JSON.parse(row.raw).sessions.some(s=>s.id===id)}""",arg=saved['id'])
+    assert next(x for x in state(recovered)['sessions'] if x['id']==saved['id'])==saved
+    assert any(x['id']=='test-s' for x in state(recovered)['sessions'])
+    recovery_ctx.close()
     # Alfa 17: sustitución permanente desde navegador, con historial intacto y recarga.
     ctx=browser.new_context(service_workers="block")
     sample=json.loads(json.dumps(FIXTURE))
@@ -571,7 +583,9 @@ with sync_playwright() as p:
     p20.locator('#nav [data-page="routines"]').click()
     p20.locator('[data-action="routine-edit"][data-id="test-r"]').click()
     p20.locator('[data-plan-group="0"][data-count="3"]').click()
+    expect(p20.locator('[data-unplan-group]')).to_have_count(3)
     p20.locator('#saveRoutine').click();settled(p20)
+    assert all(x.get('supersetId') for x in next(r for r in state(p20)['routines'] if r['id']=='test-r')['days'][0]['exercises'][:3])
     p20.locator('#nav [data-page="routines"]').click()
     p20.locator('[data-action="choose-start"][data-id="test-r"]').click()
     p20.locator('[data-action="start-day"][data-routine="test-r"]').click()
