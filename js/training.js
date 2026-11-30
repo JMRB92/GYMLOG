@@ -30,7 +30,7 @@ function edit(set,input,metric='reps'){
 function completionError(s,metric){if(metric==='cardio'||metric==='duration'){try{if(number(s.duration,1,100000,1)==='')return 'Indica una duración positiva en segundos.';number(s.distance,0,100000);number(s.resistance,0,100000);number(s.incline,0,100);edit(s,{...s,type:type(s)},metric);return ''}catch(e){return e.message}}try{if(number(s.reps,1,10000,1)==='')return 'Indica las repeticiones realizadas.';number(s.weight,0,100000);edit(s,{...s,type:type(s)},metric||'reps');return ''}catch(e){return e.message}}
 function copyValues(target,source){if(!source||target.completed)return null;return {...target,weight:source.weight??'',reps:source.reps??'',duration:source.duration??'',distance:source.distance??'',resistance:source.resistance??'',incline:source.incline??''}}
 function groupMany(exercises,id,groupId,count=2){
- if(!Number.isInteger(count)||count<2||count>6)return false;
+ if(!Number.isInteger(count)||count<2||count>6||typeof groupId!=='string'||!groupId.trim()||exercises.some(e=>e.supersetId===groupId))return false;
  const i=exercises.findIndex(e=>e.id===id);if(i<0)return false;const group=exercises.slice(i,i+count);
  if(group.length!==count||group.some(e=>e.supersetId||!e.sets.length||e.sets.length!==group[0].sets.length||e.sets.some(s=>s.completed)))return false;
  for(const e of group)e.supersetId=groupId;return true;

@@ -1,4 +1,4 @@
-# Matriz de aceptación — GYM LOG 2.0 Alfa 13
+# Matriz de aceptación — GYM LOG 2.0 Alfa 14 — validación en curso
 
 Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. Criterios de cierre específicos; una prueba parcial no cierra un módulo completo. Última validación de limpieza de copias: https://github.com/JMRB92/GYMLOG/actions/runs/46290057063 (completed / success).
 
@@ -50,3 +50,9 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 - El límite de 80 MB para importación de copias es provisional; los archivos mayores deben conservarse para una futura estrategia de restauración.
 - No cerrar las tareas de exportación, Coach o PWA solo por superar el caso básico.
 - Mantener la versión pública intacta.
+
+## Alfa 14 — cambios pendientes de validación CI
+- 13: impedir grupos con identificador vacío o repetido.
+- 18–20: impedir comparación de sesiones libres sin identidad de rutina/día; regresión de recálculo de récords tras edición y eliminación; redondeo de distancia con ritmo.
+- 30: detectar conflictos adicionales de fecha de inicio, agrupación externa y técnicas avanzadas.
+- No se cambia ningún estado maestro hasta obtener evidencia completa. Las demás prioridades mantienen sus criterios anteriores.
