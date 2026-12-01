@@ -1,0 +1,40 @@
+name: Migración y validación GYM LOG 2.0
+on:
+  push:
+    branches: [release-v2-migration]
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Transferir archivos originales del commit aprobado
+        run: |
+          git remote add pruebas https://github.com/JMRB92/GYMLOG_pruebas.git
+          git fetch pruebas 1a67c0bd2de01937d2652c461bca1149e0211078
+          git checkout FETCH_HEAD -- css js data/tamadu data/routines.json data/exercises-master.json assets/exercises gym-log-logo.png assets-gymlog247-qr.png doblejota-logo.png icon-192.png icon-512.png icon-512-maskable.png apple-touch-icon.png favicon.svg favicon-32.png docs tests
+          git restore --source=HEAD --staged --worktree tests/browser_alfa3.py tests/storage-safety.mjs
+      - name: Confirmar datos y publicar candidato en rama de migración
+        run: |
+          python -c 'import json; assert len(json.load(open("data/routines.json")))==12'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add css js data assets docs tests *.png favicon.svg
+          git commit -m "Transferir GYM LOG 2.0 y gráficos comprimidos desde pruebas"
+          git push origin HEAD:release-v2-migration
+      - run: node tests/storage-safety.mjs && node --test tests/*.test.mjs
+      - run: pip install playwright pypdf openpyxl
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8765 > /tmp/gymlog-http.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          python tests/browser_alfa3.py

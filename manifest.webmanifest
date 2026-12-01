@@ -1,13 +1,13 @@
 {
-  "name": "GYM LOG",
+  "name": "GYM LOG 2.0",
   "short_name": "GYM LOG",
-  "version": "1.15",
+  "version": "2.0",
   "description": "Registra tus rutinas, entrenamientos y progreso.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#080808",
-  "theme_color": "#ffcc00",
+  "background_color": "#111216",
+  "theme_color": "#d9b85e",
   "icons": [
     {
       "src": "icon-192.png",
@@ -27,5 +27,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "./"
 }

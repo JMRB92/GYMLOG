@@ -1,11 +1,9 @@
-const CACHE='gymlog-v1.15';
-const SHELL=['./','./index.html','./manifest.webmanifest','./favicon.svg','./favicon-32.png','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./icon-512-maskable.png','./gym-log-logo.png','./doblejota-logo.png','./assets-gymlog247-qr.png','./data/ejercicios.xlsx','./data/exercises-fallback.json','./data/routines.json','./config/pro-config.json','./assets/exercises/curl-barra-z.svg','./assets/exercises/elevaciones-laterales-maquina.svg','./assets/exercises/jalon-bilateral.svg','./assets/exercises/press-declinado-maquina.svg','./assets/exercises/press-inclinado-maquina.svg','./assets/exercises/press-plano-maquina.svg','./assets/exercises/sin-imagen.svg','./assets/exercises/triceps-polea-cuerda.svg'];
+const CACHE='gymlog-production-v2.0-r16';
+const SHELL=['./','./index.html','./css/base.css','./css/ui.css','./js/ui.js','./js/catalog.js?v=tamadu-r14','./js/training.js','./js/muscle.js','./js/stats.js','./js/planning.js','./js/calculators.js','./js/personal.js','./js/exchange.js','./js/coach.js','./js/privacy.js','./manifest.webmanifest','./favicon.svg','./favicon-32.png','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./icon-512-maskable.png','./gym-log-logo.png','./doblejota-logo.png','./assets-gymlog247-qr.png','./data/routines.json','./data/tamadu/muscle_maps.json','./config/pro-config.json','./assets/exercises/sin-imagen.svg'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('gymlog-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>(k.startsWith('gymlog-production-')||/^gymlog-v1\./.test(k))&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',event=>{
- const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==self.location.origin)return;
- if(['/data/ejercicios.xlsx','/data/exercises-fallback.json','/data/routines.json','/config/pro-config.json'].some(path=>url.pathname.endsWith(path))){
-  event.respondWith(fetch(req,{cache:'no-store'}).then(res=>{if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(req,copy))}return res}).catch(()=>caches.match(req).then(r=>r||Response.error())));return;
- }
- event.respondWith(caches.match(req).then(cached=>cached||fetch(req).then(res=>{if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(req,copy))}return res})));
+ const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==self.location.origin||!url.href.startsWith(self.registration.scope))return;
+ if(req.mode==='navigate'){event.respondWith(fetch(req,{cache:'no-store'}).then(res=>{if(!res.ok)throw Error('HTTP '+res.status);const copy=res.clone();return caches.open(CACHE).then(c=>c.put(new URL('./index.html',self.registration.scope).href,copy)).then(()=>res)}).catch(()=>caches.open(CACHE).then(c=>c.match(new URL('./index.html',self.registration.scope).href))));return;}
+ event.respondWith(caches.open(CACHE).then(c=>c.match(req)).then(cached=>cached||fetch(req).then(res=>{if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(req,copy))}return res})));
 });
