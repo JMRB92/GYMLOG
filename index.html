@@ -284,7 +284,7 @@ function openCalendarDate(dateKey){const matches=(db.sessions||[]).filter(s=>s.s
 let catalogStatus='';
 function findReference(ex){return null} // La vinculación por parecido de nombre está desactivada.
 const normalizeLabel=x=>String(x||'').trim().toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
-let officialCatalogCache;function eligibleExercises(){const rows=officialCatalogCache||(officialCatalogCache=embeddedMaster().map(GymCatalog.toApp)),ids=new Set(rows.map(e=>e.id));return [...rows,...(db?.library||[]).filter(e=>e.isCustom&&!ids.has(e.id)).map(e=>({...e,equipment:e.equipment||'Otro',typeLabel:e.typeLabel||'Personalizado',group:e.group||'General'}))]}
+let officialCatalogCache;function eligibleExercises(){return officialCatalogCache||(officialCatalogCache=embeddedMaster().map(GymCatalog.toApp))}
 function matchedCatalogExercise(e){if(/^excel-\d+$/.test(e?.referenceExerciseId||''))return db.library.find(r=>r.id===e.referenceExerciseId)||null;return GymCatalog.match(e,db.library)}
 function safeMediaUrl(x){const t=String(x||'').trim();// No se cargan medios remotos de fichas heredadas ni de importaciones.
 if(/^assets\/exercises\/[a-z0-9_-]+\.svg$/i.test(t))return window.__GYMLOG_ASSETS__?.[t]||t;if(t.startsWith('data:image/svg+xml;base64,')&&Object.values(window.__GYMLOG_ASSETS__||{}).includes(t))return t;return ''; }
