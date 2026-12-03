@@ -259,6 +259,8 @@ function compactPresentation(main){
    ex.querySelectorAll('.setrow').forEach(row=>{if(row.querySelector('button.done'))row.classList.add('gl-complete-row')});
   });
  }
+ if(page==='nutrition'){const form=main.querySelector('#nutForm'),actions=main.querySelector('.actions');if(actions)fold([...actions.children],'Copias y herramientas','nutrition-tools',actions);}
+ if(page==='settings'){const title=main.querySelector(':scope > .title');if(title)main.prepend(title);}
  if(page==='sport-calcs'){main.querySelectorAll(':scope > .card').forEach((card,i)=>{const h=card.querySelector('h3');if(h){const title=h.textContent;h.remove();fold([...card.children],title,'sport-calc-'+i,card)}})}
  if(page==='library'){
   const controls=main.querySelector('.gl-library-controls');if(controls){
@@ -569,7 +571,7 @@ function openExerciseDetail(ex){
  const image=visual.image||visual.end,video=visual.demo,imageEnd=visual.image?visual.end:'';
  const group=ref.group||ex.group||'Sin grupo asignado';
  const gif=/\.(gif)(?:[?#]|$)/i.test(video),movie=/\.(mp4|webm|ogg)(?:[?#]|$)/i.test(video);
- const overlay=document.createElement('div');overlay.className='exercise-modal-backdrop';overlay.id='exerciseDetailBackdrop';
+ document.getElementById('exerciseDetailClose')?.click();const overlay=document.createElement('div');overlay.className='exercise-modal-backdrop';overlay.id='exerciseDetailBackdrop';
  overlay.style.zIndex='2100';
  overlay.innerHTML=`<section class="exercise-modal exercise-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="exDetailTitle">
    <div class="row between"><div style="min-width:0"><h2 class="exercise-modal-title" id="exDetailTitle">${esc(originalName)}</h2><div class="muted small">${esc(group)}${ref.english?' · '+esc(ref.english):''}</div></div><button type="button" class="ghost" id="exerciseDetailClose" aria-label="Cerrar ficha">✕</button></div>
