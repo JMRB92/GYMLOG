@@ -1,4 +1,4 @@
-const CACHE='gymlog-production-v3-alpha2';
+const CACHE='gymlog-production-v3-alpha3';
 const MEDIA='gymlog-tamadu-media-r18';
 const SHELL=['./','./index.html','./css/base.css','./css/ui.css','./js/ui.js','./js/catalog.js?v=tamadu-r18','./js/training.js','./js/muscle.js','./js/stats.js','./js/planning.js','./js/calculators.js','./js/personal.js','./js/exchange.js','./js/coach.js','./js/privacy.js','./manifest.webmanifest','./favicon.svg','./favicon-32.png','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./icon-512-maskable.png','./gym-log-logo.png','./doblejota-logo.png','./assets-gymlog247-qr.png','./data/routines.json','./data/tamadu/muscle_maps.json','./config/pro-config.json','./assets/exercises/sin-imagen.svg'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()))});
