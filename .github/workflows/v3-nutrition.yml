@@ -29,3 +29,9 @@ jobs:
           assert.equal(routines.filter(r=>r.id.startsWith('synergym-')).length,2);
           console.log('HTML scripts and routine regression passed');
           JS
+      - run: node --check sw.js
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 > /tmp/gymlog-http.log 2>&1 &
+          node tests/v3-browser.cjs
