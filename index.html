@@ -240,10 +240,10 @@ function compactPresentation(main){
   main.querySelectorAll('.grid > .card').forEach((card,i)=>{
    const actions=card.querySelector('.actions'),start=actions?.querySelector('[data-action="choose-start"]');if(!start)return;
    card.classList.add('gl-routine-card');start.classList.add('gl-primary-start');
-   const secondary=[...actions.children].filter(n=>n!==start);actions.prepend(start);if(page==='routines')fold(secondary,'⋯ Opciones',page+'-routine-'+start.dataset.id,actions);
+   const secondary=[...actions.children].filter(n=>n!==start);actions.prepend(start);if(page==='routines'){const view=secondary.find(n=>n.dataset.action==='view-template');if(view)actions.insertBefore(view,start.nextSibling);fold(secondary.filter(n=>n!==view),'⋯ Opciones',page+'-routine-'+start.dataset.id,actions);}
   });
   // Inicio: mantener el calendario directamente visible.
-  if(page==='routines'){const note=main.querySelector(':scope > .template-note');if(note)fold([note],'Cómo gestionar las rutinas','routine-help',main,note)}
+  if(page==='routines'){const toolbar=main.querySelector('.routines-toolbar-actions');if(toolbar){const extras=[...toolbar.children].filter(n=>n.dataset.action!=='manual-routine');fold(extras,'Importar o generar','routine-create-options',toolbar)}const note=main.querySelector(':scope > .template-note');if(note)fold([note],'Cómo gestionar las rutinas','routine-help',main,note)}
  }
  if(page==='workout'){
   const active=db.activeSession;if(!active)return;
@@ -411,7 +411,8 @@ async function syncExternalTemplates(){
    let dst=db.routines.find(r=>r.isTemplate&&(r.name===src.name||r.sourceTemplateId===src.id||r.id===src.id));
    if(!dst){dst={id:src.id||uid(),active:false,createdAt:now()};db.routines.push(dst)}
    const days=validateGymData(JSON.stringify({library:[],sessions:[],routines:[{id:src.id,days:src.days}]})).routines[0].days;
-   Object.assign(dst,{name:src.name,sourceTemplateId:src.id||src.name,isTemplate:true,proOnly:!!src.proOnly,days});
+   // Preserve existing template day/exercise identifiers and historical associations.
+   if(!Array.isArray(dst.days)||!dst.days.length)Object.assign(dst,{name:src.name,sourceTemplateId:src.id||src.name,isTemplate:true,proOnly:!!src.proOnly,days});
   }
   // Las rutinas personales no se migran ni renombran por coincidencias de catálogo.
   normalizeDatabase();if(JSON.stringify(db.routines)!==before&&!await save())throw Error('No se pudieron guardar las rutinas');if(['routines','home','library'].includes(page))render();
