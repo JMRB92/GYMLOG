@@ -212,19 +212,19 @@
         "exercises": [
           {
             "id": "o80kgkwymw4twqx2",
-            "exerciseId": "tamadu-9008",
-            "name": "Aducción tumbado de lado",
+            "exerciseId": "tamadu-12",
+            "name": "Aductores",
             "variant": "",
             "sets": 3,
             "reps": "12, 10, 8",
             "rest": 120,
             "notes": "",
             "metric": "reps",
-            "catalogName": "Aducción tumbado de lado",
-            "referenceExerciseId": "tamadu-9008",
+            "catalogName": "Aductores",
+            "referenceExerciseId": "tamadu-12",
             "referenceVideoUrl": "",
-            "equipment": "Peso corporal",
-            "migrationNote": "Antes: Máquina aductor. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "equipment": "Máquina",
+            "migrationNote": "Corrección de variante: máquina de aductores. No trasladar automáticamente cargas de otros movimientos."
           },
           {
             "id": "v3nlwjq6mw4twqx2",
@@ -416,19 +416,19 @@
         "exercises": [
           {
             "id": "gymlog114-slot-2naoxvgdmw4twqx1-5-1",
-            "exerciseId": "tamadu-9008",
-            "name": "Aducción tumbado de lado",
+            "exerciseId": "tamadu-12",
+            "name": "Aductores",
             "variant": "",
             "sets": 3,
             "reps": "12, 10, 8",
             "rest": 120,
             "notes": "",
             "metric": "reps",
-            "catalogName": "Aducción tumbado de lado",
-            "referenceExerciseId": "tamadu-9008",
+            "catalogName": "Aductores",
+            "referenceExerciseId": "tamadu-12",
             "referenceVideoUrl": "",
-            "equipment": "Peso corporal",
-            "migrationNote": "Antes: Máquina aductores. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "equipment": "Máquina",
+            "migrationNote": "Corrección de variante: máquina de aductores. No trasladar automáticamente cargas de otros movimientos."
           },
           {
             "id": "gymlog114-slot-2naoxvgdmw4twqx1-5-2",
@@ -729,20 +729,20 @@
         "exercises": [
           {
             "id": "blb4k4r5mw4twqx4",
-            "exerciseId": "tamadu-9008",
-            "name": "Aducción tumbado de lado",
+            "exerciseId": "tamadu-12",
+            "name": "Aductores",
             "variant": "",
             "sets": 4,
             "reps": "12, 10, 8, 6",
             "rest": 120,
             "notes": "",
             "metric": "reps",
-            "catalogName": "Aducción tumbado de lado",
+            "catalogName": "Aductores",
             "rir": "indicado sin valor",
-            "referenceExerciseId": "tamadu-9008",
+            "referenceExerciseId": "tamadu-12",
             "referenceVideoUrl": "",
-            "equipment": "Peso corporal",
-            "migrationNote": "Antes: Máquina aductores. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "equipment": "Máquina",
+            "migrationNote": "Corrección de variante: máquina de aductores. No trasladar automáticamente cargas de otros movimientos."
           },
           {
             "id": "wqid2dj6mw4twqx4",
