@@ -258,6 +258,7 @@ function compactPresentation(main){
    ex.querySelectorAll('.setrow').forEach(row=>{if(row.querySelector('button.done'))row.classList.add('gl-complete-row')});
   });
  }
+ if(page==='sport-calcs'){main.querySelectorAll(':scope > .card').forEach((card,i)=>{const h=card.querySelector('h3');if(h){const title=h.textContent;h.remove();fold([...card.children],title,'sport-calc-'+i,card)}})}
  if(page==='library'){
   const controls=main.querySelector('.gl-library-controls');if(controls){
    const fields=controls.querySelector('.fieldgrid'),group=fields?.children[1];const type=controls.querySelector('#libType'),typeLabel=controls.querySelector('label[for="libType"]');
@@ -415,6 +416,7 @@ async function syncExternalTemplates(){
    if(!Array.isArray(dst.days)||!dst.days.length)Object.assign(dst,{name:src.name,sourceTemplateId:src.id||src.name,isTemplate:true,proOnly:!!src.proOnly,days});
   }
   // Las rutinas personales no se migran ni renombran por coincidencias de catálogo.
+  for(const r of db.routines.filter(x=>x.isTemplate))for(const d of r.days||[])for(const e of d.exercises||[])if(["o80kgkwymw4twqx2","gymlog114-slot-2naoxvgdmw4twqx1-5-1","blb4k4r5mw4twqx4"].includes(e.id)&&e.exerciseId==='tamadu-9008'){Object.assign(e,{exerciseId:'tamadu-12',referenceExerciseId:'tamadu-12',name:'Aductores',catalogName:'Aductores',equipment:'Máquina',migrationNote:'Corrección de variante: máquina de aductores. No trasladar automáticamente cargas de otros movimientos.'})}
   normalizeDatabase();if(JSON.stringify(db.routines)!==before&&!await save())throw Error('No se pudieron guardar las rutinas');if(['routines','home','library'].includes(page))render();
  }catch(error){console.warn('No se pudieron leer data/routines.json:',error);}
 }
@@ -581,7 +583,7 @@ function openExerciseDetail(ex){
    <div class="actions">${image?`<a class="ghost" style="display:inline-flex;align-items:center;border:1px solid #ccc;border-radius:10px;padding:10px 14px;text-decoration:none;color:#171717" href="${esc(image)}" target="_blank" rel="noopener noreferrer">Ampliar imagen</a>`:''}<button class="secondary" type="button" id="exerciseDetailDone">Cerrar</button></div>
   </section>`;
  document.getElementById('exerciseDetailBackdrop')?.remove();document.body.appendChild(overlay);
- const close=()=>{document.removeEventListener('keydown',keyclose);overlay.remove()};
+ const previousFocus=document.activeElement;const close=()=>{document.removeEventListener('keydown',keyclose);overlay.remove();if(previousFocus?.isConnected)previousFocus.focus()};
  const keyclose=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',keyclose);
  overlay.querySelector('#exerciseDetailClose').onclick=close;
  overlay.querySelector('#exerciseDetailDone').onclick=close;
