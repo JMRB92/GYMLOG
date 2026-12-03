@@ -15,3 +15,19 @@ jobs:
           node-version: '22'
       - run: node --check js/food.js
       - run: node tests/food.test.cjs
+      - run: |
+          node - <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+          const html=fs.readFileSync('index.html','utf8');
+          for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
+            if(!/\bsrc=|application\/json/i.test(m[1]))new vm.Script(m[2]);
+          }
+          const routines=JSON.parse(fs.readFileSync('data/routines.json','utf8'));
+          assert.equal(routines.length,12);
+          assert.equal(new Set(routines.map(r=>r.id)).size,12);
+          for(const id of ['o80kgkwymw4twqx2','gymlog114-slot-2naoxvgdmw4twqx1-5-1','blb4k4r5mw4twqx4']){
+            const e=routines.flatMap(r=>r.days.flatMap(d=>d.exercises)).find(e=>e.id===id);
+            assert.equal(e.exerciseId,'tamadu-12');
+          }
+          console.log('HTML scripts and routine regression passed');
+          JS
