@@ -205,7 +205,7 @@ function hasCompletedSets(ex){return Array.isArray(ex?.sets)&&ex.sets.some(s=>s.
 function canRemoveLastSet(ex){return Array.isArray(ex?.sets)&&ex.sets.length>1&&!ex.sets[ex.sets.length-1].completed}
 let page='home', activeDay='';let timer={hidden:false,open:false,running:false,end:0,remaining:120,interval:null};
 const findRoutine=id=>db.routines.find(r=>r.id===id), findExercise=id=>db.library.find(e=>e.id===id);
-function exerciseHistory(ex){const key=ex.exerciseId||ex.id;return db.sessions.filter(s=>s.status==='completed').sort((a,b)=>Date.parse(b.completedAt)-Date.parse(a.completedAt)).flatMap(s=>(s.exercises||[]).filter(e=>e.exerciseId===key&&(e.variant||'')===(ex.variant||'')&&(e.sets||[]).some(x=>x.completed)).map(e=>({...e,session:s})));}
+function exerciseHistory(ex){const key=ex.exerciseId||ex.id;const canonical=matchedCatalogExercise(ex)?.id||key;return db.sessions.filter(s=>s.status==='completed').sort((a,b)=>Date.parse(b.completedAt)-Date.parse(a.completedAt)).flatMap(s=>(s.exercises||[]).filter(e=>(e.exerciseId===key||(matchedCatalogExercise(e)?.id||e.exerciseId)===canonical)&&(e.variant||'')===(ex.variant||'')&&(e.sets||[]).some(x=>x.completed)).map(e=>({...e,session:s})));}
 function latestFor(ex){return exerciseHistory(ex).find(e=>!db.activeSession?.retrospectiveAt||Date.parse(e.session.completedAt)<Date.parse(db.activeSession.retrospectiveAt));}
 function previousSetLabel(prev,j){const x=prev?.sets?.[j];if(!x?.completed)return '—';const unit=GymStats.unitOf(prev.session);return (x.weight!==''&&x.weight!=null?String(x.weight)+' '+(unit==='unknown'?'?':unit)+' × ':'')+String(x.reps??x.duration??'—')}
 async function startFreeWorkout(past,name){if(db.activeSession)return;const s={id:uid(),routineId:null,dayId:null,routineNameSnapshot:name,dayNameSnapshot:past?'Registro pasado':'Sesión libre',startedAt:past?null:now(),retrospectiveAt:past,weightUnit:db.settings.unit,status:'active',exercises:[]};db.activeSession=s;if(!await save()){db.activeSession=null;return}go('workout')}
@@ -588,7 +588,7 @@ function openExerciseDetail(ex){
   </section>`;
  document.getElementById('exerciseDetailBackdrop')?.remove();document.body.appendChild(overlay);
  const previousFocus=document.activeElement;const close=()=>{document.removeEventListener('keydown',keyclose);overlay.remove();if(previousFocus?.isConnected)previousFocus.focus()};
- const keyclose=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',keyclose);
+ const keyclose=e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='Tab'){const items=[...overlay.querySelectorAll('button:not([disabled]),a[href],summary')].filter(n=>n.getClientRects().length);const first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}}};document.addEventListener('keydown',keyclose);
  overlay.querySelector('#exerciseDetailClose').onclick=close;
  overlay.querySelector('#exerciseDetailDone').onclick=close;
  overlay.onclick=e=>{if(e.target===overlay)close()};
