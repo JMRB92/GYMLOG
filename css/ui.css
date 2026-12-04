@@ -72,3 +72,11 @@ main{padding:18px 16px}.title{font-weight:780;letter-spacing:-.65px;font-size:cl
 .exercise[data-session-exercise] .setrow,.exercise[data-session-exercise] .sethead{grid-template-columns:24px minmax(0,1.15fr) minmax(0,1fr) minmax(0,.8fr) 40px;gap:4px}.gl-previous-set{overflow-wrap:anywhere;line-height:1.2}.gl-ex-history{border-bottom:1px solid var(--line);padding:6px 0}
 
 .gl-improvement{display:block;font-weight:700;color:inherit;text-decoration:underline;text-decoration-color:#24965b}.gl-muscle-distribution{display:grid;grid-template-columns:1fr auto;gap:4px;padding:8px 0;border-bottom:1px solid var(--line)}.gl-muscle-distribution meter{grid-column:1/-1;width:100%;height:12px}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid currentColor;outline-offset:3px}.gl-previous-set{font-size:clamp(10px,2.7vw,13px)}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+
+/* Compact exercise identity stays within its own exercise card. */
+.gl-workout-sticky .stickytools{position:static}
+.gl-sticky-exercise{position:sticky;top:var(--gl-sticky-top,80px);z-index:3;background:var(--card);border:1px solid #b99548;border-radius:9px;padding:8px 10px;margin:0 0 10px;box-shadow:0 3px 8px #0002;display:grid;gap:2px}
+.gl-sticky-exercise small{font-size:10px;color:var(--muted);letter-spacing:.04em}
+.gl-sticky-exercise .gl-sticky-exercise-name{background:transparent;color:var(--ink);border:0;padding:0;text-align:left;font-weight:800;white-space:normal;min-height:0;line-height:1.3}
+.gl-workout-sticky .exercise-title{display:none}
+.gl-workout-sticky input[data-set-field]{scroll-margin-top:calc(var(--gl-sticky-top,80px) + 85px)}
