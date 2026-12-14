@@ -1,0 +1,56 @@
+name: Preparar publicación GYM LOG 3.0
+on:
+  push:
+    branches: ['release/build-gymlog-3']
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compilar la candidata aprobada y comprobar su huella
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_sha=080453f357b26862ad6bf910a438481b6a2cb29f
+          git init "$RUNNER_TEMP/gymlog-source"
+          git -C "$RUNNER_TEMP/gymlog-source" remote add origin https://github.com/JMRB92/GYMLOG_pruebas.git
+          git -C "$RUNNER_TEMP/gymlog-source" fetch --depth 1 origin "$source_sha"
+          git -C "$RUNNER_TEMP/gymlog-source" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/gymlog-source" rev-parse HEAD)" = "$source_sha"
+          python "$RUNNER_TEMP/gymlog-source/scripts/build-production.py" "$RUNNER_TEMP/GYMLOG"
+          cd "$RUNNER_TEMP/GYMLOG"
+          digest="$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)"
+          test "$digest" = a669b957fc4d38f941c59502529fee021af2ad3ffd17a64cc424c20b4734f8b7
+          echo "Paquete validado: $digest"
+          node --check sw.js
+      - name: Crear el commit validado sin modificar main
+        shell: bash
+        run: |
+          set -euo pipefail
+          parent=81693da919d8ed0b77d27f4e00e74896e56979ce
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$parent"
+          test -z "$(git ls-remote origin refs/heads/release/gymlog-3.0)"
+          git switch -c release/gymlog-3.0 "$parent"
+          for folder in assets config css data js; do
+            rsync -a --delete "$RUNNER_TEMP/GYMLOG/$folder/" "$folder/"
+            diff -qr "$RUNNER_TEMP/GYMLOG/$folder" "$folder"
+          done
+          for file in "$RUNNER_TEMP/GYMLOG/"*; do
+            if [ -f "$file" ]; then
+              cp "$file" .
+              cmp "$file" "${file##*/}"
+            fi
+          done
+          cp "$RUNNER_TEMP/gymlog-source/docs/migracion-3.0.md" docs/migracion-3.0.md
+          git add -A
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publicar GYM LOG 3.0 con migración de datos locales'
+          test "$(git rev-parse HEAD^)" = "$parent"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$parent"
+          git push origin HEAD:refs/heads/release/gymlog-3.0
+          printf 'Candidata: %s\nPadre: %s\nÁrbol: %s\n' "$(git rev-parse HEAD)" "$(git rev-parse HEAD^)" "$(git rev-parse HEAD^{tree})"
