@@ -48,7 +48,8 @@ jobs:
           done
           cp "$RUNNER_TEMP/gymlog-source/docs/migracion-3.0.md" docs/migracion-3.0.md
           git add -A
-          git diff --cached --check
+          git -c core.whitespace=-blank-at-eol diff --cached --check
+          test "$(git write-tree)" = 37ecc9735702887630aeb4f26388b2895cb06594
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publicar GYM LOG 3.0 con migración de datos locales'
           test "$(git rev-parse HEAD^)" = "$parent"
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$parent"
