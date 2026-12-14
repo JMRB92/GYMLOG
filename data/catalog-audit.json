@@ -1,0 +1,1714 @@
+{
+  "base": 235,
+  "total": 353,
+  "technical": 353,
+  "ownMedia": 15,
+  "legacyIds": [
+    "excel-1",
+    "excel-2",
+    "excel-3",
+    "excel-4",
+    "excel-5",
+    "excel-6",
+    "excel-7",
+    "excel-8",
+    "excel-9",
+    "excel-10",
+    "excel-11",
+    "excel-12",
+    "excel-13",
+    "excel-14",
+    "excel-15",
+    "excel-16",
+    "excel-17",
+    "excel-18",
+    "excel-19",
+    "excel-20",
+    "excel-21",
+    "excel-22",
+    "excel-23",
+    "excel-24",
+    "excel-25",
+    "excel-26",
+    "excel-27",
+    "excel-28",
+    "excel-29",
+    "excel-30",
+    "excel-31",
+    "excel-32",
+    "excel-33",
+    "excel-34",
+    "excel-35",
+    "excel-36",
+    "excel-37",
+    "excel-38",
+    "excel-39",
+    "excel-40",
+    "excel-41",
+    "excel-42",
+    "excel-43",
+    "excel-44",
+    "excel-45",
+    "excel-46",
+    "excel-47",
+    "excel-48",
+    "excel-49",
+    "excel-50",
+    "excel-51",
+    "excel-52",
+    "excel-53",
+    "excel-54",
+    "excel-55",
+    "excel-56",
+    "excel-57",
+    "excel-58",
+    "excel-59",
+    "excel-60",
+    "excel-61",
+    "excel-62",
+    "excel-63",
+    "excel-64",
+    "excel-65",
+    "excel-66",
+    "excel-67",
+    "excel-68",
+    "excel-69",
+    "excel-70",
+    "excel-71",
+    "excel-72",
+    "excel-73",
+    "excel-74",
+    "excel-75",
+    "excel-76",
+    "excel-77",
+    "excel-78",
+    "excel-79",
+    "excel-80",
+    "excel-81",
+    "excel-82",
+    "excel-83",
+    "excel-84",
+    "excel-85",
+    "excel-86",
+    "excel-87",
+    "excel-88",
+    "excel-89",
+    "excel-90",
+    "excel-91",
+    "excel-92",
+    "excel-93",
+    "excel-94",
+    "excel-95",
+    "excel-96",
+    "excel-97",
+    "excel-98",
+    "excel-99",
+    "excel-100",
+    "excel-101",
+    "excel-102",
+    "excel-103",
+    "excel-104",
+    "excel-105",
+    "excel-106",
+    "excel-107",
+    "excel-108",
+    "excel-109",
+    "excel-110",
+    "excel-111",
+    "excel-112",
+    "excel-113",
+    "excel-114",
+    "excel-115",
+    "excel-116",
+    "excel-117",
+    "excel-118",
+    "excel-119",
+    "excel-120",
+    "excel-121",
+    "excel-122",
+    "excel-123",
+    "excel-124",
+    "excel-125",
+    "excel-126",
+    "excel-127",
+    "excel-128",
+    "excel-129",
+    "excel-130",
+    "excel-131",
+    "excel-132",
+    "excel-133",
+    "excel-134",
+    "excel-135",
+    "excel-136",
+    "excel-137",
+    "excel-138",
+    "excel-139",
+    "excel-140",
+    "excel-141",
+    "excel-142",
+    "excel-143",
+    "excel-144",
+    "excel-145",
+    "excel-146",
+    "excel-147",
+    "excel-148",
+    "excel-149",
+    "excel-150",
+    "excel-151",
+    "excel-152",
+    "excel-153",
+    "excel-154",
+    "excel-155",
+    "excel-156",
+    "excel-157",
+    "excel-158",
+    "excel-159",
+    "excel-160",
+    "excel-161",
+    "excel-162",
+    "excel-163",
+    "excel-164",
+    "excel-165",
+    "excel-166",
+    "excel-167",
+    "excel-168",
+    "excel-169",
+    "excel-170",
+    "excel-171",
+    "excel-172",
+    "excel-173",
+    "excel-174",
+    "excel-175",
+    "excel-176",
+    "excel-177",
+    "excel-178",
+    "excel-179",
+    "excel-180",
+    "excel-181",
+    "excel-182",
+    "excel-183",
+    "excel-184",
+    "excel-185",
+    "excel-186",
+    "excel-187",
+    "excel-188",
+    "excel-189",
+    "excel-190",
+    "excel-191",
+    "excel-192",
+    "excel-193",
+    "excel-194",
+    "excel-195",
+    "excel-196",
+    "excel-197",
+    "excel-198",
+    "excel-199",
+    "excel-200",
+    "excel-201",
+    "excel-202",
+    "excel-203",
+    "excel-204",
+    "excel-205",
+    "excel-206",
+    "excel-207",
+    "excel-208",
+    "excel-209",
+    "excel-210",
+    "excel-211",
+    "excel-212",
+    "excel-213",
+    "excel-214",
+    "excel-215",
+    "excel-216",
+    "excel-217",
+    "excel-218",
+    "excel-219",
+    "excel-220",
+    "excel-221",
+    "excel-222",
+    "excel-223",
+    "excel-224",
+    "excel-225",
+    "excel-226",
+    "excel-227",
+    "excel-228",
+    "excel-229",
+    "excel-230",
+    "excel-231",
+    "excel-232",
+    "excel-233",
+    "excel-234",
+    "excel-235"
+  ],
+  "officialSlots": [
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "ostgs2unmw4twqx1",
+      "legacyExerciseId": "qwhcavhbmw4twqx1",
+      "reference": "excel-223"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "m0ue8kuzmw4twqx1",
+      "legacyExerciseId": "tfswnc1pmw4twqwy",
+      "reference": "excel-217"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "gwe39zmmmw4twqx1",
+      "legacyExerciseId": "8f7ff8q5mw4twqx1",
+      "reference": "excel-218"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "g8f2t62emw4twqx1",
+      "legacyExerciseId": "pi9o92swmw4twqx1",
+      "reference": "excel-219"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "oigvj7hvmw4twqx1",
+      "legacyExerciseId": "umx0sgajmw4twqx1",
+      "reference": "excel-212"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "n8jjd298mw4twqx1",
+      "legacyExerciseId": "xuk0555emw4twqwy",
+      "reference": "excel-214"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "yeohdiwlmw4twqx1",
+      "legacyExerciseId": "1bez171omw4twqx1",
+      "reference": "excel-29"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "x5tq2oglmw4twqx1",
+      "legacyExerciseId": "8z03ozo0mw4twqx1",
+      "reference": "excel-162"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "3o0eivffmw4twqx1",
+      "legacyExerciseId": "8od9dot1mw4twqx1",
+      "reference": "excel-168"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "1nesz3idmw4twqx1",
+      "legacyExerciseId": "q0xuh4yqmw4twqx1",
+      "reference": "excel-180"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "nxr1nislmw4twqx1",
+      "legacyExerciseId": "npfqwwu2mw4twqx1",
+      "reference": "excel-54"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "b9g8x9ypmw4twqx1",
+      "legacyExerciseId": "0y9bntb1mw4twqwy",
+      "reference": "excel-56"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "o80kgkwymw4twqx2",
+      "legacyExerciseId": "qzmv970gmw4twqx2",
+      "reference": "excel-223"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "v3nlwjq6mw4twqx2",
+      "legacyExerciseId": "5x84iu0hmw4twqx2",
+      "reference": "excel-203"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "v4f56m8lmw4twqx2",
+      "legacyExerciseId": "6cilh8ucmw4twqwy",
+      "reference": "excel-209"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "evo3x6mzmw4twqx2",
+      "legacyExerciseId": "51fhtvipmw4twqx2",
+      "reference": "excel-204"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "2sjxwf2emw4twqx2",
+      "legacyExerciseId": "xc7dpcptmw4twqx2",
+      "reference": "excel-205"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "d2n510o9mw4twqx2",
+      "legacyExerciseId": "xmhynnwkmw4twqx2",
+      "reference": "excel-181"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "ksg3o4rcmw4twqx2",
+      "legacyExerciseId": "yzms3lc4mw4twqx2",
+      "reference": "excel-189"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "nrc1qarzmw4twqx2",
+      "legacyExerciseId": "ez4ggc19mw4twqx2",
+      "reference": "excel-187"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "ol48ynbzmw4twqx2",
+      "legacyExerciseId": "sjzr1y5vmw4twqx2",
+      "reference": "excel-3"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "2s5lrqy8mw4twqx2",
+      "legacyExerciseId": "ehm6godxmw4twqx2",
+      "reference": "excel-198"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "3k2dvyoimw4twqx2",
+      "legacyExerciseId": "gxgfo421mw4twqx2",
+      "reference": "excel-199"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "fj3g64k3mw4twqx2",
+      "legacyExerciseId": "wukd3h7xmw4twqx2",
+      "reference": "excel-193"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "gymlog114-slot-2naoxvgdmw4twqx1-5-1",
+      "legacyExerciseId": "gymlog114-2naoxvgdmw4twqx1-e5-1",
+      "reference": "excel-223"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "gymlog114-slot-2naoxvgdmw4twqx1-5-2",
+      "legacyExerciseId": "gymlog114-2naoxvgdmw4twqx1-e5-2",
+      "reference": "excel-212"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "gymlog114-slot-2naoxvgdmw4twqx1-5-3",
+      "legacyExerciseId": "gymlog114-2naoxvgdmw4twqx1-e5-3",
+      "reference": "excel-218"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "gymlog114-slot-2naoxvgdmw4twqx1-5-4",
+      "legacyExerciseId": "gymlog114-2naoxvgdmw4twqx1-e5-4",
+      "reference": "excel-203"
+    },
+    {
+      "routine": "2naoxvgdmw4twqx1",
+      "slot": "gymlog114-slot-2naoxvgdmw4twqx1-5-5",
+      "legacyExerciseId": "gymlog114-2naoxvgdmw4twqx1-e5-5",
+      "reference": "excel-114"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "q4ircvvvmw4twqx2",
+      "legacyExerciseId": "5arczi8omw4twqx2",
+      "reference": "excel-3"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "6zhuwvvpmw4twqx2",
+      "legacyExerciseId": "lspacnk0mw4twqx2",
+      "reference": "excel-9"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "3z5pz7dkmw4twqx2",
+      "legacyExerciseId": "q7x0rhximw4twqx2",
+      "reference": "excel-144"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "8gmldl95mw4twqx2",
+      "legacyExerciseId": "ckbgrl61mw4twqx2",
+      "reference": "excel-145"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "4t43i1dfmw4twqx2",
+      "legacyExerciseId": "ehm6godxmw4twqx2",
+      "reference": "excel-198"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "f4h1xmezmw4twqx2",
+      "legacyExerciseId": "13k9nf2ymw4twqx2",
+      "reference": "excel-199"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "4he0fkl1mw4twqx4",
+      "legacyExerciseId": "1bez171omw4twqx1",
+      "reference": "excel-29"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "i9h793a5mw4twqx4",
+      "legacyExerciseId": "dilhlujjmw4twqx4",
+      "reference": "excel-165"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "9zrek2k0mw4twqx4",
+      "legacyExerciseId": "ochvnri7mw4twqx4",
+      "reference": "excel-168"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "9io3hgicmw4twqx4",
+      "legacyExerciseId": "zsk4xu8bmw4twqx4",
+      "reference": "excel-30"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "8omydwn4mw4twqx4",
+      "legacyExerciseId": "j3xdepasmw4twqx4",
+      "reference": "excel-194"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "7wnk7k7omw4twqx4",
+      "legacyExerciseId": "ljmx744smw4twqx4",
+      "reference": "excel-196"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "blb4k4r5mw4twqx4",
+      "legacyExerciseId": "xzvhfqavmw4twqx2",
+      "reference": "excel-223"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "wqid2dj6mw4twqx4",
+      "legacyExerciseId": "umx0sgajmw4twqx1",
+      "reference": "excel-212"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "has0a7hfmw4twqx4",
+      "legacyExerciseId": "5x84iu0hmw4twqx2",
+      "reference": "excel-203"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "kgf893crmw4twqx4",
+      "legacyExerciseId": "6cilh8ucmw4twqwy",
+      "reference": "excel-209"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "ojzb6z4tmw4twqx4",
+      "legacyExerciseId": "tfswnc1pmw4twqwy",
+      "reference": "excel-217"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "18t0qjtamw4twqx4",
+      "legacyExerciseId": "xc7dpcptmw4twqx2",
+      "reference": "excel-205"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "nhq9pjwlmw4twqx4",
+      "legacyExerciseId": "vw6vhxjpmw4twqx4",
+      "reference": "excel-179"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "b97dj8b8mw4twqx4",
+      "legacyExerciseId": "uuw9jw4smw4twqx4",
+      "reference": "excel-185"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "sa5t4l02mw4twqx4",
+      "legacyExerciseId": "ez4ggc19mw4twqx2",
+      "reference": "excel-187"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "ketcphvpmw4twqx5",
+      "legacyExerciseId": "bibu6y94mw4twqx5",
+      "reference": "excel-180"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "4o1ighmrmw4twqx5",
+      "legacyExerciseId": "kgu8q1xemw4twqx5",
+      "reference": "excel-192"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "cezu9xqomw4twqx5",
+      "legacyExerciseId": "bgrlczdimw4twqx5",
+      "reference": "excel-31"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "7m8q0mk8mw4twqx5",
+      "legacyExerciseId": "tisqw3ltmw4twqx5",
+      "reference": "excel-170"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "bxy6a07fmw4twqx5",
+      "legacyExerciseId": "euh2yu8jmw4twqx5",
+      "reference": "excel-9"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "d0sk9a4ymw4twqx5",
+      "legacyExerciseId": "0is23kvcmw4twqx5",
+      "reference": "excel-144"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "aclikwxcmw4twqx5",
+      "legacyExerciseId": "oftrnoeqmw4twqx5",
+      "reference": "excel-198"
+    },
+    {
+      "routine": "v9qglsh2mw4twqx2",
+      "slot": "gymlog114-slot-v9qglsh2mw4twqx2-5-6",
+      "legacyExerciseId": "gymlog114-v9qglsh2mw4twqx2-e5-6",
+      "reference": "excel-54"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "5osnbcopmw4twqx1",
+      "legacyExerciseId": "mqaxvqzxmw4twqwy",
+      "reference": "excel-223"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "bvqihxmhmw4twqx1",
+      "legacyExerciseId": "p7yaobtgmw4twqwy",
+      "reference": "excel-203"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "or8tpu6umw4twqx1",
+      "legacyExerciseId": "6cilh8ucmw4twqwy",
+      "reference": "excel-209"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "7tpcjgd4mw4twqx1",
+      "legacyExerciseId": "h3bo6yzjmw4twqwy",
+      "reference": "excel-206"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "afm0ehn7mw4twqx1",
+      "legacyExerciseId": "emqs5d9omw4twqwy",
+      "reference": "excel-227"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "vqhnqduhmw4twqx1",
+      "legacyExerciseId": "kq0b6xq7mw4twqwy",
+      "reference": "excel-204"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "b0cm0etjmw4twqx1",
+      "legacyExerciseId": "cz224h2tmw4twqwy",
+      "reference": "excel-144"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "wkxajpvgmw4twqx1",
+      "legacyExerciseId": "4w833wf1mw4twqwy",
+      "reference": "excel-9"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "ejquj9y6mw4twqx1",
+      "legacyExerciseId": "oti2j723mw4twqwy",
+      "reference": "excel-3"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "g67nfdf3mw4twqx1",
+      "legacyExerciseId": "umg8aup8mw4twqwy",
+      "reference": "excel-146"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "hedco67xmw4twqx1",
+      "legacyExerciseId": "coopdnvamw4twqwy",
+      "reference": "excel-181"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "yors5w0bmw4twqx1",
+      "legacyExerciseId": "oczrno3smw4twqwy",
+      "reference": "excel-15"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "n9ccll98mw4twqx1",
+      "legacyExerciseId": "r21qkcs5mw4twqwy",
+      "reference": "excel-201"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "p6h335m5mw4twqx1",
+      "legacyExerciseId": "hvkgo4jqmw4twqwy",
+      "reference": "excel-29"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "8uxw5zk0mw4twqx1",
+      "legacyExerciseId": "Remo bajo en polea",
+      "reference": "excel-161"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "rmj6e5rimw4twqx1",
+      "legacyExerciseId": "640a5b0fmw4twqwy",
+      "reference": "excel-167"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "tzie6rmnmw4twqx1",
+      "legacyExerciseId": "juel6ipymw4twqwy",
+      "reference": "excel-177"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "yvzchiosmw4twqx1",
+      "legacyExerciseId": "fwvawbeomw4twqwy",
+      "reference": "excel-188"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "ijbx6ywrmw4twqx1",
+      "legacyExerciseId": "cconw6rfmw4twqwy",
+      "reference": "excel-180"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "usgizprtmw4twqx1",
+      "legacyExerciseId": "bcv5uzttmw4twqwy",
+      "reference": "excel-52"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "g80e3jm5mw4twqx1",
+      "legacyExerciseId": "epyiu9l3mw4twqwy",
+      "reference": "excel-57"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "auwk3kx6mw4twqx1",
+      "legacyExerciseId": "8htnbq4umw4twqwy",
+      "reference": "excel-225"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "jw0r4gaxmw4twqx1",
+      "legacyExerciseId": "tfswnc1pmw4twqwy",
+      "reference": "excel-217"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "ahp679x4mw4twqx1",
+      "legacyExerciseId": "1mcg2dcjmw4twqwy",
+      "reference": "excel-212"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "xy411dnvmw4twqx1",
+      "legacyExerciseId": "xuk0555emw4twqwy",
+      "reference": "excel-214"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "u7s3iw9tmw4twqx1",
+      "legacyExerciseId": "pkviygesmw4twqwy",
+      "reference": "excel-97"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "61nzdngzmw4twqx1",
+      "legacyExerciseId": "i9t8lbrimw4twqwy",
+      "reference": "excel-178"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "jbk37i9omw4twqx1",
+      "legacyExerciseId": "dc9ehtbdmw4twqwy",
+      "reference": "excel-230"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "ym8xqrhhmw4twqx1",
+      "legacyExerciseId": "wndrbyxlmw4twqwy",
+      "reference": "excel-231"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "euzb1ungmw4twqx1",
+      "legacyExerciseId": "cz224h2tmw4twqwy",
+      "reference": "excel-144"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "l49p4xuxmw4twqx1",
+      "legacyExerciseId": "oti2j723mw4twqwy",
+      "reference": "excel-3"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "w52e4ywsmw4twqx1",
+      "legacyExerciseId": "excel-29",
+      "reference": "excel-29"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "4mjtwznfmw4twqx1",
+      "legacyExerciseId": "usmqoi3jmw4twqwy",
+      "reference": "excel-169"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "40s9t10emw4twqx1",
+      "legacyExerciseId": "fwvawbeomw4twqwy",
+      "reference": "excel-188"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "liepwjk7mw4twqx1",
+      "legacyExerciseId": "coopdnvamw4twqwy",
+      "reference": "excel-181"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "76euh6dnmw4twqx1",
+      "legacyExerciseId": "excel-54",
+      "reference": "excel-54"
+    },
+    {
+      "routine": "saaf23izmw4twqx1",
+      "slot": "gymlog114-slot-saaf23izmw4twqx1-5-8",
+      "legacyExerciseId": "excel-15",
+      "reference": "excel-15"
+    },
+    {
+      "routine": "gl-official-1",
+      "slot": "gl-official-1-0-0",
+      "legacyExerciseId": "excel-93",
+      "reference": "excel-93"
+    },
+    {
+      "routine": "gl-official-1",
+      "slot": "gl-official-1-0-1",
+      "legacyExerciseId": "excel-1",
+      "reference": "excel-1"
+    },
+    {
+      "routine": "gl-official-1",
+      "slot": "gl-official-1-0-2",
+      "legacyExerciseId": "excel-29",
+      "reference": "excel-29"
+    },
+    {
+      "routine": "gl-official-1",
+      "slot": "gl-official-1-0-3",
+      "legacyExerciseId": "excel-214",
+      "reference": "excel-214"
+    },
+    {
+      "routine": "gl-official-1",
+      "slot": "gl-official-1-0-4",
+      "legacyExerciseId": "excel-75",
+      "reference": "excel-75"
+    },
+    {
+      "routine": "gl-official-1",
+      "slot": "gl-official-1-1-0",
+      "legacyExerciseId": "excel-206",
+      "reference": "excel-206"
+    },
+    {
+      "routine": "gl-official-1",
+      "slot": "gl-official-1-1-1",
+      "legacyExerciseId": "excel-2",
+      "reference": "excel-2"
+    },
+    {
+      "routine": "gl-official-1",
+      "slot": "gl-official-1-1-2",
+      "legacyExerciseId": "excel-161",
+      "reference": "excel-161"
+    },
+    {
+      "routine": "gl-official-1",
+      "slot": "gl-official-1-1-3",
+      "legacyExerciseId": "excel-97",
+      "reference": "excel-97"
+    },
+    {
+      "routine": "gl-official-1",
+      "slot": "gl-official-1-1-4",
+      "legacyExerciseId": "excel-69",
+      "reference": "excel-69"
+    },
+    {
+      "routine": "gl-official-2",
+      "slot": "gl-official-2-0-0",
+      "legacyExerciseId": "excel-93",
+      "reference": "excel-93"
+    },
+    {
+      "routine": "gl-official-2",
+      "slot": "gl-official-2-0-1",
+      "legacyExerciseId": "excel-1",
+      "reference": "excel-1"
+    },
+    {
+      "routine": "gl-official-2",
+      "slot": "gl-official-2-0-2",
+      "legacyExerciseId": "excel-29",
+      "reference": "excel-29"
+    },
+    {
+      "routine": "gl-official-2",
+      "slot": "gl-official-2-0-3",
+      "legacyExerciseId": "excel-214",
+      "reference": "excel-214"
+    },
+    {
+      "routine": "gl-official-2",
+      "slot": "gl-official-2-0-4",
+      "legacyExerciseId": "excel-75",
+      "reference": "excel-75"
+    },
+    {
+      "routine": "gl-official-2",
+      "slot": "gl-official-2-1-0",
+      "legacyExerciseId": "excel-206",
+      "reference": "excel-206"
+    },
+    {
+      "routine": "gl-official-2",
+      "slot": "gl-official-2-1-1",
+      "legacyExerciseId": "excel-2",
+      "reference": "excel-2"
+    },
+    {
+      "routine": "gl-official-2",
+      "slot": "gl-official-2-1-2",
+      "legacyExerciseId": "excel-161",
+      "reference": "excel-161"
+    },
+    {
+      "routine": "gl-official-2",
+      "slot": "gl-official-2-1-3",
+      "legacyExerciseId": "excel-97",
+      "reference": "excel-97"
+    },
+    {
+      "routine": "gl-official-2",
+      "slot": "gl-official-2-1-4",
+      "legacyExerciseId": "excel-69",
+      "reference": "excel-69"
+    },
+    {
+      "routine": "gl-official-2",
+      "slot": "gl-official-2-2-0",
+      "legacyExerciseId": "excel-219",
+      "reference": "excel-219"
+    },
+    {
+      "routine": "gl-official-2",
+      "slot": "gl-official-2-2-1",
+      "legacyExerciseId": "excel-9",
+      "reference": "excel-9"
+    },
+    {
+      "routine": "gl-official-2",
+      "slot": "gl-official-2-2-2",
+      "legacyExerciseId": "excel-28",
+      "reference": "excel-28"
+    },
+    {
+      "routine": "gl-official-2",
+      "slot": "gl-official-2-2-3",
+      "legacyExerciseId": "excel-217",
+      "reference": "excel-217"
+    },
+    {
+      "routine": "gl-official-2",
+      "slot": "gl-official-2-2-4",
+      "legacyExerciseId": "excel-54",
+      "reference": "excel-54"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-0-0",
+      "legacyExerciseId": "excel-1",
+      "reference": "excel-1"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-0-1",
+      "legacyExerciseId": "excel-29",
+      "reference": "excel-29"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-0-2",
+      "legacyExerciseId": "excel-2",
+      "reference": "excel-2"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-0-3",
+      "legacyExerciseId": "excel-161",
+      "reference": "excel-161"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-0-4",
+      "legacyExerciseId": "excel-75",
+      "reference": "excel-75"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-0-5",
+      "legacyExerciseId": "excel-15",
+      "reference": "excel-15"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-1-0",
+      "legacyExerciseId": "excel-206",
+      "reference": "excel-206"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-1-1",
+      "legacyExerciseId": "excel-214",
+      "reference": "excel-214"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-1-2",
+      "legacyExerciseId": "excel-203",
+      "reference": "excel-203"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-1-3",
+      "legacyExerciseId": "excel-97",
+      "reference": "excel-97"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-1-4",
+      "legacyExerciseId": "excel-227",
+      "reference": "excel-227"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-2-0",
+      "legacyExerciseId": "excel-9",
+      "reference": "excel-9"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-2-1",
+      "legacyExerciseId": "excel-28",
+      "reference": "excel-28"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-2-2",
+      "legacyExerciseId": "excel-144",
+      "reference": "excel-144"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-2-3",
+      "legacyExerciseId": "excel-31",
+      "reference": "excel-31"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-2-4",
+      "legacyExerciseId": "excel-54",
+      "reference": "excel-54"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-2-5",
+      "legacyExerciseId": "excel-188",
+      "reference": "excel-188"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-3-0",
+      "legacyExerciseId": "excel-219",
+      "reference": "excel-219"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-3-1",
+      "legacyExerciseId": "excel-217",
+      "reference": "excel-217"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-3-2",
+      "legacyExerciseId": "excel-204",
+      "reference": "excel-204"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-3-3",
+      "legacyExerciseId": "excel-212",
+      "reference": "excel-212"
+    },
+    {
+      "routine": "gl-official-3",
+      "slot": "gl-official-3-3-4",
+      "legacyExerciseId": "excel-69",
+      "reference": "excel-69"
+    },
+    {
+      "routine": "gl-official-4",
+      "slot": "gl-official-4-0-0",
+      "legacyExerciseId": "excel-1",
+      "reference": "excel-1"
+    },
+    {
+      "routine": "gl-official-4",
+      "slot": "gl-official-4-0-1",
+      "legacyExerciseId": "excel-2",
+      "reference": "excel-2"
+    },
+    {
+      "routine": "gl-official-4",
+      "slot": "gl-official-4-0-2",
+      "legacyExerciseId": "excel-75",
+      "reference": "excel-75"
+    },
+    {
+      "routine": "gl-official-4",
+      "slot": "gl-official-4-0-3",
+      "legacyExerciseId": "excel-15",
+      "reference": "excel-15"
+    },
+    {
+      "routine": "gl-official-4",
+      "slot": "gl-official-4-1-0",
+      "legacyExerciseId": "excel-29",
+      "reference": "excel-29"
+    },
+    {
+      "routine": "gl-official-4",
+      "slot": "gl-official-4-1-1",
+      "legacyExerciseId": "excel-161",
+      "reference": "excel-161"
+    },
+    {
+      "routine": "gl-official-4",
+      "slot": "gl-official-4-1-2",
+      "legacyExerciseId": "excel-28",
+      "reference": "excel-28"
+    },
+    {
+      "routine": "gl-official-4",
+      "slot": "gl-official-4-1-3",
+      "legacyExerciseId": "excel-54",
+      "reference": "excel-54"
+    },
+    {
+      "routine": "gl-official-4",
+      "slot": "gl-official-4-2-0",
+      "legacyExerciseId": "excel-206",
+      "reference": "excel-206"
+    },
+    {
+      "routine": "gl-official-4",
+      "slot": "gl-official-4-2-1",
+      "legacyExerciseId": "excel-214",
+      "reference": "excel-214"
+    },
+    {
+      "routine": "gl-official-4",
+      "slot": "gl-official-4-2-2",
+      "legacyExerciseId": "excel-203",
+      "reference": "excel-203"
+    },
+    {
+      "routine": "gl-official-4",
+      "slot": "gl-official-4-2-3",
+      "legacyExerciseId": "excel-97",
+      "reference": "excel-97"
+    },
+    {
+      "routine": "gl-official-4",
+      "slot": "gl-official-4-2-4",
+      "legacyExerciseId": "excel-227",
+      "reference": "excel-227"
+    },
+    {
+      "routine": "gl-official-5",
+      "slot": "gl-official-5-0-0",
+      "legacyExerciseId": "excel-6",
+      "reference": "excel-6"
+    },
+    {
+      "routine": "gl-official-5",
+      "slot": "gl-official-5-0-1",
+      "legacyExerciseId": "excel-28",
+      "reference": "excel-28"
+    },
+    {
+      "routine": "gl-official-5",
+      "slot": "gl-official-5-0-2",
+      "legacyExerciseId": "excel-215",
+      "reference": "excel-215"
+    },
+    {
+      "routine": "gl-official-5",
+      "slot": "gl-official-5-0-3",
+      "legacyExerciseId": "excel-209",
+      "reference": "excel-209"
+    },
+    {
+      "routine": "gl-official-5",
+      "slot": "gl-official-5-0-4",
+      "legacyExerciseId": "excel-75",
+      "reference": "excel-75"
+    },
+    {
+      "routine": "gl-official-5",
+      "slot": "gl-official-5-1-0",
+      "legacyExerciseId": "gl-chest-001",
+      "reference": "gl-chest-001"
+    },
+    {
+      "routine": "gl-official-5",
+      "slot": "gl-official-5-1-1",
+      "legacyExerciseId": "excel-28",
+      "reference": "excel-28"
+    },
+    {
+      "routine": "gl-official-5",
+      "slot": "gl-official-5-1-2",
+      "legacyExerciseId": "gl-legs-002",
+      "reference": "gl-legs-002"
+    },
+    {
+      "routine": "gl-official-5",
+      "slot": "gl-official-5-1-3",
+      "legacyExerciseId": "excel-52",
+      "reference": "excel-52"
+    },
+    {
+      "routine": "gl-official-5",
+      "slot": "gl-official-5-1-4",
+      "legacyExerciseId": "excel-69",
+      "reference": "excel-69"
+    },
+    {
+      "routine": "gl-official-5",
+      "slot": "gl-official-5-2-0",
+      "legacyExerciseId": "excel-6",
+      "reference": "excel-6"
+    },
+    {
+      "routine": "gl-official-5",
+      "slot": "gl-official-5-2-1",
+      "legacyExerciseId": "excel-28",
+      "reference": "excel-28"
+    },
+    {
+      "routine": "gl-official-5",
+      "slot": "gl-official-5-2-2",
+      "legacyExerciseId": "excel-215",
+      "reference": "excel-215"
+    },
+    {
+      "routine": "gl-official-5",
+      "slot": "gl-official-5-2-3",
+      "legacyExerciseId": "excel-209",
+      "reference": "excel-209"
+    },
+    {
+      "routine": "gl-official-5",
+      "slot": "gl-official-5-2-4",
+      "legacyExerciseId": "excel-75",
+      "reference": "excel-75"
+    },
+    {
+      "routine": "gl-official-6",
+      "slot": "gl-official-6-0-0",
+      "legacyExerciseId": "excel-12",
+      "reference": "excel-12"
+    },
+    {
+      "routine": "gl-official-6",
+      "slot": "gl-official-6-0-1",
+      "legacyExerciseId": "gl-back-002",
+      "reference": "gl-back-002"
+    },
+    {
+      "routine": "gl-official-6",
+      "slot": "gl-official-6-0-2",
+      "legacyExerciseId": "excel-107",
+      "reference": "excel-107"
+    },
+    {
+      "routine": "gl-official-6",
+      "slot": "gl-official-6-0-3",
+      "legacyExerciseId": "excel-119",
+      "reference": "excel-119"
+    },
+    {
+      "routine": "gl-official-6",
+      "slot": "gl-official-6-0-4",
+      "legacyExerciseId": "excel-69",
+      "reference": "excel-69"
+    },
+    {
+      "routine": "gl-official-6",
+      "slot": "gl-official-6-1-0",
+      "legacyExerciseId": "gl-chest-004",
+      "reference": "gl-chest-004"
+    },
+    {
+      "routine": "gl-official-6",
+      "slot": "gl-official-6-1-1",
+      "legacyExerciseId": "gl-back-002",
+      "reference": "gl-back-002"
+    },
+    {
+      "routine": "gl-official-6",
+      "slot": "gl-official-6-1-2",
+      "legacyExerciseId": "excel-111",
+      "reference": "excel-111"
+    },
+    {
+      "routine": "gl-official-6",
+      "slot": "gl-official-6-1-3",
+      "legacyExerciseId": "excel-120",
+      "reference": "excel-120"
+    },
+    {
+      "routine": "gl-official-6",
+      "slot": "gl-official-6-1-4",
+      "legacyExerciseId": "excel-232",
+      "reference": "excel-232"
+    },
+    {
+      "routine": "gl-official-6",
+      "slot": "gl-official-6-2-0",
+      "legacyExerciseId": "excel-12",
+      "reference": "excel-12"
+    },
+    {
+      "routine": "gl-official-6",
+      "slot": "gl-official-6-2-1",
+      "legacyExerciseId": "gl-back-002",
+      "reference": "gl-back-002"
+    },
+    {
+      "routine": "gl-official-6",
+      "slot": "gl-official-6-2-2",
+      "legacyExerciseId": "excel-107",
+      "reference": "excel-107"
+    },
+    {
+      "routine": "gl-official-6",
+      "slot": "gl-official-6-2-3",
+      "legacyExerciseId": "excel-119",
+      "reference": "excel-119"
+    },
+    {
+      "routine": "gl-official-6",
+      "slot": "gl-official-6-2-4",
+      "legacyExerciseId": "excel-69",
+      "reference": "excel-69"
+    },
+    {
+      "routine": "gl-official-7",
+      "slot": "gl-official-7-0-0",
+      "legacyExerciseId": "gl-trx-001",
+      "reference": "gl-trx-001"
+    },
+    {
+      "routine": "gl-official-7",
+      "slot": "gl-official-7-0-1",
+      "legacyExerciseId": "gl-trx-002",
+      "reference": "gl-trx-002"
+    },
+    {
+      "routine": "gl-official-7",
+      "slot": "gl-official-7-0-2",
+      "legacyExerciseId": "gl-trx-004",
+      "reference": "gl-trx-004"
+    },
+    {
+      "routine": "gl-official-7",
+      "slot": "gl-official-7-0-3",
+      "legacyExerciseId": "gl-trx-003",
+      "reference": "gl-trx-003"
+    },
+    {
+      "routine": "gl-official-7",
+      "slot": "gl-official-7-0-4",
+      "legacyExerciseId": "excel-69",
+      "reference": "excel-69"
+    },
+    {
+      "routine": "gl-official-7",
+      "slot": "gl-official-7-1-0",
+      "legacyExerciseId": "gl-trx-001",
+      "reference": "gl-trx-001"
+    },
+    {
+      "routine": "gl-official-7",
+      "slot": "gl-official-7-1-1",
+      "legacyExerciseId": "gl-trx-005",
+      "reference": "gl-trx-005"
+    },
+    {
+      "routine": "gl-official-7",
+      "slot": "gl-official-7-1-2",
+      "legacyExerciseId": "gl-trx-004",
+      "reference": "gl-trx-004"
+    },
+    {
+      "routine": "gl-official-7",
+      "slot": "gl-official-7-1-3",
+      "legacyExerciseId": "gl-trx-006",
+      "reference": "gl-trx-006"
+    },
+    {
+      "routine": "gl-official-7",
+      "slot": "gl-official-7-1-4",
+      "legacyExerciseId": "excel-232",
+      "reference": "excel-232"
+    },
+    {
+      "routine": "gl-official-7",
+      "slot": "gl-official-7-2-0",
+      "legacyExerciseId": "gl-trx-001",
+      "reference": "gl-trx-001"
+    },
+    {
+      "routine": "gl-official-7",
+      "slot": "gl-official-7-2-1",
+      "legacyExerciseId": "gl-trx-002",
+      "reference": "gl-trx-002"
+    },
+    {
+      "routine": "gl-official-7",
+      "slot": "gl-official-7-2-2",
+      "legacyExerciseId": "gl-trx-004",
+      "reference": "gl-trx-004"
+    },
+    {
+      "routine": "gl-official-7",
+      "slot": "gl-official-7-2-3",
+      "legacyExerciseId": "gl-trx-003",
+      "reference": "gl-trx-003"
+    },
+    {
+      "routine": "gl-official-7",
+      "slot": "gl-official-7-2-4",
+      "legacyExerciseId": "excel-69",
+      "reference": "excel-69"
+    },
+    {
+      "routine": "gl-official-8",
+      "slot": "gl-official-8-0-0",
+      "legacyExerciseId": "excel-101",
+      "reference": "excel-101"
+    },
+    {
+      "routine": "gl-official-8",
+      "slot": "gl-official-8-0-1",
+      "legacyExerciseId": "excel-1",
+      "reference": "excel-1"
+    },
+    {
+      "routine": "gl-official-8",
+      "slot": "gl-official-8-0-2",
+      "legacyExerciseId": "excel-32",
+      "reference": "excel-32"
+    },
+    {
+      "routine": "gl-official-8",
+      "slot": "gl-official-8-1-0",
+      "legacyExerciseId": "excel-45",
+      "reference": "excel-45"
+    },
+    {
+      "routine": "gl-official-8",
+      "slot": "gl-official-8-1-1",
+      "legacyExerciseId": "excel-189",
+      "reference": "excel-189"
+    },
+    {
+      "routine": "gl-official-8",
+      "slot": "gl-official-8-1-2",
+      "legacyExerciseId": "excel-29",
+      "reference": "excel-29"
+    },
+    {
+      "routine": "gl-official-8",
+      "slot": "gl-official-8-2-0",
+      "legacyExerciseId": "excel-101",
+      "reference": "excel-101"
+    },
+    {
+      "routine": "gl-official-8",
+      "slot": "gl-official-8-2-1",
+      "legacyExerciseId": "excel-1",
+      "reference": "excel-1"
+    },
+    {
+      "routine": "gl-official-8",
+      "slot": "gl-official-8-2-2",
+      "legacyExerciseId": "excel-161",
+      "reference": "excel-161"
+    },
+    {
+      "routine": "gl-official-9",
+      "slot": "gl-official-9-0-0",
+      "legacyExerciseId": "excel-206",
+      "reference": "excel-206"
+    },
+    {
+      "routine": "gl-official-9",
+      "slot": "gl-official-9-0-1",
+      "legacyExerciseId": "excel-6",
+      "reference": "excel-6"
+    },
+    {
+      "routine": "gl-official-9",
+      "slot": "gl-official-9-0-2",
+      "legacyExerciseId": "excel-29",
+      "reference": "excel-29"
+    },
+    {
+      "routine": "gl-official-9",
+      "slot": "gl-official-9-1-0",
+      "legacyExerciseId": "excel-214",
+      "reference": "excel-214"
+    },
+    {
+      "routine": "gl-official-9",
+      "slot": "gl-official-9-1-1",
+      "legacyExerciseId": "excel-189",
+      "reference": "excel-189"
+    },
+    {
+      "routine": "gl-official-9",
+      "slot": "gl-official-9-1-2",
+      "legacyExerciseId": "excel-161",
+      "reference": "excel-161"
+    },
+    {
+      "routine": "gl-official-9",
+      "slot": "gl-official-9-2-0",
+      "legacyExerciseId": "excel-219",
+      "reference": "excel-219"
+    },
+    {
+      "routine": "gl-official-9",
+      "slot": "gl-official-9-2-1",
+      "legacyExerciseId": "excel-12",
+      "reference": "excel-12"
+    },
+    {
+      "routine": "gl-official-9",
+      "slot": "gl-official-9-2-2",
+      "legacyExerciseId": "excel-28",
+      "reference": "excel-28"
+    }
+  ],
+  "candidates": [
+    {
+      "a": "excel-74",
+      "b": "excel-82",
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "La postura no está identificada en ambas fichas."
+    },
+    {
+      "a": "excel-83",
+      "b": "excel-88",
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "El press genérico no indica postura ni material."
+    },
+    {
+      "a": "excel-88",
+      "b": "excel-189",
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "El registro de pie no especifica barra."
+    },
+    {
+      "a": "excel-95",
+      "b": "excel-203",
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "La extensión antigua no identifica el aparato."
+    },
+    {
+      "a": "excel-98",
+      "b": "excel-204",
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "La variante Hack antigua no explicita máquina."
+    },
+    {
+      "a": "excel-129",
+      "b": "excel-225",
+      "status": "Archivado solo en selección, ID histórico conservado",
+      "decision": "archivo",
+      "reason": "Mismo movimiento en máquina por denominación; ocultar ficha anterior, conservar ID."
+    },
+    {
+      "a": "excel-130",
+      "b": "excel-226",
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "La altura de la polea antigua no está descrita."
+    },
+    {
+      "a": "excel-140",
+      "b": "excel-222",
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "No consta trayectoria ni postura del contragolpe."
+    },
+    {
+      "a": "excel-59",
+      "b": "excel-194",
+      "status": "Archivado solo en selección, ID histórico conservado",
+      "decision": "archivo",
+      "reason": "Mismo curl unilateral en polea baja por denominación; conservar ID."
+    },
+    {
+      "a": "excel-64",
+      "b": "excel-235",
+      "status": "Mantener por variante",
+      "decision": "distinta",
+      "reason": "La barra recta y la barra Z no se unifican."
+    },
+    {
+      "a": "excel-179",
+      "b": "excel-180",
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "Máquina genérica frente a pec deck específico."
+    },
+    {
+      "a": "excel-80",
+      "b": "excel-192",
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "La postura del pájaro antiguo no está definida."
+    },
+    {
+      "a": "excel-102",
+      "b": "excel-215",
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "No equiparar piernas rectas y rumano sin confirmar técnica."
+    },
+    {
+      "a": "excel-103",
+      "b": "excel-214",
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "No equiparar piernas rectas y rumano sin confirmar técnica."
+    },
+    {
+      "a": "excel-27",
+      "b": "excel-227",
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "El material del registro de pie no consta."
+    },
+    {
+      "a": "excel-159",
+      "b": "excel-172",
+      "status": "Mantener por variante",
+      "decision": "distinta",
+      "reason": "Bilateral genérico frente a unilateral específico."
+    },
+    {
+      "a": "excel-160",
+      "b": "excel-172",
+      "status": "Archivado solo en selección, ID histórico conservado",
+      "decision": "archivo",
+      "reason": "Pulldown y jalón unilateral en máquina son denominaciones equivalentes de biblioteca."
+    },
+    {
+      "a": "excel-68",
+      "b": "excel-233",
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "Accesorio y posición del crunch no son equivalentes confirmados."
+    },
+    {
+      "a": "excel-126",
+      "b": "excel-220",
+      "status": "Pendiente de evidencia técnica",
+      "decision": "ambigua",
+      "reason": "La altura del apoyo no consta."
+    },
+    {
+      "a": "excel-127",
+      "b": "excel-119",
+      "status": "Mantener por variante",
+      "decision": "distinta",
+      "reason": "Barra frente a peso corporal; no mezclar puente y hip thrust."
+    }
+  ],
+  "policy": "No copiar recursos protegidos de LYFTA. Imágenes externas anteriores en cuarentena. Sin enlaces externos nuevos hasta verificar la ficha pública concreta.",
+  "active": 350,
+  "archived": [
+    {
+      "legacy": "excel-59",
+      "canonical": "excel-194"
+    },
+    {
+      "legacy": "excel-129",
+      "canonical": "excel-225"
+    },
+    {
+      "legacy": "excel-160",
+      "canonical": "excel-172"
+    }
+  ],
+  "officialUnique": 80,
+  "officialTechnical": 218,
+  "editorialExpanded": 12
+}

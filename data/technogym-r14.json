@@ -1,0 +1,1142 @@
+{
+  "base_commit": "6b48c8e31807e93233eaa9a95fd426b815d41431",
+  "source_revision": "R13",
+  "new": [
+    {
+      "english": "Chest press",
+      "group": "Pectorales",
+      "equipment": "Máquina",
+      "primary": [
+        "Pectorales"
+      ],
+      "secondary": [
+        "Hombros",
+        "Tríceps"
+      ],
+      "pattern": "kraft",
+      "instructions": "El press de pecho en máquina es la versión guiada básica del press de banca. Trabaja pecho, deltoides anterior y tríceps y, gracias a su guía estable, es especialmente adecuado para principiantes.\nSiéntate erguido o ligeramente reclinado en la máquina, o túmbate en el banco, con los agarres a la altura de la mitad del pecho y las escápulas juntas.\nEmpuja los agarres con control hacia delante/arriba hasta que los brazos estén casi estirados.\nVuelve despacio hasta notar un ligero estiramiento en el pecho.\nVuelve a empujar sin impulso.\nEspira al empujar, inspira al volver.",
+      "commonErrors": [
+        "Codos muy separados del cuerpo (90°) → lleva los codos a unos 45–75°; así cuidas los hombros.",
+        "Amortiguar el peso con la zona lumbar (arco exagerado con el trasero levantado) → glúteos en el asiento, tensión natural de la espalda.",
+        "Solo medio recorrido → vuelve con control hasta la altura del pecho y estira del todo (sin bloquear los codos)."
+      ],
+      "notes": "Ajusta la altura del asiento para que los agarres queden a la altura de la mitad del pecho.\nBuena opción para empezar o para series pesadas sin compañero que te asista.\nQue la máquina funcione con palancas o con cable, o que se llame «press de pecho» o «chest press», no cambia el movimiento.",
+      "muscleIds": [
+        4
+      ],
+      "secondaryMuscleIds": [
+        2,
+        5
+      ],
+      "typeLabel": "Fuerza",
+      "image": "https://tamadu.app/exercise/129/129_side_start.webp",
+      "imageFinal": "https://tamadu.app/exercise/129/129_side_end.webp",
+      "imageSteps": [
+        "https://tamadu.app/exercise/129/129_side_start.webp",
+        "https://tamadu.app/exercise/129/129_side_end.webp"
+      ],
+      "id": "technogym-chest-press",
+      "name": "Press de pecho sentado · Technogym",
+      "aliases": [
+        "Technogym",
+        "MNFP",
+        "Chest Press",
+        "Press de pecho"
+      ],
+      "brand": "Technogym",
+      "modelCode": "MNFP",
+      "modelName": "Chest Press",
+      "modelRange": "Selection 900",
+      "modelReferences": [
+        {
+          "codigo": "MNFP",
+          "modelo": "Chest Press",
+          "gama": "Selection 900",
+          "url": "https://www.technogym.com/en-INT/product/selection-900-chest-press_MNFP.html"
+        },
+        {
+          "codigo": "MG05",
+          "modelo": "Chest Press",
+          "gama": "Pure Strength",
+          "url": "https://www.technogym.com/en-INT/product/pure-strength-chest-press_MG05.html"
+        },
+        {
+          "codigo": "MM70",
+          "modelo": "Chest Press",
+          "gama": "Biostrength",
+          "url": "https://www.technogym.com/en-INT/product/biostrength-chest-press_MM70.html"
+        },
+        {
+          "codigo": "MK70EH",
+          "modelo": "Chest Press",
+          "gama": "Artis",
+          "url": "https://www.technogym.com/en-US/product/artis-chest-press_MK70EH.html"
+        }
+      ],
+      "pageUrl": "https://www.technogym.com/en-INT/product/selection-900-chest-press_MNFP.html",
+      "illustrationSourceId": "tamadu-129",
+      "illustrationGeneric": true,
+      "source": "Ilustración genérica: Tamadu / wger.de · CC BY-SA 4.0 · ficha adaptada por GYM LOG; no es una fotografía Technogym",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://tamadu.app/es/usar-los-datos-de-ejercicios/",
+      "status": "Equivalencia técnica documental",
+      "mediaStatus": "Ilustración genérica enlazada; requiere conexión inicial. Marca y modelo de la ilustración no acreditados.",
+      "equivalenceReason": "Empuje horizontal sentado en máquina; no se presupone geometría exacta del modelo."
+    },
+    {
+      "english": "Fly",
+      "group": "Pectorales",
+      "equipment": "Máquina",
+      "primary": [
+        "Pectorales"
+      ],
+      "secondary": [
+        "Hombros"
+      ],
+      "pattern": "kraft",
+      "instructions": "Las aperturas en máquina (pec deck) aíslan el pectoral mayor en un movimiento de arco guiado; ideal para juntar el pecho de forma específica y segura.\nSiéntate en la máquina con la espalda en el respaldo, los brazos a la altura de los hombros contra los acolchados/agarres, codos ligeramente flexionados, escápulas juntas.\nJunta los brazos delante del pecho hasta que los acolchados/agarres casi se toquen.\nEn el centro, contrae un momento el pecho.\nVuelve a abrir de forma controlada hasta notar un estiramiento en el pecho.\nEspira al juntar e inspira al abrir.",
+      "commonErrors": [
+        "Abrir demasiado con dolor de hombro → abre solo hasta un estiramiento cómodo.",
+        "Cerrar de golpe con impulso → junta despacio y controlado.",
+        "Encoger los hombros → escápulas abajo y juntas."
+      ],
+      "notes": "Ajusta la altura del asiento para que los brazos vayan a la altura de los hombros.\nBuen ejercicio de aislamiento para terminar el pecho.",
+      "muscleIds": [
+        4
+      ],
+      "secondaryMuscleIds": [
+        2
+      ],
+      "typeLabel": "Fuerza",
+      "image": "https://tamadu.app/exercise/135/135_front_start.webp",
+      "imageFinal": "https://tamadu.app/exercise/135/135_front_end.webp",
+      "imageSteps": [
+        "https://tamadu.app/exercise/135/135_front_start.webp",
+        "https://tamadu.app/exercise/135/135_front_end.webp"
+      ],
+      "id": "technogym-pectoral-fly",
+      "name": "Aperturas de pecho en máquina · Technogym",
+      "aliases": [
+        "Technogym",
+        "MNTP",
+        "Pectoral",
+        "Aperturas"
+      ],
+      "brand": "Technogym",
+      "modelCode": "MNTP",
+      "modelName": "Pectoral",
+      "modelRange": "Selection 900",
+      "modelReferences": [
+        {
+          "codigo": "MNTP",
+          "modelo": "Pectoral",
+          "gama": "Selection 900",
+          "url": "https://www.technogym.com/en-INT/product/selection-900-pectoral_MNTP.html"
+        },
+        {
+          "codigo": "MM13",
+          "modelo": "Pectoral",
+          "gama": "Biostrength",
+          "url": "https://www.technogym.com/en-INT/product/biostrength-pectoral_MM13.html"
+        },
+        {
+          "codigo": "MK13EH",
+          "modelo": "Pectoral",
+          "gama": "Artis",
+          "url": "https://www.technogym.com/en-US/product/artis-pectoral_MK13EH.html"
+        }
+      ],
+      "pageUrl": "https://www.technogym.com/en-INT/product/selection-900-pectoral_MNTP.html",
+      "illustrationSourceId": "tamadu-135",
+      "illustrationGeneric": true,
+      "source": "Ilustración genérica: Tamadu / wger.de · CC BY-SA 4.0 · ficha adaptada por GYM LOG; no es una fotografía Technogym",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://tamadu.app/es/usar-los-datos-de-ejercicios/",
+      "status": "Equivalencia técnica documental",
+      "mediaStatus": "Ilustración genérica enlazada; requiere conexión inicial. Marca y modelo de la ilustración no acreditados.",
+      "equivalenceReason": "Aducción horizontal guiada, sentado (pec deck)."
+    },
+    {
+      "english": "Shoulder press",
+      "group": "Hombros",
+      "equipment": "Máquina",
+      "primary": [
+        "Hombros"
+      ],
+      "secondary": [
+        "Tríceps"
+      ],
+      "pattern": "kraft",
+      "instructions": "Press de hombros en máquina: press guiado por encima de la cabeza para el deltoides anterior y lateral y el tríceps. La trayectoria fija permite un entrenamiento seguro y concentrado, también con series pesadas.\nSiéntate en la máquina con la espalda contra el respaldo, agarres a la altura de los hombros, codos bajo las manos.\nEmpuja los agarres hacia arriba hasta tener los brazos casi extendidos.\nVuelve de forma controlada a la altura de los hombros.\nVuelve a empujar sin impulso.\nEspira al empujar, inspira al bajar.",
+      "commonErrors": [
+        "Mucha hiperlordosis al empujar → tensa abdomen y glúteos, no abras las costillas.",
+        "Codos demasiado por detrás del cuerpo → mantenlos bajo la muñeca o un poco por delante; la fuerza va en vertical hacia arriba.",
+        "Solo medio recorrido → empuja desde la altura de los hombros hasta tener los brazos casi extendidos."
+      ],
+      "notes": "Ajusta la altura del asiento para que los agarres empiecen a la altura de los hombros.\nBuena opción para principiantes y para series pesadas sin tener que equilibrar.",
+      "muscleIds": [
+        2
+      ],
+      "secondaryMuscleIds": [
+        5
+      ],
+      "typeLabel": "Fuerza",
+      "image": "https://tamadu.app/exercise/543/543_side_start.webp",
+      "imageFinal": "https://tamadu.app/exercise/543/543_side_end.webp",
+      "imageSteps": [
+        "https://tamadu.app/exercise/543/543_side_start.webp",
+        "https://tamadu.app/exercise/543/543_side_end.webp"
+      ],
+      "id": "technogym-shoulder-press",
+      "name": "Press de hombros sentado · Technogym",
+      "aliases": [
+        "Technogym",
+        "MNEP",
+        "Shoulder Press",
+        "Press de hombros"
+      ],
+      "brand": "Technogym",
+      "modelCode": "MNEP",
+      "modelName": "Shoulder Press",
+      "modelRange": "Selection 900",
+      "modelReferences": [
+        {
+          "codigo": "MNEP",
+          "modelo": "Shoulder Press",
+          "gama": "Selection 900",
+          "url": "https://www.technogym.com/en-INT/product/selection-900-shoulder-press_MNEP.html"
+        },
+        {
+          "codigo": "MG35",
+          "modelo": "Shoulder Press",
+          "gama": "Pure Strength",
+          "url": "https://www.technogym.com/en-INT/product/pure-strength-shoulder-press_MG35.html"
+        },
+        {
+          "codigo": "MM69",
+          "modelo": "Shoulder Press",
+          "gama": "Biostrength",
+          "url": "https://www.technogym.com/en-INT/product/biostrength-shoulder-press_MM69.html"
+        },
+        {
+          "codigo": "MK69EH",
+          "modelo": "Shoulder Press",
+          "gama": "Artis",
+          "url": "https://www.technogym.com/en-US/product/artis-shoulder-press_MK69EH.html"
+        }
+      ],
+      "pageUrl": "https://www.technogym.com/en-INT/product/selection-900-shoulder-press_MNEP.html",
+      "illustrationSourceId": "tamadu-543",
+      "illustrationGeneric": true,
+      "source": "Ilustración genérica: Tamadu / wger.de · CC BY-SA 4.0 · ficha adaptada por GYM LOG; no es una fotografía Technogym",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://tamadu.app/es/usar-los-datos-de-ejercicios/",
+      "status": "Equivalencia técnica documental",
+      "mediaStatus": "Ilustración genérica enlazada; requiere conexión inicial. Marca y modelo de la ilustración no acreditados.",
+      "equivalenceReason": "Empuje vertical sentado con respaldo y agarres."
+    },
+    {
+      "english": "Row, seated",
+      "group": "Espalda",
+      "equipment": "Máquina",
+      "primary": [
+        "Espalda"
+      ],
+      "secondary": [
+        "Espalda",
+        "Hombros",
+        "Bíceps"
+      ],
+      "pattern": "kraft",
+      "instructions": "Remo, sentado en máquina: remo horizontal guiado que trabaja la espalda de forma segura y sin impulso; bueno para principiantes y para series pesadas.\nSiéntate en la máquina de remo con el pecho en el cojín, agarra las asas con los brazos extendidos y el torso erguido.\nTira de las asas hacia el tronco llevando los codos hacia atrás.\nJunta las escápulas.\nVuelve de forma controlada.\nEspira al tirar e inspira al volver.",
+      "commonErrors": [
+        "Balancear el torso → deja el pecho en el cojín.",
+        "Solo con los brazos → tira desde la espalda.",
+        "No volver del todo → aprovecha todo el recorrido."
+      ],
+      "notes": "Ejercicio de espalda seguro y guiado.\nPecho en el cojín para una ejecución limpia.\nJunta las escápulas de forma consciente en el punto final.\nEspalda recta; el movimiento sale de la espalda, no de los brazos.",
+      "muscleIds": [
+        12
+      ],
+      "secondaryMuscleIds": [
+        9,
+        103,
+        1
+      ],
+      "typeLabel": "Fuerza",
+      "image": "https://tamadu.app/exercise/1725/1725_side_start.webp",
+      "imageFinal": "https://tamadu.app/exercise/1725/1725_side_end.webp",
+      "imageSteps": [
+        "https://tamadu.app/exercise/1725/1725_side_start.webp",
+        "https://tamadu.app/exercise/1725/1725_side_end.webp"
+      ],
+      "id": "technogym-chest-supported-row",
+      "name": "Remo con apoyo de pecho · Technogym",
+      "aliases": [
+        "Technogym",
+        "MG30",
+        "Row",
+        "Remo, sentado"
+      ],
+      "brand": "Technogym",
+      "modelCode": "MG30",
+      "modelName": "Row",
+      "modelRange": "Pure Strength",
+      "modelReferences": [
+        {
+          "codigo": "MG30",
+          "modelo": "Row",
+          "gama": "Pure Strength",
+          "url": "https://www.technogym.com/en-INT/product/pure-strength-row_MG30.html"
+        }
+      ],
+      "pageUrl": "https://www.technogym.com/en-INT/product/pure-strength-row_MG30.html",
+      "illustrationSourceId": "tamadu-1725",
+      "illustrationGeneric": true,
+      "source": "Ilustración genérica: Tamadu / wger.de · CC BY-SA 4.0 · ficha adaptada por GYM LOG; no es una fotografía Technogym",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://tamadu.app/es/usar-los-datos-de-ejercicios/",
+      "status": "Equivalencia técnica documental",
+      "mediaStatus": "Ilustración genérica enlazada; requiere conexión inicial. Marca y modelo de la ilustración no acreditados.",
+      "equivalenceReason": "Remo horizontal sentado con apoyo pectoral explícito."
+    },
+    {
+      "english": "Lat pulldown",
+      "group": "Espalda",
+      "equipment": "Polea",
+      "primary": [
+        "Espalda"
+      ],
+      "secondary": [
+        "Bíceps",
+        "Antebrazos",
+        "Espalda"
+      ],
+      "pattern": "kraft",
+      "instructions": "Jalón al pecho: en la máquina de jalón se tira de la barra desde arriba hacia la parte alta del pecho. Es la alternativa guiada y fácil de dosificar a las dominadas para los dorsales.\nSiéntate en la máquina con los muslos fijados bajo los rodillos, agarra la barra en pronación algo más abierta que la anchura de los hombros, brazos extendidos hacia arriba, torso erguido o ligeramente inclinado hacia atrás.\nPrimero baja las escápulas y luego tira de la barra hacia la parte alta del pecho (codos hacia abajo y atrás).\nAbajo, junta las escápulas y aprieta la espalda.\nVuelve de forma controlada hasta casi la extensión completa.\nEspira al tirar e inspira al volver.",
+      "commonErrors": [
+        "Tirar de la barra tras la nuca → tira hacia la parte alta del pecho (por delante del cuerpo), es más amable con los hombros.",
+        "Echarte muy atrás y tirar con impulso → torso relativamente erguido, tira de forma controlada.",
+        "Tirar solo con los brazos → primero lleva las escápulas hacia abajo y atrás, luego tira con la espalda.",
+        "No extender del todo → arriba, estira los brazos casi por completo para aprovechar todo el rango de movimiento."
+      ],
+      "notes": "Fácil de dosificar: ideal para ganar fuerza de espalda de cara a las dominadas.\nTira hacia el pecho, no tras la nuca.\nUna ligera inclinación hacia atrás forma parte de la técnica: así la barra llega limpia a la parte alta del pecho y el dorsal trabaja en todo el recorrido.",
+      "muscleIds": [
+        12
+      ],
+      "secondaryMuscleIds": [
+        1,
+        13,
+        9
+      ],
+      "typeLabel": "Fuerza",
+      "image": "https://tamadu.app/exercise/355/355_side_start.webp",
+      "imageFinal": "https://tamadu.app/exercise/355/355_side_end.webp",
+      "imageSteps": [
+        "https://tamadu.app/exercise/355/355_side_start.webp",
+        "https://tamadu.app/exercise/355/355_side_end.webp"
+      ],
+      "id": "technogym-lat-machine",
+      "name": "Jalón al pecho en polea alta · Technogym",
+      "aliases": [
+        "Technogym",
+        "MNLP",
+        "Lat Machine",
+        "Jalón al pecho"
+      ],
+      "brand": "Technogym",
+      "modelCode": "MNLP",
+      "modelName": "Lat Machine",
+      "modelRange": "Selection 900",
+      "modelReferences": [
+        {
+          "codigo": "MNLP",
+          "modelo": "Lat Machine",
+          "gama": "Selection 900",
+          "url": "https://www.technogym.com/en-INT/product/selection-900-lat-machine_MNLP.html"
+        },
+        {
+          "codigo": "MNLC",
+          "modelo": "Lat Machine",
+          "gama": "Selection 700",
+          "url": "https://www.technogym.com/en-GB/product/selection-700-lat-machine_MNLC.html"
+        },
+        {
+          "codigo": "MK12EH",
+          "modelo": "Lat Machine",
+          "gama": "Artis",
+          "url": "https://www.technogym.com/en-US/product/artis-lat-machine_MK12EH.html"
+        }
+      ],
+      "pageUrl": "https://www.technogym.com/en-INT/product/selection-900-lat-machine_MNLP.html",
+      "illustrationSourceId": "tamadu-355",
+      "illustrationGeneric": true,
+      "source": "Ilustración genérica: Tamadu / wger.de · CC BY-SA 4.0 · ficha adaptada por GYM LOG; no es una fotografía Technogym",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://tamadu.app/es/usar-los-datos-de-ejercicios/",
+      "status": "Equivalencia técnica documental",
+      "mediaStatus": "Ilustración genérica enlazada; requiere conexión inicial. Marca y modelo de la ilustración no acreditados.",
+      "equivalenceReason": "Jalón frontal sentado, barra en polea alta y sujeción de muslos."
+    },
+    {
+      "english": "Pull-up, assisted",
+      "group": "Espalda",
+      "equipment": "Máquina",
+      "primary": [
+        "Espalda"
+      ],
+      "secondary": [
+        "Bíceps",
+        "Antebrazos",
+        "Espalda"
+      ],
+      "pattern": "kraft",
+      "instructions": "Dominada, asistida (máquina): la máquina compensa una parte regulable del peso corporal para que puedas practicar dominadas limpias para los dorsales; ideal para progresar hacia la dominada libre.\nArrodíllate o colócate de pie sobre la plataforma de la máquina, agarra los mangos en pronación, brazos extendidos, hombros ligeramente activos.\nLleva las escápulas hacia abajo y súbete hasta que la barbilla quede por encima de los agarres.\nArriba, contrae la espalda.\nBaja de forma controlada hasta casi la extensión completa.\nEspira al subir, inspira al bajar.",
+      "commonErrors": [
+        "Subir de golpe con impulso → tira con la espalda de la forma más controlada posible.",
+        "No extender del todo → abajo, extiende casi por completo los brazos; arriba, barbilla por encima de los agarres.",
+        "Hombros encogidos → al empezar, baja los hombros (activa las escápulas)."
+      ],
+      "notes": "Más contrapeso = más asistencia (más fácil).\nBuen camino hacia la dominada libre.",
+      "muscleIds": [
+        12
+      ],
+      "secondaryMuscleIds": [
+        1,
+        13,
+        9
+      ],
+      "typeLabel": "Fuerza",
+      "image": "https://tamadu.app/exercise/477/477_side_start.webp",
+      "imageFinal": "https://tamadu.app/exercise/477/477_side_end.webp",
+      "imageSteps": [
+        "https://tamadu.app/exercise/477/477_side_start.webp",
+        "https://tamadu.app/exercise/477/477_side_end.webp"
+      ],
+      "id": "technogym-assisted-chin",
+      "name": "Dominadas asistidas · Technogym",
+      "aliases": [
+        "Technogym",
+        "MB91",
+        "Kneeling Easy Chin Dip",
+        "Dominada, asistida"
+      ],
+      "brand": "Technogym",
+      "modelCode": "MB91",
+      "modelName": "Kneeling Easy Chin Dip",
+      "modelRange": "Element+",
+      "modelReferences": [
+        {
+          "codigo": "MB91",
+          "modelo": "Kneeling Easy Chin Dip",
+          "gama": "Element+",
+          "url": "https://www.technogym.com/en-US/product/kneeling-easy-chin-dip_MB91.html"
+        }
+      ],
+      "pageUrl": "https://www.technogym.com/en-US/product/kneeling-easy-chin-dip_MB91.html",
+      "illustrationSourceId": "tamadu-477",
+      "illustrationGeneric": true,
+      "source": "Ilustración genérica: Tamadu / wger.de · CC BY-SA 4.0 · ficha adaptada por GYM LOG; no es una fotografía Technogym",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://tamadu.app/es/usar-los-datos-de-ejercicios/",
+      "status": "Equivalencia técnica documental",
+      "mediaStatus": "Ilustración genérica enlazada; requiere conexión inicial. Marca y modelo de la ilustración no acreditados.",
+      "equivalenceReason": "Dominada con asistencia mecánica; plataforma de apoyo."
+    },
+    {
+      "english": "Leg curl, seated",
+      "group": "Femoral o isquiotibiales",
+      "equipment": "Máquina",
+      "primary": [
+        "Femoral o isquiotibiales"
+      ],
+      "secondary": [],
+      "pattern": "kraft",
+      "instructions": "Curl femoral, sentado: curl de isquiotibiales en la máquina sentada, que trabaja especialmente bien los isquiotibiales en una posición ligeramente estirada (cadera flexionada).\nSiéntate en la máquina con la espalda contra el respaldo, las piernas sobre el rodillo, un rodillo sobre los muslos y las rodillas alineadas con el eje de giro.\nFlexiona las piernas hacia abajo y atrás contra el rodillo (talones hacia los glúteos o el asiento), todo lo que puedas.\nAl final del recorrido, contrae los isquiotibiales.\nVuelve de forma controlada.\nEspira al flexionar e inspira al volver.",
+      "commonErrors": [
+        "Con impulso → despacio y controlado.",
+        "Dejar caer el peso de golpe → frena también la bajada.",
+        "Recorrido a medias → flexiona por completo."
+      ],
+      "notes": "Trabaja bien los isquiotibiales en posición estirada.\nTrabaja de forma controlada.",
+      "muscleIds": [
+        11
+      ],
+      "secondaryMuscleIds": [],
+      "typeLabel": "Fuerza",
+      "image": "https://tamadu.app/exercise/366/366_side_start.webp",
+      "imageFinal": "https://tamadu.app/exercise/366/366_side_end.webp",
+      "imageSteps": [
+        "https://tamadu.app/exercise/366/366_side_start.webp",
+        "https://tamadu.app/exercise/366/366_side_end.webp"
+      ],
+      "id": "technogym-seated-leg-curl",
+      "name": "Curl femoral sentado · Technogym",
+      "aliases": [
+        "Technogym",
+        "MNIP",
+        "Leg Curl",
+        "Curl femoral, sentado"
+      ],
+      "brand": "Technogym",
+      "modelCode": "MNIP",
+      "modelName": "Leg Curl",
+      "modelRange": "Selection 900",
+      "modelReferences": [
+        {
+          "codigo": "MNIP",
+          "modelo": "Leg Curl",
+          "gama": "Selection 900",
+          "url": "https://www.technogym.com/en-INT/product/selection-900-leg-curl_MNIP.html"
+        },
+        {
+          "codigo": "MM90",
+          "modelo": "Leg Curl",
+          "gama": "Biostrength",
+          "url": "https://www.technogym.com/en-INT/product/biostrength-leg-curl_MM90.html"
+        },
+        {
+          "codigo": "MK90EH",
+          "modelo": "Leg Curl",
+          "gama": "Artis",
+          "url": "https://www.technogym.com/en-US/product/artis-leg-curl_MK90EH.html"
+        }
+      ],
+      "pageUrl": "https://www.technogym.com/en-INT/product/selection-900-leg-curl_MNIP.html",
+      "illustrationSourceId": "tamadu-366",
+      "illustrationGeneric": true,
+      "source": "Ilustración genérica: Tamadu / wger.de · CC BY-SA 4.0 · ficha adaptada por GYM LOG; no es una fotografía Technogym",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://tamadu.app/es/usar-los-datos-de-ejercicios/",
+      "status": "Equivalencia técnica documental",
+      "mediaStatus": "Ilustración genérica enlazada; requiere conexión inicial. Marca y modelo de la ilustración no acreditados.",
+      "equivalenceReason": "Flexión de rodilla sentado, rodillo y cadera flexionada."
+    },
+    {
+      "english": "Leg press",
+      "group": "Cuádriceps",
+      "equipment": "Máquina",
+      "primary": [
+        "Cuádriceps",
+        "Glúteos"
+      ],
+      "secondary": [
+        "Femoral o isquiotibiales"
+      ],
+      "pattern": "kraft",
+      "instructions": "Prensa de piernas: en la máquina empujas una plataforma con las piernas. Trabaja cuádriceps y glúteos de forma segura con mucho peso, sin cargar la columna.\nSiéntate en la prensa con la espalda y los glúteos contra el respaldo, pies al ancho de hombros aprox. en la plataforma, rodillas flexionadas.\nQuita el seguro y empuja la plataforma hasta tener las piernas casi extendidas (sin bloquear las rodillas).\nDeja que vuelva de forma controlada hasta que las rodillas estén flexionadas a unos 90° (la zona lumbar se queda en el respaldo).\nVuelve a empujar.\nEspira al empujar e inspira al volver.",
+      "commonErrors": [
+        "Bloquear del todo las rodillas → déjalas ligeramente flexionadas arriba (protege las articulaciones).",
+        "Bajar tanto que los glúteos se despegan del respaldo → baja solo mientras la zona lumbar siga apoyada.",
+        "Las rodillas se van hacia dentro → mantenlas en la dirección de las puntas de los pies."
+      ],
+      "notes": "Entrenamiento de pierna pesado y seguro sin carga en la columna.\nPies más altos = más glúteos/isquiotibiales; más bajos = más cuádriceps.",
+      "muscleIds": [
+        10,
+        8
+      ],
+      "secondaryMuscleIds": [
+        11
+      ],
+      "typeLabel": "Fuerza",
+      "image": "https://tamadu.app/exercise/371/371_side_start.webp",
+      "imageFinal": "https://tamadu.app/exercise/371/371_side_end.webp",
+      "imageSteps": [
+        "https://tamadu.app/exercise/371/371_side_start.webp",
+        "https://tamadu.app/exercise/371/371_side_end.webp"
+      ],
+      "id": "technogym-leg-press",
+      "name": "Prensa de piernas sentada · Technogym",
+      "aliases": [
+        "Technogym",
+        "MNAP",
+        "Leg Press",
+        "Prensa de piernas"
+      ],
+      "brand": "Technogym",
+      "modelCode": "MNAP",
+      "modelName": "Leg Press",
+      "modelRange": "Selection 900",
+      "modelReferences": [
+        {
+          "codigo": "MNAP",
+          "modelo": "Leg Press",
+          "gama": "Selection 900",
+          "url": "https://www.technogym.com/en-INT/product/selection-900-leg-press_MNAP.html"
+        },
+        {
+          "codigo": "MG50",
+          "modelo": "Leg Press",
+          "gama": "Pure Strength",
+          "url": "https://www.technogym.com/en-INT/product/pure-strength-leg-press_MG50.html"
+        },
+        {
+          "codigo": "MM51",
+          "modelo": "Leg Press",
+          "gama": "Biostrength",
+          "url": "https://www.technogym.com/en-INT/product/biostrength-leg-press_MM51.html"
+        },
+        {
+          "codigo": "MK51EH",
+          "modelo": "Leg Press",
+          "gama": "Artis",
+          "url": "https://www.technogym.com/en-US/product/artis-leg-press_MK51EH.html"
+        }
+      ],
+      "pageUrl": "https://www.technogym.com/en-INT/product/selection-900-leg-press_MNAP.html",
+      "illustrationSourceId": "tamadu-371",
+      "illustrationGeneric": true,
+      "source": "Ilustración genérica: Tamadu / wger.de · CC BY-SA 4.0 · ficha adaptada por GYM LOG; no es una fotografía Technogym",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://tamadu.app/es/usar-los-datos-de-ejercicios/",
+      "status": "Equivalencia técnica documental",
+      "mediaStatus": "Ilustración genérica enlazada; requiere conexión inicial. Marca y modelo de la ilustración no acreditados.",
+      "equivalenceReason": "Prensa bilateral sentada; no acredita el mecanismo ni la inclinación exacta."
+    },
+    {
+      "english": "Rotary torso",
+      "group": "Abdominales",
+      "equipment": "Máquina",
+      "primary": [
+        "Abdominales"
+      ],
+      "secondary": [
+        "Abdominales"
+      ],
+      "pattern": "kraft",
+      "instructions": "Torsión abdominal en máquina: rotación guiada del tronco en la máquina que trabaja los oblicuos contra una resistencia ajustable. El recorrido fijo permite una carga específica y segura.\nSiéntate en la máquina con el torso fijado a los rodillos (o la pelvis fijada, según el modelo), brazos y hombros contra los rodillos, tronco erguido.\nGira el torso hacia un lado contra la resistencia (rota solo la parte superior o la inferior, según la máquina).\nAl final del recorrido, contrae los oblicuos.\nVuelve a rotar de forma controlada. Cambia de lado.\nEspira al girar e inspira al volver.",
+      "commonErrors": [
+        "Girar de golpe con impulso → gira despacio y controlado (a la columna no le gusta la rotación brusca con carga).",
+        "Ángulo de giro demasiado grande → rota solo dentro de un rango cómodo.",
+        "Demasiado peso → elige un peso moderado y hazlo bien."
+      ],
+      "notes": "Trabaja de forma controlada y con peso moderado: nunca hagas rotaciones con carga a tirones.\nEntrena ambos lados por igual.",
+      "muscleIds": [
+        14
+      ],
+      "secondaryMuscleIds": [
+        6
+      ],
+      "typeLabel": "Fuerza",
+      "image": "https://tamadu.app/exercise/1374/1374_front_start.webp",
+      "imageFinal": "https://tamadu.app/exercise/1374/1374_front_end.webp",
+      "imageSteps": [
+        "https://tamadu.app/exercise/1374/1374_front_start.webp",
+        "https://tamadu.app/exercise/1374/1374_front_end.webp"
+      ],
+      "id": "technogym-rotary-torso",
+      "name": "Rotación de tronco en máquina · Technogym",
+      "aliases": [
+        "Technogym",
+        "MNYP",
+        "Rotary Torso",
+        "Torsión abdominal"
+      ],
+      "brand": "Technogym",
+      "modelCode": "MNYP",
+      "modelName": "Rotary Torso",
+      "modelRange": "Selection 900",
+      "modelReferences": [
+        {
+          "codigo": "MNYP",
+          "modelo": "Rotary Torso",
+          "gama": "Selection 900",
+          "url": "https://www.technogym.com/en-INT/product/selection-900-rotary-torso_MNYP.html"
+        },
+        {
+          "codigo": "MK50EH",
+          "modelo": "Rotary Torso",
+          "gama": "Artis",
+          "url": "https://www.technogym.com/en-US/product/artis-rotary-torso_MK50EH.html"
+        }
+      ],
+      "pageUrl": "https://www.technogym.com/en-INT/product/selection-900-rotary-torso_MNYP.html",
+      "illustrationSourceId": "tamadu-1374",
+      "illustrationGeneric": true,
+      "source": "Ilustración genérica: Tamadu / wger.de · CC BY-SA 4.0 · ficha adaptada por GYM LOG; no es una fotografía Technogym",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://tamadu.app/es/usar-los-datos-de-ejercicios/",
+      "status": "Equivalencia técnica documental",
+      "mediaStatus": "Ilustración genérica enlazada; requiere conexión inicial. Marca y modelo de la ilustración no acreditados.",
+      "equivalenceReason": "Rotación guiada del tronco sentado."
+    },
+    {
+      "english": "Row, seated",
+      "group": "Espalda",
+      "equipment": "Polea",
+      "primary": [
+        "Espalda"
+      ],
+      "secondary": [
+        "Espalda",
+        "Hombros",
+        "Bíceps"
+      ],
+      "pattern": "kraft",
+      "instructions": "Remo sentado en polea: en la polea baja, tiras del maneral hacia el abdomen estando sentado. Uno de los mejores ejercicios para una espalda gruesa, con tensión constante.\nSiéntate en la polea de remo sentado, pies en los apoyos, rodillas ligeramente flexionadas, agarra el maneral (p. ej. una barra recta) con los brazos estirados y el tronco erguido.\nTira del maneral hacia el abdomen llevando los codos atrás; el tronco se mantiene erguido.\nJunta las escápulas y contrae la espalda.\nVuelve de forma controlada hasta casi extender los brazos (se permite un ligero estiramiento hacia delante).\nEspira al tirar e inspira al volver.",
+      "commonErrors": [
+        "Balancear mucho el tronco adelante y atrás → mantente erguido y tira con la espalda.",
+        "Espalda redondeada → saca pecho, espalda recta.",
+        "Tirar solo con los brazos → junta las escápulas."
+      ],
+      "notes": "Para el agarre en V estrecho existe un ejercicio propio.\nJunta las escápulas de forma consciente al final del movimiento.\nEspalda recta; el movimiento sale de la espalda, no de los brazos.",
+      "muscleIds": [
+        12
+      ],
+      "secondaryMuscleIds": [
+        9,
+        103,
+        1
+      ],
+      "typeLabel": "Fuerza",
+      "image": "https://tamadu.app/exercise/1117/1117_side_start.webp",
+      "imageFinal": "https://tamadu.app/exercise/1117/1117_side_end.webp",
+      "imageSteps": [
+        "https://tamadu.app/exercise/1117/1117_side_start.webp",
+        "https://tamadu.app/exercise/1117/1117_side_end.webp"
+      ],
+      "id": "technogym-cable-row",
+      "name": "Remo sentado en polea · Technogym",
+      "aliases": [
+        "Technogym",
+        "MNWP",
+        "Pulley",
+        "Remo, sentado"
+      ],
+      "brand": "Technogym",
+      "modelCode": "MNWP",
+      "modelName": "Pulley",
+      "modelRange": "Selection 900",
+      "modelReferences": [
+        {
+          "codigo": "MNWP",
+          "modelo": "Pulley",
+          "gama": "Selection 900",
+          "url": "https://www.technogym.com/en-INT/product/selection-900-pulley_MNWP.html"
+        },
+        {
+          "codigo": "MB43",
+          "modelo": "Dual Adjustable Pulley Performance",
+          "gama": "Cable Stations",
+          "url": "https://www.technogym.com/en-INT/product/dual-adjustable-pulley-performance_MB43.html"
+        },
+        {
+          "codigo": "MB44",
+          "modelo": "Dual Adjustable Pulley Fitness",
+          "gama": "Cable Stations",
+          "url": "https://www.technogym.com/en-INT/product/dual-adjustable-pulley-fitness_MB44.html"
+        }
+      ],
+      "pageUrl": "https://www.technogym.com/en-INT/product/selection-900-pulley_MNWP.html",
+      "illustrationSourceId": "tamadu-1117",
+      "illustrationGeneric": true,
+      "source": "Ilustración genérica: Tamadu / wger.de · CC BY-SA 4.0 · ficha adaptada por GYM LOG; no es una fotografía Technogym",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://tamadu.app/es/usar-los-datos-de-ejercicios/",
+      "status": "Equivalencia técnica documental",
+      "mediaStatus": "Ilustración genérica enlazada; requiere conexión inicial. Marca y modelo de la ilustración no acreditados.",
+      "equivalenceReason": "Remo sentado con polea baja y apoyo de pies."
+    },
+    {
+      "english": "Face pull",
+      "group": "Hombros",
+      "equipment": "Polea",
+      "primary": [
+        "Hombros"
+      ],
+      "secondary": [
+        "Espalda"
+      ],
+      "pattern": "kraft",
+      "instructions": "Face pull: tiras de la cuerda de una polea alta hacia la cara, con los codos altos y hacia fuera. Uno de los mejores ejercicios para el deltoides posterior, la parte alta de la espalda y los rotadores externos; clave para unos hombros sanos y una postura erguida.\nDe pie frente a una polea alta (más o menos a la altura de la cabeza) con cuerda, agarra la cuerda con ambas manos en agarre prono (pulgares hacia ti), brazos estirados, inclínate un poco hacia atrás para crear tensión.\nTira de la cuerda hacia la cara separando los extremos hacia fuera; los codos suben y se abren bien.\nEn el punto final (manos junto a las orejas), junta las escápulas y contrae el deltoides posterior.\nVuelve hacia delante de forma controlada.\nEspira al tirar, inspira al volver.",
+      "commonErrors": [
+        "Los codos caen (se convierte en un remo) → lleva los codos altos a la altura de los hombros de forma consciente.",
+        "Demasiado peso, la cabeza se adelanta → elige menos peso, cabeza y tronco estables.",
+        "Encoger los hombros → escápulas abajo y juntas."
+      ],
+      "notes": "Ideal como prehabilitación contra problemas de hombro y para una buena postura; inclúyelo con regularidad.\nPeso ligero a moderado, muchas repeticiones.",
+      "muscleIds": [
+        103
+      ],
+      "secondaryMuscleIds": [
+        9
+      ],
+      "typeLabel": "Fuerza",
+      "image": "https://tamadu.app/exercise/222/222_side_start.webp",
+      "imageFinal": "https://tamadu.app/exercise/222/222_side_end.webp",
+      "imageSteps": [
+        "https://tamadu.app/exercise/222/222_side_start.webp",
+        "https://tamadu.app/exercise/222/222_side_end.webp"
+      ],
+      "id": "technogym-cable-face-pull",
+      "name": "Face pull en polea · Technogym",
+      "aliases": [
+        "Technogym",
+        "MB43",
+        "Dual Adjustable Pulley Performance",
+        "Face pull"
+      ],
+      "brand": "Technogym",
+      "modelCode": "MB43",
+      "modelName": "Dual Adjustable Pulley Performance",
+      "modelRange": "Cable Stations",
+      "modelReferences": [
+        {
+          "codigo": "MB43",
+          "modelo": "Dual Adjustable Pulley Performance",
+          "gama": "Cable Stations",
+          "url": "https://www.technogym.com/en-INT/product/dual-adjustable-pulley-performance_MB43.html"
+        },
+        {
+          "codigo": "MB44",
+          "modelo": "Dual Adjustable Pulley Fitness",
+          "gama": "Cable Stations",
+          "url": "https://www.technogym.com/en-INT/product/dual-adjustable-pulley-fitness_MB44.html"
+        }
+      ],
+      "pageUrl": "https://www.technogym.com/en-INT/product/dual-adjustable-pulley-performance_MB43.html",
+      "illustrationSourceId": "tamadu-222",
+      "illustrationGeneric": true,
+      "source": "Ilustración genérica: Tamadu / wger.de · CC BY-SA 4.0 · ficha adaptada por GYM LOG; no es una fotografía Technogym",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://tamadu.app/es/usar-los-datos-de-ejercicios/",
+      "status": "Equivalencia técnica documental",
+      "mediaStatus": "Ilustración genérica enlazada; requiere conexión inicial. Marca y modelo de la ilustración no acreditados.",
+      "equivalenceReason": "Tracción de cuerda hacia la cara desde polea alta."
+    },
+    {
+      "english": "Lateral raise, one-arm",
+      "group": "Hombros",
+      "equipment": "Polea",
+      "primary": [
+        "Hombros"
+      ],
+      "secondary": [
+        "Espalda"
+      ],
+      "pattern": "kraft",
+      "instructions": "Elevación lateral a un brazo en polea: el cable mantiene la parte lateral del hombro en tensión durante todo el recorrido; a diferencia de las mancuernas, incluso en el punto más bajo.\nDe pie, de lado a una polea baja; agarra el estribo delante del cuerpo con la mano más alejada y estabilízate con la otra en la máquina. Codo ligeramente flexionado.\nEleva el brazo lateralmente contra la resistencia hasta más o menos la altura del hombro.\nMantén un momento arriba.\nBaja de forma controlada contra la resistencia. Cambia de lado.\nEspira al subir e inspira al bajar.",
+      "commonErrors": [
+        "Inclinar el tronco hacia la polea y balancearte → mantente erguido y estable.",
+        "Demasiado impulso de cadera y tronco → sube el peso con el hombro, sin balancearlo; mejor menos peso.",
+        "Subir más allá de la altura del hombro → solo hasta más o menos la horizontal; si no, el trapecio toma el control.",
+        "Encoger los hombros hacia las orejas → hombros abajo, sube solo el brazo."
+      ],
+      "notes": "Tensión constante del cable: ideal para un buen ardor en la parte lateral del hombro.\nTrabajo unilateral contra las diferencias entre lados.",
+      "muscleIds": [
+        2
+      ],
+      "secondaryMuscleIds": [
+        9
+      ],
+      "typeLabel": "Fuerza",
+      "image": "https://tamadu.app/exercise/1882/1882_front_start.webp",
+      "imageFinal": "https://tamadu.app/exercise/1882/1882_front_end.webp",
+      "imageSteps": [
+        "https://tamadu.app/exercise/1882/1882_front_start.webp",
+        "https://tamadu.app/exercise/1882/1882_front_end.webp"
+      ],
+      "id": "technogym-cable-lateral-raise",
+      "name": "Elevación lateral unilateral en polea · Technogym",
+      "aliases": [
+        "Technogym",
+        "MB43",
+        "Dual Adjustable Pulley Performance",
+        "Elevación lateral, a un brazo"
+      ],
+      "brand": "Technogym",
+      "modelCode": "MB43",
+      "modelName": "Dual Adjustable Pulley Performance",
+      "modelRange": "Cable Stations",
+      "modelReferences": [
+        {
+          "codigo": "MB43",
+          "modelo": "Dual Adjustable Pulley Performance",
+          "gama": "Cable Stations",
+          "url": "https://www.technogym.com/en-INT/product/dual-adjustable-pulley-performance_MB43.html"
+        },
+        {
+          "codigo": "MB44",
+          "modelo": "Dual Adjustable Pulley Fitness",
+          "gama": "Cable Stations",
+          "url": "https://www.technogym.com/en-INT/product/dual-adjustable-pulley-fitness_MB44.html"
+        }
+      ],
+      "pageUrl": "https://www.technogym.com/en-INT/product/dual-adjustable-pulley-performance_MB43.html",
+      "illustrationSourceId": "tamadu-1882",
+      "illustrationGeneric": true,
+      "source": "Ilustración genérica: Tamadu / wger.de · CC BY-SA 4.0 · ficha adaptada por GYM LOG; no es una fotografía Technogym",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://tamadu.app/es/usar-los-datos-de-ejercicios/",
+      "status": "Equivalencia técnica documental",
+      "mediaStatus": "Ilustración genérica enlazada; requiere conexión inicial. Marca y modelo de la ilustración no acreditados.",
+      "equivalenceReason": "Abducción unilateral de hombro de pie con polea baja."
+    },
+    {
+      "english": "Triceps pushdown, rope",
+      "group": "Tríceps",
+      "equipment": "Polea",
+      "primary": [
+        "Tríceps"
+      ],
+      "secondary": [],
+      "pattern": "kraft",
+      "instructions": "Pushdown de tríceps con cuerda en polea: en la polea alta, estiras los brazos llevando el peso hacia abajo. La tensión constante del cable lo convierte en uno de los mejores ejercicios aislados de tríceps, sobre todo para la cabeza lateral.\nDe pie frente a una polea alta, agarra la cuerda, codos pegados al cuerpo y flexionados, core firme, ligera inclinación hacia delante.\nEmpuja el peso hacia abajo extendiendo los codos hasta que los brazos estén completamente estirados.\nAbajo, contrae el tríceps un momento.\nVuelve hacia arriba con control, sin que los codos se separen del cuerpo.\nEspira al empujar hacia abajo, inspira al volver.",
+      "commonErrors": [
+        "Los codos se separan del cuerpo y se adelantan → fija los codos al cuerpo; solo se mueve el antebrazo.",
+        "Empujar o balancearse con el tronco → mantén el tronco quieto y mueve el peso con el tríceps.",
+        "No extender del todo → abajo, estira los brazos por completo y contrae el tríceps."
+      ],
+      "notes": "Codos fijos al cuerpo: esa es la clave.\nLa cuerda, la barra recta o la barra curva dan estímulos ligeramente distintos.",
+      "muscleIds": [
+        5
+      ],
+      "secondaryMuscleIds": [],
+      "typeLabel": "Fuerza",
+      "image": "https://tamadu.app/exercise/805/805_side_start.webp",
+      "imageFinal": "https://tamadu.app/exercise/805/805_side_end.webp",
+      "imageSteps": [
+        "https://tamadu.app/exercise/805/805_side_start.webp",
+        "https://tamadu.app/exercise/805/805_side_end.webp"
+      ],
+      "id": "technogym-cable-pushdown",
+      "name": "Extensión de tríceps en polea alta con cuerda · Technogym",
+      "aliases": [
+        "Technogym",
+        "MB43",
+        "Dual Adjustable Pulley Performance",
+        "Pushdown de tríceps, cuerda"
+      ],
+      "brand": "Technogym",
+      "modelCode": "MB43",
+      "modelName": "Dual Adjustable Pulley Performance",
+      "modelRange": "Cable Stations",
+      "modelReferences": [
+        {
+          "codigo": "MB43",
+          "modelo": "Dual Adjustable Pulley Performance",
+          "gama": "Cable Stations",
+          "url": "https://www.technogym.com/en-INT/product/dual-adjustable-pulley-performance_MB43.html"
+        },
+        {
+          "codigo": "MB44",
+          "modelo": "Dual Adjustable Pulley Fitness",
+          "gama": "Cable Stations",
+          "url": "https://www.technogym.com/en-INT/product/dual-adjustable-pulley-fitness_MB44.html"
+        }
+      ],
+      "pageUrl": "https://www.technogym.com/en-INT/product/dual-adjustable-pulley-performance_MB43.html",
+      "illustrationSourceId": "tamadu-805",
+      "illustrationGeneric": true,
+      "source": "Ilustración genérica: Tamadu / wger.de · CC BY-SA 4.0 · ficha adaptada por GYM LOG; no es una fotografía Technogym",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://tamadu.app/es/usar-los-datos-de-ejercicios/",
+      "status": "Equivalencia técnica documental",
+      "mediaStatus": "Ilustración genérica enlazada; requiere conexión inicial. Marca y modelo de la ilustración no acreditados.",
+      "equivalenceReason": "Extensión de codo en polea alta, variante con cuerda."
+    },
+    {
+      "english": "Pallof press",
+      "group": "Abdominales",
+      "equipment": "Polea",
+      "primary": [
+        "Abdominales"
+      ],
+      "secondary": [
+        "Hombros",
+        "Serrato",
+        "Glúteos"
+      ],
+      "pattern": "kraft",
+      "instructions": "Press Pallof: un ejercicio antirrotación en el que empujas hacia delante y mantienes frente al pecho un cable que tira de lado, sin que el tronco gire. Trabaja la estabilidad profunda del core y los oblicuos.\nDe lado a una polea ajustada más o menos a la altura del pecho, agarre con ambas manos frente al pecho, pies a la anchura de los hombros, core firme.\nEstira las manos rectas hacia delante: el cable intenta girar tu tronco y tú resistes de forma consciente.\nMantén un momento delante sin que el tronco gire hacia el lado.\nVuelve con control hacia el pecho. Tras las repeticiones, cambia de lado.\nEspira al empujar, inspira al volver.",
+      "commonErrors": [
+        "El tronco gira hacia el cable → resiste activamente, con cadera y hombros orientados al frente.",
+        "Demasiado peso, acabas rotando → elige menos peso para que la antirrotación salga limpia.",
+        "Subir los hombros → hombros bajos y relajados."
+      ],
+      "notes": "La antirrotación es muy valiosa a nivel funcional (protege la espalda).\nMás lejos del cable = más resistencia.",
+      "muscleIds": [
+        14,
+        6
+      ],
+      "secondaryMuscleIds": [
+        2,
+        3,
+        8
+      ],
+      "typeLabel": "Fuerza",
+      "image": "https://tamadu.app/exercise/1194/1194_front_start.webp",
+      "imageFinal": "https://tamadu.app/exercise/1194/1194_front_end.webp",
+      "imageSteps": [
+        "https://tamadu.app/exercise/1194/1194_front_start.webp",
+        "https://tamadu.app/exercise/1194/1194_front_end.webp"
+      ],
+      "id": "technogym-cable-pallof",
+      "name": "Press Pallof en polea · Technogym",
+      "aliases": [
+        "Technogym",
+        "MB43",
+        "Dual Adjustable Pulley Performance",
+        "Press Pallof"
+      ],
+      "brand": "Technogym",
+      "modelCode": "MB43",
+      "modelName": "Dual Adjustable Pulley Performance",
+      "modelRange": "Cable Stations",
+      "modelReferences": [
+        {
+          "codigo": "MB43",
+          "modelo": "Dual Adjustable Pulley Performance",
+          "gama": "Cable Stations",
+          "url": "https://www.technogym.com/en-INT/product/dual-adjustable-pulley-performance_MB43.html"
+        },
+        {
+          "codigo": "MB44",
+          "modelo": "Dual Adjustable Pulley Fitness",
+          "gama": "Cable Stations",
+          "url": "https://www.technogym.com/en-INT/product/dual-adjustable-pulley-fitness_MB44.html"
+        }
+      ],
+      "pageUrl": "https://www.technogym.com/en-INT/product/dual-adjustable-pulley-performance_MB43.html",
+      "illustrationSourceId": "tamadu-1194",
+      "illustrationGeneric": true,
+      "source": "Ilustración genérica: Tamadu / wger.de · CC BY-SA 4.0 · ficha adaptada por GYM LOG; no es una fotografía Technogym",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://tamadu.app/es/usar-los-datos-de-ejercicios/",
+      "status": "Equivalencia técnica documental",
+      "mediaStatus": "Ilustración genérica enlazada; requiere conexión inicial. Marca y modelo de la ilustración no acreditados.",
+      "equivalenceReason": "Antirrotación de pie con polea a altura del pecho."
+    },
+    {
+      "english": "Hyperextension",
+      "group": "Espalda",
+      "equipment": "Banco / Máquina",
+      "primary": [
+        "Espalda"
+      ],
+      "secondary": [
+        "Glúteos",
+        "Femoral o isquiotibiales"
+      ],
+      "pattern": "kraft",
+      "instructions": "Hiperextensión: en el banco romano se endereza el torso desde la posición inclinada. Fortalece de forma específica la zona lumbar (erectores espinales) y además glúteos e isquiotibiales.\nColócate en el aparato de hiperextensiones con los muslos o la cadera sobre el soporte, talones fijados, torso inclinado hacia abajo y manos delante del pecho o en la cabeza.\nEndereza el torso con la zona lumbar y los glúteos hasta que quede en línea con las piernas.\nAprieta un momento arriba (sin arquearte en exceso).\nBaja de nuevo de forma controlada.\nEspira al subir e inspira al bajar.",
+      "commonErrors": [
+        "Hiperextender demasiado (arco lumbar exagerado) → sube solo hasta la línea recta del cuerpo, no más allá.",
+        "Subir de golpe con impulso → sube despacio y controlado con la zona lumbar y los glúteos.",
+        "Bajar de golpe → controla también la fase de bajada."
+      ],
+      "notes": "Sube solo hasta la línea recta, sin hiperextender.\nPara más estímulo, sujeta un disco delante del pecho.\nYa sea en el banco romano o en la máquina de extensión lumbar con peso, el movimiento es el mismo.",
+      "muscleIds": [
+        104
+      ],
+      "secondaryMuscleIds": [
+        8,
+        11
+      ],
+      "typeLabel": "Fuerza",
+      "image": "https://tamadu.app/exercise/1143/1143_side_start.webp",
+      "imageFinal": "https://tamadu.app/exercise/1143/1143_side_end.webp",
+      "imageSteps": [
+        "https://tamadu.app/exercise/1143/1143_side_start.webp",
+        "https://tamadu.app/exercise/1143/1143_side_end.webp"
+      ],
+      "id": "technogym-lower-back-bench",
+      "name": "Extensión de tronco en banco lumbar · Technogym",
+      "aliases": [
+        "Technogym",
+        "PG05",
+        "Lower Back Bench",
+        "Hiperextensión"
+      ],
+      "brand": "Technogym",
+      "modelCode": "PG05",
+      "modelName": "Lower Back Bench",
+      "modelRange": "Pure Strength",
+      "modelReferences": [
+        {
+          "codigo": "PG05",
+          "modelo": "Lower Back Bench",
+          "gama": "Pure Strength",
+          "url": "https://www.technogym.com/en-INT/product/lower-back-bench_PG05.html"
+        }
+      ],
+      "pageUrl": "https://www.technogym.com/en-INT/product/lower-back-bench_PG05.html",
+      "illustrationSourceId": "tamadu-301",
+      "illustrationGeneric": true,
+      "source": "Ilustración genérica: Tamadu / wger.de · CC BY-SA 4.0 · ficha adaptada por GYM LOG; no es una fotografía Technogym",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://tamadu.app/es/usar-los-datos-de-ejercicios/",
+      "status": "Equivalencia técnica documental",
+      "mediaStatus": "Ilustración genérica enlazada; requiere conexión inicial. Marca y modelo de la ilustración no acreditados.",
+      "equivalenceReason": "Extensión de tronco en banco romano; no máquina lumbar sentada."
+    }
+  ],
+  "pending": [
+    "technogym-incline-chest-press",
+    "technogym-wide-chest-press",
+    "technogym-lateral-raise",
+    "technogym-reverse-fly",
+    "technogym-low-row",
+    "technogym-upper-back",
+    "technogym-vertical-traction",
+    "technogym-plate-pulldown",
+    "technogym-pullover",
+    "technogym-arm-curl",
+    "technogym-arm-extension",
+    "technogym-seated-dip",
+    "technogym-assisted-dip",
+    "technogym-leg-extension",
+    "technogym-prone-leg-curl",
+    "technogym-standing-leg-curl",
+    "technogym-linear-leg-press",
+    "technogym-hack-squat",
+    "technogym-belt-squat",
+    "technogym-hip-thrust",
+    "technogym-glute-press",
+    "technogym-rear-kick",
+    "technogym-seated-abductor",
+    "technogym-standing-abductor",
+    "technogym-seated-adductor",
+    "technogym-standing-calf",
+    "technogym-abdominal-crunch",
+    "technogym-total-abdominal",
+    "technogym-lower-back",
+    "technogym-plate-deadlift",
+    "technogym-multi-hip-extension",
+    "technogym-multi-hip-flexion",
+    "technogym-multi-hip-abduction",
+    "technogym-multi-hip-adduction",
+    "technogym-cable-fly-mid",
+    "technogym-cable-fly-high",
+    "technogym-cable-fly-low",
+    "technogym-cable-press",
+    "technogym-cable-straight-arm",
+    "technogym-cable-front-raise",
+    "technogym-cable-curl",
+    "technogym-cable-hammer",
+    "technogym-cable-overhead-extension",
+    "technogym-cable-wrist-curl",
+    "technogym-cable-wrist-extension",
+    "technogym-cable-kickback",
+    "technogym-cable-hip-abduction",
+    "technogym-cable-hip-adduction",
+    "technogym-cable-pull-through",
+    "technogym-cable-squat",
+    "technogym-cable-lunge",
+    "technogym-cable-crunch",
+    "technogym-cable-woodchop",
+    "technogym-artis-squat",
+    "technogym-rear-delt-row",
+    "technogym-unilateral-leg-press"
+  ],
+  "license": "CC BY-SA 4.0",
+  "imageAvailability": "Indexed remote URLs from original Tamadu data; network retrieval not verified; no binary files added.",
+  "source_zip_sha256": "2ac56c65207a232a8a137a0c27318ac79d1e752a5906315087d28447126bf50d",
+  "source_zip_note": "Comentario GitHub del ZIP coincide con commit R13, SHA-256 del archivo ZIP difiere del registrado en R13; no se acredita identidad byte a byte con aquel ZIP.",
+  "test_status": {
+    "node": 123,
+    "storage": 23,
+    "chromium": "blocked by administrator at local HTTP navigation; no runtime validation",
+    "remote_images": "not verified, URLs from original licensed index"
+  }
+}

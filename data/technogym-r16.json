@@ -1,0 +1,54 @@
+{
+  "source_revision": "R15",
+  "new_revision": "R16",
+  "base_commit": "6b48c8e31807e93233eaa9a95fd426b815d41431",
+  "source_zip": "GYMLOG_RC3_V8_TECHNOGYM_R14.zip",
+  "active_technogym": 72,
+  "existing_photo": "technogym-mg46",
+  "svg_improved": 142,
+  "schematics_exercises": 71,
+  "generic_variants_retained": [
+    "technogym-cable-fly-low",
+    "technogym-cable-pull-through",
+    "technogym-cable-wrist-curl",
+    "technogym-cable-wrist-extension"
+  ],
+  "problems_addressed": [
+    "technogym-cable-face-pull",
+    "technogym-cable-hammer",
+    "technogym-cable-pallof",
+    "technogym-cable-wrist-curl",
+    "technogym-cable-wrist-extension",
+    "technogym-chest-supported-row",
+    "technogym-hip-thrust",
+    "technogym-lat-machine",
+    "technogym-low-row",
+    "technogym-lower-back-bench",
+    "technogym-multi-hip-flexion",
+    "technogym-rotary-torso",
+    "technogym-standing-calf",
+    "technogym-wide-chest-press"
+  ],
+  "changes": {
+    "anatomy": "Resalte muscular por grupo primario/secundario en las 142 SVG.",
+    "supports": "Añadidos chips y notas de apoyo, agarre y trayectoria.",
+    "movement": "Añadidas flechas de movimiento y arcos específicos por patrón.",
+    "perspective": "Nueva tarjeta visual con jerarquía técnica y anotaciones.",
+    "validation": "Mantenida la naturaleza de ilustración genérica donde no existe evidencia específica Technogym."
+  },
+  "counters": {
+    "Pectorales": 8,
+    "Hombros": 7,
+    "Espalda": 12,
+    "Femoral o isquiotibiales": 3,
+    "Cuádriceps": 10,
+    "Abdominales": 6,
+    "Tríceps": 5,
+    "Bíceps": 3,
+    "Glúteos": 7,
+    "Abductores": 4,
+    "Aductores": 3,
+    "Gemelos": 1,
+    "Antebrazos": 2
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "source_revision": "R16",
+  "new_revision": "R17",
+  "base_commit": "6b48c8e31807e93233eaa9a95fd426b815d41431",
+  "source_zip": "GYMLOG_RC3_V8_TECHNOGYM_R16.zip",
+  "schematics_exercises": 71,
+  "svg_revised": 142,
+  "active_technogym": 72,
+  "kept_photo": "assets/exercises/technogym-mg46.webp",
+  "real_photos_added": 0,
+  "real_photo_note": "No se han podido incorporar nuevas fotografías reales autorizadas por falta de acceso de red/DNS a las fuentes públicas durante R17.",
+  "problem_fixes": {
+    "technogym-low-row": "Base y apoyo de pies diferenciados frente al remo con apoyo pectoral.",
+    "technogym-chest-supported-row": "Apoyo pectoral reforzado.",
+    "technogym-cable-wrist-curl": "Palma arriba y flexión de muñeca más claras.",
+    "technogym-cable-wrist-extension": "Palma abajo y extensión más claras.",
+    "technogym-rotary-torso": "Rotación con pelvis fija y arco visible.",
+    "technogym-cable-pallof": "Anti-rotación y extensión horizontal más claras.",
+    "technogym-cable-hammer": "Agarre neutro remarcado.",
+    "technogym-lat-machine": "Trayectoria de barra y recorrido al pecho aclarados.",
+    "technogym-standing-calf": "Elevación de talón y tobillo más visibles.",
+    "technogym-hip-thrust": "Apoyo dorsal y empuje de cadera reforzados.",
+    "technogym-lower-back-bench": "Banco y puntos de apoyo reforzados.",
+    "technogym-wide-chest-press": "Agarre amplio y empuje más claros.",
+    "technogym-cable-face-pull": "Separación de manos y tirón a la cara mejorados.",
+    "technogym-multi-hip-flexion": "Flexión de cadera identificada con más claridad."
+  },
+  "generic_variants_retained": [
+    "technogym-cable-fly-low",
+    "technogym-cable-pull-through",
+    "technogym-cable-wrist-curl",
+    "technogym-cable-wrist-extension"
+  ],
+  "goals_closed": {
+    "text_overlaps": true,
+    "cropped_texts": true,
+    "anatomy_supports_grips_trajectories": true,
+    "generic_variants_distinguished": true
+  },
+  "group_counts": {
+    "Pectorales": 8,
+    "Hombros": 7,
+    "Espalda": 12,
+    "Femoral o isquiotibiales": 3,
+    "Cuádriceps": 10,
+    "Abdominales": 6,
+    "Tríceps": 5,
+    "Bíceps": 3,
+    "Glúteos": 7,
+    "Abductores": 4,
+    "Aductores": 3,
+    "Gemelos": 1,
+    "Antebrazos": 2
+  }
+}

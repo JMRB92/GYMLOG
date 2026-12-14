@@ -72,3 +72,130 @@ main{padding:18px 16px}.title{font-weight:780;letter-spacing:-.65px;font-size:cl
 .exercise[data-session-exercise] .setrow,.exercise[data-session-exercise] .sethead{grid-template-columns:24px minmax(0,1.15fr) minmax(0,1fr) minmax(0,.8fr) 40px;gap:4px}.gl-previous-set{overflow-wrap:anywhere;line-height:1.2}.gl-ex-history{border-bottom:1px solid var(--line);padding:6px 0}
 
 .gl-improvement{display:block;font-weight:700;color:inherit;text-decoration:underline;text-decoration-color:#24965b}.gl-muscle-distribution{display:grid;grid-template-columns:1fr auto;gap:4px;padding:8px 0;border-bottom:1px solid var(--line)}.gl-muscle-distribution meter{grid-column:1/-1;width:100%;height:12px}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid currentColor;outline-offset:3px}.gl-previous-set{font-size:clamp(10px,2.7vw,13px)}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+
+/* Compact exercise identity stays within its own exercise card. */
+.gl-workout-sticky .stickytools{position:static}
+.gl-sticky-exercise{position:sticky;top:var(--gl-sticky-top,80px);z-index:3;background:var(--card);border:1px solid #b99548;border-radius:9px;padding:8px 10px;margin:0 0 10px;box-shadow:0 3px 8px #0002;display:grid;gap:2px}
+.gl-sticky-exercise small{font-size:10px;color:var(--muted);letter-spacing:.04em}
+.gl-sticky-exercise .gl-sticky-exercise-name{background:transparent;color:var(--ink);border:0;padding:0;text-align:left;font-weight:800;white-space:normal;min-height:0;line-height:1.3}
+.gl-workout-sticky .exercise-title{display:none}
+.gl-workout-sticky input[data-set-field]{scroll-margin-top:calc(var(--gl-sticky-top,80px) + 85px)}
+
+/* RC2 mobile usability */
+#nutSummary progress{display:block;width:100%;margin:12px 0;accent-color:#d4af37} #nutEntries h3{margin:18px 0 8px} #nutEntries p{display:flex;flex-wrap:wrap;align-items:center;gap:8px} #nutForm details{margin:12px 0} #nutForm details label{display:block;margin:8px 0} #glFoodSearch{width:100%} #main details>summary{cursor:pointer;padding:12px 0} @media(max-width:600px){#main button:not(.calendar-day){min-height:44px} #main input:not([type=checkbox]):not([type=radio]),#main select{min-height:44px;font-size:16px} #main .actions{gap:8px;flex-wrap:wrap} #nutForm button[type=submit]{width:100%} #main .gl-library-controls .fieldgrid{grid-template-columns:1fr} #main .gl-exercise-card{scroll-margin-top:100px} .gl-floating-timer button{min-height:44px}}
+
+.gl-nut-chart-row {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr) minmax(7em, auto);
+  align-items: center;
+  gap: .5rem;
+  margin-block: .35rem;
+}
+.gl-nut-chart-row progress { width: 100%; }
+.gl-next-workout { border-color: var(--accent, #d9b85e); }
+.gl-workout-heading { margin-top: .5rem; }
+.calendar-day.planned { outline: 2px solid #65a3e4; outline-offset: -2px; }
+.gl-plan-dot { background: #65a3e4; }
+.gl-photo-comparison { width: 100%; height: clamp(140px, 45vw, 260px); object-fit: contain; }
+.gl-plan-agenda-row { flex-wrap: wrap; margin-block: .75rem; }
+.gl-plan-agenda-row > div { flex: 1 1 100%; overflow-wrap: anywhere; }
+[data-action="plan-pick"] { min-width: 0; padding-inline: 0; }
+.gl-floating-timer button { min-height: 42px; }
+.gl-floating-timer #floatingTimerLabel { line-height: 1.15; }
+@media (max-width: 360px) {
+  .top .brand-logo { width: 30px; height: 30px; }
+  .top .brand { font-size: 15px; }
+  .top-actions { flex-wrap: wrap; justify-content: flex-end; }
+}
+@media (max-width: 600px) {
+  .app { width: 100%; overflow-x: clip; }
+  .section-head { flex-wrap: wrap; }
+  .section-head .subtitle { flex: 1 1 10rem; }
+  .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .gl-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gl-week-panel .row { flex-wrap: wrap; }
+}
+
+.gl-workout-summary h2 { font-size: 1.15rem; margin-top: 0; }
+.gl-sticky-exercise-name { overflow-wrap: anywhere; }
+@media (max-width: 360px) {
+  .gl-floating-timer { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, auto); }
+  .gl-floating-timer > div { min-width: 0; }
+  .gl-floating-timer strong { font-size: 19px; }
+  .gl-floating-timer button { padding-inline: 5px; }
+}
+
+.gl-link-exercises { display: grid; gap: 6px; margin-block: 8px; }
+.gl-link-exercise { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 10px; text-align: left; }
+.gl-link-exercise img { width: 52px; height: 52px; object-fit: contain; background: #fff; border-radius: 6px; }
+.gl-link-exercise strong, .gl-link-exercise small { display: block; overflow-wrap: anywhere; }
+.gl-link-exercise small { color: var(--muted); }
+
+.exercise-modal-backdrop {
+  box-sizing: border-box;
+  padding: clamp(8px, 3vw, 14px);
+}
+.exercise-modal {
+  box-sizing: border-box;
+  min-width: 0;
+  max-height: min(88dvh, 810px);
+  overflow-wrap: anywhere;
+}
+.exercise-detail-dialog :is(img, video) { max-inline-size: 100%; }
+.exercise-detail-dialog :is(.exercise-detail-image, .exercise-detail-gif) {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: min(42dvh, 340px);
+  object-fit: contain;
+}
+.gl-link-exercise { grid-template-columns: minmax(0, 52px) minmax(0, 1fr); min-inline-size: 0; overflow-wrap: anywhere; }
+.gl-link-exercise img { max-inline-size: 100%; max-block-size: 52px; }
+
+:is(#libTechnogym, #linkExerciseTechnogym) { margin-block: 8px; }
+:is(#libTechnogym, #linkExerciseTechnogym)[aria-pressed="true"] { border-color: #d7a928; box-shadow: inset 0 0 0 1px #d7a928; }
+
+.exercise-media {
+  margin: 0 0 12px;
+}
+.exercise-media img {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+}
+.exercise-media figcaption {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+/* Navegación persistente en móvil, escritorio y PWA. */
+#nav.nav{position:fixed;inset:auto 0 0;z-index:10;box-sizing:border-box;padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));border-top:1px solid #393b43;border-bottom:0}
+.app{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.gl-timer-visible .app{padding-bottom:calc(178px + env(safe-area-inset-bottom))}
+.gl-floating-timer{bottom:calc(86px + env(safe-area-inset-bottom))}
+
+.gl-routine-logo{width:30px;height:30px;object-fit:contain;vertical-align:middle;margin-right:7px;border-radius:6px}
+.gl-routine-card>.actions>.gl-routine-direct-actions{flex:0 0 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:7px;margin-top:3px}
+.gl-routine-direct-actions>button{width:100%;margin:0;white-space:normal;min-height:44px}
+
+/* En móvil, la cabecera se adapta al ancho y las tarjetas no pasan bajo otra barra fija. */
+.top-button-short{display:none}
+@media (max-width: 600px) {
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 8px;padding:8px 12px}
+  .top .brandlockup{flex:0 0 auto;min-width:max-content;gap:7px}
+  .top .brand-logo{width:32px;height:32px;flex-shrink:0}
+  .top .brand{font-size:16px;white-space:nowrap}
+  .top .top-actions{flex:1 1 auto;min-width:0;max-width:100%;flex-wrap:wrap;justify-content:flex-end}
+  .top .top-actions button{min-width:44px;min-height:44px;max-width:100%;padding:6px 9px;font-size:.75rem;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+  .top-button-full{display:none}
+  .top-button-short{display:inline}
+  .routines-toolbar{position:static;margin:0 0 10px;padding:0 0 10px}
+  .routines-toolbar-actions{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .routines-toolbar-actions>button,.routines-toolbar-actions>details>summary{min-height:44px;overflow-wrap:anywhere;line-height:1.25}
+  .routines-toolbar-actions>details>summary{padding:7px 8px}
+  .routines-toolbar-actions>details[open]{grid-column:1/-1}
+  .gl-routine-card>.row>.subtitle{min-width:0;overflow-wrap:anywhere}
+  .gl-routine-card>.row>.routine-state{flex-shrink:0}
+  .version-tag{position:static;display:table;margin:0 12px 10px auto}
+}

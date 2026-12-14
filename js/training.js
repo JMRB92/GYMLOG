@@ -53,7 +53,20 @@ function replacePlannedExercise(routine,dayId,slotId,exercise){if(!routine||rout
 const modalities=Object.freeze({cardio:['','Caminar','Correr','Bicicleta','Elíptica','Remo','Natación','Escaladora','Otro'],duration:['','Movilidad articular','Estiramiento dinámico','Estiramiento estático','Equilibrio','Otro'],reps:['']});
 function plannedTechnique(value,metric){if(value==null||value==='')return '';if(!Object.hasOwn(labels,value)||((metric||'reps')!=='reps'&&['drop','restpause','cluster','negative','unilateral'].includes(value)))throw Error('Técnica incompatible con el registro');return value}
 function activityMode(value,metric){if(!(modalities[metric||'reps']||[]).includes(value))throw Error('Modalidad incompatible con el registro');return value}
-function editSessionMetadata(session,input,at=new Date()){if(session?.status!=='completed')throw Error('Sesión no finalizada');const name=String(input.name||'').trim(),day=String(input.day||'').trim();if(!name||name.length>120||day.length>120)throw Error('Revisa el nombre y día');const completedAt=retrospectiveDate(input.date,at);if(session.startedAt&&Date.parse(completedAt)<Date.parse(session.startedAt))throw Error('El fin no puede preceder al inicio');return {...JSON.parse(JSON.stringify(session)),routineNameSnapshot:name,dayNameSnapshot:day,completedAt,...(session.retrospectiveAt?{retrospectiveAt:completedAt}:{})}}
+function editSessionMetadata(session,input,at=new Date()){
+ if(session?.status!=='completed')throw Error('Sesión no finalizada');
+ const name=String(input.name||'').trim(),day=String(input.day||'').trim();
+ if(!name||name.length>120||day.length>120)throw Error('Revisa el nombre y día');
+ const completedAt=retrospectiveDate(input.date,at);
+ const next={...JSON.parse(JSON.stringify(session)),routineNameSnapshot:name,dayNameSnapshot:day,completedAt};
+ if(session.retrospectiveAt)next.retrospectiveAt=completedAt;
+ const start=Date.parse(session.startedAt),end=Date.parse(completedAt);
+ if(end<start){
+  const duration=Date.parse(session.completedAt)-start;
+  next.startedAt=Number.isFinite(duration)&&duration>=0?new Date(end-duration).toISOString():null;
+ }
+ return next;
+}
 function planGroup(exercises,index,count,id){if(!Number.isInteger(index)||index<0||!Number.isInteger(count)||count<2||count>6||!id||exercises.some(e=>e.supersetId===id))throw Error('Grupo no válido');const group=exercises.slice(index,index+count);if(group.length!==count||group.some(e=>e.supersetId||(e.metric||'reps')!=='reps'||!Number.isInteger(Number(e.sets))||Number(e.sets)<1||Number(e.sets)!==Number(group[0].sets)))throw Error('Selecciona ejercicios consecutivos de fuerza con igual número de series y sin grupo');return exercises.map((e,i)=>i>=index&&i<index+count?{...e,supersetId:id}:{...e})}
 function unplanGroup(exercises,id){return exercises.map(e=>{const x={...e};if(x.supersetId===id)delete x.supersetId;return x})}
 function techniqueNote(value){const s=String(value??'').trim();if(s.length>240)throw Error('Máximo 240 caracteres para la técnica prevista');return s}
