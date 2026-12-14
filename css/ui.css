@@ -213,3 +213,23 @@ main{padding:18px 16px}.title{font-weight:780;letter-spacing:-.65px;font-size:cl
 @media(prefers-color-scheme:dark){:root[data-theme="auto"]{--gl-delta-up:#81dba6;--gl-delta-down:#ff9da7}}
 
 .gl-previous-set .gl-copy-previous{display:block;width:100%;min-height:44px;margin:0;padding:2px 0;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit;line-height:inherit;text-align:left;text-decoration:underline;text-underline-offset:3px;white-space:normal;overflow-wrap:anywhere;box-shadow:none;cursor:pointer}
+
+/* Compact day/time and progress below the workout's fixed rest controls. */
+.gl-floating-timer{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:row;align-items:stretch;width:min(470px,calc(100vw - 24px));row-gap:5px}
+.gl-floating-timer>.gl-fixed-rest-controls{display:flex;align-items:center;gap:inherit;min-width:0}
+.gl-fixed-rest-clock{display:grid;flex:1;min-width:0}
+.gl-floating-timer>.gl-fixed-workout-info{display:grid;grid-template-columns:minmax(0,auto) minmax(38px,1fr) max-content;gap:7px;align-items:center;min-width:0;padding:4px 1px 0;border-top:1px solid var(--line);font-size:11px;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+#fixedWorkoutMeta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#fixedWorkoutCount{white-space:nowrap;font-weight:650}
+#fixedWorkoutProgress{appearance:none;display:block;width:100%;height:7px;border:0;border-radius:99px;background:#d9d4c7;overflow:hidden;color:#8a5900;accent-color:#8a5900}
+#fixedWorkoutProgress::-webkit-progress-bar{background:#d9d4c7;border-radius:99px}
+#fixedWorkoutProgress::-webkit-progress-value{background:#8a5900;border-radius:99px}
+#fixedWorkoutProgress::-moz-progress-bar{background:#8a5900;border-radius:99px}
+:root[data-theme="dark"] #fixedWorkoutProgress{background:#3e404a;color:#ffcf52;accent-color:#ffcf52}
+:root[data-theme="dark"] #fixedWorkoutProgress::-webkit-progress-bar{background:#3e404a}
+:root[data-theme="dark"] #fixedWorkoutProgress::-webkit-progress-value{background:#ffcf52}
+:root[data-theme="dark"] #fixedWorkoutProgress::-moz-progress-bar{background:#ffcf52}
+.gl-timer-visible .app{padding-bottom:calc(205px + env(safe-area-inset-bottom))}
+.gl-workout-sticky :is(input,button){scroll-margin-bottom:calc(175px + env(safe-area-inset-bottom))}
+@media(max-width:390px){.gl-floating-timer{width:auto}.gl-floating-timer>.gl-fixed-rest-controls{column-gap:4px}.gl-floating-timer .gl-fixed-rest-controls button{flex:none}.gl-floating-timer>.gl-fixed-workout-info{column-gap:6px}}
+@media(max-width:350px){.gl-floating-timer>.gl-fixed-rest-controls{column-gap:3px}.gl-floating-timer .gl-fixed-rest-controls button{min-width:32px;padding-inline:4px;font-size:11px}.gl-fixed-rest-clock #floatingTimerLabel{font-size:10px}.gl-floating-timer #floatingTimerDigits{font-size:17px}}
