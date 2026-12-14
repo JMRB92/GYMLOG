@@ -202,9 +202,21 @@ const entries=new Map(Object.entries({
     "La rutina indica alternar bíceps y tríceps sin fijar un ejercicio concreto."
   ]
 }));
+// A duplicated routine gets new slot IDs, but retains the verified exercise/reference pair.
+const copiedPairs=new Map();
+for(const row of entries.values()){
+ const key=JSON.stringify(row.slice(0,2));
+ if(!copiedPairs.has(key))copiedPairs.set(key,row);
+ else if(copiedPairs.get(key)?.[2]!==row[2])copiedPairs.set(key,null);
+}
 function find(ex,library,catalog){
- const row=entries.get(ex?.id);
- if(!row||ex.exerciseId!==row[0]||ex.referenceExerciseId!==row[1])return null;
+ if(!ex)return null;
+ // Historical copies stored "1330" for this same verified exercise.
+ const reference=ex.exerciseId==='usmqoi3jmw4twqwy'&&String(ex.referenceExerciseId)==='1330'?'excel-169':ex.referenceExerciseId;
+ const matches=row=>!!row&&ex.exerciseId===row[0]&&reference===row[1];
+ const bySlot=entries.get(ex.id);
+ const row=matches(bySlot)?bySlot:copiedPairs.get(JSON.stringify([ex.exerciseId,reference]));
+ if(!matches(row))return null;
  const [,,target,name,equipment,group,instructions]=row;
  if(target==='#alternar-brazos')return {ref:null,visual:{image:'assets/pro-routine-media/alternar-brazos.webp',end:'',kind:'muscle-group',source:'Ilustración anatómica genérica de GYM LOG generada con IA'},name,equipment,group,instructions};
  if(target.startsWith('@')){

@@ -34,10 +34,53 @@ const slots=Object.freeze({
  '8omydwn4mw4twqx4':['','','@curl-unilateral','Curl unilateral de bíceps en polea','Se ilustra la opción de polea de las dos que indica la tabla.'],
 
 });
+// Match copied positions only by the original literal name and both verified references.
+const slotNames=Object.freeze({
+  "ostgs2unmw4twqx1": "Máquina de aductores glúteos",
+  "gwe39zmmmw4twqx1": "Máquina patada de glúteo tumbada",
+  "x5tq2oglmw4twqx1": "Remo abierto en polea",
+  "3o0eivffmw4twqx1": "Máquina asistida espalda alta",
+  "nxr1nislmw4twqx1": "Curl de bíceps con barra Z",
+  "2sjxwf2emw4twqx2": "Prensa pendular",
+  "ksg3o4rcmw4twqx2": "Press militar",
+  "nrc1qarzmw4twqx2": "Hombro frontal en polea con barra recta",
+  "2s5lrqy8mw4twqx2": "Extensión de tríceps en polea con barra Z",
+  "3k2dvyoimw4twqx2": "Máquina fondos de tríceps",
+  "fj3g64k3mw4twqx2": "Curl de bíceps en polea con barra Z",
+  "gymlog114-slot-2naoxvgdmw4twqx1-5-3": "Máquina patada de glúteo tumbada",
+  "gymlog114-slot-2naoxvgdmw4twqx1-5-5": "Ejercicio de silla para cuádriceps",
+  "4t43i1dfmw4twqx2": "Extensión tríceps polea barra Z",
+  "f4h1xmezmw4twqx2": "Máquina fondo tríceps",
+  "i9h793a5mw4twqx4": "Máquina remo abierto",
+  "9zrek2k0mw4twqx4": "Máquina espalda alta",
+  "9io3hgicmw4twqx4": "Remo en máquina asistida",
+  "8omydwn4mw4twqx4": "Curl bíceps máquina/polea unilateral",
+  "7wnk7k7omw4twqx4": "Curl bíceps máquina discos",
+  "kgf893crmw4twqx4": "Zancadas",
+  "ojzb6z4tmw4twqx4": "Hip Thrust",
+  "18t0qjtamw4twqx4": "Prensa pendular",
+  "b97dj8b8mw4twqx4": "Press militar agarre frontal",
+  "ketcphvpmw4twqx5": "Máquina asistida hombro trasero",
+  "7m8q0mk8mw4twqx5": "Máquina «T» agarre superior",
+  "bxy6a07fmw4twqx5": "Press plano",
+  "d0sk9a4ymw4twqx5": "Press superior",
+  "aclikwxcmw4twqx5": "Tríceps polea barra Z"
+});
+const norm=name=>String(name||'').trim().normalize('NFC').toLocaleLowerCase('es').replace(/\s+/g,' ');
+const identity=(name,id,ref)=>JSON.stringify([norm(name),id,ref]);
+const copiedPositions=new Map();
+for(const [id,row] of Object.entries(slots)){
+ const key=identity(slotNames[id],row[0],row[1]);
+ if(!copiedPositions.has(key))copiedPositions.set(key,row);
+ else if(copiedPositions.get(key)?.[2]!==row[2])copiedPositions.set(key,null);
+}
 function find(ex,library,catalog){
- if(!Object.hasOwn(slots,ex?.id))return null;
- const [exerciseId,referenceId,target,name,note]=slots[ex.id];
- if(ex.exerciseId!==exerciseId||ex.referenceExerciseId!==referenceId)return null;
+ if(!ex)return null;
+ const matches=row=>!!row&&ex.exerciseId===row[0]&&ex.referenceExerciseId===row[1];
+ const bySlot=Object.hasOwn(slots,ex.id)?slots[ex.id]:null;
+ const row=matches(bySlot)?bySlot:copiedPositions.get(identity(ex.name||ex.exerciseNameSnapshot,ex.exerciseId,ex.referenceExerciseId));
+ if(!matches(row))return null;
+ const [,,target,name,note]=row;
  if(target.startsWith('@')){
   const path='assets/doblej-routine-media/'+target.slice(1);
   return {ref:null,visual:{image:path+'-inicio.webp',end:path+'-final.webp',source:'Ilustración orientativa de GYM LOG generada con IA'},name,note:note||''};

@@ -26,7 +26,18 @@ function validate(rows){if(!Array.isArray(rows)||!rows.length)throw Error('Catá
 function match(ex,library){const rows=library.filter(r=>isCatalogId(r.id)&&r.isExcel&&!r.legacyOnly);for(const id of [ex.referenceExerciseId,ex.exerciseId,ex.id].filter(Boolean)){const found=rows.find(r=>r.id===id);if(found)return found}
 const name=normalize(ex.catalogName||ex.name||ex.exerciseNameSnapshot);if(!name)return null;const matches=rows.filter(r=>!r.id.startsWith('technogym-')&&[r.name,r.english,...(r.aliases||[])].some(n=>normalize(n)===name));const equipment=normalize(ex.equipment);const compatible=equipment?matches.filter(r=>normalize(r.equipment)===equipment):matches;return compatible.length===1?compatible[0]:null}
 const searchCache=new WeakMap();function search(row,q){let hay=searchCache.get(row);if(hay===undefined){hay=normalize([row.name,row.english,row.group,row.equipment,row.pattern,row.variant,row.modelCode,...(row.modelReferences||[]).flatMap(model=>[model.codigo,model.nombre,model.gama]),...(finalCatalog?.references[row.id]?.equipment||[]).flatMap(model=>[model.model,model.name]),...(row.aliases||[]),...(row.primary||[]),...(row.secondary||[])].join(' '));searchCache.set(row,hay)}return normalize(q).split(' ').every(term=>hay.includes(term))}
-function seriesImprovement(current,previous,unit,oldUnit){if(!current?.completed||!previous?.completed||!['kg','lb'].includes(unit)||unit!==oldUnit)return [];const normal=s=>!s.type||s.type==='normal';if(!normal(current)||!normal(previous)||Number(current.assistance||0)||Number(previous.assistance||0))return [];const valid=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));if(![current.weight,previous.weight,current.reps,previous.reps].every(valid))return [];const w=Number(current.weight)-Number(previous.weight),n=Number(current.reps)-Number(previous.reps);return [w>0&&n>=0?'+'+Number(w.toFixed(2))+' '+unit:null,n>0&&w>=0?'+'+n+' reps':null].filter(Boolean)}
+function seriesChanges(current,previous,unit,oldUnit){
+ if(!current?.completed||!previous?.completed||!['kg','lb'].includes(unit)||unit!==oldUnit)return [];
+ const normal=s=>!s.type||s.type==='normal';
+ if(!normal(current)||!normal(previous)||Number(current.assistance||0)||Number(previous.assistance||0))return [];
+ const valid=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));
+ if(![current.weight,previous.weight,current.reps,previous.reps].every(valid))return [];
+ const weight=Number((Number(current.weight)-Number(previous.weight)).toFixed(2));
+ const reps=Number(current.reps)-Number(previous.reps);
+ return [[weight,unit],[reps,'reps']].filter(([n])=>n!==0).map(([n,suffix])=>({
+  direction:n>0?'up':'down',label:(n>0?'+':'−')+Math.abs(n)+' '+suffix
+ }));
+}
 function toApp(row){return {...row,subgroup:row.group,imageUrl:visual(row).image,imageFinalUrl:visual(row).end,referenceVideoUrl:'',pageUrl:row.id==='technogym-mg46'?pilot[0].pageUrl:brandedById.get(row.id)?.pageUrl||'',imageReview:row.status,sourceWarning:row.mediaStatus,variant:'',isExcel:true,isCustom:false}}
 function canonicalId(id,library){const r=library.find(x=>x.id===id);return r?.canonicalId||id}
 // Exact links from the previous published catalogue; not user-supplied URLs.
@@ -42,5 +53,5 @@ function visual(row){if(isCatalogId(row.id)&&row.id.startsWith('technogym-')){
  }const canonical=brandedById.get(row.id);const local=canonical&&row.localImage===canonical.localImage?media({...row,image:row.localImage}):'';const localEnd=canonical&&row.localImageFinal===canonical.localImageFinal?media({...row,image:row.localImageFinal}):'';const image=local||media(row),end=localEnd||media({...row,image:row.imageFinal});
  if(!image&&!end&&imageReviewIds.has(row.id))return {image:'assets/review-exercises/'+row.id+'-inicio.webp',end:'assets/review-exercises/'+row.id+'-final.webp',demo:'',source:'Ilustraciones de GYM LOG generadas con IA; borradores pendientes de revisión',lyfta:''};
  return {image,end,demo:'',source:row.source||'',lyfta:''}}
-root.GymCatalog=Object.freeze({pilot,isCatalogId,visual,normalize,validate,media,match,search,toApp,canonicalId,seriesImprovement});
+root.GymCatalog=Object.freeze({pilot,isCatalogId,visual,normalize,validate,media,match,search,toApp,canonicalId,seriesChanges});
 })(typeof window==='undefined'?globalThis:window);
