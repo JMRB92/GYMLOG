@@ -383,7 +383,60 @@ function renderNutritionCharts(entries,date){
   });
  }
 }
-function go(p){page=p==='nutrition'?'water':p;render();window.scrollTo(0,0)}
+const workoutPlaceKey='gymlog_v3_workout_place';
+function savedWorkoutExercise(session){
+ try{const saved=JSON.parse(readStored(workoutPlaceKey)||'null');return saved?.sessionId===session.id?saved.exerciseId:null}catch(e){return null}
+}
+function saveWorkoutExercise(id){
+ const session=db.activeSession;
+ if(page!=='workout'||session?.status!=='active'||!id||!session.exercises.some(e=>e.id===id)||savedWorkoutExercise(session)===id)return;
+ writeStored(workoutPlaceKey,JSON.stringify({sessionId:session.id,exerciseId:id}));
+}
+function workoutHeaderBottom(){return Math.max(0,document.querySelector('.top')?.getBoundingClientRect().bottom||0)}
+function rememberWorkoutPosition(){
+ const session=db.activeSession;if(page!=='workout'||session?.status!=='active')return;
+ const cards=[...document.querySelectorAll('#main [data-session-exercise]')];
+ if(!cards.length)return;
+ const roof=workoutHeaderBottom(),timerBox=document.getElementById('floatingTimer');
+ const floor=timerBox&&!timerBox.classList.contains('hidden')?timerBox.getBoundingClientRect().top:window.innerHeight;
+ const visible=cards.map(card=>({card,rect:card.getBoundingClientRect()})).filter(({rect})=>rect.bottom>roof+12&&rect.top<floor-12);
+ const id=savedWorkoutExercise(session);
+ if(visible.some(({card})=>card.dataset.sessionExercise===id))return;
+ const card=visible.find(({rect})=>rect.top<=roof+24)?.card||visible[0]?.card;
+ if(card)saveWorkoutExercise(card.dataset.sessionExercise);
+}
+function resumeWorkout(){
+ const session=db.activeSession,exercises=session?.exercises||[];
+ const pending=e=>e.sets.some(set=>!set.completed);
+ const recent=exercises.find(e=>e.id===savedWorkoutExercise(session));
+ const partial=[...exercises].reverse().find(e=>pending(e)&&e.sets.some(set=>set.completed));
+ const target=recent||partial||exercises.find(pending)||exercises[exercises.length-1];
+ page='workout';render();
+ const card=target&&[...document.querySelectorAll('#main [data-session-exercise]')].find(el=>el.dataset.sessionExercise===target.id);
+ if(!card){window.scrollTo(0,0);return}
+ saveWorkoutExercise(target.id);
+ window.scrollTo({top:Math.max(0,window.scrollY+card.getBoundingClientRect().top-workoutHeaderBottom()-5),behavior:'instant'});
+ card.querySelector('.gl-sticky-exercise-name')?.focus({preventScroll:true});
+}
+let workoutScrollSave;
+window.addEventListener('scroll',()=>{
+ if(page!=='workout')return;
+ clearTimeout(workoutScrollSave);workoutScrollSave=setTimeout(rememberWorkoutPosition,180);
+},{passive:true});
+window.addEventListener('pagehide',rememberWorkoutPosition);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)rememberWorkoutPosition()});
+const trackWorkoutExercise=event=>{
+ if(page!=='workout'||!(event.target instanceof Element))return;
+ const card=event.target.closest('[data-session-exercise]');
+ if(card)saveWorkoutExercise(card.dataset.sessionExercise);
+};
+document.addEventListener('pointerdown',trackWorkoutExercise,true);
+document.addEventListener('focusin',trackWorkoutExercise,true);
+function go(p){
+ if(p==='workout'&&db.activeSession){if(page==='workout')rememberWorkoutPosition();resumeWorkout();return}
+ if(page==='workout')rememberWorkoutPosition();
+ page=p==='nutrition'?'water':p;render();window.scrollTo(0,0)
+}
 // Presentación exclusivamente: mueve controles existentes, sin cambiar sus acciones ni datos.
 const glExpandedMenus=new Set();
 function readGymProfile(){
@@ -1185,7 +1238,7 @@ async function action(b){
   if(pendingSetFieldSave===pending)break;
  }
  if(saveBusy||(b instanceof HTMLElement&&!b.isConnected))return;
-if(a==='resume'){page='workout';render()}
+if(a==='resume'){resumeWorkout()}
 else if(a==='free-workout'||a==='past-workout'){if(db.activeSession){alert('Finaliza o descarta primero la sesión activa.');return}if(a==='past-workout'){$('#main').innerHTML='<div class="title">Registrar entrenamiento pasado</div><div class="card"><label>Nombre <input id="pastName" value="Entrenamiento libre" maxlength="120"></label><label>Fecha y hora de finalización <input id="pastDate" type="datetime-local"></label><button data-action="start-past">Registrar ejercicios</button><button class="ghost" data-go="home">Cancelar</button></div>';bind();return}await startFreeWorkout(null,'Entrenamiento libre')}
 else if(a==='start-past'){try{await startFreeWorkout(GymTraining.retrospectiveDate($('#pastDate').value),$('#pastName').value.trim().slice(0,120)||'Entrenamiento libre')}catch(e){alert(e.message)}}
 else if(a==='discard-session'){if(confirm('¿Descartar la sesión sin terminar? Se guardará una copia interna.')){const old=db.activeSession;db.activeSession=null;if(!await save(true)){db.activeSession=old;return}render()}}
@@ -1206,7 +1259,7 @@ else if(a==='import-text')importText()
 else if(a==='new-exercise')editExercise(null)
 else if(a==='edit-exercise'){const ex=findExercise(id);if(ex?.isExcel)alert('Esta ficha no se puede editar directamente.');else editExercise(ex)}
 else if(a==='show-routine'){page='workout';render();window.scrollTo(0,0)}
-else if(a==='save-exit-session'){if(await save()){page='home';render();window.scrollTo(0,0)}}
+else if(a==='save-exit-session'){if(await save()){rememberWorkoutPosition();page='home';render();window.scrollTo(0,0)}}
 else if(a==='open-timer'){timer.open=true;page='timer';render()}
 else if(a==='back-workout'){page=db.activeSession?'workout':'home';render()}
 else if(a==='toggle-set'){let s=db.activeSession,e=s?.exercises.find(e=>e.id===b.dataset.ex),index=Number(b.dataset.index),set=e?.sets[index];if(set){const error=set.completed?GymTraining.undoError(s.exercises,e,index):(GymTraining.sequenceError(s.exercises,e,index)||GymTraining.completionError(set,e.metric));if(error){alert(error);return}const old={...timer},done=set.completed;set.completed=!done;if(set.completed&&!s.retrospectiveAt&&db.settings.autoTimer&&GymTraining.restAfter(s.exercises,e,index)){timer.duration=timer.remaining=e.rest||120;timer.running=true;timer.open=true;timer.hidden=false;timer.end=Date.now()+timer.remaining*1000}if(!await save()){set.completed=done;Object.assign(timer,old);return}render()}}
@@ -1485,6 +1538,6 @@ function formatTime(sec){sec=Math.max(0,Math.ceil(sec));return `${String(Math.fl
 function updateFloatingTimer(){const box=$('#floatingTimer');if(!box)return;const remaining=getRemaining();const visible=bootReady&&page==='workout'&&db.activeSession?.status==='active';box.classList.toggle('hidden',!visible);document.body.classList.toggle('gl-timer-visible',visible);if(!visible)return;$('#floatingTimerDigits').textContent=formatTime(remaining);const label=$('#floatingTimerLabel'),status=remaining===0?'Descanso terminado':timer.running||!timer.open?'Descanso':'En pausa';if(label.textContent!==status)label.textContent=status;$('#floatingTimerToggle').textContent=timer.running?'Pausar':'Iniciar';$('#floatingTimerRestart').classList.toggle('hidden',!timer.running);$('#floatingTimerSubtract').disabled=remaining===0;$('#floatingTimerAdd').disabled=remaining>=3600}
 function tick(){if(!bootReady)return;if(timer.running){timer.remaining=getRemaining();if(timer.remaining<=0){timer.running=false;timer.remaining=0;timer.end=0;soundRestEnd();try{if(navigator.vibrate)navigator.vibrate([250,120,250])}catch(e){}if(page==='timer')render()}}if(page==='timer'){const digits=$('#timerDigits');if(digits)digits.textContent=formatTime(getRemaining())}const btn=$('[data-action="open-timer"]');if(btn)btn.textContent='⏱ Descanso '+(timer.running?formatTime(getRemaining()):timer.remaining===0?'· Terminado':'');updateFloatingTimer()}
 function editUnused(){}
-$('#floatingTimerToggle').onclick=()=>action({dataset:{action:'timer-toggle'}});$('#floatingTimerRestart').onclick=()=>action({dataset:{action:'timer-reset'}});$('#floatingTimerSubtract').onclick=()=>action({dataset:{action:'timer-add',seconds:'-30'}});$('#floatingTimerAdd').onclick=()=>action({dataset:{action:'timer-add',seconds:'30'}});$('#floatingTimerOpen').onclick=()=>go('timer');$('#quickResume').onclick=()=>{if(!bootReady)return;page='workout';render()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});(async()=>{if(!await load()){showStorageRecovery();return}await loadProConfig();await syncExternalCatalog();await syncExternalTemplates();if(storageProblem){showStorageRecovery();return}$('#nav').innerHTML=GymUI.navMarkup();bootReady=true;render();showPrivacyNotice();loadTamaduMaps().then(()=>{if(page==='library'&&!document.querySelector('.gl-library-controls select:focus,#libTechnogym:focus'))render()})})().catch(e=>{storageProblem=String(e);showStorageRecovery()});if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('No se pudo registrar el modo instalable:',e)))}setInterval(tick,250);
+$('#floatingTimerToggle').onclick=()=>action({dataset:{action:'timer-toggle'}});$('#floatingTimerRestart').onclick=()=>action({dataset:{action:'timer-reset'}});$('#floatingTimerSubtract').onclick=()=>action({dataset:{action:'timer-add',seconds:'-30'}});$('#floatingTimerAdd').onclick=()=>action({dataset:{action:'timer-add',seconds:'30'}});$('#floatingTimerOpen').onclick=()=>go('timer');$('#quickResume').onclick=()=>{if(bootReady)resumeWorkout()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});(async()=>{if(!await load()){showStorageRecovery();return}await loadProConfig();await syncExternalCatalog();await syncExternalTemplates();if(storageProblem){showStorageRecovery();return}$('#nav').innerHTML=GymUI.navMarkup();bootReady=true;render();showPrivacyNotice();loadTamaduMaps().then(()=>{if(page==='library'&&!document.querySelector('.gl-library-controls select:focus,#libTechnogym:focus'))render()})})().catch(e=>{storageProblem=String(e);showStorageRecovery()});if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('No se pudo registrar el modo instalable:',e)))}setInterval(tick,250);
 })();
 </script></body></html>
