@@ -124,6 +124,14 @@ function openGymStore(factory,name='gymlog-v2-production'){
   req.onsuccess=()=>{const d=req.result;d.onversionchange=()=>d.close();resolve(d)};
  });
 }
+function readGymStartup(connection){
+ return new Promise((resolve,reject)=>{
+  const tx=connection.transaction('records','readonly'),store=tx.objectStore('records');
+  const current=store.get('current'),checkpoint=store.get('release-v3-checked');
+  tx.oncomplete=()=>resolve({existing:current.result??null,checked:checkpoint.result===true});
+  tx.onabort=()=>reject(tx.error||Error('Lectura cancelada'));tx.onerror=()=>{};
+ });
+}
 function readGymState(connection,key='current'){
  return new Promise((resolve,reject)=>{
   const tx=connection.transaction('records','readonly'),req=tx.objectStore('records').get(key);
@@ -209,7 +217,7 @@ function readLegacyGymData(storage){
 async function load(){
  try{
   storeConnection=await openGymStore(indexedDB);
-  const existing=await readGymState(storeConnection);
+  const {existing,checked}=await readGymStartup(storeConnection);
   if(existing){recoveryRaw=existing.raw;db=validateGymData(existing.raw);storeRevision=existing.revision;}
   else{
    let raw=readLegacyGymData(localStorage);
@@ -220,7 +228,9 @@ async function load(){
   normalizeDatabase({legacyActiveFallback:!db.routines.some(r=>typeof r.active==='boolean')});
   if(!Array.isArray(db.trash))db.trash=[];
   Object.assign(timer,timerFromRecord(db.restTimer));timer.open=!!db.restTimer?.open||timer.running;timer.hidden=!!db.restTimer?.hidden;
-  if(!await save(recoveryRaw!==null&&JSON.stringify(db)!==recoveryRaw,recoveryRaw))return false;
+  const normalized=existing||recoveryRaw!==null?JSON.stringify(db):null;
+  if(existing&&checked&&normalized===existing.raw){persistedRaw=existing.raw;return true}
+  if(!await save(recoveryRaw!==null&&normalized!==recoveryRaw,recoveryRaw))return false;
   return true;
  }catch(e){if(recoveryRaw===null&&!storeConnection){try{recoveryRaw=readLegacyGymData(localStorage)}catch(_){} }storageProblem='No se pueden abrir los datos guardados. Se han conservado sin sustituirlos. '+(e?.message||'');if(!storeConnection&&recoveryRaw!==null)storageProblem+=' La copia disponible es la antigua de LocalStorage, no necesariamente la última revisión.';return false}
 }
@@ -262,7 +272,8 @@ function exerciseHistory(ex){const key=ex.exerciseId||ex.id;const canonical=matc
 function latestFor(ex){
  const key=ex.exerciseId||ex.id,canonical=matchedCatalogExercise(ex)?.id||key,variant=ex.variant||'';
  const retro=db.activeSession?.retrospectiveAt,cutoff=retro?Date.parse(retro):null;
- const sessions=db.sessions.filter(s=>s.status==='completed').sort((a,b)=>Date.parse(b.completedAt)-Date.parse(a.completedAt));
+ const sorted=()=>db.sessions.filter(s=>s.status==='completed').sort((a,b)=>Date.parse(b.completedAt)-Date.parse(a.completedAt));
+ const sessions=workoutLookupScope?(workoutLookupScope.sessions??=sorted()):sorted();
  for(const session of sessions){
   if(retro&&!(Date.parse(session.completedAt)<cutoff))continue;
   for(const entry of (session.exercises||[])){
@@ -435,7 +446,10 @@ document.addEventListener('focusin',trackWorkoutExercise,true);
 function go(p){
  if(p==='workout'&&db.activeSession){if(page==='workout')rememberWorkoutPosition();resumeWorkout();return}
  if(page==='workout')rememberWorkoutPosition();
- page=p==='nutrition'?'water':p;render();window.scrollTo(0,0)
+ page=p==='nutrition'?'water':p;render();window.scrollTo(0,0);
+ if(page==='library'&&!tamaduMaps&&!tamaduMapsLoading){
+  loadTamaduMaps().then(()=>{if(tamaduMaps&&page==='library'&&!document.querySelector('.gl-library-controls select:focus,#libTechnogym:focus'))render()});
+ }
 }
 // Presentación exclusivamente: mueve controles existentes, sin cambiar sus acciones ni datos.
 const glExpandedMenus=new Set();
@@ -516,7 +530,7 @@ function applyNutritionRestore(changes){
   return undo;
  }catch(error){undo();throw error}
 }
-function compactPresentation(main){
+function compactPresentation(main,{workoutCard=null}={}){
  
 
  if(page==='body'){const fields=main.querySelector('.fieldgrid');if(fields){const labels=[...fields.querySelectorAll('label')];const extra=labels.filter(l=>!l.querySelector('#body-weight'));if(extra.length<labels.length){const d=document.createElement('details');d.innerHTML='<summary>Otras medidas (opcional)</summary>';extra.forEach(l=>d.append(l));fields.after(d)}}}
@@ -541,8 +555,8 @@ function compactPresentation(main){
  if(page==='workout'){
   const active=db.activeSession;if(!active)return;
   const completed=active.exercises.reduce((n,e)=>n+e.sets.filter(s=>s.completed).length,0),total=active.exercises.reduce((n,e)=>n+e.sets.length,0);
-  main.classList.add('gl-workout-sticky');const top=document.querySelector('.top');main.style.setProperty('--gl-sticky-top',(top?.getBoundingClientRect().height||0)+'px');const head=main.querySelector('.stickytools');if(head){const meter=document.createElement('div');meter.className='gl-workout-progress';meter.innerHTML='<span>'+completed+' de '+total+' series</span><progress max="'+Math.max(total,1)+'" value="'+completed+'"></progress>';head.append(meter)}
-  main.querySelectorAll('[data-session-exercise]').forEach(ex=>{
+  main.classList.add('gl-workout-sticky');const top=document.querySelector('.top');main.style.setProperty('--gl-sticky-top',(top?.getBoundingClientRect().height||0)+'px');const head=main.querySelector('.stickytools');if(head){head.querySelector('.gl-workout-progress')?.remove();const meter=document.createElement('div');meter.className='gl-workout-progress';meter.innerHTML='<span>'+completed+' de '+total+' series</span><progress max="'+Math.max(total,1)+'" value="'+completed+'"></progress>';head.append(meter)}
+  (workoutCard?[workoutCard]:main.querySelectorAll('[data-session-exercise]')).forEach(ex=>{
    ex.classList.add('gl-exercise-card');const index=active.exercises.findIndex(e=>e.id===ex.dataset.sessionExercise);const exercise=active.exercises[index];const sticky=document.createElement('div');sticky.className='gl-sticky-exercise';const label=document.createElement('small');label.textContent='EJERCICIO '+(index+1)+' DE '+active.exercises.length;const button=document.createElement('button');button.type='button';button.className='gl-sticky-exercise-name';button.dataset.exerciseDetail='session';button.dataset.exerciseId=exercise.id;button.textContent=localizedExerciseName(exercise)+' ⓘ';const caption=document.createElement('div');caption.className='gl-sticky-exercise-caption';caption.append(label,button);const thumbnail=ex.querySelector(':scope > .row .exercise-thumb-btn');if(thumbnail){sticky.classList.add('gl-sticky-with-thumbnail');sticky.append(thumbnail)}sticky.append(caption);ex.prepend(sticky);const headerRow=ex.querySelector(':scope > .row');headerRow?.classList.add('gl-exercise-heading');const key=ex.dataset.sessionExercise;const toolbar=ex.querySelector(':scope > .row > .actions'),tech=ex.querySelector(':scope > .gl-tech-actions'),bottom=ex.querySelector(':scope > .actions:last-child');
    if(toolbar){toolbar.classList.add('gl-direct-ex-tools');const header=toolbar.parentElement;header.after(toolbar);const reorder=toolbar.querySelector('.reorder');if(reorder){for(const btn of [...reorder.children]){const up=btn.dataset.dir==='-1';btn.textContent=up?'↑ Subir':'↓ Bajar';toolbar.insertBefore(btn,reorder)}reorder.remove()}}
    if(tech&&!db.settings.showAdvancedTech)fold([...tech.children],'Grupo guardado',key+'-tech',tech);
@@ -571,7 +585,7 @@ function compactPresentation(main){
   main.querySelectorAll('.exercise-cover').forEach(img=>{img.onerror=()=>{img.onerror=null;img.src=FALLBACK_IMAGE()}})
  }
 }
-function render(){if(!bootReady)return;updateFloatingTimer();document.documentElement.dataset.theme=GymUI.theme(db.settings.theme);const active=GymUI.activePage(page);$$('.nav button').forEach(b=>{const selected=b.dataset.page===active;b.classList.toggle('active',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('#quickResume').classList.toggle('hidden',!(db.activeSession&&db.activeSession.status==='active')||page==='workout');const main=$('#main');const views={pro:proView,nutrition:nutritionView,water:()=>'<div class="title">Agua</div>',home:homeView,routines:routinesView,library:libraryView,calculators:calculatorsView,'sport-calcs':sportCalcsView,history:historyView,progress:progressView,'progress-detail':legacyProgressView,muscle:muscleView,stats:statsView,records:recordsView,planner:plannerView,generator:generatorView,body:bodyView,goals:goalsView,academy:academyView,exchange:exchangeView,coach:coachView,settings:settingsView,workout:workoutView,timer:timerView,more:GymUI.moreMarkup};main.classList.remove('gl-workout-sticky');main.innerHTML=(views[page]||views.home)();compactPresentation(main);bind();if(page==='exchange')describeRecoverySlots();if(page==='calculators'||page==='sport-calcs'){bindCalculator();const cards=[...main.querySelectorAll('details.card:not(.gl-calc-help)')];const tabs=[...main.querySelectorAll('[data-calc-type]')];const panel=main.querySelector('.calc-tabs')?.nextElementSibling;const select=document.createElement('select');select.id='calculatorPicker';select.setAttribute('aria-label','Elegir calculadora');for(const [i,t] of tabs.entries())select.add(new Option(t.querySelector('b').textContent,'base:'+t.dataset.calcType));for(const [i,c] of cards.entries())select.add(new Option(c.querySelector('summary').textContent,'sport:'+i));select.value='base:'+calcState.type;const apply=()=>{const [kind,index]=select.value.split(':');if(panel){panel.hidden=kind!=='base';panel.style.display=panel.hidden?'none':'';}for(const [i,c] of cards.entries()){c.hidden=kind!=='sport'||i!==Number(index);c.style.display=c.hidden?'none':'';c.open=!c.hidden}};select.onchange=()=>{if(select.value.startsWith('base:'))tabs.find(t=>t.dataset.calcType===select.value.split(':')[1])?.click();else apply()};main.querySelector('.calc-tabs')?.before(select);if(main.querySelector('.calc-tabs'))main.querySelector('.calc-tabs').style.display='none';apply();}if(page==='nutrition'){bindNutrition();rc2Profile(main)}if(page==='water')mountWater(main);if(page==='home'){const cal=$('#calendarScroll');if(cal)cal.scrollTop=cal.scrollHeight}}
+function render(){if(!bootReady)return;updateFloatingTimer();document.documentElement.dataset.theme=GymUI.theme(db.settings.theme);const active=GymUI.activePage(page);$$('.nav button').forEach(b=>{const selected=b.dataset.page===active;b.classList.toggle('active',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('#quickResume').classList.toggle('hidden',!(db.activeSession&&db.activeSession.status==='active')||page==='workout');const main=$('#main');const views={pro:proView,nutrition:nutritionView,water:()=>'<div class="title">Agua</div>',home:homeView,routines:routinesView,library:libraryView,calculators:calculatorsView,'sport-calcs':sportCalcsView,history:historyView,progress:progressView,'progress-detail':legacyProgressView,muscle:muscleView,stats:statsView,records:recordsView,planner:plannerView,generator:generatorView,body:bodyView,goals:goalsView,academy:academyView,exchange:exchangeView,coach:coachView,settings:settingsView,workout:workoutView,timer:timerView,more:GymUI.moreMarkup};main.classList.remove('gl-workout-sticky');main.innerHTML=page==='workout'?withWorkoutLookup(workoutView):(views[page]||views.home)();compactPresentation(main);bind();if(page==='exchange')describeRecoverySlots();if(page==='calculators'||page==='sport-calcs'){bindCalculator();const cards=[...main.querySelectorAll('details.card:not(.gl-calc-help)')];const tabs=[...main.querySelectorAll('[data-calc-type]')];const panel=main.querySelector('.calc-tabs')?.nextElementSibling;const select=document.createElement('select');select.id='calculatorPicker';select.setAttribute('aria-label','Elegir calculadora');for(const [i,t] of tabs.entries())select.add(new Option(t.querySelector('b').textContent,'base:'+t.dataset.calcType));for(const [i,c] of cards.entries())select.add(new Option(c.querySelector('summary').textContent,'sport:'+i));select.value='base:'+calcState.type;const apply=()=>{const [kind,index]=select.value.split(':');if(panel){panel.hidden=kind!=='base';panel.style.display=panel.hidden?'none':'';}for(const [i,c] of cards.entries()){c.hidden=kind!=='sport'||i!==Number(index);c.style.display=c.hidden?'none':'';c.open=!c.hidden}};select.onchange=()=>{if(select.value.startsWith('base:'))tabs.find(t=>t.dataset.calcType===select.value.split(':')[1])?.click();else apply()};main.querySelector('.calc-tabs')?.before(select);if(main.querySelector('.calc-tabs'))main.querySelector('.calc-tabs').style.display='none';apply();}if(page==='nutrition'){bindNutrition();rc2Profile(main)}if(page==='water')mountWater(main);if(page==='home'){const cal=$('#calendarScroll');if(cal)cal.scrollTop=cal.scrollHeight}}
 window.addEventListener('resize',()=>{const main=document.querySelector('#main.gl-workout-sticky');if(main)main.style.setProperty('--gl-sticky-top',(document.querySelector('.top')?.getBoundingClientRect().height||0)+'px')});
 function nextWorkout(){if(db.activeSession)return '';const eligible=r=>r?.active&&visibleRoutine(r)&&r.days.length&&(!r.proOnly||readStored('gymlog_pro_active')==='1');const lastRoutine=findRoutine(db.lastRoutine);const r=eligible(lastRoutine)?lastRoutine:db.routines.find(eligible);if(!r)return '';const last=db.sessions.filter(s=>s.status==='completed'&&s.routineId===r.id).sort((a,b)=>Date.parse(b.completedAt)-Date.parse(a.completedAt))[0];const i=r.days.findIndex(d=>d.id===last?.dayId),d=r.days[(i+1)%r.days.length];return `<div class="card gl-next-workout"><b>Siguiente entrenamiento</b><p>${esc(r.name)} · ${esc(d.name)}</p><button data-action="start-day" data-routine="${esc(r.id)}" data-day="${esc(d.id)}">Empezar siguiente día</button></div>`}
 function mountWater(main){
@@ -621,17 +635,50 @@ function eligibleExercises(){
  return [...merged.values()].map(e=>({...e,group:e.group||e.subgroup||'Otros',equipment:e.equipment||'Otro',typeLabel:e.typeLabel||'Fuerza'})).sort((a,b)=>Number(!!GymCatalog.visual(b).image)-Number(!!GymCatalog.visual(a).image)||a.name.localeCompare(b.name,'es'));
 }
 const verifiedLegacyReferences=Object.freeze({"excel-223":12,"excel-203":369,"excel-204":1414,"excel-144":1773,"excel-9":129,"excel-3":135,"excel-181":1744,"excel-180":139,"excel-225":1748,"excel-217":1528,"excel-97":365});const historicalMediaEquivalents=Object.freeze({'tamadu-12':'technogym-seated-adductor','tamadu-369':'technogym-leg-extension','tamadu-1414':'technogym-hack-squat','tamadu-1773':'technogym-incline-chest-press','tamadu-1744':'technogym-lateral-raise','tamadu-139':'technogym-reverse-fly','tamadu-1748':'technogym-seated-abductor','tamadu-1528':'technogym-hip-thrust','tamadu-365':'technogym-prone-leg-curl'});
+let workoutLookupScope=null;
+function withWorkoutLookup(renderView){
+ const previous=workoutLookupScope;
+ workoutLookupScope={byId:new Map(),strict:null,names:null,checked:new WeakMap(),sessions:null};
+ for(const row of db.library)if(!workoutLookupScope.byId.has(row.id))workoutLookupScope.byId.set(row.id,row);
+ try{return renderView()}finally{workoutLookupScope=previous}
+}
+function workoutIndexedCatalogMatch(ex,index){
+ if(!index.strict){
+  index.strict=new Map();
+  for(const row of db.library)if(GymCatalog.isCatalogId(row.id)&&row.isExcel&&!row.legacyOnly&&!index.strict.has(row.id))index.strict.set(row.id,row);
+ }
+ for(const id of [ex.referenceExerciseId,ex.exerciseId,ex.id].filter(Boolean))if(index.strict.has(id))return index.strict.get(id);
+ const name=GymCatalog.normalize(ex.catalogName||ex.name||ex.exerciseNameSnapshot);if(!name)return null;
+ if(!index.names){
+  index.names=new Map();
+  for(const row of db.library){
+   if(!GymCatalog.isCatalogId(row.id)||!row.isExcel||row.legacyOnly||row.id.startsWith('technogym-'))continue;
+   for(const n of new Set([row.name,row.english,...(row.aliases||[])].map(GymCatalog.normalize))){
+    if(!n)continue;
+    let list=index.names.get(n);if(!list)index.names.set(n,list=[]);list.push(row);
+   }
+  }
+ }
+ const matches=index.names.get(name)||[],equipment=GymCatalog.normalize(ex.equipment);
+ const compatible=equipment?matches.filter(r=>GymCatalog.normalize(r.equipment)===equipment):matches;
+ return compatible.length===1?compatible[0]:null;
+}
 function matchedCatalogExercise(e){
  if(!e)return null;
  if(e.exerciseId===''&&e.referenceExerciseId==='')return null;
- const stored=db.library.find(r=>r.id===e.exerciseId)||db.library.find(r=>r.id===e.id);
+ const index=workoutLookupScope;if(index?.checked.has(e))return index.checked.get(e);
+ const lookup=id=>index?index.byId.get(id):db.library.find(r=>r.id===id);
+ const stored=lookup(e.exerciseId)||lookup(e.id);
  let exact=null;
  for(const id of [e.referenceExerciseId,stored?.referenceExerciseId,e.exerciseId,e.id].filter(Boolean)){
   const legacy=verifiedLegacyReferences[id];
-  const direct=db.library.find(r=>r.id===(legacy?'tamadu-'+legacy:id));
+  const direct=lookup(legacy?'tamadu-'+legacy:id);
   if(direct&&GymCatalog.isCatalogId(direct.id)){exact=direct;break}
  }
- return exact||GymCatalog.match({...stored,...e,referenceExerciseId:e.referenceExerciseId||stored?.referenceExerciseId},db.library)||stored||null;
+ const fallback=()=>{const candidate={...stored,...e,referenceExerciseId:e.referenceExerciseId||stored?.referenceExerciseId};return index?workoutIndexedCatalogMatch(candidate,index):GymCatalog.match(candidate,db.library)};
+ const result=exact||fallback()||stored||null;
+ if(index&&typeof e==='object')index.checked.set(e,result);
+ return result;
 }
 function exerciseMediaReference(ref){
  if(!ref||GymCatalog.visual(ref).image)return ref;
@@ -779,11 +826,50 @@ function catalogFromEmbedded(items){return items.map((r,i)=>({id:r.id||'excel-'+
  referenceVideoUrl:safeMediaUrl(r.video)||fallbackMediaForExercise(r).videoUrl,pageUrl:'',imageReview:r.status||r.review||'',sourceWarning:r.warning||'',
  source:r.source||'',instructions:r.instructions||'',aliases:Array.isArray(r.aliases)?r.aliases:[],notes:r.notes||'',
  variant:'',isExcel:true,isCustom:false}));}
-async function applyCatalog(newExercises,status){const previousLibrary=db.library;const previousById=new Map();for(const e of previousLibrary){if(!previousById.has(e.id))previousById.set(e.id,e)}const ids=new Set(newExercises.map(e=>e.id));db.library=[...newExercises.map(e=>{const prior=previousById.get(e.id);return prior?{...prior,...e}:e}),...previousLibrary.filter(e=>!ids.has(e.id))];catalogStatus=status+' · '+newExercises.length+' ejercicios';if(JSON.stringify(previousLibrary)===JSON.stringify(db.library))return;if(!await save()){db.library=previousLibrary;throw Error('No se pudo guardar el catálogo')}render();}
+async function applyCatalog(newExercises,status,build=null){
+ const previousLibrary=db.library,previousBuild=db.catalogBuild;
+ const previousById=new Map();for(const e of previousLibrary){if(!previousById.has(e.id))previousById.set(e.id,e)}
+ const ids=new Set(newExercises.map(e=>e.id));db.library=[...newExercises.map(e=>{const prior=previousById.get(e.id);return prior?{...prior,...e}:e}),...previousLibrary.filter(e=>!ids.has(e.id))];
+ catalogStatus=status+' · '+newExercises.length+' ejercicios';
+ if(build)db.catalogBuild=build;
+ if(previousBuild===db.catalogBuild&&JSON.stringify(previousLibrary)===JSON.stringify(db.library))return;
+ if(!await save()){
+  db.library=previousLibrary;if(previousBuild===undefined)delete db.catalogBuild;else db.catalogBuild=previousBuild;
+  throw Error('No se pudo guardar el catálogo');
+ }
+ render();
+}
 let embeddedCache;function embeddedMaster(){if(embeddedCache)return embeddedCache;try{return embeddedCache=[...JSON.parse(document.getElementById('embeddedCatalog').textContent),...GymCatalog.pilot]}catch(e){return []}}
-async function syncExternalCatalog(){try{await applyCatalog(GymCatalog.validate(embeddedMaster()).map(GymCatalog.toApp),'Tamadu y Technogym')}catch(e){catalogStatus='No se pudo actualizar la biblioteca de ejercicios';console.error(e)}}
+// Bump this schema if GymCatalog.toApp or its media conversion rules change.
+const catalogBuildSchema='catalog-view-1';
+async function currentCatalogBuild(){
+ try{
+  const raw=document.getElementById('embeddedCatalog').textContent;
+  const input=new TextEncoder().encode(catalogBuildSchema+'\n'+raw+'\n'+JSON.stringify(GymCatalog.pilot)+'\n'+JSON.stringify(window.GymTechnogym?.references||{}));
+  const digest=await crypto.subtle.digest('SHA-256',input);
+  return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+ }catch{return null}
+}
+async function syncExternalCatalog(buildRequest){
+ try{
+  const build=await (buildRequest||currentCatalogBuild());
+  if(build&&db.catalogBuild===build&&db.library.length){
+   catalogStatus='Tamadu y Technogym · '+db.library.filter(e=>e.isExcel&&GymCatalog.isCatalogId(e.id)&&!e.legacyOnly).length+' ejercicios';
+   return;
+  }
+  await applyCatalog(GymCatalog.validate(embeddedMaster()).map(GymCatalog.toApp),'Tamadu y Technogym',build);
+ }catch(e){catalogStatus='No se pudo actualizar la biblioteca de ejercicios';console.error(e)}
+}
 async function importCatalogFile(event){event.target.value='';alert('La biblioteca se actualiza con el catálogo integrado.')}
-function proPasswordSignature(v){let h=2166136261;for(let i=0;i<String(v).length;i++){h^=String(v).charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16)}async function loadProConfig(){try{const r=await fetch('config/pro-config.json',{cache:'no-cache'});if(r.ok){const c=await r.json();if(typeof c.password==='string'&&c.password.length)window.GYMLOG_PRO_PASSWORD=c.password}}catch(e){}const sig=proPasswordSignature(window.GYMLOG_PRO_PASSWORD||'12345678');if(readStored('gymlog_pro_active')==='1'&&readStored('gymlog_pro_signature')!==sig){removeStored('gymlog_pro_active');removeStored('gymlog_pro_signature')}}
+function proPasswordSignature(v){let h=2166136261;for(let i=0;i<String(v).length;i++){h^=String(v).charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16)}async function readProConfig(){
+ try{const r=await fetch('config/pro-config.json',{cache:'no-cache'});if(r.ok)return await r.json()}catch(e){}
+ return null;
+}
+async function loadProConfig(configRequest=readProConfig()){
+ const c=await configRequest;if(typeof c?.password==='string'&&c.password.length)window.GYMLOG_PRO_PASSWORD=c.password;
+ const sig=proPasswordSignature(window.GYMLOG_PRO_PASSWORD||'12345678');
+ if(readStored('gymlog_pro_active')==='1'&&readStored('gymlog_pro_signature')!==sig){removeStored('gymlog_pro_active');removeStored('gymlog_pro_signature')}
+}
 // Restaura únicamente las plantillas oficiales PRO y Doble J ya guardadas.
 function restoreOfficialProDays(dst,src,validatedDays){
  if(!dst.isTemplate||!['saaf23izmw4twqx1','v9qglsh2mw4twqx2','2naoxvgdmw4twqx1'].includes(src.id)||!(dst.id===src.id||dst.sourceTemplateId===src.id||dst.name===src.name)||!dst.days?.length)return false;
@@ -791,10 +877,17 @@ function restoreOfficialProDays(dst,src,validatedDays){
  dst.days=validatedDays;
  return true;
 }
-async function syncExternalTemplates(){
+async function fetchRoutineDefinitions(){
  try{
-  let defs=Array.isArray(window.__GYMLOG_ROUTINES__)?window.__GYMLOG_ROUTINES__:null;
-  if(!defs){const res=await fetch('data/routines.json?v=pro-dias-numerados',{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);defs=await res.json()}
+  if(Array.isArray(window.__GYMLOG_ROUTINES__))return window.__GYMLOG_ROUTINES__;
+  const res=await fetch('data/routines.json?v=pro-dias-numerados',{cache:'no-store'});
+  if(!res.ok)throw Error('HTTP '+res.status);
+  return await res.json();
+ }catch(error){console.warn('No se pudieron leer data/routines.json:',error);return null}
+}
+async function syncExternalTemplates(definitionsRequest=fetchRoutineDefinitions()){
+ try{
+  const defs=await definitionsRequest;
   if(!Array.isArray(defs))throw Error('El archivo de rutinas no es una lista.');
   const before=JSON.stringify(db.routines);let restoredOriginalPro=false;
   for(const src of defs){
@@ -842,8 +935,11 @@ function translateExerciseName(name,referenceName=''){const raw=String(reference
  for(const [re,v] of phrases)t=t.replace(re,v);t=t.replace(/\b(the|and|with|of|to|for|on|from|by|a)\b/gi,' ').replace(/\s+/g,' ').trim();return titleEs(t)||String(name||'Ejercicio');}
 function muscleEs(value){const raw=String(value||'').trim().toLowerCase();if(!raw)return 'General';if(MUSCLE_ES[raw])return MUSCLE_ES[raw];const parts=raw.split(/[,/;]|\band\b/).map(x=>x.trim()).filter(Boolean);if(parts.length>1)return parts.map(muscleEs).join(', ');let t=raw;const terms=[[/pectorals?/g,'pectoral'],[/latissimus dorsi|lats/g,'dorsal ancho'],[/trapezius|traps/g,'trapecio'],[/rhomboids/g,'romboides'],[/deltoids?|delts/g,'deltoides'],[/biceps/g,'bíceps'],[/triceps/g,'tríceps'],[/quadriceps|quads/g,'cuádriceps'],[/hamstrings/g,'isquiotibiales'],[/glutes?/g,'glúteos'],[/adductors/g,'aductores'],[/abductors/g,'abductores'],[/calves/g,'gemelos'],[/gastrocnemius/g,'gastrocnemio'],[/soleus/g,'sóleo'],[/abdominals?|abs/g,'abdominales'],[/obliques/g,'oblicuos'],[/forearms/g,'antebrazos'],[/brachialis/g,'braquial'],[/brachioradialis/g,'braquiorradial'],[/erector spinae/g,'erectores espinales'],[/lower back/g,'zona lumbar'],[/upper back/g,'espalda alta'],[/hip flexors/g,'flexores de cadera'],[/neck/g,'cuello'],[/rotator cuff/g,'manguito rotador'],[/upper/g,'superior'],[/lower/g,'inferior'],[/middle/g,'medio'],[/front|anterior/g,'anterior'],[/rear|posterior/g,'posterior'],[/inner/g,'interno'],[/outer/g,'externo'],[/muscle|group/g,'']];for(const [re,v] of terms)t=t.replace(re,v);return t.replace(/\s+/g,' ').trim().replace(/^./,c=>c.toUpperCase())||'General';}
 function equipmentEs(value){const raw=String(value||'').trim().toLowerCase();if(EQUIPMENT_ES[raw])return EQUIPMENT_ES[raw];let t=raw;for(const [re,v] of [[/dumbbells?/g,'mancuernas'],[/barbells?/g,'barras'],[/cables?/g,'poleas'],[/machines?/g,'máquinas'],[/lever/g,'de palancas'],[/resistance bands?/g,'bandas elásticas'],[/bands?/g,'bandas'],[/body ?weight/g,'peso corporal'],[/assisted/g,'asistido'],[/medicine balls?/g,'balones medicinales'],[/stability balls?/g,'fitball'],[/kettlebells?/g,'pesas rusas'],[/bench/g,'banco'],[/rope/g,'cuerda'],[/sled/g,'trineo'],[/smith/g,'Smith']])t=t.replace(re,v);return t.replace(/^./,c=>c.toUpperCase())||'Otro';}
-let tamaduMaps=null;
-async function loadTamaduMaps(){try{const r=await fetch('data/tamadu/muscle_maps.json',{signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error('Mapa no disponible');tamaduMaps=await r.json()}catch(e){console.warn(e)}}
+let tamaduMaps=null,tamaduMapsLoading=false;
+async function loadTamaduMaps(){
+ tamaduMapsLoading=true;
+ try{const r=await fetch('data/tamadu/muscle_maps.json',{signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error('Mapa no disponible');tamaduMaps=await r.json()}catch(e){console.warn(e)}finally{tamaduMapsLoading=false}
+}
 const tamaduMuscleLabels={"1":"Bíceps","2":"Hombros","3":"Pectorales","4":"Pectorales","5":"Tríceps","6":"Antebrazos","7":"Gemelos","8":"Glúteos","9":"Espalda","10":"Cuádriceps","11":"Femoral o isquiotibiales","12":"Espalda","14":"Abdominales","15":"Gemelos","101":"Antebrazos","102":"Pierna anterior","103":"Hombros","104":"Espalda","105":"Aductores","106":"Abductores"};
 function equipmentOptions(rows){
  return [...new Set(rows.flatMap(e=>e.equipment.split(' / ')).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
@@ -1228,6 +1324,19 @@ function queueSetFieldSave(input){
  pendingSetFieldSave=job;
  job.then(()=>{if(pendingSetFieldSave===job)pendingSetFieldSave=null});
 }
+function redrawCompletedWorkoutExercise(b,session,exercise,focus){
+ const main=$('#main'),before=b.closest('[data-session-exercise]'),i=session.exercises.indexOf(exercise);
+ if(page!=='workout'||db.activeSession!==session||i<0||!before||!main?.contains(before))return false;
+ const template=document.createElement('template');template.innerHTML=withWorkoutLookup(()=>exerciseSessionView(exercise,i));
+ const card=template.content.firstElementChild;if(!card)return false;
+ const oldMenus=[...before.querySelectorAll('details.gl-compact-menu')].map(d=>d.open);
+ before.replaceWith(card);compactPresentation(main,{workoutCard:card});
+ [...card.querySelectorAll('details.gl-compact-menu')].forEach((d,j)=>{if(j<oldMenus.length)d.open=oldMenus[j]});
+ card.querySelectorAll('[data-action]').forEach(btn=>btn.onclick=()=>action(btn));
+ card.querySelectorAll('[data-set-field]').forEach(inp=>inp.onchange=()=>queueSetFieldSave(inp));
+ if(focus)Array.from(card.querySelectorAll('[data-action="toggle-set"]')).find(btn=>btn.dataset.index===b.dataset.index)?.focus({preventScroll:true});
+ tick();return true;
+}
 async function action(b){
  if(!bootReady)return;
  const a=b.dataset.action,id=b.dataset.id;
@@ -1262,7 +1371,7 @@ else if(a==='show-routine'){page='workout';render();window.scrollTo(0,0)}
 else if(a==='save-exit-session'){if(await save()){rememberWorkoutPosition();page='home';render();window.scrollTo(0,0)}}
 else if(a==='open-timer'){timer.open=true;page='timer';render()}
 else if(a==='back-workout'){page=db.activeSession?'workout':'home';render()}
-else if(a==='toggle-set'){let s=db.activeSession,e=s?.exercises.find(e=>e.id===b.dataset.ex),index=Number(b.dataset.index),set=e?.sets[index];if(set){const error=set.completed?GymTraining.undoError(s.exercises,e,index):(GymTraining.sequenceError(s.exercises,e,index)||GymTraining.completionError(set,e.metric));if(error){alert(error);return}const old={...timer},done=set.completed;set.completed=!done;if(set.completed&&!s.retrospectiveAt&&db.settings.autoTimer&&GymTraining.restAfter(s.exercises,e,index)){timer.duration=timer.remaining=e.rest||120;timer.running=true;timer.open=true;timer.hidden=false;timer.end=Date.now()+timer.remaining*1000}if(!await save()){set.completed=done;Object.assign(timer,old);return}render()}}
+else if(a==='toggle-set'){let s=db.activeSession,e=s?.exercises.find(e=>e.id===b.dataset.ex),index=Number(b.dataset.index),set=e?.sets[index];if(set){const focus=b===document.activeElement&&b.matches(':focus-visible');const error=set.completed?GymTraining.undoError(s.exercises,e,index):(GymTraining.sequenceError(s.exercises,e,index)||GymTraining.completionError(set,e.metric));if(error){alert(error);return}const old={...timer},done=set.completed;set.completed=!done;if(set.completed&&!s.retrospectiveAt&&db.settings.autoTimer&&GymTraining.restAfter(s.exercises,e,index)){timer.duration=timer.remaining=e.rest||120;timer.running=true;timer.open=true;timer.hidden=false;timer.end=Date.now()+timer.remaining*1000}if(!await save()){set.completed=done;Object.assign(timer,old);return}if(!redrawCompletedWorkoutExercise(b,s,e,focus))render()}}
 else if(a==='block-rest'){const ex=db.activeSession?.exercises.find(x=>x.id===b.dataset.ex),set=ex?.sets[Number(b.dataset.index)],block=set?.blocks?.[Number(b.dataset.block)];if(!block||set.completed||!['restpause','cluster'].includes(GymTraining.type(set)))return;const old={...timer};timer.duration=timer.remaining=block.pause;timer.running=true;timer.open=true;timer.hidden=false;timer.end=Date.now()+block.pause*1000;if(!await save()){Object.assign(timer,old);return}render()}
 else if(a==='edit-set-tech'){openSetTech(b.dataset.ex,Number(b.dataset.index))}
 else if(a==='copy-previous-values'){await copyPreviousValues(b)}
@@ -1538,6 +1647,14 @@ function formatTime(sec){sec=Math.max(0,Math.ceil(sec));return `${String(Math.fl
 function updateFloatingTimer(){const box=$('#floatingTimer');if(!box)return;const remaining=getRemaining();const visible=bootReady&&page==='workout'&&db.activeSession?.status==='active';box.classList.toggle('hidden',!visible);document.body.classList.toggle('gl-timer-visible',visible);if(!visible)return;$('#floatingTimerDigits').textContent=formatTime(remaining);const label=$('#floatingTimerLabel'),status=remaining===0?'Descanso terminado':timer.running||!timer.open?'Descanso':'En pausa';if(label.textContent!==status)label.textContent=status;$('#floatingTimerToggle').textContent=timer.running?'Pausar':'Iniciar';$('#floatingTimerRestart').classList.toggle('hidden',!timer.running);$('#floatingTimerSubtract').disabled=remaining===0;$('#floatingTimerAdd').disabled=remaining>=3600}
 function tick(){if(!bootReady)return;if(timer.running){timer.remaining=getRemaining();if(timer.remaining<=0){timer.running=false;timer.remaining=0;timer.end=0;soundRestEnd();try{if(navigator.vibrate)navigator.vibrate([250,120,250])}catch(e){}if(page==='timer')render()}}if(page==='timer'){const digits=$('#timerDigits');if(digits)digits.textContent=formatTime(getRemaining())}const btn=$('[data-action="open-timer"]');if(btn)btn.textContent='⏱ Descanso '+(timer.running?formatTime(getRemaining()):timer.remaining===0?'· Terminado':'');updateFloatingTimer()}
 function editUnused(){}
-$('#floatingTimerToggle').onclick=()=>action({dataset:{action:'timer-toggle'}});$('#floatingTimerRestart').onclick=()=>action({dataset:{action:'timer-reset'}});$('#floatingTimerSubtract').onclick=()=>action({dataset:{action:'timer-add',seconds:'-30'}});$('#floatingTimerAdd').onclick=()=>action({dataset:{action:'timer-add',seconds:'30'}});$('#floatingTimerOpen').onclick=()=>go('timer');$('#quickResume').onclick=()=>{if(bootReady)resumeWorkout()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});(async()=>{if(!await load()){showStorageRecovery();return}await loadProConfig();await syncExternalCatalog();await syncExternalTemplates();if(storageProblem){showStorageRecovery();return}$('#nav').innerHTML=GymUI.navMarkup();bootReady=true;render();showPrivacyNotice();loadTamaduMaps().then(()=>{if(page==='library'&&!document.querySelector('.gl-library-controls select:focus,#libTechnogym:focus'))render()})})().catch(e=>{storageProblem=String(e);showStorageRecovery()});if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('No se pudo registrar el modo instalable:',e)))}setInterval(tick,250);
+$('#floatingTimerToggle').onclick=()=>action({dataset:{action:'timer-toggle'}});$('#floatingTimerRestart').onclick=()=>action({dataset:{action:'timer-reset'}});$('#floatingTimerSubtract').onclick=()=>action({dataset:{action:'timer-add',seconds:'-30'}});$('#floatingTimerAdd').onclick=()=>action({dataset:{action:'timer-add',seconds:'30'}});$('#floatingTimerOpen').onclick=()=>go('timer');$('#quickResume').onclick=()=>{if(bootReady)resumeWorkout()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});(async()=>{const config=readProConfig(),templates=fetchRoutineDefinitions(),catalogBuild=currentCatalogBuild();if(!await load()){showStorageRecovery();return}await loadProConfig(config);await syncExternalCatalog(catalogBuild);await syncExternalTemplates(templates);if(storageProblem){showStorageRecovery();return}$('#nav').innerHTML=GymUI.navMarkup();bootReady=true;render();showPrivacyNotice()})().catch(e=>{storageProblem=String(e);showStorageRecovery()});if('serviceWorker' in navigator&&location.protocol!=='file:'){
+ const warmImages=worker=>{
+  if(!worker)return;
+  const warm=()=>worker.postMessage({type:'gymlog-warm-illustrations'});
+  setTimeout(()=>{'requestIdleCallback' in window?requestIdleCallback(warm,{timeout:3000}):warm()},1200);
+ };
+ navigator.serviceWorker.addEventListener('controllerchange',()=>warmImages(navigator.serviceWorker.controller));
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(reg=>warmImages(reg.active)).catch(e=>console.warn('No se pudo registrar el modo instalable:',e)));
+}setInterval(tick,250);
 })();
 </script></body></html>
