@@ -199,3 +199,9 @@ main{padding:18px 16px}.title{font-weight:780;letter-spacing:-.65px;font-size:cl
   .gl-routine-card>.row>.routine-state{flex-shrink:0}
   .version-tag{position:static;display:table;margin:0 12px 10px auto}
 }
+
+/* La ficha mantiene la misma miniatura a la izquierda del título cuando queda fijada. */
+.gl-sticky-exercise.gl-sticky-with-thumbnail{grid-template-columns:44px minmax(0,1fr);align-items:center;gap:8px}
+.gl-sticky-exercise-caption{min-width:0;display:grid;gap:2px}
+.gl-sticky-exercise>.exercise-thumb-btn{display:block;width:44px;height:44px;margin:0;padding:0}
+.exercise[data-session-exercise] .gl-sticky-exercise .exercise-inline-image{display:block;width:44px;height:44px;float:none;margin:0;object-fit:contain}
