@@ -229,3 +229,6 @@ main{padding:18px 16px}.title{font-weight:780;letter-spacing:-.65px;font-size:cl
 .gl-workout-sticky :is(input,button){scroll-margin-bottom:calc(175px + env(safe-area-inset-bottom))}
 @media(max-width:390px){.gl-floating-timer{width:auto}.gl-floating-timer>.gl-fixed-rest-controls{column-gap:4px}.gl-floating-timer .gl-fixed-rest-controls button{flex:none}.gl-floating-timer>.gl-fixed-workout-info{column-gap:6px}}
 @media(max-width:350px){.gl-floating-timer>.gl-fixed-rest-controls{column-gap:3px}.gl-floating-timer .gl-fixed-rest-controls button{min-width:32px;padding-inline:4px;font-size:11px}.gl-fixed-rest-clock #floatingTimerLabel{font-size:10px}.gl-floating-timer #floatingTimerDigits{font-size:17px}}
+
+.gl-series-box .gl-complete-row input:disabled{opacity:1;color:var(--muted);-webkit-text-fill-color:var(--muted);cursor:default}
+@media(max-width:350px){.gl-series-box input[data-set-field="reps"]::placeholder{font-size:11px}}
