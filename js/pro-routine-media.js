@@ -211,6 +211,9 @@ for(const row of entries.values()){
 }
 function find(ex,library,catalog){
  if(!ex)return null;
+ const arm=ex.exerciseId==='pro-biceps-libre'?'Bíceps':ex.exerciseId==='pro-triceps-libre'?'Tríceps':'';
+ if(arm&&ex.name===arm&&!ex.referenceExerciseId)
+  return {ref:null,visual:{image:'assets/pro-routine-media/alternar-brazos.webp',end:'',kind:'muscle-group',source:'Ilustración anatómica de los brazos. No indica un ejercicio concreto.'},name:arm,equipment:'A elegir',group:arm,instructions:'Elige un ejercicio de '+arm.toLocaleLowerCase('es')+'.'};
  // Historical copies stored "1330" for this same verified exercise.
  const reference=ex.exerciseId==='usmqoi3jmw4twqwy'&&String(ex.referenceExerciseId)==='1330'?'excel-169':ex.referenceExerciseId;
  const matches=row=>!!row&&ex.exerciseId===row[0]&&reference===row[1];

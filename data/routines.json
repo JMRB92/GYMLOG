@@ -1477,19 +1477,34 @@
             "section": "Hombro"
           },
           {
-            "id": "76euh6dnmw4twqx1",
-            "exerciseId": "pro-alternar-brazos",
-            "name": "Bíceps / Tríceps",
+            "id": "76euh6dnmw4twqx1-biceps",
+            "exerciseId": "pro-biceps-libre",
+            "name": "Bíceps",
             "variant": "",
             "sets": 3,
             "reps": "15–20",
             "rest": 90,
-            "notes": "Alternar bíceps y tríceps. No se fija un ejercicio concreto.",
+            "notes": "Elige un ejercicio de bíceps.",
             "metric": "reps",
-            "catalogName": "Bíceps / Tríceps",
+            "catalogName": "Bíceps",
             "referenceExerciseId": "",
             "catalogStatus": "pending",
-            "section": "Alternar"
+            "section": "Brazos"
+          },
+          {
+            "id": "76euh6dnmw4twqx1-triceps",
+            "exerciseId": "pro-triceps-libre",
+            "name": "Tríceps",
+            "variant": "",
+            "sets": 3,
+            "reps": "15–20",
+            "rest": 90,
+            "notes": "Elige un ejercicio de tríceps.",
+            "metric": "reps",
+            "catalogName": "Tríceps",
+            "referenceExerciseId": "",
+            "catalogStatus": "pending",
+            "section": "Brazos"
           }
         ]
       }
