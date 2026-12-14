@@ -77,6 +77,15 @@ function splitProArmSlots(exercises,{active=false}={}){
   });
  });
 }
+const legacyProWeekdays=new Map(Object.entries({"Lunes — Pierna A":"Día 1 — Pierna A","Martes — Pecho + hombro + tríceps":"Día 2 — Pecho + hombro + tríceps","Miércoles — Espalda + bíceps":"Día 3 — Espalda + bíceps","Jueves — Pierna B + extras":"Día 4 — Pierna B + extras","Sábado — Pecho + espalda":"Día 5 — Pecho + espalda"}));
+function renameStockProDays(r){
+ const isPro=r.id==='saaf23izmw4twqx1'||r.sourceTemplateId==='saaf23izmw4twqx1'
+  ||(r.proOnly===true&&/^PRO - Hipertrofia 5 días(?: \((?:copia|importada)\))*$/.test(r.name));
+ if(!isPro)return;
+ for(const day of r.days){
+  if(day&&legacyProWeekdays.has(day.name))day.name=legacyProWeekdays.get(day.name);
+ }
+}
 function normalizeDatabase({legacyActiveFallback=false}={}){
  if(!Array.isArray(db.library))db.library=[];
  if(!Array.isArray(db.routines))db.routines=[];
@@ -95,6 +104,7 @@ function normalizeDatabase({legacyActiveFallback=false}={}){
   }
   if(typeof r.active!=='boolean')r.active=false;
   if(!Array.isArray(r.days))r.days=[];
+  renameStockProDays(r);
   r.days.forEach(d=>{if(!d.id)d.id=uid();d.exercises=Array.isArray(d.exercises)?splitProArmSlots(d.exercises):[]});
  });
  ensureDefaultTemplates();
@@ -691,7 +701,7 @@ function restoreOfficialProDays(dst,src,validatedDays){
 async function syncExternalTemplates(){
  try{
   let defs=Array.isArray(window.__GYMLOG_ROUTINES__)?window.__GYMLOG_ROUTINES__:null;
-  if(!defs){const res=await fetch('data/routines.json?v=pro-dos-brazos',{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);defs=await res.json()}
+  if(!defs){const res=await fetch('data/routines.json?v=pro-dias-numerados',{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);defs=await res.json()}
   if(!Array.isArray(defs))throw Error('El archivo de rutinas no es una lista.');
   const before=JSON.stringify(db.routines);let restoredOriginalPro=false;
   for(const src of defs){
