@@ -119,7 +119,7 @@ main{padding:18px 16px}.title{font-weight:780;letter-spacing:-.65px;font-size:cl
 .gl-workout-summary h2 { font-size: 1.15rem; margin-top: 0; }
 .gl-sticky-exercise-name { overflow-wrap: anywhere; }
 @media (max-width: 360px) {
-  .gl-floating-timer { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, auto); }
+  .gl-floating-timer { display: grid; grid-auto-flow: column; grid-template-columns: minmax(0, 1fr); grid-auto-columns: auto; }
   .gl-floating-timer > div { min-width: 0; }
   .gl-floating-timer strong { font-size: 19px; }
   .gl-floating-timer button { padding-inline: 5px; }
