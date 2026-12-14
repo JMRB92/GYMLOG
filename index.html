@@ -282,19 +282,29 @@ function latestFor(ex){
   }
  }
 }
-function addedSetReference(ex,session){
+function addedSetReference(ex,session,{before=ex.sets.length,history=undefined}={}){
  const lastCompleted=sets=>Array.isArray(sets)?[...sets].reverse().find(set=>set?.completed):null;
- const local=lastCompleted(ex.sets);
- const earlier=local?null:withWorkoutLookup(()=>latestFor(ex));
+ const local=lastCompleted(ex.sets.slice(0,before));
+ const earlier=local?null:history===undefined?withWorkoutLookup(()=>latestFor(ex)):history;
  const source=local||lastCompleted(earlier?.sets);
  if(!source)return null;
  return {metric:(local?ex.metric:earlier.metric)||'reps',
   unit:GymStats.unitOf(local?session:earlier.session),
   value:{completed:true,weight:source.weight??'',reps:source.reps??null,duration:source.duration??null,type:GymTraining.type(source),assistance:source.assistance??0}};
 }
-function previousSetReference(current,previous,index){
- if(!Object.hasOwn(current,'addedSetReference'))return {previous,index};
- const ref=current.addedSetReference;
+function previousSetReference(ex,current,previous,index){
+ const hasSnapshot=Object.hasOwn(current,'addedSetReference');
+ if(!hasSnapshot){
+  // Recognize extra sets made before this update without changing saved data.
+  const session=db.activeSession;
+  if(!session?.routineId||!Object.hasOwn(current,'duration')||Object.hasOwn(current,'distance')
+     ||Object.hasOwn(current,'resistance')||Object.hasOwn(current,'incline'))return {previous,index};
+  const day=findRoutine(session.routineId)?.days?.find(d=>d.id===session.dayId);
+  const original=day?.exercises?.find(e=>e.id===ex.id&&e.exerciseId===ex.exerciseId);
+  const planned=Number(original?.sets);
+  if(!Number.isInteger(planned)||planned<0||index<planned)return {previous,index};
+ }
+ const ref=hasSnapshot?current.addedSetReference:addedSetReference(ex,db.activeSession,{before:index,history:previous??null});
  return {previous:ref?.value?{sets:[ref.value],metric:ref.metric,session:{weightUnit:ref.unit}}:null,index:0};
 }
 function previousSetValues(ex,current,previous,index,unit){
@@ -307,7 +317,7 @@ function previousSetValues(ex,current,previous,index,unit){
  return {reps:n,...(typeof weight==='number'&&Number.isFinite(weight)&&weight>=0&&weight<=100000?{weight}:{})};
 }
 function previousSetMarkup(ex,current,previous,index){
- const source=previousSetReference(current,previous,index),unit=db.activeSession.weightUnit||db.settings.unit;
+ const source=previousSetReference(ex,current,previous,index),unit=db.activeSession.weightUnit||db.settings.unit;
  const label=previousSetLabel(source.previous,source.index),values=previousSetValues(ex,current,source.previous,source.index,unit);
  const deltas=GymCatalog.seriesChanges(current,source.previous?.sets?.[source.index],unit,source.previous?GymStats.unitOf(source.previous.session):null).map(x=>`<span class="gl-set-delta ${x.direction==='up'?'is-up':'is-down'}">${esc(x.label)}</span>`).join('');
  if(!values)return esc(label)+deltas;
@@ -317,7 +327,7 @@ function previousSetMarkup(ex,current,previous,index){
 async function copyPreviousValues(button){
  const session=db.activeSession,index=Number(button.dataset.index),ex=session?.exercises.find(e=>e.id===button.dataset.ex),set=ex?.sets[index];
  if(!set)return;
- const source=previousSetReference(set,Object.hasOwn(set,'addedSetReference')?null:withWorkoutLookup(()=>latestFor(ex)),index);
+ const source=previousSetReference(ex,set,Object.hasOwn(set,'addedSetReference')?null:withWorkoutLookup(()=>latestFor(ex)),index);
  const values=previousSetValues(ex,set,source.previous,source.index,session.weightUnit||db.settings.unit);
  if(!values)return;
  const row=button.closest('.setrow'),changes=Object.entries(values).filter(([field,value])=>set[field]!==value);
