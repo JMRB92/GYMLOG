@@ -1,5 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
 await import('../js/stats.js');
 await import('../js/progress-report.js');
 const R=globalThis.GymProgressReport;
@@ -43,7 +45,7 @@ test('El informe completo abarca todo el historial completado y omite filtros cu
  assert.deepEqual(R.fullHistoryRange([base,old,active,future],new Date('2026-12-15T12:00:00Z')),{from:'2024-01-03',to:'2026-12-16'});
  assert.equal(R.fullHistoryRange([active],new Date('2026-12-15T12:00:00Z')),null);
  const range=R.fullHistoryRange([base,old],new Date('2026-12-15T12:00:00Z'));
- assert.deepEqual(range,{from:'2026-12-10',to:'2026-12-15'});
+ assert.deepEqual(range,{from:'2024-01-03',to:'2026-12-15'});
  const report=R.build([base,old],range.from,range.to);
  assert.equal(report.sessionCount,2);
  const bytes=R.pdf(report);
@@ -53,6 +55,21 @@ test('No modifica las sesiones ni los identificadores del historial',()=>{
  const original=structuredClone(base);R.build([base],'2026-12-10','2026-12-10');assert.deepEqual(base,original);assert.equal(base.id,'s1');
 });
 
+test('La descarga real del PDF crea un Blob application/pdf y activa el enlace',async()=>{
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const match=html.match(/function download\\(content,name,type\\)\\{[^}]+\\}/);
+ assert.ok(match,'función download presente en la aplicación');
+ assert.match(html,/const bytes=api\\.pdf\\(report\\);[\\s\\S]*?download\\(bytes,'gymlog-progreso-completo-/,'el manejador entrega el PDF generado a download');
+ let blobSeen=null,clicked=false,revoked=null;
+ const context={Blob,URL:{createObjectURL(blob){blobSeen=blob;return 'blob:test-pdf'},revokeObjectURL(url){revoked=url}},document:{createElement(tag){assert.equal(tag,'a');return {click(){clicked=true}}}},setTimeout(){}};
+ const download=vm.runInNewContext('('+match[0]+')',context);
+ const report=R.build([base],'2026-12-10','2026-12-10');
+ const bytes=R.pdf(report);
+ download(bytes,'gymlog-progreso-completo-test.pdf','application/pdf');
+ assert.ok(blobSeen instanceof Blob);assert.equal(blobSeen.type,'application/pdf');
+ assert.equal(clicked,true);assert.equal(revoked,null);
+ assert.deepEqual(new Uint8Array(await blobSeen.arrayBuffer()),bytes);
+});
 test('PDF generado localmente tiene cabecera y cierre válidos',async()=>{
  await import('../js/exchange.js');
  const report=R.build([base],'2026-12-10','2026-12-10');
