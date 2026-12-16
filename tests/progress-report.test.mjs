@@ -57,7 +57,7 @@ test('No modifica las sesiones ni los identificadores del historial',()=>{
 
 test('La descarga real del PDF crea un Blob application/pdf y activa el enlace',async()=>{
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
- const start=html.indexOf('function download('),end=html.indexOf('\\n',start);
+ const start=html.indexOf('function download('),end=html.indexOf(String.fromCharCode(10),start);
  assert.ok(start>=0&&end>start,'función download presente en la aplicación');
  assert.ok(html.includes('const bytes=api.pdf(report);'),'el manejador genera el PDF');
  assert.ok(html.includes("download(bytes,'gymlog-progreso-completo-"),'el manejador entrega el PDF a download');
