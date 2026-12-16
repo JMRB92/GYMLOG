@@ -124,7 +124,7 @@ test('PDF referencia correctamente los objetos de página y sus flujos de conten
  assert.equal(kids.length,count);
  for(const ref of kids){
   const pageId=Number(ref);
-  assert.ok(raw.includes(pageId+' 0 obj\\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(pageId+1)+' 0 R >>\\nendobj'),'la página apunta al flujo correcto');
+  assert.ok(raw.includes(pageId+' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(pageId+1)+' 0 R >>\nendobj'),'la página apunta al flujo correcto');
   const stream=raw.match(new RegExp('^'+(pageId+1)+' 0 obj\\n<< \/Length (\\d+) >>\\nstream\\n([\\s\\S]*?)\\nendstream\\nendobj','m'));
   assert.ok(stream,'cada página apunta a un objeto de contenido real');
   assert.ok(Number(stream[1])>0&&stream[2].includes('BT'),'el flujo de cada página contiene texto visible');
