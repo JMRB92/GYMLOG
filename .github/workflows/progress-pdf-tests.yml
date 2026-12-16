@@ -5,6 +5,7 @@ on:
     branches:
       - fix/progress-pdf-download
       - fix/progress-pdf-periods-and-blank-pages
+      - fix/progress-pdf-bind-selectors
     paths:
       - 'js/progress-report.js'
       - 'js/stats.js'
