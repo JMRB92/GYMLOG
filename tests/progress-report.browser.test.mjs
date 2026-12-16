@@ -48,3 +48,37 @@ test('Chromium descarga el PDF real generado por el módulo de progreso',async()
   await new Promise(resolve=>server.close(resolve));
  }
 });
+
+
+test('Chromium navega a Progreso y selecciona los cuatro periodos mediante los handlers reales',async()=>{
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const pageHandler="$$('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));";
+ const periodHandler="$$('[data-export-period]').forEach(b=>b.onclick=()=>{window.glProgressExportPeriod=b.dataset.exportPeriod;render()});";
+ assert.ok(html.includes(pageHandler),'se conserva el handler real de navegación');
+ assert.ok(html.includes(periodHandler),'se conserva el handler real de periodos');
+ assert.ok(html.includes("$$('[data-prog-days]').forEach"),'el selector de periodos de progreso usa una colección');
+ assert.ok(html.includes("$$('[data-export-period]').forEach"),'el selector de exportación usa una colección');
+ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ try{
+  const page=await browser.newPage();
+  await page.setContent('<nav><button data-page="progress">Progreso</button></nav><main id="main"></main>');
+  await page.evaluate(({pageHandler,periodHandler})=>{
+   window.page='home';window.glProgressExportPeriod='week';
+   window.go=next=>{window.page=next;render()};
+   window.render=()=>{
+    if(window.page!=='progress')return;
+    document.querySelector('#main').innerHTML='<section>'+[['week','1 semana'],['month','1 mes'],['quarter','3 meses'],['custom','Personalizado']].map(([value,label])=>'<button data-export-period="'+value+'" aria-pressed="'+(window.glProgressExportPeriod===value)+'">'+label+'</button>').join('')+'</section>';
+    bindPeriods();
+   };
+   window.bindPeriods=()=>{(new Function('$$','window','render',periodHandler))((s)=>[...document.querySelectorAll(s)],window,render)};
+   (new Function('$$','go',pageHandler))((s)=>[...document.querySelectorAll(s)],go);
+  },{pageHandler,periodHandler});
+  await page.click('[data-page="progress"]');
+  assert.equal(await page.evaluate(()=>window.page),'progress');
+  for(const [value] of [['week'],['month'],['quarter'],['custom']]){
+   await page.click('[data-export-period="'+value+'"]');
+   assert.equal(await page.evaluate(()=>window.glProgressExportPeriod),value);
+   assert.equal(await page.getAttribute('[data-export-period="'+value+'"]','aria-pressed'),'true');
+  }
+ }finally{await browser.close()}
+});

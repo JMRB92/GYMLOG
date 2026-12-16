@@ -5,11 +5,14 @@ on:
     branches:
       - fix/progress-pdf-download
       - fix/progress-pdf-periods-and-blank-pages
+      - fix/progress-pdf-bind-selectors
     paths:
       - 'js/progress-report.js'
       - 'js/stats.js'
       - 'js/exchange.js'
       - 'tests/progress-report.test.mjs'
+      - 'tests/progress-report.browser.test.mjs'
+      - 'index.html'
       - '.github/workflows/progress-pdf-tests.yml'
   pull_request:
     branches:
@@ -19,6 +22,8 @@ on:
       - 'js/stats.js'
       - 'js/exchange.js'
       - 'tests/progress-report.test.mjs'
+      - 'tests/progress-report.browser.test.mjs'
+      - 'index.html'
       - '.github/workflows/progress-pdf-tests.yml'
   workflow_dispatch:
 
