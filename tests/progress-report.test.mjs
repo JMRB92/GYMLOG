@@ -49,3 +49,14 @@ test('PDF generado localmente tiene cabecera y cierre válidos',async()=>{
  assert.ok(text.includes('%%EOF'));
  assert.ok(pdf.length>500);
 });
+
+
+test('PDF premium muestra resumen y gráfico solo con datos suficientes',()=>{
+ const sessions=[base,{...base,id:'s2',completedAt:'2026-12-11T18:00:00Z'},{...base,id:'s3',completedAt:'2026-12-12T18:00:00Z'}];
+ const report=R.build(sessions,'2026-12-10','2026-12-12'),raw=new TextDecoder('latin1').decode(R.pdf(report));
+ assert.ok(raw.startsWith('%PDF-1.4'));assert.ok(raw.includes('GYM LOG'));assert.ok(raw.includes('RESUMEN'));assert.ok(raw.includes('EVOLUCI'));assert.ok(raw.includes('%%EOF'));
+});
+test('PDF premium omite gráfico con pocos datos y conserva el detalle',()=>{
+ const report=R.build([base],'2026-12-10','2026-12-10'),raw=new TextDecoder('latin1').decode(R.pdf(report));
+ assert.ok(!raw.includes('EVOLUCI'));assert.ok(raw.includes('Press de pecho'));assert.ok(raw.includes('%%EOF'));
+});
