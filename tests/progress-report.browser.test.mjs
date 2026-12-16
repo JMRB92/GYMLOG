@@ -116,8 +116,9 @@ test('Arranque completo de GYM LOG en Chromium: detecta pantalla en blanco y err
   page.on('requestfailed',r=>{if(r.url().startsWith(origin))failedRequests.push({url:r.url(),error:r.failure()?.errorText})});
   page.on('response',r=>{if(r.url().startsWith(origin)&&r.status()>=400)badResponses.push({url:r.url(),status:r.status()})});
   await page.goto(origin,{waitUntil:'domcontentloaded',timeout:30000});
-  await page.waitForFunction(()=>document.querySelector('#nav')?.children.length>0||document.querySelector('#recoveryReason')?.textContent?.length>0,null,{timeout:60000});
-  await page.waitForTimeout(1500);
+  let startupWaitError=null;
+  try{await page.waitForFunction(()=>document.querySelector('#nav')?.children.length>0||document.querySelector('#recoveryReason')?.textContent?.length>0,null,{timeout:60000})}catch(error){startupWaitError=error.message}
+  await page.waitForTimeout(1000);
   const state=await page.evaluate(()=>({
    title:document.title,
    path:location.pathname,
@@ -128,7 +129,8 @@ test('Arranque completo de GYM LOG en Chromium: detecta pantalla en blanco y err
    version:document.querySelector('.version-tag')?.textContent||null,
    bodyText:(document.body.innerText||'').slice(0,800)
   }));
-  assert.ok(state.navItems>0,'la navegación principal debe inicializarse: '+JSON.stringify(state));
+  assert.ok(state.navItems>0||state.recovery,'el arranque debe terminar en aplicación o recuperación: '+JSON.stringify({state,startupWaitError,pageErrors,consoleErrors,failedRequests,badResponses}));
+  assert.ok(state.navItems>0,'la navegación principal debe inicializarse: '+JSON.stringify({state,startupWaitError,pageErrors,consoleErrors}));
   assert.ok(state.mainHtmlLength>0,'la vista principal no debe quedar en blanco: '+JSON.stringify(state));
   assert.equal(state.recovery,null,'no debe entrar en recuperación de datos: '+JSON.stringify(state));
   assert.deepEqual(badResponses,[],'no debe haber recursos locales HTTP fallidos');
