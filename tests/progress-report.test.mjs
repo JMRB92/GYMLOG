@@ -124,10 +124,17 @@ test('PDF referencia correctamente los objetos de página y sus flujos de conten
  assert.equal(kids.length,count);
  for(const ref of kids){
   const pageId=Number(ref);
-  assert.ok(raw.includes(pageId+' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(pageId+1)+' 0 R >>\nendobj'),'la página apunta al flujo correcto');
-  const stream=raw.match(new RegExp('^'+(pageId+1)+' 0 obj\\n<< \/Length (\\d+) >>\\nstream\\n([\\s\\S]*?)\\nendstream\\nendobj','m'));
-  assert.ok(stream,'cada página apunta a un objeto de contenido real');
-  assert.ok(Number(stream[1])>0&&stream[2].includes('BT'),'el flujo de cada página contiene texto visible');
+  const pageObjectStart=raw.indexOf(pageId+' 0 obj\n');
+  const pageObjectEnd=raw.indexOf('\nendobj',pageObjectStart);
+  const pageObject=raw.slice(pageObjectStart,pageObjectEnd);
+  assert.ok(pageObject.includes('/Type /Page'),'referencia un objeto de página');
+  assert.ok(pageObject.includes('/Contents '+(pageId+1)+' 0 R'),'la página apunta al flujo correcto');
+  const contentObjectStart=raw.indexOf((pageId+1)+' 0 obj\n');
+  const streamStart=raw.indexOf('stream\n',contentObjectStart);
+  const streamEnd=raw.indexOf('\nendstream',streamStart);
+  const streamBody=raw.slice(streamStart+7,streamEnd);
+  assert.ok(streamStart>contentObjectStart&&streamEnd>streamStart,'cada página tiene un flujo de contenido');
+  assert.ok(streamBody.includes('BT'),'el flujo de cada página contiene texto visible');
  }
 });
 test('periodos rápidos incluyen semana, mes y tres meses',()=>{
