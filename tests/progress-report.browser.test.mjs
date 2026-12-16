@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {readFile,writeFile} from 'node:fs/promises';
+import {spawnSync} from 'node:child_process';
 import {createServer} from 'node:http';
 import {chromium} from 'playwright';
 
@@ -111,6 +112,12 @@ test('Arranque completo de GYM LOG en Chromium: detecta pantalla en blanco y err
   const context=await browser.newContext({serviceWorkers:'block'});
   const page=await context.newPage();
   const pageErrors=[],consoleErrors=[],failedRequests=[],badResponses=[];
+  const appHtml=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  const inlineStart=appHtml.lastIndexOf('<script>')+'<script>'.length,inlineEnd=appHtml.lastIndexOf('</script>');
+  const inlinePath='/tmp/gymlog-inline-startup-check.js';
+  await writeFile(inlinePath,appHtml.slice(inlineStart,inlineEnd));
+  const syntaxCheck=spawnSync(process.execPath,['--check',inlinePath],{encoding:'utf8'});
+  if(syntaxCheck.status!==0)throw Error('Sintaxis del script inline inválida:\n'+syntaxCheck.stderr);
   page.on('pageerror',e=>pageErrors.push(e.message));
   page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text())});
   page.on('requestfailed',r=>{if(r.url().startsWith(origin))failedRequests.push({url:r.url(),error:r.failure()?.errorText})});
