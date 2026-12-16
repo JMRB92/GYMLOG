@@ -37,7 +37,8 @@ function build(sessions,from,to,generatedAt=new Date(),stats=root.GymStats){
   }
  }
  lines.push('','Nota: el volumen es carga × repeticiones cuando existe una unidad comparable. No se mezclan kg, lb ni registros sin unidad.');
- const chart=selected.map(s=>{const v=stats.sessionSummary(s);return {date:localDate(s.completedAt),label:fmtDate(s.completedAt),work:v.work,volume:v.volume,unit:v.unit}});\n return {from,to,sessionCount:selected.length,summary,sessionIds:selected.map(s=>s.id),sessions:selected,chart,generatedAt,lines};
+ const chart=selected.map(s=>{const v=stats.sessionSummary(s);return {date:localDate(s.completedAt),label:fmtDate(s.completedAt),work:v.work,volume:v.volume,unit:v.unit}});
+ return {from,to,sessionCount:selected.length,summary,sessionIds:selected.map(s=>s.id),sessions:selected,chart,generatedAt,lines};
 }
 function period(days,now=new Date()){if(![7,30].includes(days))throw Error('Periodo rápido no válido');const end=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12),start=new Date(end);start.setDate(start.getDate()-days+1);return {from:localDate(start),to:localDate(end)}}
 
