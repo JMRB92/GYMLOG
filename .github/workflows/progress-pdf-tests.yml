@@ -6,6 +6,7 @@ on:
       - fix/progress-pdf-download
       - fix/progress-pdf-periods-and-blank-pages
       - fix/progress-pdf-bind-selectors
+      - diagnostic/white-screen-full-app
     paths:
       - 'js/progress-report.js'
       - 'js/stats.js'

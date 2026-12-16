@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {readFile,writeFile} from 'node:fs/promises';
+import {spawnSync} from 'node:child_process';
 import {createServer} from 'node:http';
 import {chromium} from 'playwright';
 
@@ -82,3 +83,117 @@ test('Chromium navega a Progreso y selecciona los cuatro periodos mediante los h
   }
  }finally{await browser.close()}
 });
+
+
+test('Arranque completo de GYM LOG en Chromium: detecta pantalla en blanco y errores de inicio',async()=>{
+ const root=new URL('..',import.meta.url);
+ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.webmanifest':'application/manifest+json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp'};
+ const {readFile:read,stat}=await import('node:fs/promises');
+ const {extname,resolve,sep}=await import('node:path');
+ const basePath=resolve(new URL(root).pathname);
+ const server=createServer(async(req,res)=>{
+  try{
+   const url=new URL(req.url,'http://127.0.0.1');
+   if(!url.pathname.startsWith('/GYMLOG/')){res.writeHead(404);res.end('Not found');return}
+   let rel=decodeURIComponent(url.pathname.slice('/GYMLOG/'.length));
+   if(!rel||rel.endsWith('/'))rel+='index.html';
+   const file=resolve(basePath,rel);
+   if(file!==basePath&&!file.startsWith(basePath+sep)){res.writeHead(403);res.end();return}
+   const info=await stat(file);if(!info.isFile())throw Error('Not a file');
+   const body=await read(file);
+   res.writeHead(200,{'content-type':mime[extname(file)]||'application/octet-stream','cache-control':'no-store'});res.end(body);
+  }catch{res.writeHead(404);res.end('Not found')}
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port+'/GYMLOG/';
+ let browser;
+ try{
+  browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  const context=await browser.newContext({serviceWorkers:'block'});
+  const page=await context.newPage();
+  const pageErrors=[],consoleErrors=[],failedRequests=[],badResponses=[];
+  const appHtml=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  const inlineStart=appHtml.lastIndexOf('<script>')+'<script>'.length,inlineEnd=appHtml.lastIndexOf('</script>');
+  const inlinePath='/tmp/gymlog-inline-startup-check.js';
+  await writeFile(inlinePath,appHtml.slice(inlineStart,inlineEnd));
+  const syntaxCheck=spawnSync(process.execPath,['--check',inlinePath],{encoding:'utf8'});
+  if(syntaxCheck.status!==0)throw Error('Sintaxis del script inline inválida:\n'+syntaxCheck.stderr);
+  page.on('pageerror',e=>pageErrors.push(e.message));
+  page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text())});
+  page.on('requestfailed',r=>{if(r.url().startsWith(origin))failedRequests.push({url:r.url(),error:r.failure()?.errorText})});
+  page.on('response',r=>{if(r.url().startsWith(origin)&&r.status()>=400)badResponses.push({url:r.url(),status:r.status()})});
+  await page.goto(origin,{waitUntil:'domcontentloaded',timeout:30000});
+  let startupWaitError=null;
+  try{await page.waitForFunction(()=>document.querySelector('#nav')?.children.length>0||document.querySelector('#recoveryReason')?.textContent?.length>0,null,{timeout:60000})}catch(error){startupWaitError=error.message}
+  await page.waitForTimeout(1000);
+  const state=await page.evaluate(()=>({
+   title:document.title,
+   path:location.pathname,
+   navItems:document.querySelectorAll('#nav > *').length,
+   mainText:(document.querySelector('#main')?.innerText||'').slice(0,500),
+   mainHtmlLength:document.querySelector('#main')?.innerHTML?.length||0,
+   recovery:document.querySelector('#recoveryReason')?.textContent||null,
+   version:document.querySelector('.version-tag')?.textContent||null,
+   bodyText:(document.body.innerText||'').slice(0,800)
+  }));
+  assert.ok(state.navItems>0||state.recovery,'el arranque debe terminar en aplicación o recuperación: '+JSON.stringify({state,startupWaitError,pageErrors,consoleErrors,failedRequests,badResponses}));
+  assert.ok(state.navItems>0,'la navegación principal debe inicializarse: '+JSON.stringify({state,startupWaitError,pageErrors,consoleErrors}));
+  assert.ok(state.mainHtmlLength>0,'la vista principal no debe quedar en blanco: '+JSON.stringify(state));
+  assert.equal(state.version,'v3.001','la interfaz debe mostrar la versión preparada para publicar');
+  assert.equal(state.recovery,null,'no debe entrar en recuperación de datos: '+JSON.stringify(state));
+  assert.deepEqual(badResponses,[],'no debe haber recursos locales HTTP fallidos');
+  assert.deepEqual(failedRequests,[],'no debe haber peticiones locales fallidas');
+  assert.deepEqual(pageErrors,[],'no debe haber excepciones JavaScript: '+JSON.stringify(pageErrors));
+  assert.deepEqual(consoleErrors,[],'no debe haber errores de consola: '+JSON.stringify(consoleErrors));
+ }finally{
+  if(browser)await browser.close();
+  await new Promise(resolve=>server.close(resolve));
+ }
+},{timeout:90000});
+
+
+test('Service worker 3.001 conserva el shell y permite arrancar sin conexión',async()=>{
+ const root=new URL('..',import.meta.url);
+ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.webmanifest':'application/manifest+json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp'};
+ const {readFile:read,stat}=await import('node:fs/promises');
+ const {extname,resolve,sep}=await import('node:path');
+ const basePath=resolve(new URL(root).pathname);
+ const server=createServer(async(req,res)=>{
+  try{
+   const url=new URL(req.url,'http://127.0.0.1');
+   if(!url.pathname.startsWith('/GYMLOG/')){res.writeHead(404);res.end('Not found');return}
+   let rel=decodeURIComponent(url.pathname.slice('/GYMLOG/'.length));
+   if(!rel||rel.endsWith('/'))rel+='index.html';
+   const file=resolve(basePath,rel);
+   if(file!==basePath&&!file.startsWith(basePath+sep)){res.writeHead(403);res.end();return}
+   const info=await stat(file);if(!info.isFile())throw Error('Not a file');
+   const body=await read(file);
+   res.writeHead(200,{'content-type':mime[extname(file)]||'application/octet-stream','cache-control':'no-store'});res.end(body);
+  }catch{res.writeHead(404);res.end('Not found')}
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port+'/GYMLOG/';
+ let browser,context;
+ try{
+  browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  context=await browser.newContext();
+  const page=await context.newPage();
+  const pageErrors=[];page.on('pageerror',e=>pageErrors.push(e.message));
+  await page.goto(origin,{waitUntil:'domcontentloaded',timeout:30000});
+  await page.evaluate(()=>navigator.serviceWorker.ready);
+  await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:30000});
+  const cacheKeys=await page.evaluate(()=>caches.keys());
+  assert.ok(cacheKeys.includes('gymlog-production-v3.001-white-screen-fix'),'el service worker instala la caché 3.001');
+  await context.setOffline(true);
+  await page.reload({waitUntil:'domcontentloaded',timeout:30000});
+  await page.waitForFunction(()=>document.querySelector('#nav')?.children.length>0,null,{timeout:60000});
+  const state=await page.evaluate(()=>({nav:document.querySelectorAll('#nav > *').length,main:document.querySelector('#main')?.innerHTML?.length||0,version:document.querySelector('.version-tag')?.textContent||null}));
+  assert.ok(state.nav>0&&state.main>0,'GYM LOG debe arrancar desde el shell cacheado: '+JSON.stringify(state));
+  assert.equal(state.version,'v3.001');
+  assert.deepEqual(pageErrors,[],'no debe haber excepciones al arrancar offline');
+ }finally{
+  if(context)await context.close();
+  if(browser)await browser.close();
+  await new Promise(resolve=>server.close(resolve));
+ }
+},{timeout:90000});
