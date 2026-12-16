@@ -36,6 +36,19 @@ test('Ventanas rápidas incluyen hoy y exactamente 7 o 30 días naturales',()=>{
  assert.deepEqual(R.period(7,new Date('2026-12-15T23:00:00')), {from:'2026-12-09',to:'2026-12-15'});
  assert.deepEqual(R.period(30,new Date('2026-12-15T23:00:00')), {from:'2026-11-16',to:'2026-12-15'});
 });
+test('El informe completo abarca todo el historial completado y omite filtros cuando está vacío',()=>{
+ const old={...base,id:'old',completedAt:'2024-01-03T18:00:00Z'};
+ const future={...base,id:'future',completedAt:'2026-12-16T18:00:00Z'};
+ const active={...base,id:'active',status:'active',completedAt:'2026-12-15T18:00:00Z'};
+ assert.deepEqual(R.fullHistoryRange([base,old,active,future],new Date('2026-12-15T12:00:00Z')),{from:'2024-01-03',to:'2026-12-16'});
+ assert.equal(R.fullHistoryRange([active],new Date('2026-12-15T12:00:00Z')),null);
+ const range=R.fullHistoryRange([base,old],new Date('2026-12-15T12:00:00Z'));
+ assert.deepEqual(range,{from:'2026-12-10',to:'2026-12-15'});
+ const report=R.build([base,old],range.from,range.to);
+ assert.equal(report.sessionCount,2);
+ const bytes=R.pdf(report);
+ assert.ok(bytes instanceof Uint8Array);assert.ok(new TextDecoder('latin1').decode(bytes).startsWith('%PDF-1.4'));
+});
 test('No modifica las sesiones ni los identificadores del historial',()=>{
  const original=structuredClone(base);R.build([base],'2026-12-10','2026-12-10');assert.deepEqual(base,original);assert.equal(base.id,'s1');
 });
