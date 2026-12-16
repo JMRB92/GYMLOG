@@ -1078,7 +1078,7 @@ function progressView(){
  }else{
  body='<section class="card gl-progress-panel"><div class="subtitle">Nuevas cargas máximas</div>'+(recent.length?recent.slice().reverse().slice(0,20).map(p=>'<div class="gl-record-line"><span>★</span><div><b>'+esc(p.name)+'</b><small>'+esc(new Date(p.date).toLocaleDateString('es-ES'))+'</small></div><strong>'+fmt(p.weight)+' '+esc(p.unit)+' × '+p.reps+'</strong></div>').join(''):'<p class="muted small">No hay nuevas cargas máximas en este periodo.</p>')+'</section>'+link('Todas las mejores marcas','data-go','records');
  }
- if(tab==='download')return '<div class="title">Descargar progreso</div>'+body;
+ if(tab==='download')return '<div class="title">Descargar progreso</div>'+tabbar+body;
  return '<div class="title">Progreso</div>'+tabbar+periods+body+'<div class="gl-progress-list gl-progress-secondary">'+link('Historial','data-go','history')+link('Evolución corporal','data-go','body')+link('Objetivos personales','data-go','goals')+'</div><details class="card"><summary>Progreso avanzado</summary>'+link('Estadísticas avanzadas','data-go','stats')+link('Distribución muscular','data-prog-tab','muscles')+link('Mapa muscular','data-go','muscle')+'</details>';
 }
 function legacyProgressView(){
