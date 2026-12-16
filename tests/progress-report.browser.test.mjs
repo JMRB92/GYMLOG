@@ -184,7 +184,7 @@ test('Service worker 3.001 conserva el shell y permite arrancar sin conexión',a
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:30000});
   const cacheKeys=await page.evaluate(()=>caches.keys());
   assert.ok(cacheKeys.includes('gymlog-production-v3.001-white-screen-fix'),'el service worker instala la caché 3.001');
-  await page.setOffline(true);
+  await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded',timeout:30000});
   await page.waitForFunction(()=>document.querySelector('#nav')?.children.length>0,null,{timeout:60000});
   const state=await page.evaluate(()=>({nav:document.querySelectorAll('#nav > *').length,main:document.querySelector('#main')?.innerHTML?.length||0,version:document.querySelector('.version-tag')?.textContent||null}));
