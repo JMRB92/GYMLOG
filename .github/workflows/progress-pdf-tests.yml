@@ -21,6 +21,8 @@ on:
       - 'js/stats.js'
       - 'js/exchange.js'
       - 'tests/progress-report.test.mjs'
+      - 'tests/progress-report.browser.test.mjs'
+      - 'index.html'
       - '.github/workflows/progress-pdf-tests.yml'
   workflow_dispatch:
 
