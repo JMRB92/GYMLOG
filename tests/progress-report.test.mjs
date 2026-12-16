@@ -57,9 +57,9 @@ test('No modifica las sesiones ni los identificadores del historial',()=>{
 
 test('La descarga real del PDF crea un Blob application/pdf y activa el enlace',async()=>{
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
- const match=html.match(/function download\\(content,name,type\\)\\{[^}]+\\}/);
+ const match=html.match(/function download\(content,name,type\\)\{[^}]+\\}/);
  assert.ok(match,'función download presente en la aplicación');
- assert.match(html,/const bytes=api\\.pdf\\(report\\);[\\s\\S]*?download\\(bytes,'gymlog-progreso-completo-/,'el manejador entrega el PDF generado a download');
+ assert.match(html,/const bytes=api\.pdf\(report\\);[\s\\S]*?download\(bytes,'gymlog-progreso-completo-/,'el manejador entrega el PDF generado a download');
  let blobSeen=null,clicked=false,revoked=null;
  const context={Blob,URL:{createObjectURL(blob){blobSeen=blob;return 'blob:test-pdf'},revokeObjectURL(url){revoked=url}},document:{createElement(tag){assert.equal(tag,'a');return {click(){clicked=true}}}},setTimeout(){}};
  const download=vm.runInNewContext('('+match[0]+')',context);
