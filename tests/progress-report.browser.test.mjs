@@ -150,3 +150,50 @@ test('Arranque completo de GYM LOG en Chromium: detecta pantalla en blanco y err
   await new Promise(resolve=>server.close(resolve));
  }
 },{timeout:90000});
+
+
+test('Service worker 3.001 conserva el shell y permite arrancar sin conexión',async()=>{
+ const root=new URL('..',import.meta.url);
+ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.webmanifest':'application/manifest+json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp'};
+ const {readFile:read,stat}=await import('node:fs/promises');
+ const {extname,resolve,sep}=await import('node:path');
+ const basePath=resolve(new URL(root).pathname);
+ const server=createServer(async(req,res)=>{
+  try{
+   const url=new URL(req.url,'http://127.0.0.1');
+   if(!url.pathname.startsWith('/GYMLOG/')){res.writeHead(404);res.end('Not found');return}
+   let rel=decodeURIComponent(url.pathname.slice('/GYMLOG/'.length));
+   if(!rel||rel.endsWith('/'))rel+='index.html';
+   const file=resolve(basePath,rel);
+   if(file!==basePath&&!file.startsWith(basePath+sep)){res.writeHead(403);res.end();return}
+   const info=await stat(file);if(!info.isFile())throw Error('Not a file');
+   const body=await read(file);
+   res.writeHead(200,{'content-type':mime[extname(file)]||'application/octet-stream','cache-control':'no-store'});res.end(body);
+  }catch{res.writeHead(404);res.end('Not found')}
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port+'/GYMLOG/';
+ let browser,context;
+ try{
+  browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  context=await browser.newContext();
+  const page=await context.newPage();
+  const pageErrors=[];page.on('pageerror',e=>pageErrors.push(e.message));
+  await page.goto(origin,{waitUntil:'domcontentloaded',timeout:30000});
+  await page.evaluate(()=>navigator.serviceWorker.ready);
+  await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:30000});
+  const cacheKeys=await page.evaluate(()=>caches.keys());
+  assert.ok(cacheKeys.includes('gymlog-production-v3.001-white-screen-fix'),'el service worker instala la caché 3.001');
+  await page.setOffline(true);
+  await page.reload({waitUntil:'domcontentloaded',timeout:30000});
+  await page.waitForFunction(()=>document.querySelector('#nav')?.children.length>0,null,{timeout:60000});
+  const state=await page.evaluate(()=>({nav:document.querySelectorAll('#nav > *').length,main:document.querySelector('#main')?.innerHTML?.length||0,version:document.querySelector('.version-tag')?.textContent||null}));
+  assert.ok(state.nav>0&&state.main>0,'GYM LOG debe arrancar desde el shell cacheado: '+JSON.stringify(state));
+  assert.equal(state.version,'v3.001');
+  assert.deepEqual(pageErrors,[],'no debe haber excepciones al arrancar offline');
+ }finally{
+  if(context)await context.close();
+  if(browser)await browser.close();
+  await new Promise(resolve=>server.close(resolve));
+ }
+},{timeout:90000});
