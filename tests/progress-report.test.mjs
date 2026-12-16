@@ -142,3 +142,10 @@ test('periodos rápidos incluyen semana, mes y tres meses',()=>{
  assert.equal(R.period(30,new Date('2026-12-16T12:00:00')).from,'2026-11-17');
  assert.equal(R.period(90,new Date('2026-12-16T12:00:00')).from,'2026-09-18');
 });
+
+
+test('La vista Descargar progreso conserva la barra de navegación de pestañas',async()=>{
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ assert.ok(html.includes("const tabbar='<div class=\\\"gl-progress-tabs\\\">'+tabs.map(([v,l])=>btn(v,l,tab===v,'data-prog-tab')).join('')+'</div>';"),'la barra compartida contiene las cinco pestañas');
+ assert.ok(html.includes("if(tab==='download')return '<div class=\\\"title\\\">Descargar progreso</div>'+tabbar+body;"),'la vista de descarga incluye la barra antes del formulario PDF');
+});
