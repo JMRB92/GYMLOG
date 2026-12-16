@@ -123,7 +123,7 @@ test('PDF referencia correctamente los objetos de página y sus flujos de conten
  const count=Number(raw.match(/\/Type \/Pages \/Count (\d+)/)?.[1]);
  assert.equal(kids.length,count);
  for(const ref of kids){
-  const pageId=Number(ref);
+  const pageId=Number(ref.split(' ')[0]);
   const pageObjectStart=raw.indexOf(pageId+' 0 obj\n');
   const pageObjectEnd=raw.indexOf('\nendobj',pageObjectStart);
   const pageObject=raw.slice(pageObjectStart,pageObjectEnd);
