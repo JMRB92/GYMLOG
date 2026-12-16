@@ -115,3 +115,23 @@ test('PDF premium pagina historiales extensos y mantiene referencias de objetos 
  const offset=Number(raw.slice(start+10).split(nl)[0]);assert.ok(raw.slice(offset).startsWith('xref'+nl),'xref apunta a su tabla');
  assert.ok(raw.includes('Press de pecho'));
 });
+
+test('PDF referencia correctamente los objetos de página y sus flujos de contenido',()=>{
+ const report=R.build([base],'2026-12-10','2026-12-10',new Date('2026-12-16T10:00:00Z'));
+ const raw=new TextDecoder('latin1').decode(R.pdf(report));
+ const kids=raw.match(/\/Kids \[([^\]]+)\]/)?.[1]?.trim().split(/\s+/)||[];
+ const count=Number(raw.match(/\/Type \/Pages \/Count (\d+)/)?.[1]);
+ assert.equal(kids.length,count);
+ for(const ref of kids){
+  const pageId=Number(ref);
+  assert.match(raw,new RegExp('^'+pageId+' 0 obj\\n<< \/Type \/Page \/Parent 2 0 R[\\s\\S]*?\/Contents '+(pageId+1)+' 0 R >>\\nendobj','m'));
+  const stream=raw.match(new RegExp('^'+(pageId+1)+' 0 obj\\n<< \/Length (\\d+) >>\\nstream\\n([\\s\\S]*?)\\nendstream\\nendobj','m'));
+  assert.ok(stream,'cada página apunta a un objeto de contenido real');
+  assert.ok(Number(stream[1])>0&&stream[2].includes('BT'),'el flujo de cada página contiene texto visible');
+ }
+});
+test('periodos rápidos incluyen semana, mes y tres meses',()=>{
+ assert.equal(R.period(7,new Date('2026-12-16T12:00:00')).from,'2026-12-10');
+ assert.equal(R.period(30,new Date('2026-12-16T12:00:00')).from,'2026-11-17');
+ assert.equal(R.period(90,new Date('2026-12-16T12:00:00')).from,'2026-09-18');
+});
