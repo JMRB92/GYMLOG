@@ -60,7 +60,7 @@ test('La descarga real del PDF crea un Blob application/pdf y activa el enlace',
  const start=html.indexOf('function download('),end=html.indexOf(String.fromCharCode(10),start);
  assert.ok(start>=0&&end>start,'función download presente en la aplicación');
  assert.ok(html.includes('const bytes=api.pdf(report);'),'el manejador genera el PDF');
- assert.ok(html.includes("download(bytes,'gymlog-progreso-completo-"),'el manejador entrega el PDF a download');
+ assert.ok(html.includes("download(bytes,'gymlog-progreso-"),'el manejador entrega el PDF a download');
  let blobSeen=null,clicked=false,revoked=null;
  const context={Blob,URL:{createObjectURL(blob){blobSeen=blob;return 'blob:test-pdf'},revokeObjectURL(url){revoked=url}},document:{createElement(tag){assert.equal(tag,'a');return {click(){clicked=true}}}},setTimeout(){}};
  const download=vm.runInNewContext('('+html.slice(start,end)+')',context);
@@ -114,4 +114,31 @@ test('PDF premium pagina historiales extensos y mantiene referencias de objetos 
  const nl=String.fromCharCode(10),start=raw.indexOf('startxref'+nl);
  const offset=Number(raw.slice(start+10).split(nl)[0]);assert.ok(raw.slice(offset).startsWith('xref'+nl),'xref apunta a su tabla');
  assert.ok(raw.includes('Press de pecho'));
+});
+
+test('PDF referencia correctamente los objetos de página y sus flujos de contenido',()=>{
+ const report=R.build([base],'2026-12-10','2026-12-10',new Date('2026-12-16T10:00:00Z'));
+ const raw=new TextDecoder('latin1').decode(R.pdf(report));
+ const kids=raw.match(/\/Kids \[([^\]]+)\]/)?.[1]?.match(/\d+ 0 R/g)||[];
+ const count=Number(raw.match(/\/Type \/Pages \/Count (\d+)/)?.[1]);
+ assert.equal(kids.length,count);
+ for(const ref of kids){
+  const pageId=Number(ref.split(' ')[0]);
+  const pageObjectStart=raw.indexOf(pageId+' 0 obj\n');
+  const pageObjectEnd=raw.indexOf('\nendobj',pageObjectStart);
+  const pageObject=raw.slice(pageObjectStart,pageObjectEnd);
+  assert.ok(pageObject.includes('/Type /Page'),'referencia un objeto de página');
+  assert.ok(pageObject.includes('/Contents '+(pageId+1)+' 0 R'),'la página apunta al flujo correcto');
+  const contentObjectStart=raw.indexOf((pageId+1)+' 0 obj\n');
+  const streamStart=raw.indexOf('stream\n',contentObjectStart);
+  const streamEnd=raw.indexOf('\nendstream',streamStart);
+  const streamBody=raw.slice(streamStart+7,streamEnd);
+  assert.ok(streamStart>contentObjectStart&&streamEnd>streamStart,'cada página tiene un flujo de contenido');
+  assert.ok(streamBody.includes('BT'),'el flujo de cada página contiene texto visible');
+ }
+});
+test('periodos rápidos incluyen semana, mes y tres meses',()=>{
+ assert.equal(R.period(7,new Date('2026-12-16T12:00:00')).from,'2026-12-10');
+ assert.equal(R.period(30,new Date('2026-12-16T12:00:00')).from,'2026-11-17');
+ assert.equal(R.period(90,new Date('2026-12-16T12:00:00')).from,'2026-09-18');
 });

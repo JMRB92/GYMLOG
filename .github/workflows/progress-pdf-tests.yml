@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - fix/progress-pdf-download
+      - fix/progress-pdf-periods-and-blank-pages
     paths:
       - 'js/progress-report.js'
       - 'js/stats.js'

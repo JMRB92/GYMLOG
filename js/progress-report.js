@@ -40,7 +40,7 @@ function build(sessions,from,to,generatedAt=new Date(),stats=root.GymStats){
  const chart=selected.map(s=>{const v=stats.sessionSummary(s);return {date:localDate(s.completedAt),label:fmtDate(s.completedAt),shortLabel:new Date(localDate(s.completedAt)+'T12:00:00').toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit'}),work:v.work,volume:v.volume,unit:v.unit}});
  return {from,to,sessionCount:selected.length,summary,sessionIds:selected.map(s=>s.id),sessions:selected,chart,generatedAt,lines};
 }
-function period(days,now=new Date()){if(![7,30].includes(days))throw Error('Periodo rápido no válido');const end=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12),start=new Date(end);start.setDate(start.getDate()-days+1);return {from:localDate(start),to:localDate(end)}}
+function period(days,now=new Date()){if(![7,30,90].includes(days))throw Error('Periodo rápido no válido');const end=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12),start=new Date(end);start.setDate(start.getDate()-days+1);return {from:localDate(start),to:localDate(end)}}
 function fullHistoryRange(sessions,now=new Date()){const dates=(sessions||[]).filter(s=>s?.status==='completed').map(s=>localDate(s.completedAt)).filter(validDate).sort();if(!dates.length)return null;const today=localDate(now);return {from:dates[0],to:dates[dates.length-1]>today?dates[dates.length-1]:today}}
 
 function pdf(report){
@@ -78,8 +78,8 @@ function pdf(report){
   else{parts.forEach(p=>{txt(p,exercise?48:s.startsWith('    ')?58:38,y,exercise?9:8,session);y+=12})}
  }
  finish();
- const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(4+i*2)+' 0 R').join(' ')+'] >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
- pages.forEach((p,i)=>{objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(5+i*2)+' 0 R >>');objs.push('<< /Length '+p.length+' >>\nstream\n'+p+'\nendstream')});
+ const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(5+i*2)+' 0 R').join(' ')+'] >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
+ pages.forEach((p,i)=>{objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(6+i*2)+' 0 R >>');objs.push('<< /Length '+p.length+' >>\nstream\n'+p+'\nendstream')});
  let out='%PDF-1.4\n',off=[0];objs.forEach((o,i)=>{off.push(out.length);out+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});const x=out.length;out+='xref\n0 '+off.length+'\n0000000000 65535 f \n'+off.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+off.length+' /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF\n';return Uint8Array.from(out,c=>c.charCodeAt(0))
 }
 
