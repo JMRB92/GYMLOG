@@ -1,0 +1,51 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+await import('../js/stats.js');
+await import('../js/progress-report.js');
+const R=globalThis.GymProgressReport;
+const base={id:'s1',status:'completed',startedAt:'2026-12-10T17:00:00.000Z',completedAt:'2026-12-10T18:00:00.000Z',routineNameSnapshot:'Torso',dayNameSnapshot:'Día A',weightUnit:'kg',exercises:[
+ {id:'e1',name:'Press de pecho',sets:[{id:'a',completed:true,weight:40,reps:12,type:'normal'},{id:'b',completed:true,weight:42.5,reps:10,type:'drop',drops:[{weight:30,reps:8}],rir:1},{id:'c',completed:true,weight:20,reps:5,type:'warmup'}]},
+ {id:'e2',name:'Jalón',sets:[{id:'d',completed:true,weight:50,reps:10,type:'restpause',blocks:[{reps:3,pause:20}]}]},
+ {id:'e3',name:'Cinta',metric:'cardio',sets:[{id:'f',completed:true,duration:900,distance:1.5}]},
+ {id:'e4',name:'Movilidad',metric:'duration',sets:[{id:'g',completed:true,duration:60}]}
+]};
+test('Filtra sesiones completadas dentro del intervalo inclusivo y ordena sin mutar',()=>{
+ const old={...base,id:'old',completedAt:'2026-12-01T10:00:00Z'},future={...base,id:'future',completedAt:'2026-12-16T10:00:00Z'},open={...base,id:'open',status:'active'};
+ const input=[future,base,old,open],out=R.filterSessions(input,'2026-12-10','2026-12-10');
+ assert.deepEqual(out.map(x=>x.id),['s1']);assert.equal(input[0].id,'future');
+});
+test('Rechaza fechas personalizadas imposibles o invertidas',()=>{
+ assert.throws(()=>R.filterSessions([],'2026-02-30','2026-03-01'));
+ assert.throws(()=>R.filterSessions([],'2026-12-11','2026-12-10'));
+});
+test('Informe detalla sesiones, ejercicios, series, técnicas, dropsets, bloques y métricas cardio/movilidad',()=>{
+ const report=R.build([base],'2026-12-10','2026-12-10',new Date('2026-12-15T12:00:00Z'));
+ const joined=report.lines.join('\n');
+ for(const part of ['Torso','Día A','Press de pecho','40 kg × 12 rep','42.5 kg × 10 rep','Reducción: 30 kg × 8 rep','Jalón','Bloque: 3 rep · pausa 20 s','Cinta','900 s · 1.5 km','Movilidad','60 s'])assert.ok(joined.includes(part),part);
+ assert.equal(report.sessionCount,1);assert.ok(joined.includes('10 de diciembre de 2026'));
+});
+test('Resumen usa estadísticas existentes y mantiene unidades separadas',()=>{
+ const pounds={...base,id:'lb',completedAt:'2026-12-11T18:00:00Z',weightUnit:'lb',exercises:[{id:'x',name:'Row',sets:[{id:'x1',completed:true,weight:100,reps:5}]}]};
+ const unknown={...base,id:'unknown',completedAt:'2026-12-12T18:00:00Z',weightUnit:'unknown',exercises:[{id:'u',name:'Press',sets:[{id:'u1',completed:true,weight:20,reps:5}]}]};
+ const result=R.build([base,pounds,unknown],'2026-12-10','2026-12-12');
+ assert.equal(result.summary.sessions,3);assert.equal(result.summary.volume.kg,40*12+42.5*10+30*8+50*13);
+ assert.equal(result.summary.volume.lb,500);assert.equal(result.summary.volume.unknown,100);
+ assert.equal(result.summary.cardioSeconds,900);assert.equal(result.summary.mobilitySeconds,60);
+});
+test('Ventanas rápidas incluyen hoy y exactamente 7 o 30 días naturales',()=>{
+ assert.deepEqual(R.period(7,new Date('2026-12-15T23:00:00')), {from:'2026-12-09',to:'2026-12-15'});
+ assert.deepEqual(R.period(30,new Date('2026-12-15T23:00:00')), {from:'2026-11-16',to:'2026-12-15'});
+});
+test('No modifica las sesiones ni los identificadores del historial',()=>{
+ const original=structuredClone(base);R.build([base],'2026-12-10','2026-12-10');assert.deepEqual(base,original);assert.equal(base.id,'s1');
+});
+
+test('PDF generado localmente tiene cabecera y cierre válidos',async()=>{
+ await import('../js/exchange.js');
+ const report=R.build([base],'2026-12-10','2026-12-10');
+ const pdf=globalThis.GymExchange.pdf(report.lines);
+ const text=new TextDecoder('latin1').decode(pdf);
+ assert.ok(text.startsWith('%PDF-1.4'));
+ assert.ok(text.includes('%%EOF'));
+ assert.ok(pdf.length>500);
+});
