@@ -1,0 +1,27 @@
+name: Validar exportación PDF de progreso
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'js/progress-report.js'
+      - 'sw.js'
+      - 'tests/progress-report.test.mjs'
+      - '.github/workflows/validate-progress-pdf.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'js/progress-report.js'
+      - 'sw.js'
+      - 'tests/progress-report.test.mjs'
+      - '.github/workflows/validate-progress-pdf.yml'
+jobs:
+  test-progress-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/progress-report.test.mjs
