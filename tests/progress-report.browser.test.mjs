@@ -116,7 +116,7 @@ test('Arranque completo de GYM LOG en Chromium: detecta pantalla en blanco y err
   page.on('requestfailed',r=>{if(r.url().startsWith(origin))failedRequests.push({url:r.url(),error:r.failure()?.errorText})});
   page.on('response',r=>{if(r.url().startsWith(origin)&&r.status()>=400)badResponses.push({url:r.url(),status:r.status()})});
   await page.goto(origin,{waitUntil:'domcontentloaded',timeout:30000});
-  await page.waitForFunction(()=>document.querySelector('#nav')?.children.length>0||document.querySelector('#recoveryReason')?.textContent?.length>0,{timeout:60000});
+  await page.waitForFunction(()=>document.querySelector('#nav')?.children.length>0||document.querySelector('#recoveryReason')?.textContent?.length>0,null,{timeout:60000});
   await page.waitForTimeout(1500);
   const state=await page.evaluate(()=>({
    title:document.title,
