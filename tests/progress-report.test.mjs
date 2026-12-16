@@ -49,3 +49,38 @@ test('PDF generado localmente tiene cabecera y cierre válidos',async()=>{
  assert.ok(text.includes('%%EOF'));
  assert.ok(pdf.length>500);
 });
+
+
+test('PDF premium muestra resumen y gráfico solo con datos suficientes',()=>{
+ const sessions=[base,{...base,id:'s2',completedAt:'2026-12-11T18:00:00Z'},{...base,id:'s3',completedAt:'2026-12-12T18:00:00Z'}];
+ const report=R.build(sessions,'2026-12-10','2026-12-12'),raw=new TextDecoder('latin1').decode(R.pdf(report));
+ assert.ok(raw.startsWith('%PDF-1.4'));assert.ok(raw.includes('GYM LOG'));assert.ok(raw.includes('RESUMEN'));assert.ok(raw.includes('EVOLUCI'));assert.ok(raw.includes('%%EOF'));
+});
+test('PDF premium omite gráfico con pocos datos y conserva el detalle',()=>{
+ const report=R.build([base],'2026-12-10','2026-12-10'),raw=new TextDecoder('latin1').decode(R.pdf(report));
+ assert.ok(!raw.includes('EVOLUCI'));assert.ok(raw.includes('Press de pecho'));assert.ok(raw.includes('%%EOF'));
+});
+
+test('PDF premium no repite el resumen en las páginas de detalle y conserva el índice xref',()=>{
+ const report=R.build([base],'2026-12-10','2026-12-10',new Date('2026-12-16T10:00:00Z'));
+ const raw=new TextDecoder('latin1').decode(R.pdf(report));
+ assert.ok(!raw.includes('RESUMEN DEL PERIODO'));
+ const nl=String.fromCharCode(10),start=raw.indexOf('startxref'+nl);
+ assert.ok(start>=0,'startxref presente');
+ const offset=Number(raw.slice(start+10).split(nl)[0]);assert.ok(raw.slice(offset).startsWith('xref'+nl),'xref apunta a su tabla');
+ assert.match(raw,/GENERADO/);
+});
+test('PDF premium pagina historiales extensos y mantiene referencias de objetos válidas',()=>{
+ const sessions=Array.from({length:40},(_,i)=>{
+  const d=new Date(Date.UTC(2026,9,1+i,18));
+  return {...base,id:'long-'+i,completedAt:d.toISOString()};
+ });
+ const report=R.build(sessions,'2026-10-01','2026-11-09',new Date('2026-11-10T12:00:00Z'));
+ const raw=new TextDecoder('latin1').decode(R.pdf(report));
+ const pages=Number(raw.split('/Type /Pages /Count ')[1]?.split(' ')[0]||0);
+ assert.ok(pages>=3,'el informe extenso se divide en varias páginas');
+ assert.equal(raw.split('/Type /Page /Parent').length-1,pages);
+ const nl=String.fromCharCode(10),start=raw.indexOf('startxref'+nl);
+ const offset=Number(raw.slice(start+10).split(nl)[0]);assert.ok(raw.slice(offset).startsWith('xref'+nl),'xref apunta a su tabla');
+ assert.ok(raw.includes('Press de pecho'));
+});
