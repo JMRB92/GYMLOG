@@ -57,12 +57,13 @@ test('No modifica las sesiones ni los identificadores del historial',()=>{
 
 test('La descarga real del PDF crea un Blob application/pdf y activa el enlace',async()=>{
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
- const match=html.match(/function download\(content,name,type\\)\{[^}]+\\}/);
- assert.ok(match,'función download presente en la aplicación');
- assert.match(html,/const bytes=api\.pdf\(report\\);[\s\\S]*?download\(bytes,'gymlog-progreso-completo-/,'el manejador entrega el PDF generado a download');
+ const start=html.indexOf('function download('),end=html.indexOf('\\n',start);
+ assert.ok(start>=0&&end>start,'función download presente en la aplicación');
+ assert.ok(html.includes('const bytes=api.pdf(report);'),'el manejador genera el PDF');
+ assert.ok(html.includes("download(bytes,'gymlog-progreso-completo-"),'el manejador entrega el PDF a download');
  let blobSeen=null,clicked=false,revoked=null;
  const context={Blob,URL:{createObjectURL(blob){blobSeen=blob;return 'blob:test-pdf'},revokeObjectURL(url){revoked=url}},document:{createElement(tag){assert.equal(tag,'a');return {click(){clicked=true}}}},setTimeout(){}};
- const download=vm.runInNewContext('('+match[0]+')',context);
+ const download=vm.runInNewContext('('+html.slice(start,end)+')',context);
  const report=R.build([base],'2026-12-10','2026-12-10');
  const bytes=R.pdf(report);
  download(bytes,'gymlog-progreso-completo-test.pdf','application/pdf');
