@@ -41,6 +41,7 @@ function build(sessions,from,to,generatedAt=new Date(),stats=root.GymStats){
  return {from,to,sessionCount:selected.length,summary,sessionIds:selected.map(s=>s.id),sessions:selected,chart,generatedAt,lines};
 }
 function period(days,now=new Date()){if(![7,30].includes(days))throw Error('Periodo rápido no válido');const end=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12),start=new Date(end);start.setDate(start.getDate()-days+1);return {from:localDate(start),to:localDate(end)}}
+function fullHistoryRange(sessions,now=new Date()){const dates=(sessions||[]).filter(s=>s?.status==='completed').map(s=>localDate(s.completedAt)).filter(validDate).sort();if(!dates.length)return null;const today=localDate(now);return {from:dates[0],to:dates[dates.length-1]>today?dates[dates.length-1]:today}}
 
 function pdf(report){
  const esc=s=>String(s??'').replace(/[^\x20-\xff]/g,'?').replace(/([\\()])/g,'\\$1');
@@ -82,5 +83,5 @@ function pdf(report){
  let out='%PDF-1.4\n',off=[0];objs.forEach((o,i)=>{off.push(out.length);out+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});const x=out.length;out+='xref\n0 '+off.length+'\n0000000000 65535 f \n'+off.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+off.length+' /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF\n';return Uint8Array.from(out,c=>c.charCodeAt(0))
 }
 
-root.GymProgressReport=Object.freeze({filterSessions,build,period,pdf});
+root.GymProgressReport=Object.freeze({filterSessions,build,period,fullHistoryRange,pdf});
 })(typeof window==='undefined'?globalThis:window);
