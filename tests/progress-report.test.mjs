@@ -60,3 +60,27 @@ test('PDF premium omite gráfico con pocos datos y conserva el detalle',()=>{
  const report=R.build([base],'2026-12-10','2026-12-10'),raw=new TextDecoder('latin1').decode(R.pdf(report));
  assert.ok(!raw.includes('EVOLUCI'));assert.ok(raw.includes('Press de pecho'));assert.ok(raw.includes('%%EOF'));
 });
+
+test('PDF premium no repite el resumen en las páginas de detalle y conserva el índice xref',()=>{
+ const report=R.build([base],'2026-12-10','2026-12-10',new Date('2026-12-16T10:00:00Z'));
+ const raw=new TextDecoder('latin1').decode(R.pdf(report));
+ assert.ok(!raw.includes('RESUMEN DEL PERIODO'));
+ const start=raw.match(/startxref\\n(\\d+)\\n%%EOF/);
+ assert.ok(start,'startxref presente');
+ assert.ok(raw.slice(Number(start[1])).startsWith('xref\\n'),'offset xref correcto');
+ assert.match(raw,/GENERADO/);
+});
+test('PDF premium pagina historiales extensos y mantiene referencias de objetos válidas',()=>{
+ const sessions=Array.from({length:40},(_,i)=>{
+  const d=new Date(Date.UTC(2026,9,1+i,18));
+  return {...base,id:'long-'+i,completedAt:d.toISOString()};
+ });
+ const report=R.build(sessions,'2026-10-01','2026-11-09',new Date('2026-11-10T12:00:00Z'));
+ const raw=new TextDecoder('latin1').decode(R.pdf(report));
+ const pages=Number(raw.match(/\\/Type \\/Pages \\/Count (\\d+)/)?.[1]||0);
+ assert.ok(pages>=3,'el informe extenso se divide en varias páginas');
+ assert.equal((raw.match(/\\/Type \\/Page \\//g)||[]).length,pages);
+ const start=raw.match(/startxref\\n(\\d+)\\n%%EOF/);
+ assert.ok(start&&raw.slice(Number(start[1])).startsWith('xref\\n'));
+ assert.ok(raw.includes('Press de pecho'));
+});
