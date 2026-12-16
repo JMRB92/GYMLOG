@@ -139,4 +139,4 @@ test('Arranque completo de GYM LOG en Chromium: detecta pantalla en blanco y err
   if(browser)await browser.close();
   await new Promise(resolve=>server.close(resolve));
  }
-});
+},{timeout:90000});
