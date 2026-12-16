@@ -139,6 +139,7 @@ test('Arranque completo de GYM LOG en Chromium: detecta pantalla en blanco y err
   assert.ok(state.navItems>0||state.recovery,'el arranque debe terminar en aplicación o recuperación: '+JSON.stringify({state,startupWaitError,pageErrors,consoleErrors,failedRequests,badResponses}));
   assert.ok(state.navItems>0,'la navegación principal debe inicializarse: '+JSON.stringify({state,startupWaitError,pageErrors,consoleErrors}));
   assert.ok(state.mainHtmlLength>0,'la vista principal no debe quedar en blanco: '+JSON.stringify(state));
+  assert.equal(state.version,'v3.001','la interfaz debe mostrar la versión preparada para publicar');
   assert.equal(state.recovery,null,'no debe entrar en recuperación de datos: '+JSON.stringify(state));
   assert.deepEqual(badResponses,[],'no debe haber recursos locales HTTP fallidos');
   assert.deepEqual(failedRequests,[],'no debe haber peticiones locales fallidas');
