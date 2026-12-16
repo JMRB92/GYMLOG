@@ -37,8 +37,48 @@ function build(sessions,from,to,generatedAt=new Date(),stats=root.GymStats){
   }
  }
  lines.push('','Nota: el volumen es carga × repeticiones cuando existe una unidad comparable. No se mezclan kg, lb ni registros sin unidad.');
- return {from,to,sessionCount:selected.length,summary,sessionIds:selected.map(s=>s.id),lines};
+ const chart=selected.map(s=>{const v=stats.sessionSummary(s);return {date:localDate(s.completedAt),label:fmtDate(s.completedAt),work:v.work,volume:v.volume,unit:v.unit}});\n return {from,to,sessionCount:selected.length,summary,sessionIds:selected.map(s=>s.id),sessions:selected,chart,generatedAt,lines};
 }
 function period(days,now=new Date()){if(![7,30].includes(days))throw Error('Periodo rápido no válido');const end=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12),start=new Date(end);start.setDate(start.getDate()-days+1);return {from:localDate(start),to:localDate(end)}}
-root.GymProgressReport=Object.freeze({filterSessions,build,period});
+
+function pdf(report){
+ const esc=s=>String(s??'').replace(/[^\x20-\xff]/g,'?').replace(/([\\()])/g,'\\$1');
+ const rgb=a=>a.join(' ');
+ const pages=[];let ops=[],y=0;
+ const rect=(x,t,w,h,c)=>ops.push(rgb(c)+' rg '+x+' '+(842-t-h)+' '+w+' '+h+' re f');
+ const rule=(x1,t1,x2,t2)=>ops.push('.82 .85 .86 RG 0.8 w '+x1+' '+(842-t1)+' m '+x2+' '+(842-t2)+' l S');
+ const txt=(s,x,t,z=9,b=false,c=[.14,.17,.19])=>ops.push(rgb(c)+' rg BT /'+(b?'F2':'F1')+' '+z+' Tf 1 0 0 1 '+x+' '+(842-t-z)+' Tm ('+esc(s)+') Tj ET');
+ const wrap=(s,max)=>{const a=[];let v=String(s);while(v.length>max){let n=v.lastIndexOf(' ',max);if(n<25)n=max;a.push(v.slice(0,n));v=v.slice(n).trim()}a.push(v);return a};
+ const start=label=>{ops=[];rect(0,0,595,92,[.07,.09,.12]);txt('GYM LOG',38,22,25,true,[1,1,1]);txt('INFORME DE PROGRESO',38,56,9,true,[.76,.83,.86]);txt(label,430,36,9,true,[.78,.91,.2]);txt('PERIODO  '+report.from+'  —  '+report.to,38,108,9,true,[.3,.34,.36]);rule(38,128,557,128);y=150};
+ const finish=()=>{txt('GYM LOG · Informe local',38,812,7,false,[.48,.5,.52]);txt(String(pages.length+1),548,812,7);pages.push(ops.join('\n'))};
+ start('RESUMEN');txt('Tu progreso, de un vistazo',38,y,19,true);y+=36;
+ const k=[['ENTRENAMIENTOS',report.summary.sessions],['DÍAS ACTIVOS',report.summary.days],['SERIES DE TRABAJO',report.summary.work],['REPETICIONES',report.summary.reps]];
+ k.forEach((v,i)=>{const x=38+i*132;rect(x,y,120,76,[.95,.96,.94]);rect(x,y,120,4,[.72,.84,.16]);txt(v[0],x+9,y+14,7,true,[.43,.47,.48]);txt(String(v[1]),x+9,y+35,22,true)});
+ y+=98;txt('CARGA Y ACTIVIDAD',38,y,9,true,[.35,.39,.4]);y+=20;
+ const m=[['Volumen kg',report.summary.volume.kg.toFixed(1)+' kg × rep'],['Volumen lb',report.summary.volume.lb.toFixed(1)+' lb × rep'],['Calentamiento',report.summary.warmup+' series'],['Cardio',Math.round(report.summary.cardioSeconds/60)+' min · '+report.summary.cardioKm.toFixed(2)+' km'],['Movilidad',Math.round(report.summary.mobilitySeconds/60)+' min'],['Series asistidas',report.summary.assistedSets]];
+ m.forEach((v,i)=>{const x=38+(i%2)*264,t=y+Math.floor(i/2)*34;txt(v[0],x,t,8,false,[.45,.48,.5]);txt(v[1],x+100,t,9,true)});
+ y+=120;
+ if(report.chart?.length>=3&&new Set(report.chart.map(x=>x.date)).size>=3){
+  txt('EVOLUCIÓN · SERIES DE TRABAJO POR SESIÓN',38,y,9,true,[.35,.39,.4]);y+=18;
+  const data=report.chart.slice(-12),max=Math.max(1,...data.map(x=>x.work)),base=y+90;
+  rule(48,base,545,base);
+  data.forEach((d,i)=>{const x=55+i*(470/data.length),w=Math.min(28,420/data.length-5),h=70*d.work/max;rect(x,base-h,w,h,[.72,.84,.16]);txt(String(d.work),x,base-h-13,7,true);if(i%Math.ceil(data.length/6)===0)txt(d.label.slice(0,6),x-5,base+8,6,false,[.43,.47,.49])});
+  y=base+32;
+ }else{txt('Evolución gráfica',38,y,9,true);txt('Se necesitan al menos 3 días de entrenamiento para mostrar una tendencia.',38,y+18,8,false,[.45,.48,.5]);y+=48}
+ txt('DETALLE DEL PERIODO',38,y,9,true,[.35,.39,.4]);finish();
+ start('DETALLE');
+ for(const s of report.lines.slice(4)){
+  if(!s){y+=7;continue}
+  const heading=/^(RESUMEN DEL PERIODO|DETALLE DE ENTRENAMIENTOS|Nota:)/.test(s),session=/^\d+\.\s/.test(s),exercise=/^  [^\s]/.test(s),parts=wrap(s,heading?82:90),h=parts.length*12+(heading?8:0);
+  if(y+h>785){finish();start('DETALLE · CONTINUACIÓN')}
+  if(heading){rect(38,y-2,519,18,[.93,.95,.93]);txt(s,46,y+1,8,true,[.25,.29,.3]);y+=20}
+  else{parts.forEach(p=>{txt(p,exercise?48:s.startsWith('    ')?58:38,y,exercise?9:8,session);y+=12})}
+ }
+ finish();
+ const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(4+i*2)+' 0 R').join(' ')+'] >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
+ pages.forEach((p,i)=>{objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(5+i*2)+' 0 R >>');objs.push('<< /Length '+p.length+' >>\nstream\n'+p+'\nendstream')});
+ let out='%PDF-1.4\n',off=[0];objs.forEach((o,i)=>{off.push(out.length);out+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});const x=out.length;out+='xref\n0 '+off.length+'\n0000000000 65535 f \n'+off.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+off.length+' /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF\n';return Uint8Array.from(out,c=>c.charCodeAt(0))
+}
+
+root.GymProgressReport=Object.freeze({filterSessions,build,period,pdf});
 })(typeof window==='undefined'?globalThis:window);
