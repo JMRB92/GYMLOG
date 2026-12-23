@@ -18,7 +18,11 @@ FIXTURE={
 }
 
 def ready(page):
-    page.wait_for_selector('#nav [data-page="routines"]',timeout=30000)
+    try:
+        page.wait_for_selector('#nav [data-page="home"]',timeout=30000)
+    except Exception:
+        print("ARRANQUE:",page.url,page.locator('body').inner_text()[:3000],flush=True)
+        raise
     if page.locator('#privacyAccept').count():
         page.locator('#privacyAccept').click()
 
@@ -50,6 +54,7 @@ def verify_reorder(browser,viewport):
     page=context.new_page()
     errors=[]
     page.on("pageerror",lambda error: errors.append(str(error)))
+    page.on("console",lambda message: errors.append('console: '+message.text) if message.type=='error' else None)
     page.on("dialog",lambda dialog: dialog.accept())
     page.goto(BASE)
     ready(page)
