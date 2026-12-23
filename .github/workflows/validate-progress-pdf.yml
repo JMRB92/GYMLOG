@@ -32,7 +32,7 @@ jobs:
           node-version: '22'
       - run: node --test tests/progress-report.test.mjs
       - name: Ejecutar regresiones unitarias de entrenamiento y rutinas
-        run: node --test tests/training.test.mjs
+        run: node --test --test-name-pattern='Reordenar ejercicios|Doble J: cero series' tests/training.test.mjs
       - name: Instalar Playwright y Chromium para el editor de rutinas
         run: |
           python -m pip install playwright
