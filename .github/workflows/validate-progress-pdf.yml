@@ -40,10 +40,10 @@ jobs:
       - name: Esperar la publicación de GYM LOG 3.002 en Pages
         run: |
           for i in $(seq 1 60); do
-            if curl -fsS https://jmrb92.github.io/GYMLOG/ | grep -q 'routine-editor-4'; then break; fi
+            if curl -fsS -o /tmp/gymlog-pages.html https://jmrb92.github.io/GYMLOG/ && grep -q 'routine-editor-5' /tmp/gymlog-pages.html; then break; fi
             sleep 5
           done
-          curl -fsS https://jmrb92.github.io/GYMLOG/ | grep -q 'routine-editor-4'
+          curl -fsS -o /tmp/gymlog-pages.html https://jmrb92.github.io/GYMLOG/ && grep -q 'routine-editor-5' /tmp/gymlog-pages.html
       - name: Verificar reordenamiento real y persistencia en Chromium
         env:
           GYMLOG_TEST_URL: https://jmrb92.github.io/GYMLOG/

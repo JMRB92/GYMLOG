@@ -104,7 +104,10 @@ def verify_doblej(browser,day_index,exercise_name,expected_sets):
     ready(page)
     page.locator('#nav [data-page="routines"]').click()
     page.locator('[data-action="choose-start"][data-id="v9qglsh2mw4twqx2"]').click()
-    page.locator('[data-action="start-day"]').nth(day_index).click()
+    page.locator('[data-action="start-day"][data-routine="v9qglsh2mw4twqx2"]').nth(day_index).click()
+    if page.locator('#adClose').count():
+        page.locator('#adClose').click()
+    expect(page.locator('[data-action="finish-session"]')).to_be_visible()
     active=state(page)["activeSession"]
     assert active and active["status"]=="active"
     exercise=next(item for item in active["exercises"] if item["name"]==exercise_name)
