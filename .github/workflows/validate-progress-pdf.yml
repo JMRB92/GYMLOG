@@ -36,7 +36,7 @@ jobs:
       - name: Instalar Playwright y Chromium para el editor de rutinas
         run: |
           python -m pip install playwright
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium
       - name: Verificar reordenamiento real y persistencia en Chromium
         run: |
           python -m http.server 8765 > /tmp/gymlog-http.log 2>&1 &
