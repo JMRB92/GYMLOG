@@ -40,5 +40,6 @@ jobs:
       - name: Verificar reordenamiento real y persistencia en Chromium
         run: |
           python -m http.server 8765 > /tmp/gymlog-http.log 2>&1 &
-          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi; sleep 1; done
+          curl -fsS http://127.0.0.1:8765/ >/dev/null
           python tests/routine-editor.browser.py
