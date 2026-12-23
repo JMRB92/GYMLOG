@@ -232,3 +232,80 @@ main{padding:18px 16px}.title{font-weight:780;letter-spacing:-.65px;font-size:cl
 
 .gl-series-box .gl-complete-row input:disabled{opacity:1;color:var(--muted);-webkit-text-fill-color:var(--muted);cursor:default}
 @media(max-width:350px){.gl-series-box input[data-set-field="reps"]::placeholder{font-size:11px}}
+
+
+/* Editor de rutinas: distribución estable en pantallas táctiles estrechas. */
+@media (max-width: 600px) {
+  #daysEdit .routine-day-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+  }
+  #daysEdit .routine-day-heading > input { min-width: 0; }
+  #daysEdit .routine-exercise-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 9px !important;
+  }
+  #daysEdit .routine-exercise-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #daysEdit .routine-exercise-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 7px;
+    margin: 0 !important;
+  }
+  #daysEdit .routine-exercise-actions button {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 7px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+  #daysEdit .routine-exercise-actions [data-unplan-group] {
+    grid-column: 1 / -1;
+  }
+  #routineExerciseModal .exercise-modal {
+    box-sizing: border-box;
+    width: calc(100vw - 16px);
+    max-width: 560px;
+    max-height: calc(100dvh - 16px);
+    min-width: 0;
+    padding: 14px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #routineExerciseModal .exercise-modal > .row.between {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  #routineExerciseModal .exercise-modal > .row.between > div {
+    flex: 1;
+    min-width: 0;
+  }
+  #routineExerciseModal .fieldgrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  #routineExerciseModal .exercise-modal > .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #routineExerciseModal .exercise-modal > .actions button {
+    min-width: 0;
+    white-space: normal;
+  }
+}
+@media (max-width: 360px) {
+  #daysEdit .routine-day-heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #daysEdit .routine-day-heading > button { width: 100%; }
+}

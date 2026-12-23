@@ -37,14 +37,13 @@ jobs:
         run: |
           python -m pip install playwright
           python -m playwright install chromium
-      - name: Esperar la publicación de GYM LOG 3.002 en Pages
+      - name: Servir la versión candidata del editor
         run: |
-          for i in $(seq 1 60); do
-            if curl -fsS -o /tmp/gymlog-pages.html https://jmrb92.github.io/GYMLOG/ && grep -q 'routine-editor-5' /tmp/gymlog-pages.html; then break; fi
-            sleep 5
-          done
-          curl -fsS -o /tmp/gymlog-pages.html https://jmrb92.github.io/GYMLOG/ && grep -q 'routine-editor-5' /tmp/gymlog-pages.html
-      - name: Verificar reordenamiento real y persistencia en Chromium
+          ln -s . GYMLOG
+          python -m http.server 8765 > /tmp/gymlog-http.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/GYMLOG/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8765/GYMLOG/ >/dev/null
+      - name: Verificar diseño móvil, edición y persistencia en Chromium
         env:
-          GYMLOG_TEST_URL: https://jmrb92.github.io/GYMLOG/
+          GYMLOG_TEST_URL: http://127.0.0.1:8765/GYMLOG/
         run: python tests/routine-editor.browser.py

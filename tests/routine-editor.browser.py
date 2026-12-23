@@ -59,6 +59,39 @@ def verify_reorder(browser,viewport):
     page.goto(BASE)
     ready(page)
     open_editor(page)
+    if viewport["width"] <= 600:
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), viewport
+        rows=page.locator('#daysEdit .routine-exercise-row')
+        expect(rows).to_have_count(3)
+        for index in range(rows.count()):
+            geometry=rows.nth(index).evaluate("""el=>{
+              const rect=s=>{const r=s.getBoundingClientRect();return {left:r.left,right:r.right}};
+              return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,
+                row:rect(el),info:rect(el.querySelector('.routine-exercise-info')),
+                actions:rect(el.querySelector('.routine-exercise-actions')),
+                display:getComputedStyle(el).display};
+            }""")
+            assert geometry["display"]=="grid",geometry
+            assert geometry["scrollWidth"]<=geometry["width"]+1,geometry
+            for key in ("info","actions"):
+                assert geometry[key]["left"]>=geometry["row"]["left"]-1,(viewport,geometry)
+                assert geometry[key]["right"]<=geometry["row"]["right"]+1,(viewport,geometry)
+        page.locator('#daysEdit [data-day="0"][data-edit-ex="0"]').click()
+        modal=page.locator('#routineExerciseModal')
+        expect(modal).to_be_visible()
+        assert page.evaluate("""()=>{
+          const overlay=document.querySelector('#routineExerciseModal');
+          const dialog=overlay.querySelector('.exercise-modal');
+          const r=dialog.getBoundingClientRect();
+          const grids=[...dialog.querySelectorAll('.fieldgrid')];
+          return r.left>=0 && r.right<=innerWidth+1 &&
+            grids.every(g=>{const cells=[...g.children];return cells.length<2||
+              Math.abs(cells[0].getBoundingClientRect().left-cells[1].getBoundingClientRect().left)<1}) &&
+            overlay.scrollWidth<=innerWidth+1;
+        }"""),viewport
+        expect(modal.locator('#routineExSave')).to_be_visible()
+        modal.locator('#routineExCancel').click()
+        expect(modal).to_have_count(0)
     expect(page.locator('#daysEdit [data-move-ex="0"][data-direction="-1"]')).to_be_disabled()
     expect(page.locator('#daysEdit [data-move-ex="2"][data-direction="1"]')).to_be_disabled()
     assert names(page)==["Press A","Press B","Remo C"]
@@ -116,9 +149,9 @@ def verify_doblej(browser,day_index,exercise_name,expected_sets):
 
 with sync_playwright() as playwright:
     browser=playwright.chromium.launch(headless=True)
-    verify_reorder(browser,{"width":390,"height":844})
-    verify_reorder(browser,{"width":1280,"height":900})
+    for width in (320,360,390,430,1280):
+        verify_reorder(browser,{"width":width,"height":844 if width<600 else 900})
     verify_doblej(browser,0,"Máquina fondo tríceps",0)
     verify_doblej(browser,2,"Zancadas",1)
     browser.close()
-print("Chromium: reordenar arriba/abajo, límites, guardar, recargar, reabrir y persistencia en móvil/escritorio; Doble J sets=0 con reps vacías/no vacías: OK.")
+print("Chromium: editor móvil 320/360/390/430 px, modal de parámetros, reordenar, límites, guardar, recargar, reabrir, persistencia y Doble J: OK.")
