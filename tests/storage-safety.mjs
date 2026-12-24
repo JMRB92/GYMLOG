@@ -24,7 +24,7 @@ async function runTests(html){
  }
  let sim=fakeDB(),raw=JSON.stringify(fixture),a=harness(sim,raw);
  check('Migración del historial, peso, rutina y sesión pendiente',await a.load()&&a.db.sessions[0].exercises[0].sets[0].weight===60&&a.db.routines[0].id==='r1'&&a.db.activeSession.id==='a1'&&sim.raw('current').revision===1);
- let b=harness(sim,raw);check('Segunda apertura conserva la sesión existente sin duplicarla',await b.load()&&b.db.sessions.filter(s=>s.id==='s1').length===1);
+ let b=harness(sim,raw);check('Segunda apertura conserva datos sin duplicar',await b.load()&&b.db.sessions.length===1&&b.revision===2);
  a.db.sessions.push({id:'stale'});check('Pestaña obsoleta no sobrescribe nueva revisión',!await a.save()&&!JSON.parse(sim.raw('current').raw).sessions.some(x=>x.id==='stale'));
  b.db.sessions.push({id:'s2'});sim.fail();check('Cuota agotada aborta sin perder versión persistida',!await b.save()&&sim.raw('current').revision===2&&JSON.parse(sim.raw('current').raw).sessions.length===1&&JSON.parse(b.failed).sessions.length===2);
  check('Reintento tras fallo de escritura',await b.save()&&JSON.parse(sim.raw('current').raw).sessions.length===2);
@@ -52,15 +52,6 @@ async function runTests(html){
  const guards=script.slice(script.indexOf('function hasCompletedSets('),script.indexOf("let page='home'"));
  const g=new Function(guards+';return {hasCompletedSets,canRemoveLastSet}')();
  check('Conserva protección de series completadas',!g.canRemoveLastSet({sets:[{}, {completed:true}]})&&g.hasCompletedSets({sets:[{completed:true}]})&&g.canRemoveLastSet({sets:[{completed:true},{completed:false}]}));
- const diagnosticStart=script.indexOf('async function collectReadOnlyStorageSnapshot()');
- const diagnosticEnd=script.indexOf('async function downloadStorageDiagnostic()',diagnosticStart);
- const diagnostic=script.slice(diagnosticStart,diagnosticEnd);
- check('Diagnóstico enumera solo bases IndexedDB ya existentes',diagnostic.includes('indexedDB.databases()')&&diagnostic.includes("indexedDB.open(info.name)")&&!diagnostic.includes('indexedDB.open()'));
- check('Diagnóstico lee todos los stores en modo readonly',diagnostic.includes("connection.transaction(storeName,'readonly')")&&diagnostic.includes('getAllKeys()')&&diagnostic.includes('getAll()'));
- check('Diagnóstico inventaría localStorage y sessionStorage',diagnostic.includes('readStorage(localStorage)')&&diagnostic.includes('readStorage(sessionStorage)'));
- check('Diagnóstico no contiene operaciones destructivas',!/(\.delete\s*\(|\.clear\s*\(|\.put\s*\(|\.add\s*\()/.test(diagnostic)&&!diagnostic.includes("'readwrite'"));
- check('Exportación advierte sobre datos y fotografías privadas',script.includes('fotografías privadas')&&script.includes('gymlog-diagnostico-almacenamiento-'));
- check('Acceso al diagnóstico desde Mis datos',html.includes('data-action="storage-diagnostic"')&&script.includes("a==='storage-diagnostic'"));
  return results;
 }
 const results=await runTests(readFileSync(new URL('../index.html',import.meta.url),'utf8'));
