@@ -25,9 +25,10 @@ async function runTests(html){
  let sim=fakeDB(),raw=JSON.stringify(fixture),a=harness(sim,raw);
  check('Migración del historial, peso, rutina y sesión pendiente',await a.load()&&a.db.sessions[0].exercises[0].sets[0].weight===60&&a.db.routines[0].id==='r1'&&a.db.activeSession.id==='a1'&&sim.raw('current').revision===1);
  let b=harness(sim,raw);const secondLoaded=await b.load();check('Segunda apertura conserva datos sin duplicar ni reescribir',secondLoaded&&b.db.sessions.length===1&&b.revision===1&&sim.raw('current').revision===1);
+ b.db.sessions.push({id:'s2'});check('Nueva pestaña guarda una revisión nueva',await b.save()&&sim.raw('current').revision===2&&JSON.parse(sim.raw('current').raw).sessions.length===2);
  a.db.sessions.push({id:'stale'});check('Pestaña obsoleta no sobrescribe nueva revisión',!await a.save()&&!JSON.parse(sim.raw('current').raw).sessions.some(x=>x.id==='stale'));
- b.db.sessions.push({id:'s2'});sim.fail();check('Cuota agotada aborta sin perder versión persistida',!await b.save()&&sim.raw('current').revision===2&&JSON.parse(sim.raw('current').raw).sessions.length===1&&JSON.parse(b.failed).sessions.length===2);
- check('Reintento tras fallo de escritura',await b.save()&&JSON.parse(sim.raw('current').raw).sessions.length===2);
+ b.db.sessions.push({id:'s3'});sim.fail();check('Cuota agotada aborta sin perder versión persistida',!await b.save()&&sim.raw('current').revision===2&&JSON.parse(sim.raw('current').raw).sessions.length===2&&JSON.parse(b.failed).sessions.length===3);
+ check('Reintento tras fallo de escritura',await b.save()&&JSON.parse(sim.raw('current').raw).sessions.length===3);
  const previous=sim.raw('current');check('Copia previa a operación delicada',await b.save(true)&&sim.raw('backup-1').revision===previous.revision);
  for(let i=0;i<8;i++){if(!await b.save(true))throw Error('backup')}
  check('Cinco copias internas rotatorias',Array.from({length:5},(_,i)=>sim.raw('backup-'+i)).every(Boolean)&&new Set(Array.from({length:5},(_,i)=>sim.raw('backup-'+i).revision)).size===5);
