@@ -42,7 +42,7 @@ async function runTests(html){
  check('Temporizador pausado conserva tiempo',b.timerFromRecord({running:false,end:1000,remaining:42},6000).remaining===42);
  check('Temporizador inválido recupera valor seguro',b.timerFromRecord({running:true,end:'mal',remaining:-1},6000).remaining===120);
  b.timer.running=true;b.timer.end=Date.now()+90000;check('Temporizador guardado junto con el estado',await b.save()&&JSON.parse(sim.raw('current').raw).restTimer.running);
- const reopened=harness(sim,raw);check('Recarga real del modelo de sesión y temporizador',await reopened.load()&&reopened.timer.running&&reopened.timer.remaining>0&&reopened.db.sessions.length===2);
+ const reopened=harness(sim,raw);check('Recarga real del modelo de sesión y temporizador',await reopened.load()&&reopened.timer.running&&reopened.timer.remaining>0&&reopened.db.sessions.length===3);
  sim=fakeDB();a=harness(sim,'{malformed');check('JSON legado dañado no se sobrescribe',!await a.load()&&!sim.raw('current'));
  sim=fakeDB();a=harness(sim,JSON.stringify({library:[],routines:[]}));check('Estructura incompleta bloqueada',!await a.load()&&!sim.raw('current'));
  sim=fakeDB();a=harness(sim,null);check('Instalación nueva',await a.load()&&a.db.sessions.length===0);
