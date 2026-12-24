@@ -220,8 +220,9 @@ function commitGymState(connection,expected,raw,{backup=false,releaseSnapshot=un
  };
 }
 function redactInternalPhotos(connection,expected){
- return new Promise((resolve,reject)=>{const tx=connection.transaction('records','readwrite'),store=tx.objectStore('records'),req=store.get('current');let removed=0,error=null;tx.oncomplete=()=>resolve(removed);tx.onabort=()=>reject(error||tx.error||Error('Operación cancelada'));tx.onerror=()=>{};
- req.onsuccess=()=>{try{if(req.result?.revision!==expected)throw Error('Los datos han cambiado en otra pestaña');for(let i=0;i<5;i++){const slot='backup-'+i,read=store.get(slot);read.onsuccess=()=>{try{if(!read.result)return;const data=validateGymData(read.result.raw);if(Array.isArray(data.photos)&&data.photos.length){removed+=data.photos.length;data.photos=[];store.put({...read.result,raw:JSON.stringify(data)},slot)}}catch(e){error=e;tx.abort()}}}}catch(e){error=e;tx.abort()}};
+ assertGymStorageScope();
+ return new Promise((resolve,reject)=>{const tx=connection.transaction('records','readwrite'),store=tx.objectStore('records'),identity=store.get(GYM_STORAGE_IDENTITY_KEY);let removed=0,error=null;tx.oncomplete=()=>resolve(removed);tx.onabort=()=>reject(error||tx.error||Error('Operación cancelada'));tx.onerror=()=>{};
+ identity.onsuccess=()=>{try{const marker=identity.result;if(marker&&(marker.app!==GYM_STORAGE_IDENTITY.app||marker.environment!==GYM_STORAGE_IDENTITY.environment||marker.database!==GYM_STORAGE_IDENTITY.database))throw Error('La base de datos pertenece a otra aplicación.');if(!marker)throw Error('La identidad del almacenamiento todavía no está verificada. Guarda primero los datos para inicializar la protección.');const req=store.get('current');req.onsuccess=()=>{try{if(req.result?.revision!==expected)throw Error('Los datos han cambiado en otra pestaña');validateGymData(req.result.raw);for(let i=0;i<5;i++){const slot='backup-'+i,read=store.get(slot);read.onsuccess=()=>{try{if(!read.result)return;const data=validateGymData(read.result.raw);if(Array.isArray(data.photos)&&data.photos.length){removed+=data.photos.length;data.photos=[];store.put({...read.result,raw:JSON.stringify(data)},slot)}}catch(e){error=e;tx.abort()}}}}catch(e){error=e;tx.abort()}}}catch(e){error=e;tx.abort()}};
  });
 }
 function validateGymData(raw){
