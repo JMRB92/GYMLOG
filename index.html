@@ -140,13 +140,17 @@ function readGymStartup(connection){
   const tx=connection.transaction('records','readonly'),store=tx.objectStore('records');
   const keys=['current','backup-0','backup-1','backup-2','backup-3','backup-4','before-release-v3'];
   const reads=keys.map(key=>({key,request:store.get(key)}));
-  const checkpoint=store.get('release-v3-checked'),backupIndex=store.get('backupIndex');
-  tx.oncomplete=()=>resolve({
+  const checkpoint=store.get('release-v3-checked'),backupIndex=store.get('backupIndex'),identity=store.get(GYM_STORAGE_IDENTITY_KEY);
+  tx.oncomplete=()=>{
+   const marker=identity.result;
+   if(marker&&(marker.app!==GYM_STORAGE_IDENTITY.app||marker.environment!==GYM_STORAGE_IDENTITY.environment||marker.database!==GYM_STORAGE_IDENTITY.database)){reject(Error('La base de datos pertenece a otra aplicación. GYM LOG no leerá ni modificará sus datos.'));return}
+   resolve({
    existing:reads[0].request.result??null,
    checked:checkpoint.result===true,
    backupIndex:Number(backupIndex.result)||0,
    candidates:reads.map(({key,request})=>({key,record:request.result??null})).filter(item=>item.record!==null)
   });
+  };
   tx.onabort=()=>reject(tx.error||Error('Lectura cancelada'));tx.onerror=()=>{};
  });
 }
