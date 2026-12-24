@@ -4,7 +4,16 @@ import { readFileSync } from 'node:fs';
 
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const sw=readFileSync(new URL('../sw.js',import.meta.url),'utf8');
-const script=[...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map(m=>m[1]).find(x=>x.includes('function openGymStore('));
+let script='';
+let cursor=0;
+while((cursor=html.indexOf('<script',cursor))!==-1){
+  const open=html.indexOf('>',cursor)+1;
+  const close=html.indexOf('</script>',open);
+  if(close<0)break;
+  const candidate=html.slice(open,close);
+  if(candidate.includes('function openGymStore(')){script=candidate;break;}
+  cursor=close+9;
+}
 
 test('GYM LOG binds its database to the expected app and environment',()=>{
   assert.ok(script);
