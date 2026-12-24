@@ -1062,7 +1062,7 @@ async function collectReadOnlyStorageSnapshot(){
   const entry={name:info.name,version:info.version??null,stores:[],errors:[]};report.indexedDB.databases.push(entry);
   let connection;
   try{
-   connection=await new Promise((resolve,reject)=>{const req=indexedDB.open(info.name);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('Apertura bloqueada'))});
+   connection=await new Promise((resolve,reject)=>{const req=indexedDB.open(info.name,info.version||1);req.onupgradeneeded=()=>{req.transaction?.abort();reject(Error('La base ha cambiado desde el inventario; se cancela para no crearla ni actualizarla'))};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||Error('No se pudo abrir la base existente'));req.onblocked=()=>reject(Error('Apertura bloqueada'))});
    for(const storeName of Array.from(connection.objectStoreNames)){
     const storeInfo={name:storeName,keys:[],values:[],count:0,error:null};entry.stores.push(storeInfo);
     try{
