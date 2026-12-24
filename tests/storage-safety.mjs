@@ -8,7 +8,7 @@ async function runTests(html){
   const connection={close(){},transaction(){
    let resolveTail;const predecessor=tail;tail=new Promise(r=>resolveTail=r);
    let state,pending=0,aborted=false,finished=false;
-   const tx={error:null,abort(){aborted=true;},objectStore(){return {get(key){return request(()=>state.get(key))},put(value,key){return request(()=>{if(fail){fail=false;tx.error=Error('cuota');tx.abort();return}state.set(key,JSON.parse(JSON.stringify(value)))})}}}};
+   const tx={error:null,abort(){aborted=true;},objectStore(){return {get(key){return request(()=>state.get(key))},getAllKeys(){return request(()=>[...state.keys()])},put(value,key){return request(()=>{if(fail){fail=false;tx.error=Error('cuota');tx.abort();return}state.set(key,JSON.parse(JSON.stringify(value)))})}}}};
    function request(fn){const req={};pending++;predecessor.then(()=>{if(!state)state=new Map(records);if(!aborted){req.result=fn();if(!aborted)req.onsuccess?.()}pending--;if(!pending&&!finished){finished=true;if(aborted)tx.onabort?.();else{records=state;tx.oncomplete?.()}resolveTail()}});return req}
    return tx;
   }};
