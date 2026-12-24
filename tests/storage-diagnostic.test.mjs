@@ -7,7 +7,7 @@ assert.ok(script,'No se encuentra el script principal');
 test('el diagnóstico enumera bases ya existentes sin crear bases nuevas',()=>{
  const source=script.slice(script.indexOf('async function collectReadOnlyStorageSnapshot()'),script.indexOf('async function downloadStorageDiagnostic()'));
  assert.ok(source.includes('indexedDB.databases()'));
- assert.ok(source.includes('indexedDB.open(info.name)'));
+ assert.ok(source.includes('indexedDB.open(info.name,info.version||1)'));
  assert.ok(!source.includes('indexedDB.open()'));
  assert.ok(source.includes('indexedDB.open(info.name,info.version||1)'));
  assert.ok(source.includes('req.transaction?.abort()'));
