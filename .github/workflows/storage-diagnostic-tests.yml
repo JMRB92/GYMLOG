@@ -1,0 +1,31 @@
+name: Storage diagnostic safety tests
+on:
+  push:
+    branches:
+      - diagnostic/read-only-storage-export-3.006
+    paths:
+      - 'index.html'
+      - 'sw.js'
+      - 'tests/storage-safety.mjs'
+      - '.github/workflows/storage-diagnostic-tests.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'sw.js'
+      - 'tests/storage-safety.mjs'
+      - '.github/workflows/storage-diagnostic-tests.yml'
+permissions:
+  contents: read
+jobs:
+  storage-safety:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate read-only storage diagnostics and migration safeguards
+        run: node tests/storage-safety.mjs
+      - name: Run application regression tests
+        run: node --test tests/*.test.mjs
