@@ -35,6 +35,6 @@ test('la descarga avisa de datos privados y no restaura el contenido',()=>{
  assert.ok(script.includes("a==='storage-diagnostic'"));
 });
 test('versión visible y caché PWA se incrementan',()=>{
- assert.ok(html.includes('GYM LOG 3.006'));
- assert.ok(html.includes('Versión 3.006'));
+ assert.ok(html.includes('GYM LOG 3.007'));
+ assert.ok(html.includes('Versión 3.007'));
 });

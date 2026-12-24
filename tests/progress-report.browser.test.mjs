@@ -139,7 +139,7 @@ test('Arranque completo de GYM LOG en Chromium: detecta pantalla en blanco y err
   assert.ok(state.navItems>0||state.recovery,'el arranque debe terminar en aplicación o recuperación: '+JSON.stringify({state,startupWaitError,pageErrors,consoleErrors,failedRequests,badResponses}));
   assert.ok(state.navItems>0,'la navegación principal debe inicializarse: '+JSON.stringify({state,startupWaitError,pageErrors,consoleErrors}));
   assert.ok(state.mainHtmlLength>0,'la vista principal no debe quedar en blanco: '+JSON.stringify(state));
-  assert.equal(state.version,'v3.006','la interfaz debe mostrar la versión preparada para publicar');
+  assert.equal(state.version,'v3.007','la interfaz debe mostrar la versión preparada para publicar');
   assert.equal(state.recovery,null,'no debe entrar en recuperación de datos: '+JSON.stringify(state));
   assert.deepEqual(badResponses,[],'no debe haber recursos locales HTTP fallidos');
   assert.deepEqual(failedRequests,[],'no debe haber peticiones locales fallidas');
@@ -152,7 +152,7 @@ test('Arranque completo de GYM LOG en Chromium: detecta pantalla en blanco y err
 },{timeout:90000});
 
 
-test('Service worker 3.006 conserva el shell y permite arrancar sin conexión',async()=>{
+test('Service worker 3.007 conserva el shell y permite arrancar sin conexión',async()=>{
  const root=new URL('..',import.meta.url);
  const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.webmanifest':'application/manifest+json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp'};
  const {readFile:read,stat}=await import('node:fs/promises');
@@ -183,13 +183,13 @@ test('Service worker 3.006 conserva el shell y permite arrancar sin conexión',a
   await page.evaluate(()=>navigator.serviceWorker.ready);
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:30000});
   const cacheKeys=await page.evaluate(()=>caches.keys());
-  assert.ok(cacheKeys.includes('gymlog-production-v3.006-readonly-storage-diagnostic-r1'),'el service worker instala la caché 3.006');
+  assert.ok(cacheKeys.includes('gymlog-production-v3.007-forensic-backup-guard-r1'),'el service worker instala la caché 3.007');
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded',timeout:30000});
   await page.waitForFunction(()=>document.querySelector('#nav')?.children.length>0,null,{timeout:60000});
   const state=await page.evaluate(()=>({nav:document.querySelectorAll('#nav > *').length,main:document.querySelector('#main')?.innerHTML?.length||0,version:document.querySelector('.version-tag')?.textContent||null}));
   assert.ok(state.nav>0&&state.main>0,'GYM LOG debe arrancar desde el shell cacheado: '+JSON.stringify(state));
-  assert.equal(state.version,'v3.006');
+  assert.equal(state.version,'v3.007');
   assert.deepEqual(pageErrors,[],'no debe haber excepciones al arrancar offline');
  }finally{
   if(context)await context.close();
@@ -198,4 +198,4 @@ test('Service worker 3.006 conserva el shell y permite arrancar sin conexión',a
  }
 },{timeout:90000});
 
-// GYM LOG 3.006: las aserciones de versión y caché se alinean con el service worker actualizado.
+// GYM LOG 3.007: las aserciones de versión y caché se alinean con el service worker actualizado.

@@ -1,0 +1,30 @@
+name: GYM LOG forensic recovery safeguards
+on:
+  push:
+    branches:
+      - fix/forensic-backup-recovery-3.007
+    paths:
+      - 'index.html'
+      - 'sw.js'
+      - 'tests/storage-recovery.test.mjs'
+      - 'tests/storage-diagnostic.test.mjs'
+      - '.github/workflows/storage-recovery-tests.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'sw.js'
+      - 'tests/storage-recovery.test.mjs'
+      - '.github/workflows/storage-recovery-tests.yml'
+permissions:
+  contents: read
+jobs:
+  storage-recovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test backup discovery, preservation and recovery safeguards
+        run: node --test tests/storage-recovery.test.mjs tests/storage-diagnostic.test.mjs

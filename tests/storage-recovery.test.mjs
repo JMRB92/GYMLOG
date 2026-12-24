@@ -1,0 +1,58 @@
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const sw=readFileSync(new URL('../sw.js',import.meta.url),'utf8');
+let script='';
+let cursor=0;
+while((cursor=html.indexOf('<script',cursor))!==-1){
+ const open=html.indexOf('>',cursor)+1;
+ const close=html.indexOf('</script>',open);
+ if(close<0)break;
+ const candidate=html.slice(open,close);
+ if(candidate.includes('function openGymStore(')){script=candidate;break}
+ cursor=close+9;
+}
+assert.ok(script,'No se encuentra el script principal de GYM LOG');
+test('el arranque inspecciona current, las cinco copias y before-release-v3 en solo lectura',()=>{
+ const source=script.slice(script.indexOf('function readGymStartup('),script.indexOf('function recoveryContainsAdditionalData('));
+ for(const key of ['current','backup-0','backup-1','backup-2','backup-3','backup-4','before-release-v3'])assert.ok(source.includes("'"+key+"'"),'Falta inspeccionar '+key);
+ assert.ok(source.includes("transaction('records','readonly')"));
+ assert.ok(!source.includes("'readwrite'"));
+});
+test('una copia con sesiones, rutinas u otros registros adicionales bloquea el arranque normal',()=>{
+ const start=script.indexOf('function recoveryContainsAdditionalData(');
+ const end=script.indexOf('function readGymState(',start);
+ assert.ok(start>=0&&end>start,'No se encuentra el comparador de copias');
+ const compare=vm.runInNewContext('('+script.slice(start,end).trim()+')');
+ assert.equal(compare(JSON.stringify({sessions:[{id:'old-session'}]}),{sessions:[]}),true);
+ assert.equal(compare(JSON.stringify({routines:[{id:'old-routine'}]}),{routines:[]}),true);
+ assert.equal(compare(JSON.stringify({sessions:[{id:'same'}]}),{sessions:[{id:'same'}]}),false);
+});
+test('si faltan current pero quedan copias, no se crea una partida nueva',()=>{
+ assert.ok(script.includes('if(!existing&&indexedBackups.length)'));
+ assert.ok(script.includes('const brandNew=!existing&&legacyRaw===null&&indexedBackups.length===0'));
+ assert.ok(script.includes('if(brandNew){persistedRaw=null;return true}'));
+});
+test('la recuperación ofrece exportar las copias exactas sin restaurarlas',()=>{
+ assert.ok(script.includes('gymlog-recovery-bundle'));
+ assert.ok(script.includes('gymlog-recovery-candidate'));
+ assert.ok(script.includes('Descargar todas las copias detectadas'));
+ assert.ok(script.includes('No se ejecuta ninguna restauración'));
+});
+test('las actualizaciones de arranque conservan copia antes de normalizar current',()=>{
+ assert.ok(script.includes('const backup=existing?!!imported||normalized!==existing.raw'));
+ assert.ok(script.includes('const snapshot=existing?(checked?undefined:existing.raw)'));
+});
+test('la caché PWA se actualiza sin borrar cachés de otras aplicaciones',()=>{
+ assert.ok(html.includes('GYM LOG 3.007'));
+ assert.ok(html.includes('Versión 3.007'));
+ assert.ok(sw.includes('gymlog-production-v3.007-forensic-backup-guard-r1'));
+ assert.ok(sw.includes("k.startsWith('gymlog-production-')"));
+});
+test('GYM LOG no ejecuta borrados generales de almacenamiento',()=>{
+ assert.ok(!script.includes('indexedDB.deleteDatabase('));
+ assert.ok(!script.includes('localStorage.clear('));
+ assert.ok(!script.includes('sessionStorage.clear('));
+});
