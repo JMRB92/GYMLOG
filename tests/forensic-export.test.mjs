@@ -80,3 +80,12 @@ test('no ejecuta operaciones de escritura de almacenamiento ni Service Worker/Ca
  assert.match(source,/getAll\(\)/);
  assert.doesNotMatch(source,/\.put\(|\.add\(|\.delete\(|\.clear\(|deleteDatabase|localStorage\.setItem|sessionStorage\.setItem|caches\.|serviceWorker\.register/);
 });
+
+test('la página auxiliar no carga el arranque normal ni contiene escrituras o registro de Service Worker',async()=>{
+ const html=await (await import('node:fs/promises')).readFile(new URL('../tools/forensic-export.html',import.meta.url),'utf8');
+ assert.ok(html.includes("location.origin!=='https://jmrb92.github.io'"));
+ assert.ok(html.includes("location.pathname.startsWith('/GYMLOG/tools/')"));
+ assert.ok(html.includes('bypass del Service Worker'));
+ assert.doesNotMatch(html,/<script[^>]+src=['"][^'"]*index\.html/);
+ assert.doesNotMatch(html,/serviceWorker\.register|caches\.(open|delete)|localStorage\.(setItem|removeItem|clear)|sessionStorage\.(setItem|removeItem|clear)/);
+});
