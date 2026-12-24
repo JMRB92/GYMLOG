@@ -121,7 +121,7 @@ const GYM_STORAGE_IDENTITY_KEY='__gymlog_storage_identity__';
 const GYM_STORAGE_IDENTITY={app:'GYMLOG',environment:'production',database:'gymlog-v2-production',identityVersion:1};
 function assertGymStorageScope(){
  if(typeof location==='undefined')return;
- if(location.hostname==='jmrb92.github.io'&&!/^\\/GYMLOG(?:\\/|$)/.test(location.pathname))
+ if(location.hostname==='jmrb92.github.io'&&location.pathname!=='/GYMLOG'&&!location.pathname.startsWith('/GYMLOG/'))
   throw Error('GYM LOG ha bloqueado el almacenamiento: la ruta no corresponde a esta aplicación.');
 }
 function openGymStore(factory,name='gymlog-v2-production'){
