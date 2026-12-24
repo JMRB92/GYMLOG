@@ -217,7 +217,7 @@ function commitGymState(connection,expected,raw,{backup=false,releaseSnapshot=un
     };
    }catch(e){error=e;tx.abort()}
   };
- };
+ });
 }
 function redactInternalPhotos(connection,expected){
  assertGymStorageScope();
