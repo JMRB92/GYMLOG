@@ -89,3 +89,14 @@ test('la página auxiliar no carga el arranque normal ni contiene escrituras o r
  assert.doesNotMatch(html,/<script[^>]+src=['"][^'"]*index\.html/);
  assert.doesNotMatch(html,/serviceWorker\.register|caches\.(open|delete)|localStorage\.(setItem|removeItem|clear)|sessionStorage\.(setItem|removeItem|clear)/);
 });
+
+test('bookmarklet Android: lectura readonly, sin cachés ni escrituras',async()=>{
+ const source=await (await import('node:fs/promises')).readFile(new URL('../tools/forensic-bookmarklet.js',import.meta.url),'utf8');
+ assert.match(source,/indexedDB\.databases\(\)/);
+ assert.match(source,/transaction\('records','readonly'\)/);
+ assert.match(source,/getAllKeys\(\)/);
+ assert.match(source,/getAll\(\)/);
+ assert.match(source,/localStorage\.getItem\('gymlog_db'\)/);
+ assert.match(source,/sessionStorage\.getItem\('gymlog_db'\)/);
+ assert.doesNotMatch(source,/\.put\(|\.add\(|\.delete\(|\.clear\(|deleteDatabase|localStorage\.(setItem|removeItem|clear)|sessionStorage\.(setItem|removeItem|clear)|caches\.|serviceWorker\./);
+});
