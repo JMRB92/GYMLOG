@@ -8,7 +8,11 @@ on:
       - 'sw.js'
       - 'tests/storage-recovery.test.mjs'
       - 'tests/storage-diagnostic.test.mjs'
+      - 'tools/forensic-export.html'
+      - 'tools/forensic-export.js'
+      - 'tests/forensic-export.test.mjs'
       - '.github/workflows/storage-recovery-tests.yml'
+      - '.github/workflows/forensic-export-tests.yml'
   pull_request:
     branches: [main]
     paths:
@@ -27,4 +31,4 @@ jobs:
         with:
           node-version: '22'
       - name: Test backup discovery, preservation and recovery safeguards
-        run: node --test tests/storage-recovery.test.mjs tests/storage-diagnostic.test.mjs
+        run: node --test tests/storage-recovery.test.mjs tests/storage-diagnostic.test.mjs tests/forensic-export.test.mjs
