@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const script=[...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map(m=>m[1]).find(x=>x.includes('function openGymStore('));
+const script=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(x=>x.includes('function openGymStore('));
 assert.ok(script,'No se encuentra el script principal');
 test('el diagnóstico enumera bases ya existentes sin crear bases nuevas',()=>{
  const source=script.slice(script.indexOf('async function collectReadOnlyStorageSnapshot()'),script.indexOf('async function downloadStorageDiagnostic()'));
@@ -23,7 +23,7 @@ test('se inventarían localStorage y sessionStorage',()=>{
 });
 test('el código de inspección no contiene escrituras ni borrados',()=>{
  const source=script.slice(script.indexOf('async function collectReadOnlyStorageSnapshot()'),script.indexOf('async function downloadStorageDiagnostic()'));
- assert.doesNotMatch(source,/\\.(?:delete|clear|put|add)\\s*\\(/);
+ assert.doesNotMatch(source,/\.(?:delete|clear|put|add)\s*\(/);
  assert.ok(!source.includes("'readwrite'"));
 });
 test('la descarga avisa de datos privados y no restaura el contenido',()=>{
