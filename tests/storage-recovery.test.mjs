@@ -72,3 +72,14 @@ test('el orden de días se modifica en memoria sin escribir ni borrar datos alma
  assert.ok(!script.includes('localStorage.clear('));
  assert.ok(!script.includes('indexedDB.deleteDatabase('));
 });
+
+test('reordenar el día 2 al primer puesto conserva sus datos y no altera el original',()=>{
+ const training=readFileSync(new URL('../js/training.js',import.meta.url),'utf8');
+ const context={};
+ vm.runInNewContext(training,context);
+ const days=[{id:'d1',name:'Día 1',exercises:[{id:'e1'}]},{id:'d2',name:'Día 2',exercises:[{id:'e2',sets:4,reps:'8–12',notes:'conservar'}]}];
+ const next=context.GymTraining.moveDay(days,1,-1);
+ assert.deepEqual(next.map(day=>day.id),['d2','d1']);
+ assert.deepEqual(next[0],days[1]);
+ assert.deepEqual(days.map(day=>day.id),['d1','d2']);
+});
