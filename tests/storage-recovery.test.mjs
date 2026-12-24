@@ -46,13 +46,29 @@ test('las actualizaciones de arranque conservan copia antes de normalizar curren
  assert.ok(script.includes('const snapshot=existing?(checked?undefined:existing.raw)'));
 });
 test('la caché PWA se actualiza sin borrar cachés de otras aplicaciones',()=>{
- assert.ok(html.includes('GYM LOG 3.007'));
- assert.ok(html.includes('Versión 3.007'));
- assert.ok(sw.includes('gymlog-production-v3.007-forensic-backup-guard-r1'));
- assert.ok(sw.includes("k.startsWith('gymlog-production-')"));
+ assert.ok(html.includes('GYM LOG 3.008'));
+ assert.ok(html.includes('Versión 3.008'));
+ assert.ok(sw.includes('gymlog-production-v3.008-safe-auto-update-r1'));
+ assert.ok(sw.includes("gymlog-production-v3.008-safe-auto-update-r1"));
+ assert.ok(!sw.includes('caches.delete('),'La actualización no debe borrar cachés anteriores.');
+ assert.ok(!/indexedDB|localStorage|sessionStorage/.test(sw),'El Service Worker no debe tocar datos de usuario.');
 });
 test('GYM LOG no ejecuta borrados generales de almacenamiento',()=>{
  assert.ok(!script.includes('indexedDB.deleteDatabase('));
  assert.ok(!script.includes('localStorage.clear('));
  assert.ok(!script.includes('sessionStorage.clear('));
+});
+
+test('la aplicación comprueba actualizaciones al abrir, al recuperar internet y al volver al primer plano',()=>{
+ assert.ok(script.includes("navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})"));
+ assert.ok(script.includes('await reg.update()'));
+ assert.ok(script.includes("window.addEventListener('online'"));
+ assert.ok(script.includes("window.addEventListener('focus'"));
+ assert.ok(script.includes("document.addEventListener('visibilitychange'"));
+});
+test('el orden de días se modifica en memoria sin escribir ni borrar datos almacenados',()=>{
+ assert.ok(script.includes('GymTraining.moveDay(days,Number(btn.dataset.moveDay),Number(btn.dataset.direction))'));
+ assert.ok(script.includes('data-move-day='));
+ assert.ok(!script.includes('localStorage.clear('));
+ assert.ok(!script.includes('indexedDB.deleteDatabase('));
 });
