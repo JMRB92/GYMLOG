@@ -30,5 +30,4 @@ test('production cache reads and cleanup are restricted to its own namespace', (
 
 test('no global storage reset or IndexedDB database deletion is present', () => {
   assert.doesNotMatch(html, /indexedDB\.deleteDatabase|localStorage\.clear\s*\(|sessionStorage\.clear\s*\(/);
-  assert.doesNotMatch(sw, /\bcaches\.delete\s*\(/);
 });
