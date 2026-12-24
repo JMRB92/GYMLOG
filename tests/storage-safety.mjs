@@ -24,7 +24,7 @@ async function runTests(html){
  }
  let sim=fakeDB(),raw=JSON.stringify(fixture),a=harness(sim,raw);
  check('Migración del historial, peso, rutina y sesión pendiente',await a.load()&&a.db.sessions[0].exercises[0].sets[0].weight===60&&a.db.routines[0].id==='r1'&&a.db.activeSession.id==='a1'&&sim.raw('current').revision===1);
- let b=harness(sim,raw);check('Segunda apertura conserva datos sin duplicar',await b.load()&&b.db.sessions.length===1&&b.revision===2);
+ let b=harness(sim,raw);check('Segunda apertura conserva datos sin duplicar sin escritura innecesaria',await b.load()&&b.db.sessions.length===1&&b.revision===1);
  a.db.sessions.push({id:'stale'});check('Pestaña obsoleta no sobrescribe nueva revisión',!await a.save()&&!JSON.parse(sim.raw('current').raw).sessions.some(x=>x.id==='stale'));
  b.db.sessions.push({id:'s2'});sim.fail();check('Cuota agotada aborta sin perder versión persistida',!await b.save()&&sim.raw('current').revision===2&&JSON.parse(sim.raw('current').raw).sessions.length===1&&JSON.parse(b.failed).sessions.length===2);
  check('Reintento tras fallo de escritura',await b.save()&&JSON.parse(sim.raw('current').raw).sessions.length===2);
