@@ -17,6 +17,9 @@ on:
       - 'index.html'
       - 'sw.js'
       - 'tests/storage-recovery.test.mjs'
+      - 'tests/storage-diagnostic.test.mjs'
+      - 'tests/storage-safety.mjs'
+      - 'tests/storage-identity.test.mjs'
       - '.github/workflows/storage-recovery-tests.yml'
 permissions:
   contents: read
