@@ -14,7 +14,7 @@ async function runTests(html){
   }};
   return {connection,fail(){fail=true},raw:key=>records.get(key),factory:{open(){const req={result:connection};Promise.resolve().then(()=>req.onsuccess?.());return req}}};
  }
- const first=script.indexOf('function openGymStore('),last=script.indexOf('function showStorageRecovery()',first);
+ const first=script.indexOf('const GYM_STORAGE_IDENTITY_KEY='),last=script.indexOf('function showStorageRecovery()',first);
  const core=script.slice(first,last);
  const fixture={version:1,library:[{id:'ex1',name:'Press'}],routines:[{id:'r1',name:'Personal',days:[{id:'d1',exercises:[]}]}],sessions:[{id:'s1',status:'completed',exercises:[{exerciseId:'ex1',sets:[{weight:60,reps:12,completed:true}]}]}],activeSession:{id:'a1',status:'active'},settings:{unit:'kg'}};
  function harness(sim,legacy){
