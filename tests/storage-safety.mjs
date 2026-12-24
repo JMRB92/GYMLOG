@@ -52,6 +52,15 @@ async function runTests(html){
  const guards=script.slice(script.indexOf('function hasCompletedSets('),script.indexOf("let page='home'"));
  const g=new Function(guards+';return {hasCompletedSets,canRemoveLastSet}')();
  check('Conserva protección de series completadas',!g.canRemoveLastSet({sets:[{}, {completed:true}]})&&g.hasCompletedSets({sets:[{completed:true}]})&&g.canRemoveLastSet({sets:[{completed:true},{completed:false}]}));
+ const diagnosticStart=script.indexOf('async function collectReadOnlyStorageSnapshot()');
+ const diagnosticEnd=script.indexOf('async function downloadStorageDiagnostic()',diagnosticStart);
+ const diagnostic=script.slice(diagnosticStart,diagnosticEnd);
+ check('Diagnóstico enumera solo bases IndexedDB ya existentes',diagnostic.includes('indexedDB.databases()')&&diagnostic.includes("indexedDB.open(info.name)")&&!diagnostic.includes('indexedDB.open()'));
+ check('Diagnóstico lee todos los stores en modo readonly',diagnostic.includes("connection.transaction(storeName,'readonly')")&&diagnostic.includes('getAllKeys()')&&diagnostic.includes('getAll()'));
+ check('Diagnóstico inventaría localStorage y sessionStorage',diagnostic.includes('readStorage(localStorage)')&&diagnostic.includes('readStorage(sessionStorage)'));
+ check('Diagnóstico no contiene operaciones destructivas',!/(\.delete\s*\(|\.clear\s*\(|\.put\s*\(|\.add\s*\()/.test(diagnostic)&&!diagnostic.includes("'readwrite'"));
+ check('Exportación advierte sobre datos y fotografías privadas',script.includes('fotografías privadas')&&script.includes('gymlog-diagnostico-almacenamiento-'));
+ check('Acceso al diagnóstico desde Mis datos',html.includes('data-action="storage-diagnostic"')&&script.includes("a==='storage-diagnostic'"));
  return results;
 }
 const results=await runTests(readFileSync(new URL('../index.html',import.meta.url),'utf8'));
