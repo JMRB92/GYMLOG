@@ -312,4 +312,4 @@ main{padding:18px 16px}.title{font-weight:780;letter-spacing:-.65px;font-size:cl
 
 
 /* Versión siempre visible, discreta y al final del contenido. */
-.version-tag{position:static!important;display:table!important;width:max-content;margin:12px 12px 12px auto!important;padding:2px 5px!important;border:0!important;border-radius:4px!important;background:transparent!important;color:var(--muted)!important;font-size:10px!important;line-height:1.2;opacity:.72;pointer-events:none;z-index:auto!important}
+.brandtext .version-tag{position:static!important;display:block!important;width:max-content;margin:2px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#aaa!important;font-size:10px!important;line-height:1.15;letter-spacing:.25px;opacity:.85;pointer-events:none;z-index:auto!important}
