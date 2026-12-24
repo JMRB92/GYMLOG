@@ -38,3 +38,20 @@ El exportador compara el inventario de bases y los valores Web Storage antes y d
 `node --test tests/forensic-export.test.mjs`
 
 Las pruebas usan IndexedDB simulado y verifican transacciones readonly, ausencia de apertura cuando la base no existe o no puede inventariarse, exportación de valores, hashes y diferencias descriptivas.
+
+
+## Ruta Android sin ordenador (bookmarklet de solo lectura)
+
+Se añade `tools/forensic-bookmarklet.js` como script clásico autónomo. Puede cargarse como subrecurso desde `raw.githubusercontent.com` dentro de una pestaña normal de Chrome que ya esté en el origen de GYM LOG. No hay que navegar a una ruta auxiliar dentro de `/GYMLOG/`, por lo que se evita el disparador de navegación del Service Worker descrito arriba. El script no accede a Cache Storage ni a la API de Service Worker.
+
+Bookmarklet a guardar en Chrome (nombre sugerido: `GYMLOG-RECUPERAR`):
+
+```javascript
+javascript:(()=>{if(location.origin!=='https://jmrb92.github.io'||!location.pathname.startsWith('/GYMLOG/')){alert('Abre GYM LOG primero en esta pestaña');return}let s=document.createElement('script');s.src='https://raw.githubusercontent.com/JMRB92/GYMLOG/7e78af8649e6178315c30f023821ebb61c697a41/tools/forensic-bookmarklet.js';s.onload=()=>s.remove();s.onerror=()=>alert('No se pudo cargar el exportador. No se ha leído ni modificado el almacenamiento.');document.head.append(s)})();
+```
+
+Pasos: en Chrome Android abre GYM LOG desde el mismo perfil que utilizaba la PWA; crea un marcador de cualquier página, edítalo y sustituye su URL por el bookmarklet completo anterior; vuelve a la pestaña de GYM LOG, toca la barra de direcciones, escribe `GYMLOG-RECUPERAR` y selecciona la sugerencia del marcador (no lo abras desde la lista de marcadores). Chrome Android ejecuta bookmarklets desde la sugerencia de autocompletado conservando el contexto de la página. No funciona desde la ventana standalone de la PWA porque no tiene barra de direcciones.
+
+El script exige origen/ruta correctos, `indexedDB.databases()` y Web Crypto; si falta cualquiera, se detiene antes de abrir la base. Lee todos los registros en transacción `readonly`, lee `gymlog_db` de local/session storage y descarga un paquete y un informe JSON. El script no modifica IndexedDB, Web Storage, Cache Storage ni Service Workers. La descarga crea archivos en Descargas, fuera del almacenamiento de GYM LOG. No cerrar ni borrar la pestaña ni los datos hasta confirmar que los dos archivos se han descargado.
+
+Limitaciones: el script remoto necesita conexión a internet y que Chrome permita cargar scripts desde raw.githubusercontent.com. La política CSP del documento podría bloquearlo; en ese caso se detiene sin fallback inseguro. No abrir la página `tools/forensic-export.html` mientras el Service Worker siga activo.
