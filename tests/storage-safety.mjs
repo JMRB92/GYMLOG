@@ -5,7 +5,7 @@ async function runTests(html){
  // Adaptador de IndexedDB simulado: las transacciones se serializan y los abortos no alteran el almacén.
  function fakeDB(){
   let records=new Map(),tail=Promise.resolve(),fail=false;
-  const connection={close(){},transaction(){
+  const connection={objectStoreNames:{contains(name){return name==='records'},length:1},close(){},transaction(){
    let resolveTail;const predecessor=tail;tail=new Promise(r=>resolveTail=r);
    let state,pending=0,aborted=false,finished=false;
    const tx={error:null,abort(){aborted=true;},objectStore(){return {get(key){return request(()=>state.get(key))},getAllKeys(){return request(()=>[...state.keys()])},put(value,key){return request(()=>{if(fail){fail=false;tx.error=Error('cuota');tx.abort();return}state.set(key,JSON.parse(JSON.stringify(value)))})}}}};
