@@ -8,6 +8,8 @@ on:
       - 'sw.js'
       - 'tests/storage-recovery.test.mjs'
       - 'tests/storage-diagnostic.test.mjs'
+      - 'tests/storage-safety.mjs'
+      - 'tests/storage-identity.test.mjs'
       - '.github/workflows/storage-recovery-tests.yml'
   pull_request:
     branches: [main]
@@ -15,6 +17,9 @@ on:
       - 'index.html'
       - 'sw.js'
       - 'tests/storage-recovery.test.mjs'
+      - 'tests/storage-diagnostic.test.mjs'
+      - 'tests/storage-safety.mjs'
+      - 'tests/storage-identity.test.mjs'
       - '.github/workflows/storage-recovery-tests.yml'
 permissions:
   contents: read
@@ -27,4 +32,4 @@ jobs:
         with:
           node-version: '22'
       - name: Test backup discovery, preservation and recovery safeguards
-        run: node --test tests/storage-recovery.test.mjs tests/storage-diagnostic.test.mjs
+        run: node --test tests/storage-recovery.test.mjs tests/storage-diagnostic.test.mjs tests/storage-identity.test.mjs && node tests/storage-safety.mjs

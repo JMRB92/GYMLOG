@@ -5,16 +5,16 @@ async function runTests(html){
  // Adaptador de IndexedDB simulado: las transacciones se serializan y los abortos no alteran el almacén.
  function fakeDB(){
   let records=new Map(),tail=Promise.resolve(),fail=false;
-  const connection={close(){},transaction(){
+  const connection={objectStoreNames:{contains(name){return name==='records'},length:1},close(){},transaction(){
    let resolveTail;const predecessor=tail;tail=new Promise(r=>resolveTail=r);
    let state,pending=0,aborted=false,finished=false;
-   const tx={error:null,abort(){aborted=true;},objectStore(){return {get(key){return request(()=>state.get(key))},put(value,key){return request(()=>{if(fail){fail=false;tx.error=Error('cuota');tx.abort();return}state.set(key,JSON.parse(JSON.stringify(value)))})}}}};
+   const tx={error:null,abort(){aborted=true;},objectStore(){return {get(key){return request(()=>state.get(key))},getAllKeys(){return request(()=>[...state.keys()])},put(value,key){return request(()=>{if(fail){fail=false;tx.error=Error('cuota');tx.abort();return}state.set(key,JSON.parse(JSON.stringify(value)))})}}}};
    function request(fn){const req={};pending++;predecessor.then(()=>{if(!state)state=new Map(records);if(!aborted){req.result=fn();if(!aborted)req.onsuccess?.()}pending--;if(!pending&&!finished){finished=true;if(aborted)tx.onabort?.();else{records=state;tx.oncomplete?.()}resolveTail()}});return req}
    return tx;
   }};
   return {connection,fail(){fail=true},raw:key=>records.get(key),factory:{open(){const req={result:connection};Promise.resolve().then(()=>req.onsuccess?.());return req}}};
  }
- const first=script.indexOf('function openGymStore('),last=script.indexOf('function showStorageRecovery()',first);
+ const first=script.indexOf('const GYM_STORAGE_IDENTITY_KEY='),last=script.indexOf('function showStorageRecovery()',first);
  const core=script.slice(first,last);
  const fixture={version:1,library:[{id:'ex1',name:'Press'}],routines:[{id:'r1',name:'Personal',days:[{id:'d1',exercises:[]}]}],sessions:[{id:'s1',status:'completed',exercises:[{exerciseId:'ex1',sets:[{weight:60,reps:12,completed:true}]}]}],activeSession:{id:'a1',status:'active'},settings:{unit:'kg'}};
  function harness(sim,legacy){
@@ -24,10 +24,11 @@ async function runTests(html){
  }
  let sim=fakeDB(),raw=JSON.stringify(fixture),a=harness(sim,raw);
  check('Migración del historial, peso, rutina y sesión pendiente',await a.load()&&a.db.sessions[0].exercises[0].sets[0].weight===60&&a.db.routines[0].id==='r1'&&a.db.activeSession.id==='a1'&&sim.raw('current').revision===1);
- let b=harness(sim,raw);check('Segunda apertura conserva datos sin duplicar',await b.load()&&b.db.sessions.length===1&&b.revision===2);
+ let b=harness(sim,raw);const secondLoaded=await b.load();check('Segunda apertura conserva datos sin duplicar ni reescribir',secondLoaded&&b.db.sessions.length===1&&b.revision===1&&sim.raw('current').revision===1);
+ b.db.sessions.push({id:'s2'});check('Nueva pestaña guarda una revisión nueva',await b.save()&&sim.raw('current').revision===2&&JSON.parse(sim.raw('current').raw).sessions.length===2);
  a.db.sessions.push({id:'stale'});check('Pestaña obsoleta no sobrescribe nueva revisión',!await a.save()&&!JSON.parse(sim.raw('current').raw).sessions.some(x=>x.id==='stale'));
- b.db.sessions.push({id:'s2'});sim.fail();check('Cuota agotada aborta sin perder versión persistida',!await b.save()&&sim.raw('current').revision===2&&JSON.parse(sim.raw('current').raw).sessions.length===1&&JSON.parse(b.failed).sessions.length===2);
- check('Reintento tras fallo de escritura',await b.save()&&JSON.parse(sim.raw('current').raw).sessions.length===2);
+ b.db.sessions.push({id:'s3'});sim.fail();check('Cuota agotada aborta sin perder versión persistida',!await b.save()&&sim.raw('current').revision===2&&JSON.parse(sim.raw('current').raw).sessions.length===2&&JSON.parse(b.failed).sessions.length===3);
+ check('Reintento tras fallo de escritura',await b.save()&&JSON.parse(sim.raw('current').raw).sessions.length===3);
  const previous=sim.raw('current');check('Copia previa a operación delicada',await b.save(true)&&sim.raw('backup-1').revision===previous.revision);
  for(let i=0;i<8;i++){if(!await b.save(true))throw Error('backup')}
  check('Cinco copias internas rotatorias',Array.from({length:5},(_,i)=>sim.raw('backup-'+i)).every(Boolean)&&new Set(Array.from({length:5},(_,i)=>sim.raw('backup-'+i).revision)).size===5);
@@ -41,7 +42,7 @@ async function runTests(html){
  check('Temporizador pausado conserva tiempo',b.timerFromRecord({running:false,end:1000,remaining:42},6000).remaining===42);
  check('Temporizador inválido recupera valor seguro',b.timerFromRecord({running:true,end:'mal',remaining:-1},6000).remaining===120);
  b.timer.running=true;b.timer.end=Date.now()+90000;check('Temporizador guardado junto con el estado',await b.save()&&JSON.parse(sim.raw('current').raw).restTimer.running);
- const reopened=harness(sim,raw);check('Recarga real del modelo de sesión y temporizador',await reopened.load()&&reopened.timer.running&&reopened.timer.remaining>0&&reopened.db.sessions.length===2);
+ const reopened=harness(sim,raw);check('Recarga real del modelo de sesión y temporizador',await reopened.load()&&reopened.timer.running&&reopened.timer.remaining>0&&reopened.db.sessions.length===3);
  sim=fakeDB();a=harness(sim,'{malformed');check('JSON legado dañado no se sobrescribe',!await a.load()&&!sim.raw('current'));
  sim=fakeDB();a=harness(sim,JSON.stringify({library:[],routines:[]}));check('Estructura incompleta bloqueada',!await a.load()&&!sim.raw('current'));
  sim=fakeDB();a=harness(sim,null);check('Instalación nueva',await a.load()&&a.db.sessions.length===0);
