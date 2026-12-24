@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const sw=readFileSync(new URL('../sw.js',import.meta.url),'utf8');
+const script=[...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map(m=>m[1]).find(x=>x.includes('function openGymStore('));
+
+test('GYM LOG binds its database to the expected app and environment',()=>{
+  assert.ok(script);
+  assert.match(script,/app:'GYMLOG'/);
+  assert.match(script,/environment:'production'/);
+  assert.match(script,/database:'gymlog-v2-production'/);
+  assert.match(script,/__gymlog_storage_identity__/);
+});
+
+test('GYM LOG refuses to open storage outside its own GitHub Pages path',()=>{
+  assert.match(script,/location\.hostname==='jmrb92\.github\.io'/);
+  assert.match(script,/\^\\\/GYMLOG/);
+  assert.match(script,/name!==GYM_STORAGE_IDENTITY\.database/);
+});
+
+test('GYM LOG blocks unknown database keys and foreign identity before writes',()=>{
+  assert.match(script,/marker\.app!==GYM_STORAGE_IDENTITY\.app/);
+  assert.match(script,/keys\.result\.some\(key=>!allowed\.has\(key\)\)/);
+  assert.match(script,/if\(!marker&&previous\)validateGymData\(previous\.raw\)/);
+});
+
+test('GYM LOG preserves transaction revision checks and existing backups',()=>{
+  for(const key of ['current','backup-0','backup-1','backup-2','backup-3','backup-4','before-release-v3'])assert.ok(script.includes("'"+key+"'"));
+  assert.match(script,/previous\?\.revision\?\?0\) !== expected|previous\?\.revision\?\?0\)!==expected/);
+  assert.match(script,/store\.put\(previous,'backup-'/);
+});
+
+test('GYM LOG storage guard introduces no deletion or clearing',()=>{
+  assert.doesNotMatch(script,/indexedDB\.deleteDatabase|localStorage\.clear|sessionStorage\.clear|objectStore\([^)]*\)\.clear\(/);
+});
+
+test('GYM LOG visible version and cache are advanced for the guarded release',()=>{
+  assert.match(html,/<title>GYM LOG 3\.009<\\/title>/);
+  assert.match(html,/Versión 3\.009/);
+  assert.match(sw,/gymlog-production-v3\.009/);
+});
