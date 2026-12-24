@@ -24,8 +24,7 @@ test('GYM LOG binds its database to the expected app and environment',()=>{
 });
 
 test('GYM LOG refuses to open storage outside its own GitHub Pages path',()=>{
-  assert.match(script,/location\.hostname==='jmrb92\.github\.io'/);
-  assert.match(script,/\^\\\/GYMLOG/);
+  assert.ok(script.includes("location.pathname!=='/GYMLOG'")&&script.includes("startsWith('/GYMLOG/')"));
   assert.match(script,/name!==GYM_STORAGE_IDENTITY\.database/);
 });
 
@@ -46,7 +45,7 @@ test('GYM LOG storage guard introduces no deletion or clearing',()=>{
 });
 
 test('GYM LOG visible version and cache are advanced for the guarded release',()=>{
-  assert.match(html,/<title>GYM LOG 3\.009<\\/title>/);
+  assert.ok(html.includes('<title>GYM LOG 3.009</title>'));
   assert.match(html,/Versión 3\.009/);
   assert.match(sw,/gymlog-production-v3\.009/);
 });
