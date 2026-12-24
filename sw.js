@@ -239,7 +239,7 @@ self.addEventListener('activate',event=>{
 });
 self.addEventListener('fetch',event=>{
  const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);if(req.destination==='image'&&url.origin==='https://tamadu.app'&&/^\/exercise\/\d+\/[a-z0-9_]+\.webp$/i.test(url.pathname)){
- event.respondWith((async()=>{const cache=await caches.open(MEDIA);const hit=await cache.match(req);let res;try{res=await fetch(req);if(!res.ok&&res.type!=='opaque'&&hit)return hit;}catch(error){if(hit)return hit;throw error;}if(res.ok||res.type==='opaque'){try{await cache.put(req,res.clone());const keys=await cache.keys();if(keys.length>700)await Promise.all(keys.slice(0,keys.length-700).map(k=>cache.delete(k)))}catch(e){}}return res})().catch(()=>Response.error()));return;
+ event.respondWith((async()=>{const cache=await caches.open(MEDIA);const hit=await cache.match(req);let res;try{res=await fetch(req);if(!res.ok&&res.type!=='opaque'&&hit)return hit;}catch(error){if(hit)return hit;throw error;}if(res.ok||res.type==='opaque'){try{const keys=await cache.keys();if(keys.length<700)await cache.put(req,res.clone())}catch(e){}}return res})().catch(()=>Response.error()));return;
  }if(url.origin!==self.location.origin||!url.href.startsWith(self.registration.scope))return;
  if(url.href.startsWith(scopeUrl('./assets/'))&&url.pathname.endsWith('.webp')){
   event.respondWith(caches.open(ILLUSTRATIONS).then(cache=>illustrationResponse(req,cache)).catch(()=>Response.error()));return;
