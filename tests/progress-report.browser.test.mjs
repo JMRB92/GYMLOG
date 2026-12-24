@@ -197,3 +197,5 @@ test('Service worker 3.005 conserva el shell y permite arrancar sin conexión',a
   await new Promise(resolve=>server.close(resolve));
  }
 },{timeout:90000});
+
+// GYM LOG 3.005: las aserciones de versión y caché se alinean con el service worker actualizado.
