@@ -281,7 +281,7 @@ async function load(){
   normalizeDatabase({legacyActiveFallback:!db.routines.some(r=>typeof r.active==='boolean')});
   if(!Array.isArray(db.trash))db.trash=[];
   Object.assign(timer,timerFromRecord(db.restTimer));timer.open=!!db.restTimer?.open||timer.running;timer.hidden=!!db.restTimer?.hidden;
-  const indexedBackups=recoveryCandidates.filter(item=>item.key==='before-release-v3'||/^backup-\\d+$/.test(item.key));
+  const indexedBackups=recoveryCandidates.filter(item=>item.key==='before-release-v3'||/^backup-\d+$/.test(item.key));
   if(!existing&&indexedBackups.length){
    const candidate=indexedBackups.find(item=>typeof item.record?.raw==='string');
    recoveryRaw=candidate?.record.raw??recoveryRaw;
