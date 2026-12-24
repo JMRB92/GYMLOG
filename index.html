@@ -340,7 +340,7 @@ async function load(){
   const snapshot=existing?(checked?undefined:existing.raw):recoveryRaw;
   if(!await save(backup,snapshot))return false;
   return true;
- }catch(e){if(recoveryRaw===null&&!storeConnection){try{recoveryRaw=readLegacyGymData(localStorage)}catch(_){} }storageProblem='No se pueden abrir los datos guardados. Se han conservado sin sustituirlos. '+(e?.message||'');if(!storeConnection&&recoveryRaw!==null)storageProblem+=' La copia disponible es la antigua de LocalStorage, no necesariamente la última revisión.';return false}
+ }catch(e){if(recoveryRaw===null){try{recoveryRaw=readLegacyGymData(localStorage)}catch(_){}if(recoveryRaw===null){try{recoveryRaw=readLegacyGymData(sessionStorage)}catch(_){}}}if(recoveryRaw!==null&&!recoveryCandidates.some(item=>item.key==='legacy-localStorage'))recoveryCandidates.push({key:'legacy-localStorage',record:{raw:recoveryRaw,revision:0,savedAt:null}});storageProblem='No se pueden abrir los datos guardados. Se han conservado sin sustituirlos. '+(e?.message||'');if(!storeConnection&&recoveryRaw!==null)storageProblem+=' La copia disponible es la antigua de LocalStorage, no necesariamente la última revisión.';return false}
 }
 async function save(backup=false,releaseSnapshot=undefined,{blockUI=true}={}){
  assertGymStorageScope();
