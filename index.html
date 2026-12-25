@@ -293,7 +293,19 @@ function installRecoveryReadOnlyGuards(connection){
    Object.defineProperty(Storage.prototype,method,{configurable:true,writable:true,value:guarded});
   }
  }
- if(connection&&!connection.__gymlogReadOnlyGuard){
+ if(typeof IDBDatabase!=='undefined'){
+  const proto=IDBDatabase.prototype,original=proto.transaction;
+  if(typeof original==='function'&&!original.__gymlogReadOnlyGuard){
+   const guarded=function(...args){
+    const mode=typeof args[1]==='string'?args[1]:'readonly';
+    if(recoveryReadOnly&&mode!=='readonly')deny();
+    return original.apply(this,args);
+   };
+   Object.defineProperty(guarded,'__gymlogReadOnlyGuard',{value:true});
+   Object.defineProperty(proto,'transaction',{configurable:true,writable:true,value:guarded});
+  }
+ }
+ if(connection&&!connection.__gymlogReadOnlyGuard&&typeof IDBDatabase==='undefined'){
   const original=connection.transaction.bind(connection);
   Object.defineProperty(connection,'transaction',{configurable:true,value:function(...args){
    const mode=typeof args[1]==='string'?args[1]:'readonly';
