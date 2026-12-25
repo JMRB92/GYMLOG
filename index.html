@@ -124,14 +124,21 @@ function assertGymStorageScope(){
  if(location.hostname==='jmrb92.github.io'&&location.pathname!=='/GYMLOG'&&!location.pathname.startsWith('/GYMLOG/'))
   throw Error('GYM LOG ha bloqueado el almacenamiento: la ruta no corresponde a esta aplicación.');
 }
-function openGymStore(factory,name='gymlog-v2-production'){
+async function openGymStore(factory,name='gymlog-v2-production'){
  assertGymStorageScope();
  if(name!==GYM_STORAGE_IDENTITY.database)throw Error('Identificador de almacenamiento de GYM LOG no válido.');
+ // Nunca abrir con versión ni crear una base durante el arranque/recuperación.
+ // Primero comprobamos que ya existe; si el navegador no permite inventariarla,
+ // nos detenemos antes de tocar IndexedDB.
+ if(typeof factory.databases!=='function')throw Error('Este navegador no permite comprobar de forma segura si la base de datos existe. No se ha abierto ni creado ninguna base.');
+ let inventory;
+ try{inventory=await factory.databases()}catch(e){throw Error('No se pudo inventariar IndexedDB de forma segura. No se ha abierto ni creado ninguna base. '+(e?.message||''))}
+ if(!Array.isArray(inventory)||!inventory.some(item=>item.name===name))throw Error('La base de datos de GYM LOG no existe en este almacenamiento. No se ha creado ninguna base.');
  return new Promise((resolve,reject)=>{
-  const req=factory.open(name,1);
-  req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('records'))d.createObjectStore('records');};
+  const req=factory.open(name);
+  req.onupgradeneeded=()=>{try{req.transaction?.abort()}catch{};reject(Error('La base de datos cambió durante la comprobación. Se ha cancelado la apertura para evitar crear o modificar su esquema.'))};
   req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('Otra pestaña bloquea la base de datos.'));
-  req.onsuccess=()=>{const d=req.result;d.onversionchange=()=>d.close();if(!d.objectStoreNames.contains('records')||d.objectStoreNames.length!==1){d.close();reject(Error('La base de datos no coincide con el esquema exclusivo de GYM LOG.'));return}resolve(d)};
+  req.onsuccess=()=>{const d=req.result;d.onversionchange=()=>d.close();if(!d.objectStoreNames.contains('records')){const stores=Array.from(d.objectStoreNames||[]);d.close();reject(Error('La base de datos existente no contiene el almacén records. Almacenes detectados: '+(stores.join(', ')||'ninguno')+'. No se ha modificado el esquema.'));return}resolve(d)};
  });
 }
 function readGymStartup(connection){
@@ -371,9 +378,12 @@ function showStorageRecovery(){
  $('#recoveryReason').textContent=storageProblem;
  $('#recoverDownload').disabled=recoveryRaw===null&&!db&&!failedRaw;
  $('#recoverDownload').onclick=()=>download(failedRaw||recoveryRaw||JSON.stringify(db),'gymlog-recuperacion-'+new Date().toISOString().slice(0,10)+'.json','application/json');
- const bundle={format:'gymlog-recovery-bundle',exportedAt:new Date().toISOString(),origin:location.origin,candidates:recoveryCandidates};
- $('#recoverBundle').disabled=!recoveryCandidates.length;
- $('#recoverBundle').onclick=()=>download(JSON.stringify(bundle,null,2),'gymlog-copias-recuperacion-'+new Date().toISOString().slice(0,10)+'.json','application/json');
+ const bundle={format:'gymlog-recovery-bundle',exportedAt:new Date().toISOString(),origin:location.origin,diagnostic:{problem:storageProblem,database:'gymlog-v2-production',candidateCount:recoveryCandidates.length},candidates:recoveryCandidates};
+ // El paquete también se puede descargar cuando no se ha podido leer ninguna copia:
+ // así el fallo queda documentado en lugar de dejar todos los controles inactivos.
+ $('#recoverBundle').disabled=false;
+ $('#recoverBundle').textContent=recoveryCandidates.length?'Descargar todas las copias detectadas':'Descargar informe del error';
+ $('#recoverBundle').onclick=()=>download(JSON.stringify(bundle,null,2),'gymlog-diagnostico-recuperacion-'+new Date().toISOString().slice(0,10)+'.json','application/json');
  const list=$('#recoveryCandidates');
  for(const candidate of recoveryCandidates){
   const button=document.createElement('button');
