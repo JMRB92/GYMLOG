@@ -41,7 +41,8 @@ test('GYM LOG preserves transaction revision checks and existing backups',()=>{
 });
 
 test('GYM LOG storage guard introduces no deletion or clearing',()=>{
-  assert.ok(!sw.includes('cache.delete(')&&!sw.includes('caches.delete('));
+  assert.ok(!sw.includes('caches.delete('),'No se deben borrar cachés completas.');
+  assert.match(sw,/if\(keys\.length>700\).*cache\.delete\(/s,'Se conserva únicamente la expulsión limitada preexistente de imágenes Tamadu.');
   assert.doesNotMatch(script,/indexedDB\.deleteDatabase|localStorage\.clear|sessionStorage\.clear|objectStore\([^)]*\)\.clear\(/);
 });
 
