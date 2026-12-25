@@ -12,7 +12,7 @@ async function runTests(html){
    function request(fn){const req={};pending++;predecessor.then(()=>{if(!state)state=new Map(records);if(!aborted){req.result=fn();if(!aborted)req.onsuccess?.()}pending--;if(!pending&&!finished){finished=true;if(aborted)tx.onabort?.();else{records=state;tx.oncomplete?.()}resolveTail()}});return req}
    return tx;
   }};
-  return {connection,fail(){fail=true},raw:key=>records.get(key),factory:{open(){const req={result:connection};Promise.resolve().then(()=>req.onsuccess?.());return req}}};
+  return {connection,fail(){fail=true},raw:key=>records.get(key),factory:{async databases(){return [{name:'gymlog-v2-production'}]},open(){const req={result:connection};Promise.resolve().then(()=>req.onsuccess?.());return req}}};
  }
  const first=script.indexOf('const GYM_STORAGE_IDENTITY_KEY='),last=script.indexOf('function showStorageRecovery()',first);
  const core=script.slice(first,last);
