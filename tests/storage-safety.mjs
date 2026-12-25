@@ -25,7 +25,7 @@ async function runTests(html){
  }
  const first=script.indexOf('const GYM_STORAGE_IDENTITY_KEY='),last=script.indexOf('function showStorageRecovery()',first);
  const core=script.slice(first,last);
- const fixture={version:1,library:[{id:'ex1',name:'Press'}],routines:[{id:'r1',name:'Personal',days:[{id:'d1',exercises:[]}]}],sessions:[{id:'s1',status:'completed',exercises:[{exerciseId:'ex1',sets:[{weight:60,reps:12,completed:true}]}]}],activeSession:{id:'a1',status:'active'},settings:{unit:'kg'}};
+ const fixture={version:1,library:[{id:'ex1',name:'Press'}],routines:[{id:'r1',name:'Personal',days:[{id:'d1',exercises:[]}]}],sessions:[{id:'s1',status:'completed',exercises:[{exerciseId:'ex1',sets:[{weight:60,reps:12,completed:true}]}]}],activeSession:{id:'a1',status:'active'},settings:{unit:'kg'},trash:[]};
  function harness(sim,legacy,sessionLegacy=null){
   class Storage{
    constructor(value){this.values=new Map();if(value!==null)this.values.set('gymlog_db',value)}
