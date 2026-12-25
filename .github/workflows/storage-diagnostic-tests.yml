@@ -7,6 +7,7 @@ on:
       - 'index.html'
       - 'sw.js'
       - 'tests/storage-safety.mjs'
+      - 'tests/storage-identity.test.mjs'
       - '.github/workflows/storage-diagnostic-tests.yml'
   pull_request:
     branches: [main]
@@ -14,6 +15,7 @@ on:
       - 'index.html'
       - 'sw.js'
       - 'tests/storage-safety.mjs'
+      - 'tests/storage-identity.test.mjs'
       - '.github/workflows/storage-diagnostic-tests.yml'
 permissions:
   contents: read
@@ -26,4 +28,4 @@ jobs:
         with:
           node-version: '22'
       - name: Validate read-only storage diagnostics and migration safeguards
-        run: node --test tests/storage-diagnostic.test.mjs
+        run: node --test tests/storage-diagnostic.test.mjs tests/storage-identity.test.mjs
