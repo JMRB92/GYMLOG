@@ -71,11 +71,11 @@ def verify_reorder(browser,viewport):
     page.on("pageerror",lambda error: errors.append(stage[0]+": pageerror: "+str(error)))
     page.on("console",lambda message: errors.append(stage[0]+': console: '+message.text) if message.type=='error' else None)
     page.on("dialog",lambda dialog: dialog.accept())
-    page.goto(BASE)
-    stage[0]="seed IndexedDB"
+    page.goto(BASE+"manifest.webmanifest")
+    stage[0]="seed IndexedDB before app boot"
     seed_storage(page,FIXTURE)
-    stage[0]="first reload"
-    page.reload()
+    stage[0]="first app navigation"
+    page.goto(BASE)
     stage[0]="initial app ready"
     ready(page)
     stage[0]="open routine editor"
@@ -157,9 +157,9 @@ def verify_doblej(browser,day_index,exercise_name,expected_sets):
     empty_fixture={**FIXTURE,"routines":[]}
     page=context.new_page()
     page.on("dialog",lambda dialog: dialog.accept())
-    page.goto(BASE)
+    page.goto(BASE+"manifest.webmanifest")
     seed_storage(page,empty_fixture)
-    page.reload()
+    page.goto(BASE)
     ready(page)
     page.locator('#nav [data-page="routines"]').click()
     page.locator('[data-action="choose-start"][data-id="v9qglsh2mw4twqx2"]').click()
