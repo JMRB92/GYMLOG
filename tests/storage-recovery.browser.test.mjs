@@ -11,7 +11,7 @@ test.before(async()=>{
  server=createServer(async(req,res)=>{
   const pathname=new URL(req.url,'http://127.0.0.1').pathname;
   if(pathname==='/GYMLOG/__seed'){res.writeHead(200,{'content-type':'text/html'});res.end('<!doctype html><title>seed</title>');return}
-  const relative=decodeURIComponent(pathname.replace(/^\\/GYMLOG\\/?/,''));
+  const relative=decodeURIComponent(pathname.replace(/^\/GYMLOG\/?/,''));
   const file=resolve(root,relative||'index.html');
   if(file!==root&&!file.startsWith(root+sep)){res.writeHead(403);res.end();return}
   try{
