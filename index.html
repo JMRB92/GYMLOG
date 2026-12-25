@@ -280,7 +280,7 @@ function restoreFromTrash(data,kind,id){
  if(index<0||data[key].some(x=>x.id===id))return false;
  data[key].push(data.trash[index].item);data.trash.splice(index,1);return true;
 }
-let persistedRaw=null,recoveryRaw=null,recoveryCandidates=[],storageProblem='',storeConnection=null,storeRevision=0,saveBusy=false,bootReady=false,failedRaw=null;
+let persistedRaw=null,recoveryRaw=null,recoveryCandidates=[],storageProblem='',storeConnection=null,storeRevision=0,saveBusy=false,bootReady=false,failedRaw=null,recoveryReadOnly=false,recoveryReadOnlyReason='';
 function readLegacyGymData(storage){
  return storage.getItem('gymlog_db');
 }
@@ -342,8 +342,10 @@ async function load(){
   if(existing){
    const richer=indexedBackups.filter(item=>typeof item.record?.raw==='string'&&recoveryContainsAdditionalData(item.record.raw,db));
    if(richer.length){
-    storageProblem='El registro current no contiene todos los registros que aparecen en una o más copias internas. GYM LOG ha bloqueado los guardados para evitar perder sesiones, rutinas u otros datos. Descarga y compara las copias detectadas antes de restaurar.';
-    return false;
+    recoveryReadOnly=true;
+    recoveryReadOnlyReason='Modo de consulta protegido: una o más copias internas parecen contener registros que no están en current. No se ha restaurado ni modificado ninguna copia.';
+    persistedRaw=existing.raw;
+    return true;
    }
   }
   const brandNew=!existing&&legacyRaw===null&&indexedBackups.length===0;
@@ -359,6 +361,7 @@ async function load(){
 }
 async function save(backup=false,releaseSnapshot=undefined,{blockUI=true}={}){
  assertGymStorageScope();
+ if(recoveryReadOnly){showRecoveryReadOnlyBanner();return false;}
  if(saveBusy){alert('Hay un guardado en curso. Espera a que termine antes de cambiar datos.');return false}
  saveBusy=true;const wasInert=document.body.inert;if(blockUI)document.body.inert=true;
  try{
@@ -379,6 +382,12 @@ async function save(backup=false,releaseSnapshot=undefined,{blockUI=true}={}){
   }
   alert(storageProblem);return false;
  }finally{saveBusy=false;if(blockUI)document.body.inert=wasInert}
+}
+function showRecoveryReadOnlyBanner(){
+ if(!bootReady||!recoveryReadOnly)return;
+ let banner=document.getElementById('recoveryReadOnlyBanner');
+ if(!banner){banner=document.createElement('div');banner.id='recoveryReadOnlyBanner';banner.className='card';banner.setAttribute('role','status');banner.style.border='2px solid #b7791f';banner.style.margin='12px';document.querySelector('.app')?.prepend(banner)}
+ banner.textContent=recoveryReadOnlyReason+' Puedes consultar tus entrenamientos e historial. Los cambios quedan deshabilitados: no se guardará nada ni se modificará ninguna copia hasta resolver la comparación.';
 }
 function showStorageRecovery(){
  const main=$('#main');$('#nav').classList.add('hidden');document.querySelector('.top-actions')?.classList.add('hidden');
@@ -1874,7 +1883,7 @@ function updateWorkoutDock(session){
 function updateFloatingTimer(){const box=$('#floatingTimer');if(!box)return;const remaining=getRemaining();const visible=bootReady&&page==='workout'&&db.activeSession?.status==='active';box.classList.toggle('hidden',!visible);document.body.classList.toggle('gl-timer-visible',visible);if(!visible)return;$('#floatingTimerDigits').textContent=formatTime(remaining);const label=$('#floatingTimerLabel'),status=remaining===0?'Descanso terminado':timer.paused?'En pausa':'Descanso';if(label.textContent!==status)label.textContent=status;const toggle=$('#floatingTimerToggle'),actionLabel=timerPrimaryLabel();if(toggle.textContent!==actionLabel)toggle.textContent=actionLabel;$('#floatingTimerRestart').classList.toggle('hidden',!timer.running);$('#floatingTimerSubtract').disabled=remaining===0;$('#floatingTimerAdd').disabled=remaining>=3600}
 function tick(){if(!bootReady)return;if(timer.running){timer.remaining=getRemaining();if(timer.remaining<=0){timer.running=false;timer.paused=false;timer.remaining=0;timer.end=0;soundRestEnd();try{if(navigator.vibrate)navigator.vibrate([250,120,250])}catch(e){}if(page==='timer')render()}}if(page==='timer'){const digits=$('#timerDigits');if(digits)digits.textContent=formatTime(getRemaining())}const btn=$('[data-action="open-timer"]');if(btn)btn.textContent='⏱ Descanso '+(timer.running?formatTime(getRemaining()):timer.remaining===0?'· Terminado':'');updateFloatingTimer()}
 function editUnused(){}
-$('#floatingTimerToggle').onclick=()=>action({dataset:{action:'timer-toggle'}});$('#floatingTimerRestart').onclick=()=>action({dataset:{action:'timer-reset'}});$('#floatingTimerSubtract').onclick=()=>action({dataset:{action:'timer-add',seconds:'-30'}});$('#floatingTimerAdd').onclick=()=>action({dataset:{action:'timer-add',seconds:'30'}});$('#floatingTimerOpen').onclick=()=>go('timer');$('#quickResume').onclick=()=>{if(bootReady)resumeWorkout()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});(async()=>{const config=readProConfig(),templates=fetchRoutineDefinitions(),catalogBuild=currentCatalogBuild();if(!await load()){showStorageRecovery();return}await loadProConfig(config);await syncExternalCatalog(catalogBuild);await syncExternalTemplates(templates);if(storageProblem){showStorageRecovery();return}$('#nav').innerHTML=GymUI.navMarkup();bootReady=true;render();showPrivacyNotice()})().catch(e=>{storageProblem=String(e);showStorageRecovery()});if('serviceWorker' in navigator&&location.protocol!=='file:'){
+$('#floatingTimerToggle').onclick=()=>action({dataset:{action:'timer-toggle'}});$('#floatingTimerRestart').onclick=()=>action({dataset:{action:'timer-reset'}});$('#floatingTimerSubtract').onclick=()=>action({dataset:{action:'timer-add',seconds:'-30'}});$('#floatingTimerAdd').onclick=()=>action({dataset:{action:'timer-add',seconds:'30'}});$('#floatingTimerOpen').onclick=()=>go('timer');$('#quickResume').onclick=()=>{if(bootReady)resumeWorkout()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});(async()=>{const config=readProConfig(),templates=fetchRoutineDefinitions(),catalogBuild=currentCatalogBuild();if(!await load()){showStorageRecovery();return}await loadProConfig(config);if(!recoveryReadOnly){await syncExternalCatalog(catalogBuild);await syncExternalTemplates(templates)}if(storageProblem){showStorageRecovery();return}$('#nav').innerHTML=GymUI.navMarkup();bootReady=true;render();showRecoveryReadOnlyBanner();showPrivacyNotice()})().catch(e=>{storageProblem=String(e);showStorageRecovery()});if('serviceWorker' in navigator&&location.protocol!=='file:'){
  const warmImages=worker=>{
   if(!worker)return;
   const warm=()=>worker.postMessage({type:'gymlog-warm-illustrations'});
