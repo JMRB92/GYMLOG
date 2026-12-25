@@ -41,11 +41,14 @@ async function runTests(html){
   return {app,localStorage,sessionStorage};
  }
  const raw=JSON.stringify(fixture);
- let sim=fakeDB(),base={raw,revision:1,savedAt:'2026-12-25T00:00:00.000Z'};sim.seed('current',base);
+ let sim=fakeDB(),base={raw,revision:1,savedAt:'2026-12-25T00:00:00.000Z'};sim.seed('current',base);for(let i=0;i<5;i++)sim.seed('backup-'+i,{...base,revision:i+2});sim.seed('before-release-v3',{...base,revision:9});sim.seed('backupIndex',{slots:5});
  const legacyData={...fixture,sessions:[...fixture.sessions,{id:'legacy-session',status:'completed',exercises:[]}]};
  const legacyRaw=JSON.stringify(legacyData),beforeDb=sim.snapshot();
  let legacyHarness=harness(sim,legacyRaw),legacyBefore=legacyHarness.localStorage.snapshot();
  check('Datos legacy detectados sin migrarse a IndexedDB',await legacyHarness.app.load()&&legacyHarness.app.readOnly&&!JSON.parse(sim.raw('current').raw).sessions.some(x=>x.id==='legacy-session')&&sim.snapshot()===beforeDb);
+ const sessionOnly=harness(sim,null,legacyRaw),sessionBefore=sessionOnly.sessionStorage.snapshot(),sessionDbBefore=sim.snapshot();
+ check('Datos legacy en SessionStorage tampoco se migran',await sessionOnly.app.load()&&sessionOnly.app.readOnly&&sessionOnly.sessionStorage.getItem('gymlog_db')===legacyRaw&&sessionOnly.sessionStorage.snapshot()===sessionBefore&&sim.snapshot()===sessionDbBefore);
+
  check('LocalStorage legacy permanece byte por byte intacto',legacyHarness.localStorage.snapshot()===legacyBefore&&legacyHarness.localStorage.getItem('gymlog_db')===legacyRaw);
  check('El historial actual sigue visible sin mezclar el origen legacy',legacyHarness.app.db.sessions.length===1&&legacyHarness.app.db.sessions[0].id==='s1');
  check('La lectura de LocalStorage sigue permitida en modo protegido',legacyHarness.localStorage.getItem('gymlog_db')===legacyRaw);
@@ -76,7 +79,7 @@ async function runTests(html){
  check('Temporizador pausado conserva tiempo',b.timerFromRecord({running:false,end:1000,remaining:42},6000).remaining===42);
  check('Temporizador inválido recupera valor seguro',b.timerFromRecord({running:true,end:'mal',remaining:-1},6000).remaining===120);
  b.timer.running=true;b.timer.end=Date.now()+90000;check('Temporizador guardado junto con el estado',await b.save()&&JSON.parse(sim.raw('current').raw).restTimer.running);
- const reopened=harness(sim,raw);check('Recarga real del modelo de sesión y temporizador',await reopened.load()&&reopened.timer.running&&reopened.timer.remaining>0&&reopened.db.sessions.length===3);
+ const reopened=harness(sim,null).app;check('Recarga real del modelo de sesión y temporizador',await reopened.load()&&reopened.timer.running&&reopened.timer.remaining>0&&reopened.db.sessions.length===3);
  sim=fakeDB();a=harness(sim,'{malformed');check('JSON legado dañado no se sobrescribe',!await a.app.load()&&!sim.raw('current'));
  sim=fakeDB();a=harness(sim,JSON.stringify({library:[],routines:[]}));check('Estructura incompleta bloqueada',!await a.app.load()&&!sim.raw('current'));
  sim=fakeDB(false);a=harness(sim,null).app;check('Instalación nueva crea solo su propia base vacía',await a.load()&&a.db.sessions.length===0&&sim.hasDB());
