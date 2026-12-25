@@ -138,9 +138,9 @@ test('Arranque completo de GYM LOG en Chromium: detecta pantalla en blanco y err
   page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text())});
   page.on('requestfailed',r=>{if(r.url().startsWith(origin))failedRequests.push({url:r.url(),error:r.failure()?.errorText})});
   page.on('response',r=>{if(r.url().startsWith(origin)&&r.status()>=400)badResponses.push({url:r.url(),status:r.status()})});
-  await page.goto(origin,{waitUntil:'domcontentloaded',timeout:30000});
+  await page.goto(origin+'/manifest.webmanifest',{waitUntil:'domcontentloaded',timeout:30000});
   await seedGymStorage(page);
-  await page.reload({waitUntil:'domcontentloaded',timeout:30000});
+  await page.goto(origin,{waitUntil:'domcontentloaded',timeout:30000});
   let startupWaitError=null;
   try{await page.waitForFunction(()=>document.querySelector('#nav')?.children.length>0||document.querySelector('#recoveryReason')?.textContent?.length>0,null,{timeout:60000})}catch(error){startupWaitError=error.message}
   await page.waitForTimeout(1000);
