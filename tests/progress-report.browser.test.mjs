@@ -197,9 +197,9 @@ test('Service worker 3.009 conserva el shell y permite arrancar sin conexión',a
   context=await browser.newContext();
   const page=await context.newPage();
   const pageErrors=[];page.on('pageerror',e=>pageErrors.push(e.message));
-  await page.goto(origin,{waitUntil:'domcontentloaded',timeout:30000});
+  await page.goto(origin+'/manifest.webmanifest',{waitUntil:'domcontentloaded',timeout:30000});
   await seedGymStorage(page);
-  await page.reload({waitUntil:'domcontentloaded',timeout:30000});
+  await page.goto(origin,{waitUntil:'domcontentloaded',timeout:30000});
   await page.evaluate(()=>navigator.serviceWorker.ready);
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:30000});
   const cacheKeys=await page.evaluate(()=>caches.keys());
