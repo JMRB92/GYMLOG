@@ -124,19 +124,24 @@ function assertGymStorageScope(){
  if(location.hostname==='jmrb92.github.io'&&location.pathname!=='/GYMLOG'&&!location.pathname.startsWith('/GYMLOG/'))
   throw Error('GYM LOG ha bloqueado el almacenamiento: la ruta no corresponde a esta aplicación.');
 }
-async function openGymStore(factory,name='gymlog-v2-production'){
+async function openGymStore(factory,name='gymlog-v2-production',{createIfMissing=false}={}){
  assertGymStorageScope();
  if(name!==GYM_STORAGE_IDENTITY.database)throw Error('Identificador de almacenamiento de GYM LOG no válido.');
- // Nunca abrir con versión ni crear una base durante el arranque/recuperación.
- // Primero comprobamos que ya existe; si el navegador no permite inventariarla,
- // nos detenemos antes de tocar IndexedDB.
  if(typeof factory.databases!=='function')throw Error('Este navegador no permite comprobar de forma segura si la base de datos existe. No se ha abierto ni creado ninguna base.');
  let inventory;
  try{inventory=await factory.databases()}catch(e){throw Error('No se pudo inventariar IndexedDB de forma segura. No se ha abierto ni creado ninguna base. '+(e?.message||''))}
- if(!Array.isArray(inventory)||!inventory.some(item=>item.name===name))throw Error('La base de datos de GYM LOG no existe en este almacenamiento. No se ha creado ninguna base.');
+ if(!Array.isArray(inventory))throw Error('El inventario de IndexedDB no es válido. No se ha abierto ni creado ninguna base.');
+ const exists=inventory.some(item=>item.name===name);
+ if(!exists&&!createIfMissing)throw Error('La base de datos de GYM LOG no existe en este almacenamiento. Se han detectado datos antiguos; no se ha creado ni migrado ninguna base.');
  return new Promise((resolve,reject)=>{
-  const req=factory.open(name);
-  req.onupgradeneeded=()=>{try{req.transaction?.abort()}catch{};reject(Error('La base de datos cambió durante la comprobación. Se ha cancelado la apertura para evitar crear o modificar su esquema.'))};
+  // Solo una instalación realmente vacía puede crear el esquema inicial.
+  // Si ya había base, se abre sin versión y cualquier onupgradeneeded se aborta.
+  const req=exists?factory.open(name):factory.open(name,1);
+  req.onupgradeneeded=()=>{
+   if(exists){try{req.transaction?.abort()}catch{};reject(Error('La base de datos cambió durante la comprobación. Se ha cancelado la apertura para evitar modificar su esquema.'));return}
+   try{const d=req.result;if(!d.objectStoreNames.contains('records'))d.createObjectStore('records')}
+   catch(e){try{req.transaction?.abort()}catch{};reject(Error('No se pudo crear el almacén inicial de GYM LOG: '+(e?.message||'')))}
+  };
   req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('Otra pestaña bloquea la base de datos.'));
   req.onsuccess=()=>{const d=req.result;d.onversionchange=()=>d.close();if(!d.objectStoreNames.contains('records')){const stores=Array.from(d.objectStoreNames||[]);d.close();reject(Error('La base de datos existente no contiene el almacén records. Almacenes detectados: '+(stores.join(', ')||'ninguno')+'. No se ha modificado el esquema.'));return}resolve(d)};
  });
@@ -301,14 +306,17 @@ function mergeLegacyGymData(target,source){
  return added;
 }
 async function load(){
+ let legacyRaw=null;
+ try{legacyRaw=readLegacyGymData(localStorage)}catch(e){}
+ if(legacyRaw===null){try{legacyRaw=readLegacyGymData(sessionStorage)}catch(e){}}
  try{
-  storeConnection=await openGymStore(indexedDB);
+  // Crear IndexedDB solo cuando no existe ninguna base y tampoco hay datos legacy.
+  // Si hay datos antiguos sin una base actual, se abre recuperación sin migrarlos.
+  storeConnection=await openGymStore(indexedDB,GYM_STORAGE_IDENTITY.database,{createIfMissing:legacyRaw===null});
   const startup=await readGymStartup(storeConnection);
   const {existing,checked}=startup;
   recoveryCandidates=startup.candidates||[];
-  let legacyRaw=null,legacyData=null,legacyAdded=null;
-  try{legacyRaw=readLegacyGymData(localStorage)}catch(e){}
-  if(legacyRaw===null){try{legacyRaw=readLegacyGymData(sessionStorage)}catch(e){}}
+  let legacyData=null,legacyAdded=null;
   if(legacyRaw!==null)recoveryCandidates.push({key:'legacy-localStorage',record:{raw:legacyRaw,revision:0,savedAt:null}});
   recoveryRaw=existing?existing.raw:legacyRaw;
   if(legacyRaw!==null){
