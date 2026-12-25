@@ -5,6 +5,22 @@ import {spawnSync} from 'node:child_process';
 import {createServer} from 'node:http';
 import {chromium} from 'playwright';
 
+async function seedGymStorage(page,fixture={version:1,library:[],routines:[],sessions:[],activeSession:null,settings:{unit:'kg'}}){
+ await page.evaluate(fixture=>new Promise((resolve,reject)=>{
+  const req=indexedDB.open('gymlog-v2-production',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('records');
+  req.onerror=()=>reject(req.error);
+  req.onsuccess=()=>{
+   const db=req.result;
+   if(!db.objectStoreNames.contains('records')){db.close();reject(Error('records store missing'));return}
+   const tx=db.transaction('records','readwrite');
+   tx.objectStore('records').put({revision:0,raw:JSON.stringify(fixture),savedAt:new Date().toISOString()},'current');
+   tx.oncomplete=()=>{db.close();resolve()};
+   tx.onabort=()=>{db.close();reject(tx.error)};
+  };
+ }),fixture);
+}
+
 test('Chromium descarga el PDF real generado por el módulo de progreso',async()=>{
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
  const start=html.indexOf('function download('),end=html.indexOf(String.fromCharCode(10),start);
@@ -123,6 +139,8 @@ test('Arranque completo de GYM LOG en Chromium: detecta pantalla en blanco y err
   page.on('requestfailed',r=>{if(r.url().startsWith(origin))failedRequests.push({url:r.url(),error:r.failure()?.errorText})});
   page.on('response',r=>{if(r.url().startsWith(origin)&&r.status()>=400)badResponses.push({url:r.url(),status:r.status()})});
   await page.goto(origin,{waitUntil:'domcontentloaded',timeout:30000});
+  await seedGymStorage(page);
+  await page.reload({waitUntil:'domcontentloaded',timeout:30000});
   let startupWaitError=null;
   try{await page.waitForFunction(()=>document.querySelector('#nav')?.children.length>0||document.querySelector('#recoveryReason')?.textContent?.length>0,null,{timeout:60000})}catch(error){startupWaitError=error.message}
   await page.waitForTimeout(1000);
@@ -180,6 +198,8 @@ test('Service worker 3.009 conserva el shell y permite arrancar sin conexión',a
   const page=await context.newPage();
   const pageErrors=[];page.on('pageerror',e=>pageErrors.push(e.message));
   await page.goto(origin,{waitUntil:'domcontentloaded',timeout:30000});
+  await seedGymStorage(page);
+  await page.reload({waitUntil:'domcontentloaded',timeout:30000});
   await page.evaluate(()=>navigator.serviceWorker.ready);
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:30000});
   const cacheKeys=await page.evaluate(()=>caches.keys());
