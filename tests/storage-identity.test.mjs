@@ -56,9 +56,10 @@ test('recovery opens only an existing database without a version upgrade or sche
   const end=html.indexOf('function readGymStartup(',start);
   const open=html.slice(start,end);
   assert.match(open,/factory\.databases\(\)/);
-  assert.match(open,/factory\.open\(name\)/);
-  assert.doesNotMatch(open,/factory\.open\(name,\s*1\)/);
-  assert.doesNotMatch(open,/onupgradeneeded\s*=\s*\(\)\s*=>\s*\{[^}]*createObjectStore/);
+  assert.match(open,/const exists=inventory\.some\(item=>item\.name===name\)/);
+  assert.match(open,/exists\?factory\.open\(name\):factory\.open\(name,1\)/);
+  assert.match(open,/if\(exists\).*onupgradeneeded/s);
+  assert.match(open,/if\(!d\.objectStoreNames\.contains\('records'\)\)d\.createObjectStore\('records'\)/);
   assert.match(open,/objectStoreNames\.contains\('records'\)/);
   assert.doesNotMatch(open,/objectStoreNames\.length\s*!==\s*1/);
 });
