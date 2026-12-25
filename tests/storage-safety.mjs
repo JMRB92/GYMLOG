@@ -60,7 +60,7 @@ async function runTests(html){
  let redactBlocked=false;try{await legacyHarness.app.redactInternalPhotos(sim.connection,1)}catch{redactBlocked=true}
  check('redactInternalPhotos queda bloqueada antes de abrir una transacción',redactBlocked&&sim.snapshot()===beforeDb);
  check('save no altera current ni las copias durante recuperación',!await legacyHarness.app.save()&&sim.snapshot()===beforeDb);
- sim=fakeDB();sim.seed('current',base);let normal=harness(sim,null),a=normal.app,normalLoaded=await a.load();if(!normalLoaded)throw Error('Arranque normal falló: '+a.problem);check('Arranque normal conserva la base actual',!a.readOnly&&a.db.sessions.length===1);
+ sim=fakeDB();sim.seed('current',base);sim.seed('release-v3-checked',true);let normal=harness(sim,null),a=normal.app,normalLoaded=await a.load();if(!normalLoaded)throw Error('Arranque normal falló: '+a.problem);check('Arranque normal conserva la base actual',!a.readOnly&&a.db.sessions.length===1);
  let b=harness(sim,null).app;const secondLoaded=await b.load();check('Segunda apertura conserva datos sin reescribir',secondLoaded&&b.db.sessions.length===1&&b.revision===1&&sim.raw('current').revision===1);
  b.db.sessions.push({id:'s2'});check('Nueva pestaña guarda una revisión nueva',await b.save()&&sim.raw('current').revision===2&&JSON.parse(sim.raw('current').raw).sessions.length===2);
  a.db.sessions.push({id:'stale'});check('Pestaña obsoleta no sobrescribe nueva revisión',!await a.save()&&!JSON.parse(sim.raw('current').raw).sessions.some(x=>x.id==='stale'));
