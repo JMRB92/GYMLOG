@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>GYM LOG · Exportación forense</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#10151d;color:#eef2f7}
+body{margin:0;padding:24px;max-width:900px;margin-inline:auto;line-height:1.55}
+.card{background:#1a2330;border:1px solid #354255;border-radius:14px;padding:20px;margin:16px 0}
+h1{font-size:1.55rem;margin:.2rem 0 1rem}h2{font-size:1.1rem}
+.warning{border-color:#b7791f;background:#332814}.ok{border-color:#287c58}
+button{background:#4b83dc;color:white;border:0;border-radius:9px;padding:13px 18px;font-weight:700;font-size:1rem;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+label{display:flex;gap:12px;align-items:flex-start;margin:16px 0}
+input{margin-top:5px;transform:scale(1.2)}
+small,.muted{color:#b6c2d2}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0d1219;padding:12px;border-radius:8px}
+ul{padding-left:22px}
+</style>
+</head>
+<body>
+<main>
+<h1>GYM LOG — exportación forense de solo lectura</h1>
+<p class="muted">Herramienta independiente. No carga index.html, no ejecuta el arranque normal de GYM LOG y no restaura datos.</p>
+<section class="card warning">
+<h2>Precaución: Service Worker 3.007</h2>
+<p>El Service Worker actualmente publicado intercepta las navegaciones de su ámbito y puede actualizar la caché de index.html incluso al abrir una página auxiliar. Para respetar la condición de no modificar cachés, <strong>no abras esta página hasta haber activado el bypass del Service Worker antes de navegar a ella</strong>.</p>
+<p>Usa una pestaña normal del mismo perfil de Chrome que contiene los datos originales. No uses la ventana instalada de la PWA. El procedimiento para activar el bypass sin abrir GYM LOG debe prepararse por separado; esta herramienta no puede verificar desde JavaScript que el bypass está activo.</p>
+</section>
+<section class="card">
+<h2>Alcance de la exportación</h2>
+<ul>
+<li>IndexedDB <code>gymlog-v2-production</code>, store <code>records</code>: todos los registros existentes, incluyendo current, backup-0…backup-4, before-release-v3, backupIndex y release-v3-checked.</li>
+<li>localStorage <code>gymlog_db</code>.</li>
+<li>sessionStorage <code>gymlog_db</code>, si existe.</li>
+<li>SHA-256 por registro/valor y un informe comparativo descriptivo, sin elegir una copia ganadora.</li>
+</ul>
+<p>La base solo se abre después de confirmar su existencia mediante <code>indexedDB.databases()</code>. La lectura usa una transacción <code>readonly</code> y operaciones <code>getAllKeys()</code>/<code>getAll()</code>.</p>
+</section>
+<section class="card">
+<label><input id="preflight" type="checkbox"> <span>He activado el bypass del Service Worker antes de navegar a esta página y estoy en el perfil del navegador que contiene los datos originales.</span></label>
+<button id="export" disabled>Leer y descargar copias forenses</button>
+<p id="status" role="status" aria-live="polite" class="muted">No se ha leído ningún dato todavía.</p>
+<div id="summary"></div>
+</section>
+</main>
+<script type="module">
+import {collectForensicSnapshot} from './forensic-export.js';
+const $=id=>document.getElementById(id);
+$('preflight').addEventListener('change',()=>{$('export').disabled=!$('preflight').checked});
+function download(text,name){
+ const blob=new Blob([text],{type:'application/json;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+$('export').addEventListener('click',async()=>{
+ $('export').disabled=true;$('status').textContent='Leyendo almacenamiento en modo de solo lectura…';$('summary').replaceChildren();
+ try{
+  if(location.origin!=='https://jmrb92.github.io'||!location.pathname.startsWith('/GYMLOG/tools/'))throw Error('Origen o ruta no autorizados. No se ha leído ningún almacenamiento.');
+  const result=await collectForensicSnapshot({indexedDB,localStorage,sessionStorage,crypto});
+  const stamp=new Date().toISOString().replace(/[:.]/g,'-');
+  download(JSON.stringify(result.bundle,null,2),'gymlog-forensic-bundle-'+stamp+'.json');
+  download(JSON.stringify(result.comparison,null,2),'gymlog-forensic-comparison-'+stamp+'.json');
+  const p=document.createElement('pre');
+  p.textContent=JSON.stringify({indexedDB:result.bundle.indexedDB,integrity:result.integrity,sourceCount:result.bundle.candidates.length,comparisonSources:result.comparison.summaries.length},null,2);
+  $('summary').append(p);
+  $('status').textContent='Exportación generada. Conserva los dos archivos originales sin editarlos. No se ha restaurado nada.';
+ }catch(error){$('status').textContent='Exportación detenida: '+(error?.message||String(error));}
+ finally{$('export').disabled=!$('preflight').checked;}
+});
+</script>
+</body>
+</html>
