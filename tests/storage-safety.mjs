@@ -3,16 +3,25 @@ async function runTests(html){
  const results=[];const check=(name,c)=>{if(!c)throw Error('FALLO: '+name);results.push(name)};
  const script=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(x=>x.includes('function openGymStore('));if(!script)throw Error('Script principal ausente');new Function(script);check('Sintaxis completa',true);
  // Adaptador de IndexedDB simulado: las transacciones se serializan y los abortos no alteran el almacén.
- function fakeDB(){
-  let records=new Map(),tail=Promise.resolve(),fail=false;
-  const connection={objectStoreNames:{contains(name){return name==='records'},length:1},close(){},transaction(){
+ function fakeDB(initiallyExists=true){
+  let records=new Map(),tail=Promise.resolve(),fail=false,exists=initiallyExists;
+  const connection={objectStoreNames:{contains(name){return name==='records'},length:1},createObjectStore(){return {}},close(){},transaction(){
    let resolveTail;const predecessor=tail;tail=new Promise(r=>resolveTail=r);
    let state,pending=0,aborted=false,finished=false;
    const tx={error:null,abort(){aborted=true;},objectStore(){return {get(key){return request(()=>state.get(key))},getAllKeys(){return request(()=>[...state.keys()])},put(value,key){return request(()=>{if(fail){fail=false;tx.error=Error('cuota');tx.abort();return}state.set(key,JSON.parse(JSON.stringify(value)))})}}}};
    function request(fn){const req={};pending++;predecessor.then(()=>{if(!state)state=new Map(records);if(!aborted){req.result=fn();if(!aborted)req.onsuccess?.()}pending--;if(!pending&&!finished){finished=true;if(aborted)tx.onabort?.();else{records=state;tx.oncomplete?.()}resolveTail()}});return req}
    return tx;
   }};
-  return {connection,fail(){fail=true},raw:key=>records.get(key),factory:{async databases(){return [{name:'gymlog-v2-production'}]},open(){const req={result:connection};Promise.resolve().then(()=>req.onsuccess?.());return req}}};
+  const factory={
+   async databases(){return exists?[{name:'gymlog-v2-production'}]:[]},
+   open(name,version){
+    const req={result:connection,transaction:{abort(){req.aborted=true}}};
+    if(!exists&&version===1){exists=true;Promise.resolve().then(()=>{req.onupgradeneeded?.();if(!req.aborted)req.onsuccess?.()})}
+    else Promise.resolve().then(()=>req.onsuccess?.());
+    return req;
+   }
+  };
+  return {connection,fail(){fail=true},raw:key=>records.get(key),hasDB:()=>exists,factory};
  }
  const first=script.indexOf('const GYM_STORAGE_IDENTITY_KEY='),last=script.indexOf('function showStorageRecovery()',first);
  const core=script.slice(first,last);
@@ -45,7 +54,8 @@ async function runTests(html){
  const reopened=harness(sim,raw);check('Recarga real del modelo de sesión y temporizador',await reopened.load()&&reopened.timer.running&&reopened.timer.remaining>0&&reopened.db.sessions.length===3);
  sim=fakeDB();a=harness(sim,'{malformed');check('JSON legado dañado no se sobrescribe',!await a.load()&&!sim.raw('current'));
  sim=fakeDB();a=harness(sim,JSON.stringify({library:[],routines:[]}));check('Estructura incompleta bloqueada',!await a.load()&&!sim.raw('current'));
- sim=fakeDB();a=harness(sim,null);check('Instalación nueva',await a.load()&&a.db.sessions.length===0);
+ sim=fakeDB(false);a=harness(sim,null);check('Instalación nueva crea solo su propia base vacía',await a.load()&&a.db.sessions.length===0&&sim.hasDB());
+ sim=fakeDB(false);a=harness(sim,raw);check('Datos legacy sin base actual bloquean creación y migración',!await a.load()&&!sim.hasDB()&&a.problem.includes('no existe'));
  const move=script.slice(script.indexOf("else if(a==='move-session-ex')"),script.indexOf("else if(a==='remove-session-ex')"));
  const db={activeSession:{exercises:[{id:"a"},{id:"b"}]},routines:[{days:[{exercises:[{id:"a"},{id:"b"}]}]}]};
  await new Function("db","b","a","save","render","return (async()=>{if(false){}"+move+"})()")(db,{dataset:{ex:"a",dir:"1"}},"move-session-ex",async()=>true,()=>{});
