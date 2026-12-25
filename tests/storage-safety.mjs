@@ -21,19 +21,44 @@ async function runTests(html){
     return req;
    }
   };
-  return {connection,fail(){fail=true},raw:key=>records.get(key),hasDB:()=>exists,factory};
+  return {connection,fail(){fail=true},raw:key=>records.get(key),seed(key,value){records.set(key,JSON.parse(JSON.stringify(value)))},snapshot(){return JSON.stringify([...records.entries()].sort(([a],[b])=>a.localeCompare(b)))},hasDB:()=>exists,factory};
  }
  const first=script.indexOf('const GYM_STORAGE_IDENTITY_KEY='),last=script.indexOf('function showStorageRecovery()',first);
  const core=script.slice(first,last);
  const fixture={version:1,library:[{id:'ex1',name:'Press'}],routines:[{id:'r1',name:'Personal',days:[{id:'d1',exercises:[]}]}],sessions:[{id:'s1',status:'completed',exercises:[{exerciseId:'ex1',sets:[{weight:60,reps:12,completed:true}]}]}],activeSession:{id:'a1',status:'active'},settings:{unit:'kg'}};
- function harness(sim,legacy){
-  const localStorage={getItem(){return legacy},setItem(){throw Error('No debe tocar LocalStorage')}};
+ function harness(sim,legacy,sessionLegacy=null){
+  class Storage{
+   constructor(value){this.values=new Map();if(value!==null)this.values.set('gymlog_db',value)}
+   getItem(key){return this.values.has(key)?this.values.get(key):null}
+   setItem(key,value){this.values.set(key,String(value))}
+   removeItem(key){this.values.delete(key)}
+   clear(){this.values.clear()}
+   snapshot(){return JSON.stringify([...this.values.entries()].sort(([a],[b])=>a.localeCompare(b)))}
+  }
+  const localStorage=new Storage(legacy),sessionStorage=new Storage(sessionLegacy);
   const document={body:{inert:false},getElementById(){return null}};
-  return new Function('indexedDB','localStorage','document','alert','console',`let db,timer={running:false,end:0,remaining:120};const seed=()=>db={library:[],routines:[],sessions:[],settings:{}};const normalizeDatabase=()=>{};const getRemaining=()=>timer.running?Math.max(0,(timer.end-Date.now())/1000):timer.remaining;const sessionStorage={getItem:()=>null};${core};return {load,save,readGymState,commitGymState,validateGymData,timerFromRecord,moveToTrash,restoreFromTrash,get db(){return db},get revision(){return storeRevision},get problem(){return storageProblem},get failed(){return failedRaw},get timer(){return timer}}`)(sim.factory,localStorage,document,()=>{},{error(){}});
+  const app=new Function('indexedDB','localStorage','sessionStorage','Storage','document','alert','console',`let db,timer={running:false,end:0,remaining:120};const seed=()=>db={library:[],routines:[],sessions:[],settings:{}};const normalizeDatabase=()=>{};const getRemaining=()=>timer.running?Math.max(0,(timer.end-Date.now())/1000):timer.remaining;${core};return {load,save,readGymState,commitGymState,redactInternalPhotos,validateGymData,timerFromRecord,moveToTrash,restoreFromTrash,get db(){return db},get revision(){return storeRevision},get problem(){return storageProblem},get failed(){return failedRaw},get timer(){return timer},get readOnly(){return recoveryReadOnly}}`)(sim.factory,localStorage,sessionStorage,Storage,document,()=>{},{error(){}});
+  return {app,localStorage,sessionStorage};
  }
- let sim=fakeDB(),raw=JSON.stringify(fixture),a=harness(sim,raw);
- check('Migración del historial, peso, rutina y sesión pendiente',await a.load()&&a.db.sessions[0].exercises[0].sets[0].weight===60&&a.db.routines[0].id==='r1'&&a.db.activeSession.id==='a1'&&sim.raw('current').revision===1);
- let b=harness(sim,raw);const secondLoaded=await b.load();check('Segunda apertura conserva datos sin duplicar ni reescribir',secondLoaded&&b.db.sessions.length===1&&b.revision===1&&sim.raw('current').revision===1);
+ const raw=JSON.stringify(fixture);
+ let sim=fakeDB(),base={raw,revision:1,savedAt:'2026-12-25T00:00:00.000Z'};sim.seed('current',base);
+ const legacyData={...fixture,sessions:[...fixture.sessions,{id:'legacy-session',status:'completed',exercises:[]}]};
+ const legacyRaw=JSON.stringify(legacyData),beforeDb=sim.snapshot();
+ let legacyHarness=harness(sim,legacyRaw),legacyBefore=legacyHarness.localStorage.snapshot();
+ check('Datos legacy detectados sin migrarse a IndexedDB',await legacyHarness.app.load()&&legacyHarness.app.readOnly&&!JSON.parse(sim.raw('current').raw).sessions.some(x=>x.id==='legacy-session')&&sim.snapshot()===beforeDb);
+ check('LocalStorage legacy permanece byte por byte intacto',legacyHarness.localStorage.snapshot()===legacyBefore&&legacyHarness.localStorage.getItem('gymlog_db')===legacyRaw);
+ check('El historial actual sigue visible sin mezclar el origen legacy',legacyHarness.app.db.sessions.length===1&&legacyHarness.app.db.sessions[0].id==='s1');
+ check('La lectura de LocalStorage sigue permitida en modo protegido',legacyHarness.localStorage.getItem('gymlog_db')===legacyRaw);
+ for(const action of [()=>legacyHarness.localStorage.setItem('x','y'),()=>legacyHarness.localStorage.removeItem('gymlog_db'),()=>legacyHarness.localStorage.clear(),()=>legacyHarness.sessionStorage.setItem('x','y'),()=>legacyHarness.sessionStorage.removeItem('x'),()=>legacyHarness.sessionStorage.clear(),()=>sim.connection.transaction('records','readwrite')]){
+  let blocked=false;try{action()}catch{blocked=true}if(!blocked)throw Error('Se permitió una escritura en modo de recuperación');
+ }
+ check('LocalStorage y SessionStorage bloquean setItem, removeItem y clear',legacyHarness.localStorage.snapshot()===legacyBefore&&legacyHarness.sessionStorage.snapshot()==='[]');
+ check('IndexedDB bloquea transacciones readwrite y permite readonly',(()=>{let blocked=false;try{sim.connection.transaction('records','readwrite')}catch{blocked=true}return blocked&&!!sim.connection.transaction('records','readonly')&&sim.snapshot()===beforeDb})());
+ let redactBlocked=false;try{await legacyHarness.app.redactInternalPhotos(sim.connection,1)}catch{redactBlocked=true}
+ check('redactInternalPhotos queda bloqueada antes de abrir una transacción',redactBlocked&&sim.snapshot()===beforeDb);
+ check('save no altera current ni las copias durante recuperación',!await legacyHarness.app.save()&&sim.snapshot()===beforeDb);
+ sim=fakeDB();sim.seed('current',base);let normal=harness(sim,null),a=normal.app;check('Arranque normal conserva la base actual',await a.load()&&!a.readOnly&&a.db.sessions.length===1);
+ let b=harness(sim,null).app;const secondLoaded=await b.load();check('Segunda apertura conserva datos sin reescribir',secondLoaded&&b.db.sessions.length===1&&b.revision===1&&sim.raw('current').revision===1);
  b.db.sessions.push({id:'s2'});check('Nueva pestaña guarda una revisión nueva',await b.save()&&sim.raw('current').revision===2&&JSON.parse(sim.raw('current').raw).sessions.length===2);
  a.db.sessions.push({id:'stale'});check('Pestaña obsoleta no sobrescribe nueva revisión',!await a.save()&&!JSON.parse(sim.raw('current').raw).sessions.some(x=>x.id==='stale'));
  b.db.sessions.push({id:'s3'});sim.fail();check('Cuota agotada aborta sin perder versión persistida',!await b.save()&&sim.raw('current').revision===2&&JSON.parse(sim.raw('current').raw).sessions.length===2&&JSON.parse(b.failed).sessions.length===3);
@@ -52,10 +77,10 @@ async function runTests(html){
  check('Temporizador inválido recupera valor seguro',b.timerFromRecord({running:true,end:'mal',remaining:-1},6000).remaining===120);
  b.timer.running=true;b.timer.end=Date.now()+90000;check('Temporizador guardado junto con el estado',await b.save()&&JSON.parse(sim.raw('current').raw).restTimer.running);
  const reopened=harness(sim,raw);check('Recarga real del modelo de sesión y temporizador',await reopened.load()&&reopened.timer.running&&reopened.timer.remaining>0&&reopened.db.sessions.length===3);
- sim=fakeDB();a=harness(sim,'{malformed');check('JSON legado dañado no se sobrescribe',!await a.load()&&!sim.raw('current'));
- sim=fakeDB();a=harness(sim,JSON.stringify({library:[],routines:[]}));check('Estructura incompleta bloqueada',!await a.load()&&!sim.raw('current'));
- sim=fakeDB(false);a=harness(sim,null);check('Instalación nueva crea solo su propia base vacía',await a.load()&&a.db.sessions.length===0&&sim.hasDB());
- sim=fakeDB(false);a=harness(sim,raw);check('Datos legacy sin base actual bloquean creación y migración',!await a.load()&&!sim.hasDB()&&a.problem.includes('no existe'));
+ sim=fakeDB();a=harness(sim,'{malformed');check('JSON legado dañado no se sobrescribe',!await a.app.load()&&!sim.raw('current'));
+ sim=fakeDB();a=harness(sim,JSON.stringify({library:[],routines:[]}));check('Estructura incompleta bloqueada',!await a.app.load()&&!sim.raw('current'));
+ sim=fakeDB(false);a=harness(sim,null).app;check('Instalación nueva crea solo su propia base vacía',await a.load()&&a.db.sessions.length===0&&sim.hasDB());
+ sim=fakeDB(false);a=harness(sim,raw).app;check('Datos legacy sin base actual bloquean creación y migración',!await a.load()&&!sim.hasDB()&&a.problem.includes('no existe'));
  const move=script.slice(script.indexOf("else if(a==='move-session-ex')"),script.indexOf("else if(a==='remove-session-ex')"));
  const db={activeSession:{exercises:[{id:"a"},{id:"b"}]},routines:[{days:[{exercises:[{id:"a"},{id:"b"}]}]}]};
  await new Function("db","b","a","save","render","return (async()=>{if(false){}"+move+"})()")(db,{dataset:{ex:"a",dir:"1"}},"move-session-ex",async()=>true,()=>{});
