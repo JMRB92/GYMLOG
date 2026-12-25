@@ -388,7 +388,7 @@ async function load(){
   const brandNew=!existing&&legacyRaw===null&&indexedBackups.length===0;
   if(brandNew){persistedRaw=null;return true}
   const normalized=existing||recoveryRaw!==null?JSON.stringify(db):null;
-  const imported=legacyAdded&&Object.values(legacyAdded).some(n=>n>0);
+  const imported=false;
   if(existing&&checked&&normalized===existing.raw&&!imported){persistedRaw=existing.raw;return true}
   const backup=existing?!!imported||normalized!==existing.raw:recoveryRaw!==null&&normalized!==recoveryRaw;
   const snapshot=existing?(checked?undefined:existing.raw):recoveryRaw;
