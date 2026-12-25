@@ -9,6 +9,7 @@ on:
       - 'tests/storage-recovery.test.mjs'
       - 'tests/storage-diagnostic.test.mjs'
       - 'tests/storage-safety.mjs'
+      - 'tests/storage-recovery.browser.test.mjs'
       - 'tests/storage-identity.test.mjs'
       - '.github/workflows/storage-recovery-tests.yml'
   pull_request:
@@ -33,3 +34,9 @@ jobs:
           node-version: '22'
       - name: Test backup discovery, preservation and recovery safeguards
         run: node --test tests/storage-recovery.test.mjs tests/storage-diagnostic.test.mjs tests/storage-identity.test.mjs && node tests/storage-safety.mjs
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Verify native browser storage write barriers
+        run: node --test tests/storage-recovery.browser.test.mjs
