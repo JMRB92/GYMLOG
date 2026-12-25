@@ -50,3 +50,20 @@ test('GYM LOG visible version and cache are advanced for the guarded release',()
   assert.match(html,/Versión 3\.009/);
   assert.match(sw,/gymlog-production-v3\.009/);
 });
+
+test('recovery opens only an existing database without a version upgrade or schema mutation',()=>{
+  const start=html.indexOf('async function openGymStore(');
+  const end=html.indexOf('function readGymStartup(',start);
+  const open=html.slice(start,end);
+  assert.match(open,/factory\.databases\(\)/);
+  assert.match(open,/factory\.open\(name\)/);
+  assert.doesNotMatch(open,/factory\.open\(name,\s*1\)/);
+  assert.doesNotMatch(open,/onupgradeneeded\s*=\s*\(\)\s*=>\s*\{[^}]*createObjectStore/);
+  assert.match(open,/objectStoreNames\.contains\('records'\)/);
+  assert.doesNotMatch(open,/objectStoreNames\.length\s*!==\s*1/);
+});
+test('recovery bundle remains downloadable when no candidates could be read',()=>{
+  assert.match(html,/diagnostic:\{problem:storageProblem/);
+  assert.match(html,/recoverBundle'\)\.disabled=false/);
+  assert.match(html,/Descargar informe del error/);
+});
