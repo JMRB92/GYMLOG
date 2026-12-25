@@ -20,6 +20,7 @@ on:
       - 'tests/storage-recovery.test.mjs'
       - 'tests/storage-diagnostic.test.mjs'
       - 'tests/storage-safety.mjs'
+      - 'tests/storage-recovery.browser.test.mjs'
       - 'tests/storage-identity.test.mjs'
       - '.github/workflows/storage-recovery-tests.yml'
 permissions:
