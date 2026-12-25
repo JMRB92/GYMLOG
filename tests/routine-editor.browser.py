@@ -67,13 +67,18 @@ def verify_reorder(browser,viewport):
     context=browser.new_context(viewport=viewport,service_workers="block")
     page=context.new_page()
     errors=[]
-    page.on("pageerror",lambda error: errors.append(str(error)))
-    page.on("console",lambda message: errors.append('console: '+message.text) if message.type=='error' else None)
+    stage=["initial navigation"]
+    page.on("pageerror",lambda error: errors.append(stage[0]+": pageerror: "+str(error)))
+    page.on("console",lambda message: errors.append(stage[0]+': console: '+message.text) if message.type=='error' else None)
     page.on("dialog",lambda dialog: dialog.accept())
     page.goto(BASE)
+    stage[0]="seed IndexedDB"
     seed_storage(page,FIXTURE)
+    stage[0]="first reload"
     page.reload()
+    stage[0]="initial app ready"
     ready(page)
+    stage[0]="open routine editor"
     open_editor(page)
     if viewport["width"] <= 600:
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), viewport
@@ -125,6 +130,7 @@ def verify_reorder(browser,viewport):
     expect(page.locator('#daysEdit [data-move-ex="0"][data-direction="-1"]')).to_be_disabled()
     expect(page.locator('#daysEdit [data-move-ex="2"][data-direction="1"]')).to_be_disabled()
 
+    stage[0]="save routine"
     page.locator('#saveRoutine').click()
     page.wait_for_selector('[data-action="routine-edit"][data-id="test-routine"]')
     saved=state(page)
@@ -136,8 +142,11 @@ def verify_reorder(browser,viewport):
     for key in ["exerciseId","sets","reps","rest","notes","variant","metric","targetRir"]:
         assert moved.get(key)==original.get(key),(key,moved.get(key),original.get(key))
 
+    stage[0]="reload after saved routine"
     page.reload()
+    stage[0]="ready after reload"
     ready(page)
+    stage[0]="reopen routine editor"
     open_editor(page)
     assert names(page)==["Press B","Press A","Remo C"]
     assert not errors,errors
