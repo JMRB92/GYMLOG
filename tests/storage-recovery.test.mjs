@@ -83,3 +83,15 @@ test('reordenar el día 2 al primer puesto conserva sus datos y no altera el ori
  assert.deepEqual(next[0],days[1]);
  assert.deepEqual(days.map(day=>day.id),['d1','d2']);
 });
+
+test('si current parece menos completo que una copia, permite consulta protegida sin guardar ni sincronizar',()=>{
+ assert.ok(script.includes("recoveryReadOnly=true"));
+ assert.ok(script.includes("persistedRaw=existing.raw"));
+ assert.ok(script.includes("return true;"),'El arranque debe continuar en modo de consulta');
+ const saveStart=script.indexOf('async function save(');
+ const saveEnd=script.indexOf('function showRecoveryReadOnlyBanner(',saveStart);
+ const saveSource=script.slice(saveStart,saveEnd);
+ assert.ok(saveSource.includes('if(recoveryReadOnly){showRecoveryReadOnlyBanner();return false;}'));
+ assert.ok(script.includes("if(!recoveryReadOnly){await syncExternalCatalog(catalogBuild);await syncExternalTemplates(templates)}"));
+ assert.ok(script.includes("Los cambios quedan deshabilitados"));
+});
