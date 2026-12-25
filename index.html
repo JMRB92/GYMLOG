@@ -237,6 +237,7 @@ function commitGymState(connection,expected,raw,{backup=false,releaseSnapshot=un
 }
 function redactInternalPhotos(connection,expected){
  assertGymStorageScope();
+ if(recoveryReadOnly){showRecoveryReadOnlyBanner();return Promise.reject(Error('Operación bloqueada: GYM LOG está en modo de recuperación de solo lectura.'));}
  return new Promise((resolve,reject)=>{const tx=connection.transaction('records','readwrite'),store=tx.objectStore('records'),identity=store.get(GYM_STORAGE_IDENTITY_KEY);let removed=0,error=null;tx.oncomplete=()=>resolve(removed);tx.onabort=()=>reject(error||tx.error||Error('Operación cancelada'));tx.onerror=()=>{};
  identity.onsuccess=()=>{try{const marker=identity.result;if(marker&&(marker.app!==GYM_STORAGE_IDENTITY.app||marker.environment!==GYM_STORAGE_IDENTITY.environment||marker.database!==GYM_STORAGE_IDENTITY.database))throw Error('La base de datos pertenece a otra aplicación.');if(!marker)throw Error('La identidad del almacenamiento todavía no está verificada. Guarda primero los datos para inicializar la protección.');const req=store.get('current');req.onsuccess=()=>{try{if(req.result?.revision!==expected)throw Error('Los datos han cambiado en otra pestaña');validateGymData(req.result.raw);for(let i=0;i<5;i++){const slot='backup-'+i,read=store.get(slot);read.onsuccess=()=>{try{if(!read.result)return;const data=validateGymData(read.result.raw);if(Array.isArray(data.photos)&&data.photos.length){removed+=data.photos.length;data.photos=[];store.put({...read.result,raw:JSON.stringify(data)},slot)}}catch(e){error=e;tx.abort()}}}}catch(e){error=e;tx.abort()}}}catch(e){error=e;tx.abort()}};
  });
@@ -281,6 +282,27 @@ function restoreFromTrash(data,kind,id){
  data[key].push(data.trash[index].item);data.trash.splice(index,1);return true;
 }
 let persistedRaw=null,recoveryRaw=null,recoveryCandidates=[],storageProblem='',storeConnection=null,storeRevision=0,saveBusy=false,bootReady=false,failedRaw=null,recoveryReadOnly=false,recoveryReadOnlyReason='';
+function installRecoveryReadOnlyGuards(connection){
+ const deny=()=>{throw Error('GYM LOG está en modo de recuperación de solo lectura. No se permiten escrituras en el almacenamiento local.')};
+ if(typeof Storage!=='undefined'){
+  for(const method of ['setItem','removeItem','clear']){
+   const original=Storage.prototype[method];
+   if(typeof original!=='function'||original.__gymlogReadOnlyGuard)continue;
+   const guarded=function(...args){if(recoveryReadOnly)deny();return original.apply(this,args)};
+   Object.defineProperty(guarded,'__gymlogReadOnlyGuard',{value:true});
+   Object.defineProperty(Storage.prototype,method,{configurable:true,writable:true,value:guarded});
+  }
+ }
+ if(connection&&!connection.__gymlogReadOnlyGuard){
+  const original=connection.transaction.bind(connection);
+  Object.defineProperty(connection,'transaction',{configurable:true,value:function(...args){
+   const mode=typeof args[1]==='string'?args[1]:'readonly';
+   if(recoveryReadOnly&&mode!=='readonly')deny();
+   return original(...args);
+  }});
+  Object.defineProperty(connection,'__gymlogReadOnlyGuard',{value:true});
+ }
+}
 function readLegacyGymData(storage){
  return storage.getItem('gymlog_db');
 }
@@ -316,18 +338,13 @@ async function load(){
   const startup=await readGymStartup(storeConnection);
   const {existing,checked}=startup;
   recoveryCandidates=startup.candidates||[];
-  let legacyData=null,legacyAdded=null;
   if(legacyRaw!==null)recoveryCandidates.push({key:'legacy-localStorage',record:{raw:legacyRaw,revision:0,savedAt:null}});
   recoveryRaw=existing?existing.raw:legacyRaw;
-  if(legacyRaw!==null){
-   try{legacyData=validateGymData(legacyRaw)}
-   catch(e){if(!existing)throw e;}
-  }
   if(existing){
+   // La fuente legacy se conserva como candidata: nunca se fusiona ni se migra automáticamente.
    db=validateGymData(existing.raw);storeRevision=existing.revision;
-   if(legacyData)legacyAdded=mergeLegacyGymData(db,legacyData);
   }else{
-   if(legacyRaw===null)seed();else db=legacyData||validateGymData(legacyRaw);
+   if(legacyRaw===null)seed();else db=validateGymData(legacyRaw);
   }
   normalizeDatabase({legacyActiveFallback:!db.routines.some(r=>typeof r.active==='boolean')});
   if(!Array.isArray(db.trash))db.trash=[];
@@ -345,8 +362,16 @@ async function load(){
     recoveryReadOnly=true;
     recoveryReadOnlyReason='Modo de consulta protegido: una o más copias internas parecen contener registros que no están en current. No se ha restaurado ni modificado ninguna copia.';
     persistedRaw=existing.raw;
+    installRecoveryReadOnlyGuards(storeConnection);
     return true;
    }
+  }
+  if(legacyRaw!==null){
+   recoveryReadOnly=true;
+   recoveryReadOnlyReason='Modo de consulta protegido: se han detectado datos legacy en LocalStorage o SessionStorage. Se conservan como candidato independiente; no se fusionan, migran ni sobrescriben.';
+   persistedRaw=existing?.raw??null;
+   installRecoveryReadOnlyGuards(storeConnection);
+   return true;
   }
   const brandNew=!existing&&legacyRaw===null&&indexedBackups.length===0;
   if(brandNew){persistedRaw=null;return true}
