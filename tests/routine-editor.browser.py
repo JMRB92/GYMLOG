@@ -17,6 +17,21 @@ FIXTURE={
  "settings":{"unit":"kg","backupReminder":{"mode":"never","until":0}}
 }
 
+def seed_storage(page, fixture):
+    page.evaluate("""fixture => new Promise((resolve,reject)=>{
+      const req=indexedDB.open('gymlog-v2-production',1);
+      req.onupgradeneeded=()=>req.result.createObjectStore('records');
+      req.onerror=()=>reject(req.error);
+      req.onsuccess=()=>{
+        const db=req.result;
+        if(!db.objectStoreNames.contains('records')){db.close();reject(Error('records store missing'));return;}
+        const tx=db.transaction('records','readwrite');
+        tx.objectStore('records').put({revision:0,raw:JSON.stringify(fixture),savedAt:new Date().toISOString()},'current');
+        tx.oncomplete=()=>{db.close();resolve()};
+        tx.onabort=()=>{db.close();reject(tx.error)};
+      };
+    })""", fixture)
+
 def ready(page):
     try:
         page.wait_for_selector('#nav [data-page="home"]',timeout=30000)
@@ -28,7 +43,7 @@ def ready(page):
 
 def state(page):
     return page.evaluate("""() => new Promise((resolve,reject)=>{
-      const req=indexedDB.open('gymlog-v2-production',1);
+      const req=indexedDB.open('gymlog-v2-production');
       req.onerror=()=>reject(req.error);
       req.onsuccess=()=>{
         const db=req.result,tx=db.transaction('records','readonly');
@@ -50,13 +65,14 @@ def names(page):
 
 def verify_reorder(browser,viewport):
     context=browser.new_context(viewport=viewport,service_workers="block")
-    context.add_init_script("localStorage.setItem('gymlog_db',"+json.dumps(json.dumps(FIXTURE))+");")
     page=context.new_page()
     errors=[]
     page.on("pageerror",lambda error: errors.append(str(error)))
     page.on("console",lambda message: errors.append('console: '+message.text) if message.type=='error' else None)
     page.on("dialog",lambda dialog: dialog.accept())
     page.goto(BASE)
+    seed_storage(page,FIXTURE)
+    page.reload()
     ready(page)
     open_editor(page)
     if viewport["width"] <= 600:
@@ -130,10 +146,11 @@ def verify_reorder(browser,viewport):
 def verify_doblej(browser,day_index,exercise_name,expected_sets):
     context=browser.new_context(viewport={"width":390,"height":844},service_workers="block")
     empty_fixture={**FIXTURE,"routines":[]}
-    context.add_init_script("localStorage.setItem('gymlog_db',"+json.dumps(json.dumps(empty_fixture))+");")
     page=context.new_page()
     page.on("dialog",lambda dialog: dialog.accept())
     page.goto(BASE)
+    seed_storage(page,empty_fixture)
+    page.reload()
     ready(page)
     page.locator('#nav [data-page="routines"]').click()
     page.locator('[data-action="choose-start"][data-id="v9qglsh2mw4twqx2"]').click()
