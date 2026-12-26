@@ -4,7 +4,9 @@ on:
     branches: [fix/phase3-forensic-recovery-20261226]
     paths:
       - 'js/forensic-recovery.mjs'
+      - 'js/concurrent-merge.js'
       - 'tests/forensic-recovery.test.mjs'
+      - 'tests/concurrent-merge.test.mjs'
       - 'index.html'
       - 'tests/storage-recovery.test.mjs'
       - 'tests/legacy-retirement.test.mjs'
@@ -31,4 +33,4 @@ jobs:
         with:
           node-version: '22'
       - name: Test deep recovery, provenance, duplicates and tombstones
-        run: node --test tests/forensic-recovery.test.mjs tests/storage-recovery.test.mjs tests/legacy-retirement.test.mjs
+        run: node --test tests/forensic-recovery.test.mjs tests/concurrent-merge.test.mjs tests/storage-recovery.test.mjs tests/legacy-retirement.test.mjs
