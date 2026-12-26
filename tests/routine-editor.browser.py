@@ -208,11 +208,11 @@ def make_concurrent_fixture(two_routines=False):
 
 def boot_with_fixture(context,fixture):
     first=context.new_page()
-    first.on("dialog",lambda dialog: dialog.accept())
     first.goto(BASE+"manifest.webmanifest")
     seed_storage(first,fixture)
     first.goto(BASE)
     ready(first)
+    first.wait_for_timeout(900)
     return first
 
 def verify_concurrent_tabs(browser):
@@ -221,7 +221,7 @@ def verify_concurrent_tabs(browser):
     fixture=make_concurrent_fixture(two_routines=True)
     first=boot_with_fixture(context,fixture)
     second=context.new_page()
-    second.goto(BASE);ready(second)
+    second.goto(BASE);ready(second);second.wait_for_timeout(500)
     dialogs=[]
     first.on("dialog",lambda dialog:(dialogs.append(dialog.message),dialog.accept()))
     second.on("dialog",lambda dialog:(dialogs.append(dialog.message),dialog.accept()))
