@@ -29,6 +29,11 @@ test('una copia con sesiones, rutinas u otros registros adicionales bloquea el a
  assert.equal(compare(JSON.stringify({sessions:[{id:'old-session'}]}),{sessions:[]}),true);
  assert.equal(compare(JSON.stringify({routines:[{id:'old-routine'}]}),{routines:[]}),true);
  assert.equal(compare(JSON.stringify({sessions:[{id:'same'}]}),{sessions:[{id:'same'}]}),false);
+ const current={sessions:[{id:'same',exercises:[{id:'ex',sets:[{id:'set-1',weight:10,reps:10}]}]}]};
+ assert.equal(compare(JSON.stringify({sessions:[{id:'same',exercises:[{id:'ex',sets:[{id:'set-1',weight:10,reps:10},{id:'set-2',weight:12,reps:8}]}]}]}),current),true);
+ assert.equal(compare(JSON.stringify({sessions:[{id:'same',exercises:[{id:'ex',sets:[{id:'set-1',weight:12,reps:10}]}]}]}),current),true);
+ assert.equal(compare(JSON.stringify({sessions:[{id:'same',notes:'conflicting note'}]}),{sessions:[{id:'same',notes:'original note'}]}),true);
+ assert.equal(compare(JSON.stringify({sessions:[{id:'same',exercises:[{id:'ex',sets:[{id:'set-1',weight:10,reps:10}]}]}]}),current),false);
 });
 test('si faltan current pero quedan copias, no se crea una partida nueva',()=>{
  assert.ok(script.includes('if(!existing&&indexedBackups.length)'));
