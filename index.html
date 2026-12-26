@@ -20,6 +20,7 @@
 <script src="js/coach.js"></script>
 <script src="js/privacy.js"></script>
 <script src="js/food.js?v=rc2"></script>
+<script src="js/concurrent-merge.js"></script>
 <script>
 (()=>{'use strict';
 const releasePath=/^\/GYMLOG(?:\/index\.html|\/)?$/;
@@ -231,7 +232,12 @@ function commitGymState(connection,expected,raw,{backup=false,releaseSnapshot=un
         const previous=req.result??null;
         if(!marker&&previous)validateGymData(previous.raw);
         if(!marker)store.put(GYM_STORAGE_IDENTITY,GYM_STORAGE_IDENTITY_KEY);
-    if((previous?.revision??0)!==expected){error=Error('Otra pestaña ha cambiado los datos. Descarga una copia y vuelve a abrir la aplicación.');tx.abort();return}
+    if((previous?.revision??0)!==expected){
+     const merge=window.GymLogConcurrentMerge?.mergeConcurrentGymData;
+     const merged=typeof merge==='function'?merge(persistedRaw,raw,previous?.raw):{ok:false,conflicts:[{path:"root",reason:"No está disponible el motor de fusión concurrente."}]};
+     if(!merged.ok){const detail=merged.conflicts.slice(0,4).map(item=>item.path).join(', ');error=Error('Se detectaron cambios simultáneos incompatibles. No se ha sobrescrito la versión guardada. Conflictos: '+detail+'. Descarga los cambios locales y vuelve a resolverlos.');tx.abort();return}
+     raw=JSON.stringify(merged.data);expected=previous?.revision??0;
+    }
     const revision=expected+1;
     result={revision,raw,savedAt:new Date().toISOString()};
     if(previous&&(backup||revision%10===0)){
@@ -425,9 +431,12 @@ async function save(backup=false,releaseSnapshot=undefined,{blockUI=true}={}){
  try{
   if(!Array.isArray(db.trash))db.trash=[];
   db.restTimer={running:timer.running,end:timer.end,remaining:getRemaining(),duration:timer.duration,open:!!timer.open,hidden:!!timer.hidden,paused:!!timer.paused};
-  const raw=JSON.stringify(db);failedRaw=raw;
+  let raw=JSON.stringify(db);failedRaw=raw;
   const result=await commitGymState(storeConnection,storeRevision,raw,{backup,releaseSnapshot});
-  storeRevision=result.revision;persistedRaw=raw;failedRaw=null;storageProblem='';
+  const concurrentMerge=result.raw!==raw;
+  if(concurrentMerge){db=validateGymData(result.raw);raw=result.raw}
+  storeRevision=result.revision;persistedRaw=result.raw;failedRaw=null;storageProblem='';
+  if(concurrentMerge&&bootReady)render();
   document.getElementById('saveProblemBanner')?.remove();return true;
  }catch(e){
   storageProblem='No se han guardado los cambios de forma permanente. Descarga una copia antes de cerrar. '+(e?.message||'');
