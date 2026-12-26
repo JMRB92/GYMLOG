@@ -5,6 +5,10 @@ on:
     paths:
       - 'js/forensic-recovery.mjs'
       - 'tests/forensic-recovery.test.mjs'
+      - 'index.html'
+      - 'tests/storage-recovery.test.mjs'
+      - 'index.html'
+      - 'tests/storage-recovery.test.mjs'
       - '.github/workflows/forensic-recovery-tests.yml'
   pull_request:
     branches: [main]
@@ -23,4 +27,4 @@ jobs:
         with:
           node-version: '22'
       - name: Test deep recovery, provenance, duplicates and tombstones
-        run: node --test tests/forensic-recovery.test.mjs
+        run: node --test tests/forensic-recovery.test.mjs tests/storage-recovery.test.mjs
