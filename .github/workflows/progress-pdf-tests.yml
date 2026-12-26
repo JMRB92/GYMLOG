@@ -16,6 +16,7 @@ on:
       - 'index.html'
       - '.github/workflows/progress-pdf-tests.yml'
   pull_request:
+    types: [opened, synchronize, reopened, edited]
     branches:
       - main
     paths:
