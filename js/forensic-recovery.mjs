@@ -144,6 +144,9 @@ function mergeValue(a,b,path,sourceA,sourceB,conflicts,provenance,entityType,id)
     const out=[];
     if(bothHaveIds){
       const left=new Map(a.map(x=>[identityOf(x),x])), right=new Map(b.map(x=>[identityOf(x),x]));
+      const sharedLeft=a.map(identityOf).filter(k=>right.has(k));
+      const sharedRight=b.map(identityOf).filter(k=>left.has(k));
+      if(stable(sharedLeft)!==stable(sharedRight)) conflicts.push({entityType,id,path:path+"[order]",values:[{source:sourceA,value:sharedLeft},{source:sourceB,value:sharedRight}]});
       const order=[...a.map(identityOf),...b.map(identityOf).filter(k=>!left.has(k))];
       for(const key of order){
         if(left.has(key)&&right.has(key)) out.push(mergeValue(left.get(key),right.get(key),path+"[id="+key+"]",sourceA,sourceB,conflicts,provenance,entityType,id));
