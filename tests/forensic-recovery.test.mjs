@@ -63,3 +63,11 @@ test("candidate preserves source-level fields and provenance for every merged re
  const p=r.candidate.data.sessions_provenance.find(x=>x.id==="s1");
  assert.ok(p.provenance["$.notes"].includes("A"));
 });
+
+test("reordered exercises or sets with shared IDs are flagged instead of silently reordered",()=>{
+ const a=snap("A",{sessions:[{id:"s1",exercises:[{id:"e1",sets:[{id:"set1",reps:10},{id:"set2",reps:8}]},{id:"e2",sets:[]}]}]});
+ const b=snap("B",{sessions:[{id:"s1",exercises:[{id:"e2",sets:[]},{id:"e1",sets:[{id:"set2",reps:8},{id:"set1",reps:10}]}]}]});
+ const r=analyzeSnapshots([a,b]);
+ assert.equal(r.entities.sessions.active.length,0);
+ assert.ok(r.conflicts.some(x=>x.path.endsWith("[order]")));
+});
