@@ -169,15 +169,32 @@ function readGymStartup(connection){
 function recoveryContainsAdditionalData(raw,current){
  try{
   const candidate=typeof raw==='string'?JSON.parse(raw):raw;
-  if(!candidate||typeof candidate!=='object')return false;
-  for(const field of ['sessions','routines','measurements','photos','plans']){
-   const source=Array.isArray(candidate[field])?candidate[field]:[];
-   const existing=Array.isArray(current?.[field])?current[field]:[];
-   const ids=new Set(existing.map(item=>item?.id).filter(Boolean));
-   if(source.some(item=>item?.id&&!ids.has(item.id))||source.length>existing.length)return true;
+  if(!candidate||typeof candidate!=='object'||!current||typeof current!=='object')return false;
+  const empty=value=>value===undefined||value===null||value===''||(Array.isArray(value)&&value.length===0)||(value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).length===0);
+  const differs=(source,existing)=>{
+   if(empty(source))return false;
+   if(empty(existing))return true;
+   if(Array.isArray(source)){
+    if(!Array.isArray(existing))return true;
+    if(source.length>existing.length)return true;
+    const keyed=[...source,...existing].every(item=>item&&typeof item==='object'&&!Array.isArray(item)&&item.id!==undefined&&item.id!==null&&item.id!=='');
+    if(keyed){
+     const byId=new Map(existing.map(item=>[String(item.id),item]));
+     return source.some(item=>!byId.has(String(item.id))||differs(item,byId.get(String(item.id))));
+    }
+    return source.some((item,index)=>index>=existing.length||differs(item,existing[index]));
+   }
+   if(source&&typeof source==='object'){
+    if(!existing||typeof existing!=='object'||Array.isArray(existing))return true;
+    return Object.keys(source).some(key=>differs(source[key],existing[key]));
+   }
+   return source!==existing;
+  };
+  for(const field of ['sessions','routines','measurements','photos','plans','library','athletes','assignments','coachReports','activeSession','trash','settings','nutrition']){
+   if(differs(candidate[field],current[field]))return true;
   }
-  return !!candidate.activeSession&&!current?.activeSession;
- }catch{return false}
+  return false;
+ }catch{return true}
 }
 function readGymState(connection,key='current'){
  assertGymStorageScope();
