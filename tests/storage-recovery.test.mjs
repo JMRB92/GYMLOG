@@ -104,7 +104,7 @@ test('si current parece menos completo que una copia, permite consulta protegida
 });
 
 test('el guardado fusiona ediciones concurrentes independientes y conserva la revisión remota',()=>{
- assert.ok(script.includes('<script src="js/concurrent-merge.js?v=1"></script>'));
+ assert.ok(html.includes('<script src="js/concurrent-merge.js?v=1"></script>'));
  assert.ok(script.includes('GymLogConcurrentMerge?.mergeConcurrentGymData'));
  assert.ok(script.includes('raw=JSON.stringify(merged.data);expected=previous?.revision??0'));
  const start=script.indexOf('async function save('),end=script.indexOf('function showRecoveryReadOnlyBanner(',start);
