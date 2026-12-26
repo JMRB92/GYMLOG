@@ -29,6 +29,13 @@ test('una copia con sesiones, rutinas u otros registros adicionales bloquea el a
  assert.equal(compare(JSON.stringify({sessions:[{id:'old-session'}]}),{sessions:[]}),true);
  assert.equal(compare(JSON.stringify({routines:[{id:'old-routine'}]}),{routines:[]}),true);
  assert.equal(compare(JSON.stringify({sessions:[{id:'same'}]}),{sessions:[{id:'same'}]}),false);
+ const current={sessions:[{id:'same',exercises:[{id:'ex',sets:[{id:'set-1',weight:10,reps:10}]}]}]};
+ assert.equal(compare(JSON.stringify({sessions:[{id:'same',exercises:[{id:'ex',sets:[{id:'set-1',weight:10,reps:10},{id:'set-2',weight:12,reps:8}]}]}]}),current),true);
+ assert.equal(compare(JSON.stringify({sessions:[{id:'same',exercises:[{id:'ex',sets:[{id:'set-1',weight:12,reps:10}]}]}]}),current),true);
+ assert.equal(compare(JSON.stringify({sessions:[{id:'same',notes:'conflicting note'}]}),{sessions:[{id:'same',notes:'original note'}]}),true);
+ assert.equal(compare(JSON.stringify({sessions:[{id:'same',exercises:[{id:'ex',sets:[{id:'set-1',weight:10,reps:10}]}]}]}),current),false);
+ const ordered={sessions:[{id:'same',exercises:[{id:'ex-1'},{id:'ex-2'}]}]};
+ assert.equal(compare(JSON.stringify({sessions:[{id:'same',exercises:[{id:'ex-2'},{id:'ex-1'}]}]}),ordered),true);
 });
 test('si faltan current pero quedan copias, no se crea una partida nueva',()=>{
  assert.ok(script.includes('if(!existing&&indexedBackups.length)'));
@@ -46,10 +53,10 @@ test('las actualizaciones de arranque conservan copia antes de normalizar curren
  assert.ok(script.includes('const snapshot=existing?(checked?undefined:existing.raw)'));
 });
 test('la caché PWA se actualiza sin borrar cachés de otras aplicaciones',()=>{
- assert.ok(html.includes('GYM LOG 3.009'));
- assert.ok(html.includes('Versión 3.009'));
- assert.ok(sw.includes('gymlog-production-v3.009-storage-identity-r1'));
- assert.ok(sw.includes("gymlog-production-v3.009-storage-identity-r1"));
+ assert.ok(html.includes('GYM LOG 3.010'));
+ assert.ok(html.includes('Versión 3.010'));
+ assert.ok(sw.includes('gymlog-production-v3.010-concurrent-merge-r1'));
+ assert.ok(sw.includes("gymlog-production-v3.010-concurrent-merge-r1"));
  assert.ok(!sw.includes('caches.delete('),'La actualización no debe borrar cachés anteriores.');
  assert.ok(!/(?:indexedDB|localStorage|sessionStorage)\\s*\\.\\s*(?:open|getItem|setItem|clear|deleteDatabase|removeItem)/i.test(sw),'El Service Worker no debe tocar datos de usuario.');
 });
@@ -94,4 +101,15 @@ test('si current parece menos completo que una copia, permite consulta protegida
  assert.ok(saveSource.includes('if(recoveryReadOnly){showRecoveryReadOnlyBanner();return false;}'));
  assert.ok(script.includes("if(!recoveryReadOnly){await syncExternalCatalog(catalogBuild);await syncExternalTemplates(templates)}"));
  assert.ok(script.includes("Los cambios quedan deshabilitados"));
+});
+
+test('el guardado fusiona ediciones concurrentes independientes y conserva la revisión remota',()=>{
+ assert.ok(html.includes('<script src="js/concurrent-merge.js?v=1"></script>'));
+ assert.ok(script.includes('GymLogConcurrentMerge?.mergeConcurrentGymData'));
+ assert.ok(script.includes('raw=JSON.stringify(merged.data);expected=previous?.revision??0'));
+ const start=script.indexOf('async function save('),end=script.indexOf('function showRecoveryReadOnlyBanner(',start);
+ const saveSource=script.slice(start,end);
+ assert.ok(saveSource.includes('persistedRaw=result.raw'));
+ assert.ok(saveSource.includes('if(concurrentMerge){db=validateGymData(result.raw);raw=result.raw}'));
+ assert.ok(!script.includes('Otra pestaña ha cambiado los datos. Descarga una copia y vuelve a abrir la aplicación.'));
 });

@@ -1,0 +1,37 @@
+name: GYM LOG forensic recovery tests
+on:
+  push:
+    branches: [fix/phase3-forensic-recovery-20261226]
+    paths:
+      - 'js/forensic-recovery.mjs'
+      - 'js/concurrent-merge.js'
+      - 'tests/forensic-recovery.test.mjs'
+      - 'tests/concurrent-merge.test.mjs'
+      - 'index.html'
+      - 'tests/storage-recovery.test.mjs'
+      - 'tests/legacy-retirement.test.mjs'
+      - 'GYM_LOG_v1.13_prueba.html'
+      - 'GYM_LOG_v1.14_prueba.html'
+      - 'GYM_LOG_v1.15_prueba.html'
+      - 'index.html'
+      - 'tests/storage-recovery.test.mjs'
+      - '.github/workflows/forensic-recovery-tests.yml'
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+    branches: [main]
+    paths:
+      - 'js/forensic-recovery.mjs'
+      - 'tests/forensic-recovery.test.mjs'
+      - '.github/workflows/forensic-recovery-tests.yml'
+permissions:
+  contents: read
+jobs:
+  forensic-recovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test deep recovery, provenance, duplicates and tombstones
+        run: node --test tests/forensic-recovery.test.mjs tests/concurrent-merge.test.mjs tests/storage-recovery.test.mjs tests/legacy-retirement.test.mjs

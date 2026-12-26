@@ -1,10 +1,13 @@
 name: Validar exportación PDF de progreso
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]
     branches: [main]
     paths:
       - 'index.html'
       - 'js/training.js'
+      - 'js/concurrent-merge.js'
+      - 'tests/concurrent-merge.test.mjs'
       - 'tests/training.test.mjs'
       - 'tests/routine-editor.browser.py'
       - 'js/progress-report.js'
@@ -31,8 +34,8 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/progress-report.test.mjs
-      - name: Ejecutar regresiones unitarias de entrenamiento y rutinas
-        run: node --test tests/training.test.mjs
+      - name: Ejecutar regresiones unitarias de entrenamiento, rutinas y concurrencia
+        run: node --test tests/training.test.mjs tests/concurrent-merge.test.mjs
       - name: Instalar Playwright y Chromium para el editor de rutinas
         run: |
           python -m pip install playwright

@@ -47,10 +47,10 @@ test('GYM LOG storage guard introduces no deletion or clearing',()=>{
 });
 
 test('GYM LOG visible version and cache are advanced for the guarded release',()=>{
-  assert.ok(html.includes('<title>GYM LOG 3.009</title>'));
+  assert.ok(html.includes('<title>GYM LOG 3.010</title>'));
   assert.match(html,/Versión 3\.009/);
   assert.match(sw,/gymlog-production-v3\.009/);
-  assert.ok(sw.includes('css/ui.css?v=version-footer-3.009'),'El shell offline debe incluir la hoja de estilos de la misma versión.');
+  assert.ok(sw.includes('css/ui.css?v=version-footer-3.010'),'El shell offline debe incluir la hoja de estilos de la misma versión.');
 });
 
 test('recovery opens only an existing database without a version upgrade or schema mutation',()=>{
