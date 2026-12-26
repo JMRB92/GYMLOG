@@ -17,6 +17,7 @@ on:
       - 'tests/storage-recovery.test.mjs'
       - '.github/workflows/forensic-recovery-tests.yml'
   pull_request:
+    types: [opened, synchronize, reopened, edited]
     branches: [main]
     paths:
       - 'js/forensic-recovery.mjs'
