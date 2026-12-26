@@ -5,6 +5,22 @@ import {spawnSync} from 'node:child_process';
 import {createServer} from 'node:http';
 import {chromium} from 'playwright';
 
+async function seedGymStorage(page,fixture={version:1,library:[],routines:[],sessions:[],activeSession:null,settings:{unit:'kg'}}){
+ await page.evaluate(fixture=>new Promise((resolve,reject)=>{
+  const req=indexedDB.open('gymlog-v2-production',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('records');
+  req.onerror=()=>reject(req.error);
+  req.onsuccess=()=>{
+   const db=req.result;
+   if(!db.objectStoreNames.contains('records')){db.close();reject(Error('records store missing'));return}
+   const tx=db.transaction('records','readwrite');
+   tx.objectStore('records').put({revision:0,raw:JSON.stringify(fixture),savedAt:new Date().toISOString()},'current');
+   tx.oncomplete=()=>{db.close();resolve()};
+   tx.onabort=()=>{db.close();reject(tx.error)};
+  };
+ }),fixture);
+}
+
 test('Chromium descarga el PDF real generado por el módulo de progreso',async()=>{
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
  const start=html.indexOf('function download('),end=html.indexOf(String.fromCharCode(10),start);
@@ -122,6 +138,7 @@ test('Arranque completo de GYM LOG en Chromium: detecta pantalla en blanco y err
   page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text())});
   page.on('requestfailed',r=>{if(r.url().startsWith(origin))failedRequests.push({url:r.url(),error:r.failure()?.errorText})});
   page.on('response',r=>{if(r.url().startsWith(origin)&&r.status()>=400)badResponses.push({url:r.url(),status:r.status()})});
+  // Primera visita real: no hay IndexedDB ni datos legacy; GYM LOG debe crear su base vacía.
   await page.goto(origin,{waitUntil:'domcontentloaded',timeout:30000});
   let startupWaitError=null;
   try{await page.waitForFunction(()=>document.querySelector('#nav')?.children.length>0||document.querySelector('#recoveryReason')?.textContent?.length>0,null,{timeout:60000})}catch(error){startupWaitError=error.message}
@@ -139,7 +156,7 @@ test('Arranque completo de GYM LOG en Chromium: detecta pantalla en blanco y err
   assert.ok(state.navItems>0||state.recovery,'el arranque debe terminar en aplicación o recuperación: '+JSON.stringify({state,startupWaitError,pageErrors,consoleErrors,failedRequests,badResponses}));
   assert.ok(state.navItems>0,'la navegación principal debe inicializarse: '+JSON.stringify({state,startupWaitError,pageErrors,consoleErrors}));
   assert.ok(state.mainHtmlLength>0,'la vista principal no debe quedar en blanco: '+JSON.stringify(state));
-  assert.equal(state.version,'v3.008','la interfaz debe mostrar la versión preparada para publicar');
+  assert.equal(state.version,'v3.009','la interfaz debe mostrar la versión preparada para publicar');
   assert.equal(state.recovery,null,'no debe entrar en recuperación de datos: '+JSON.stringify(state));
   assert.deepEqual(badResponses,[],'no debe haber recursos locales HTTP fallidos');
   assert.deepEqual(failedRequests,[],'no debe haber peticiones locales fallidas');
@@ -152,7 +169,7 @@ test('Arranque completo de GYM LOG en Chromium: detecta pantalla en blanco y err
 },{timeout:90000});
 
 
-test('Service worker 3.008 conserva el shell y permite arrancar sin conexión',async()=>{
+test('Service worker 3.009 conserva el shell y permite arrancar sin conexión',async()=>{
  const root=new URL('..',import.meta.url);
  const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.webmanifest':'application/manifest+json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp'};
  const {readFile:read,stat}=await import('node:fs/promises');
@@ -179,17 +196,19 @@ test('Service worker 3.008 conserva el shell y permite arrancar sin conexión',a
   context=await browser.newContext();
   const page=await context.newPage();
   const pageErrors=[];page.on('pageerror',e=>pageErrors.push(e.message));
+  await page.goto(origin+'/manifest.webmanifest',{waitUntil:'domcontentloaded',timeout:30000});
+  await seedGymStorage(page);
   await page.goto(origin,{waitUntil:'domcontentloaded',timeout:30000});
   await page.evaluate(()=>navigator.serviceWorker.ready);
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:30000});
   const cacheKeys=await page.evaluate(()=>caches.keys());
-  assert.ok(cacheKeys.includes('gymlog-production-v3.008-safe-auto-update-r1'),'el service worker instala la caché 3.008');
+  assert.ok(cacheKeys.includes('gymlog-production-v3.009-storage-identity-r1'),'el service worker instala la caché 3.009');
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded',timeout:30000});
   await page.waitForFunction(()=>document.querySelector('#nav')?.children.length>0,null,{timeout:60000});
   const state=await page.evaluate(()=>({nav:document.querySelectorAll('#nav > *').length,main:document.querySelector('#main')?.innerHTML?.length||0,version:document.querySelector('.version-tag')?.textContent||null}));
   assert.ok(state.nav>0&&state.main>0,'GYM LOG debe arrancar desde el shell cacheado: '+JSON.stringify(state));
-  assert.equal(state.version,'v3.008');
+  assert.equal(state.version,'v3.009');
   assert.deepEqual(pageErrors,[],'no debe haber excepciones al arrancar offline');
  }finally{
   if(context)await context.close();
@@ -198,4 +217,4 @@ test('Service worker 3.008 conserva el shell y permite arrancar sin conexión',a
  }
 },{timeout:90000});
 
-// GYM LOG 3.008: las aserciones de versión y caché se alinean con el service worker actualizado.
+// GYM LOG 3.009: las aserciones de versión y caché se alinean con el service worker actualizado.

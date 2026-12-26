@@ -46,10 +46,10 @@ test('las actualizaciones de arranque conservan copia antes de normalizar curren
  assert.ok(script.includes('const snapshot=existing?(checked?undefined:existing.raw)'));
 });
 test('la caché PWA se actualiza sin borrar cachés de otras aplicaciones',()=>{
- assert.ok(html.includes('GYM LOG 3.008'));
- assert.ok(html.includes('Versión 3.008'));
- assert.ok(sw.includes('gymlog-production-v3.008-safe-auto-update-r1'));
- assert.ok(sw.includes("gymlog-production-v3.008-safe-auto-update-r1"));
+ assert.ok(html.includes('GYM LOG 3.009'));
+ assert.ok(html.includes('Versión 3.009'));
+ assert.ok(sw.includes('gymlog-production-v3.009-storage-identity-r1'));
+ assert.ok(sw.includes("gymlog-production-v3.009-storage-identity-r1"));
  assert.ok(!sw.includes('caches.delete('),'La actualización no debe borrar cachés anteriores.');
  assert.ok(!/(?:indexedDB|localStorage|sessionStorage)\\s*\\.\\s*(?:open|getItem|setItem|clear|deleteDatabase|removeItem)/i.test(sw),'El Service Worker no debe tocar datos de usuario.');
 });
@@ -82,4 +82,16 @@ test('reordenar el día 2 al primer puesto conserva sus datos y no altera el ori
  assert.deepEqual(next.map(day=>day.id),['d2','d1']);
  assert.deepEqual(next[0],days[1]);
  assert.deepEqual(days.map(day=>day.id),['d1','d2']);
+});
+
+test('si current parece menos completo que una copia, permite consulta protegida sin guardar ni sincronizar',()=>{
+ assert.ok(script.includes("recoveryReadOnly=true"));
+ assert.ok(script.includes("persistedRaw=existing.raw"));
+ assert.ok(script.includes("return true;"),'El arranque debe continuar en modo de consulta');
+ const saveStart=script.indexOf('async function save(');
+ const saveEnd=script.indexOf('function showRecoveryReadOnlyBanner(',saveStart);
+ const saveSource=script.slice(saveStart,saveEnd);
+ assert.ok(saveSource.includes('if(recoveryReadOnly){showRecoveryReadOnlyBanner();return false;}'));
+ assert.ok(script.includes("if(!recoveryReadOnly){await syncExternalCatalog(catalogBuild);await syncExternalTemplates(templates)}"));
+ assert.ok(script.includes("Los cambios quedan deshabilitados"));
 });
