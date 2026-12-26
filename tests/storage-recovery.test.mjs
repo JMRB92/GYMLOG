@@ -102,3 +102,14 @@ test('si current parece menos completo que una copia, permite consulta protegida
  assert.ok(script.includes("if(!recoveryReadOnly){await syncExternalCatalog(catalogBuild);await syncExternalTemplates(templates)}"));
  assert.ok(script.includes("Los cambios quedan deshabilitados"));
 });
+
+test('el guardado fusiona ediciones concurrentes independientes y conserva la revisión remota',()=>{
+ assert.ok(script.includes('<script src="js/concurrent-merge.js"></script>'));
+ assert.ok(script.includes('GymLogConcurrentMerge?.mergeConcurrentGymData'));
+ assert.ok(script.includes('raw=JSON.stringify(merged.data);expected=previous?.revision??0'));
+ const start=script.indexOf('async function save('),end=script.indexOf('function showRecoveryReadOnlyBanner(',start);
+ const saveSource=script.slice(start,end);
+ assert.ok(saveSource.includes('persistedRaw=result.raw'));
+ assert.ok(saveSource.includes('if(concurrentMerge){db=validateGymData(result.raw);raw=result.raw}'));
+ assert.ok(!script.includes('Otra pestaña ha cambiado los datos. Descarga una copia y vuelve a abrir la aplicación.'));
+});
