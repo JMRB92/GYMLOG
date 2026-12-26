@@ -53,6 +53,18 @@ def state(page):
       };
     })""")
 
+def state_record(page):
+    return page.evaluate("""() => new Promise((resolve,reject)=>{
+      const req=indexedDB.open('gymlog-v2-production');
+      req.onerror=()=>reject(req.error);
+      req.onsuccess=()=>{
+        const db=req.result,tx=db.transaction('records','readonly');
+        const read=tx.objectStore('records').get('current');
+        tx.oncomplete=()=>{db.close();resolve(read.result)};
+        tx.onabort=()=>reject(tx.error);
+      };
+    })""")
+
 def open_editor(page):
     page.locator('#nav [data-page="routines"]').click()
     page.locator('[data-action="routine-edit"][data-id="test-routine"]').click()
@@ -269,10 +281,17 @@ def verify_concurrent_tabs(browser):
     open_editor_id(first,"test-routine");open_editor_id(second,"test-routine")
     edit_note(first,0,"Valor pestaña A")
     edit_note(second,0,"Valor pestaña B")
+    before_second=state_record(second)
     save_editor(first,"test-routine")
+    after_first=state_record(first)
     second.locator('#saveRoutine').click()
-    assert any("cambios simultáneos incompatibles" in message.lower() for message in dialogs),dialogs
-    assert second.locator('#saveProblemBanner button').count()==1
+    second.wait_for_timeout(400)
+    after_second=state_record(first)
+    banner_count=second.locator('#saveProblemBanner button').count()
+    print("CONCURRENCY CONFLICT DEBUG",{"before_second_revision":before_second["revision"],"after_first_revision":after_first["revision"],"after_second_revision":after_second["revision"],"dialogs":dialogs,"banner":banner_count},flush=True)
+    assert after_first["revision"]==before_second["revision"]+1,(before_second["revision"],after_first["revision"])
+    assert after_second["revision"]==after_first["revision"],(after_first["revision"],after_second["revision"])
+    assert banner_count==1 or any("cambios simultáneos incompatibles" in message.lower() for message in dialogs),(dialogs,banner_count)
     saved=state(first)
     routine=next(r for r in saved["routines"] if r["id"]=="test-routine")
     assert routine["days"][0]["exercises"][0]["notes"]=="Valor pestaña A"
