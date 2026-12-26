@@ -56,3 +56,10 @@ test("diagnostic export exposes each GYM LOG IndexedDB snapshot separately",asyn
  const sources=await parseSnapshotFile("diagnostic.json",JSON.stringify(diagnostic));
  assert.deepEqual(sources.map(x=>x.name),["diagnostic.json#IndexedDB/current","diagnostic.json#IndexedDB/backup-1","diagnostic.json#localStorage/gymlog_db"]);
 });
+
+test("candidate preserves source-level fields and provenance for every merged record",()=>{
+ const r=analyzeSnapshots([snap("A",{sessions:[{id:"s1",notes:"kept"}],settings:{unit:"kg"}})]);
+ assert.equal(r.candidate.rootVersions[0].fields.settings.unit,"kg");
+ const p=r.candidate.data.sessions_provenance.find(x=>x.id==="s1");
+ assert.ok(p.provenance["$.notes"].includes("A"));
+});
