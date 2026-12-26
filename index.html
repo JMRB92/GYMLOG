@@ -180,6 +180,10 @@ function recoveryContainsAdditionalData(raw,current){
     const keyed=[...source,...existing].every(item=>item&&typeof item==='object'&&!Array.isArray(item)&&item.id!==undefined&&item.id!==null&&item.id!=='');
     if(keyed){
      const byId=new Map(existing.map(item=>[String(item.id),item]));
+     const sourceIds=new Set(source.map(item=>String(item.id)));
+     const sharedSourceOrder=source.map(item=>String(item.id)).filter(id=>byId.has(id));
+     const sharedCurrentOrder=existing.map(item=>String(item.id)).filter(id=>sourceIds.has(id));
+     if(JSON.stringify(sharedSourceOrder)!==JSON.stringify(sharedCurrentOrder))return true;
      return source.some(item=>!byId.has(String(item.id))||differs(item,byId.get(String(item.id))));
     }
     return source.some((item,index)=>index>=existing.length||differs(item,existing[index]));
