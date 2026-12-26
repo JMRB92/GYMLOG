@@ -173,6 +173,11 @@ function mergeValue(a,b,path,sourceA,sourceB,conflicts,provenance,entityType,id)
   provenance[path]=[sourceA,sourceB];
   return clone(a);
 }
+function collectFieldProvenance(value,path,source,out) {
+  if(Array.isArray(value)){out[path]=[source];value.forEach((v,i)=>collectFieldProvenance(v,path+"["+i+"]",source,out));return;}
+  if(value&&typeof value==="object"){out[path]=[source];for(const [key,v] of Object.entries(value))collectFieldProvenance(v,path+"."+key,source,out);return;}
+  out[path]=[source];
+}
 function entityVersions(sources,field,tombstones,conflicts,duplicates) {
   const groups=new Map();
   for(const source of sources){
@@ -195,6 +200,7 @@ function entityVersions(sources,field,tombstones,conflicts,duplicates) {
     const tomb=tombstones.get(field+"|"+id)||[];
     const localConflicts=[];
     let merged=clone(versions[0].item), provenance={};
+    collectFieldProvenance(merged,"$",versions[0].source,provenance);
     for(let i=1;i<versions.length;i++){
       merged=mergeValue(merged,versions[i].item,"$",versions[0].source,versions[i].source,localConflicts,provenance,field,id);
     }
@@ -217,10 +223,11 @@ export function analyzeSnapshots(sources) {
     counts:Object.fromEntries(ENTITY_FIELDS.map(f=>[f,Array.isArray(s.data?.[f])?s.data[f].length:0])),
     trash:Array.isArray(s.data?.trash)?s.data.trash.length:0
   }));
-  const candidate={version:1,format:"gymlog-forensic-candidate",generatedAt:new Date().toISOString(),sources:sourceSummary,conflicts,duplicates,tombstones:[...tombstones.entries()].map(([key,items])=>({key,items})),data:{}};
+  const candidate={version:1,format:"gymlog-forensic-candidate",generatedAt:new Date().toISOString(),sources:sourceSummary,conflicts,duplicates,tombstones:[...tombstones.entries()].map(([key,items])=>({key,items})),rootVersions:valid.map(source=>({source:source.name,fields:Object.fromEntries(Object.entries(source.data).filter(([key])=>!ENTITY_FIELDS.includes(key)&&key!=="trash"&&key!=="_source").map(([key,value])=>[key,clone(value)]))})),data:{}};
   for(const field of ENTITY_FIELDS){
     candidate.data[field]=entities[field].active;
     candidate.data[field+"_quarantined"]=entities[field].quarantined;
+    candidate.data[field+"_provenance"]=entities[field].records.map(record=>({id:record.id,provenance:record.provenance}));
   }
   return {sourceSummary,entities,conflicts,duplicates,tombstones, candidate, counts:Object.fromEntries(ENTITY_FIELDS.map(f=>[f,{active:entities[f].active.length,quarantined:entities[f].quarantined.length,versions:entities[f].records.length}]))};
 }
