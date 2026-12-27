@@ -3,7 +3,7 @@ import os
 from playwright.sync_api import sync_playwright, expect
 
 BASE=os.environ.get("GYMLOG_TEST_URL","http://127.0.0.1:8765/GYMLOG/")
-CACHE="gymlog-production-v3.011-stretching-offline-r1"
+CACHE="gymlog-production-v3.011-stretching-offline-r2"
 FIXTURE={
  "version":1,"library":[],
  "routines":[{
@@ -88,7 +88,9 @@ with sync_playwright() as playwright:
       const merge=await cache.match(new URL('./js/concurrent-merge.js?v=1',location.href).href);
       const stretch=await cache.match(new URL('./js/stretching.js?v=3.011',location.href).href);
       const css=await cache.match(new URL('./css/ui.css?v=version-header-3.011',location.href).href);
-      return !!(shell&&merge&&stretch&&css);
+      const entries=await cache.keys();
+      const deferred=entries.filter(request=>new URL(request.url).pathname.endsWith('.webp'));
+      return !!(shell&&merge&&stretch&&css)&&deferred.length===0;
     }""",arg=CACHE,timeout=30000)
 
     # Si el ZIP ya se ha importado, comprobar que la visita a Estiramientos precarga
