@@ -1962,7 +1962,7 @@ $('#floatingTimerToggle').onclick=()=>action({dataset:{action:'timer-toggle'}});
   if(!navigator.onLine)return null;
   if(!registrationPromise)registrationPromise=navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
   const reg=await registrationPromise;
-  if(force||Date.now()-lastUpdateCheck>60000){
+  if(reg.active&&!reg.installing&&(force||Date.now()-lastUpdateCheck>60000)){
    lastUpdateCheck=Date.now();
    try{await reg.update()}catch(e){console.warn('No se pudo comprobar si hay una actualización:',e)}
   }
