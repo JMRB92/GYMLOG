@@ -44,6 +44,11 @@ with sync_playwright() as playwright:
     # Arranque inicial en perfil nuevo y semilla de IndexedDB exclusiva de CI.
     page.goto(BASE)
     expect(page.locator('#nav [data-page="home"]')).to_be_visible(timeout=30000)
+    # En un perfil nuevo aparece el aviso de privacidad; cerrarlo reproduce la
+    # interacción normal del usuario antes de probar navegación y caché offline.
+    privacy_notice = page.locator("#privacyAccept")
+    if privacy_notice.is_visible():
+        privacy_notice.click()
     page.evaluate("""fixture => new Promise((resolve,reject)=>{
       const req=indexedDB.open('gymlog-v2-production');
       req.onerror=()=>reject(req.error);
