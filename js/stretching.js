@@ -49,7 +49,7 @@
   {id:'tamadu-1028',name:'Rotación torácica en cuadrupedia',detail:'Movilidad torácica existente'},
   {id:'tamadu-1884',name:'Estiramiento shinbox en rotación interna',detail:'Movimiento de cadera relacionado; no es una ficha exacta de Rotación 90/90'}
  ];
- let selectedId=null,query='',timer=null,timerInterval=null,audio=null;
+ let selectedId=null,query='',timer=null,timerInterval=null,audio=null,warmRequested=false;
  const byId=id=>CATALOG.find(item=>item.id===id)||null;
  function sortPinned(items,pinnedIds=[]){
   const rank=new Map((Array.isArray(pinnedIds)?pinnedIds:[]).map((id,index)=>[id,index]));
@@ -160,8 +160,13 @@
   }
   context.render();
  }
+ function requestOfflineWarm(){
+  const serviceWorker=root.navigator?.serviceWorker;if(!serviceWorker||warmRequested)return;
+  warmRequested=true;serviceWorker.ready.then(reg=>reg.active?.postMessage({type:'gymlog-warm-stretching'})).catch(()=>{warmRequested=false});
+ }
  function bind(main,context){
   if(!main||!context)return;
+  requestOfflineWarm();
   main.querySelectorAll('[data-stretch-open]').forEach(button=>button.onclick=()=>{selectedId=button.dataset.stretchOpen;context.render()});
   main.querySelectorAll('[data-stretch-back]').forEach(button=>button.onclick=()=>{selectedId=null;context.render()});
   main.querySelectorAll('[data-stretch-pin]').forEach(button=>button.onclick=()=>togglePin(button.dataset.stretchPin,context));
