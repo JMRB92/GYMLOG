@@ -83,6 +83,10 @@ jobs:
         env:
           GYMLOG_TEST_URL: http://127.0.0.1:8765/GYMLOG/
         run: python tests/routine-editor.browser.py
+      - name: Verificar catálogo, favoritos y temporizador de Estiramientos
+        env:
+          GYMLOG_TEST_URL: http://127.0.0.1:8765/GYMLOG/
+        run: python tests/stretching.browser.py
 
       - name: Verificar 40 imágenes y arranque offline en Chromium
         env:
