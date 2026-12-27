@@ -21,7 +21,17 @@ on:
     branches: [main]
     paths:
       - 'js/forensic-recovery.mjs'
+      - 'js/concurrent-merge.js'
       - 'tests/forensic-recovery.test.mjs'
+      - 'tests/concurrent-merge.test.mjs'
+      - 'tests/storage-recovery.test.mjs'
+      - 'tests/storage-identity.test.mjs'
+      - 'tests/storage-recovery.browser.test.mjs'
+      - 'tests/routine-editor.browser.py'
+      - 'tests/legacy-retirement.test.mjs'
+      - 'index.html'
+      - 'sw.js'
+      - 'css/ui.css'
       - '.github/workflows/forensic-recovery-tests.yml'
 permissions:
   contents: read
