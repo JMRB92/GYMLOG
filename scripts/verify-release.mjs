@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFile, stat } from "node:fs/promises";
+import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 
 const root = process.cwd();
@@ -23,18 +23,29 @@ const shell = [...shellSource.matchAll(/'([^']+)'/g)].map((match) => match[1]);
 if (!shell.length) fail("El inventario SHELL está vacío.");
 
 function normalize(value) {
-  if (/^(https?:|data:|blob:|mailto:|tel:|#)/i.test(value)) return null;
+  if (/^(https?:|data:|blob:|mailto:|tel:|javascript:|#)/i.test(value)) return null;
   let pathname = value.split(/[?#]/, 1)[0].replace(/^\.\//, "").replace(/^\//, "");
   if (!pathname || pathname === ".") pathname = "index.html";
   return pathname;
 }
 
 const shellPaths = [...new Set(shell.map(normalize).filter(Boolean))];
+async function walkFiles(directory) {
+  const found = [];
+  for (const entry of await readdir(path.join(root, directory), { withFileTypes: true })) {
+    const relative = path.posix.join(directory, entry.name);
+    if (entry.isDirectory()) found.push(...await walkFiles(relative));
+    else if (entry.isFile()) found.push(relative);
+  }
+  return found;
+}
+const catalogImages = (await walkFiles("assets/technogym")).filter((file) => /\\.webp$/i.test(file)).sort();
+
 const htmlRefs = [...html.matchAll(/\b(?:src|href)=["']([^"']+)["']/g)]
   .map((match) => match[1]).map(normalize).filter(Boolean);
 const manifest = JSON.parse(await read("manifest.webmanifest"));
 const manifestRefs = (manifest.icons || []).map((icon) => normalize(icon.src)).filter(Boolean);
-const required = [...new Set(["index.html", "sw.js", "manifest.webmanifest", ...shellPaths, ...htmlRefs, ...manifestRefs])];
+const required = [...new Set(["index.html", "sw.js", "manifest.webmanifest", ...shellPaths, ...htmlRefs, ...manifestRefs, ...catalogImages])];
 
 const missing = [];
 for (const file of required) {
@@ -65,7 +76,7 @@ if (sw.includes("caches.delete(") || sw.includes("cache.delete(")) fail("El Serv
 if (/\b(?:indexedDB|localStorage|sessionStorage)\s*\./i.test(sw)) fail("El Service Worker no debe acceder al almacenamiento de datos del usuario.");
 
 const resources = [];
-for (const file of shellPaths.sort()) {
+for (const file of [...new Set([...shellPaths, ...catalogImages])].sort()) {
   const bytes = await readFile(path.join(root, file));
   resources.push({
     path: file,
@@ -85,7 +96,7 @@ for (const file of ["index.html", "sw.js"]) {
     });
   }
 }
-resources.sort((a, b) => a.path.localeCompare(b.path));
+resources.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
 
 const output = {
   schemaVersion: 1,
@@ -96,6 +107,7 @@ const output = {
   resourcePolicy: {
     coreResources: resources.filter((item) => item.cacheClass === "core").length,
     deferredRoutineImages: resources.filter((item) => item.cacheClass === "deferred-routine-image").length,
+    lazyCatalogImages: resources.filter((item) => item.cacheClass === "lazy-catalog-image").length,
     catalogImages: "cached on first request; not bulk-prefetched"
   },
   resources
