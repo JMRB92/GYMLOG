@@ -1,0 +1,90 @@
+name: Importar imágenes originales de Estiramientos
+
+on:
+  push:
+    branches:
+      - fix/phase3-forensic-recovery-20261226
+    paths:
+      - 'assets/stretching-source/estiramientos_40.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gymlog-stretching-assets-\${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  import-and-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout de la rama del PR
+        uses: actions/checkout@v4
+        with:
+          ref: \${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Extraer y verificar las 40 imágenes originales
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="assets/stretching-source/estiramientos_40.zip"
+          if [ ! -f "$archive" ]; then
+            echo "::error::Sube estiramientos_40.zip a assets/stretching-source/ en la rama del PR #20."
+            exit 1
+          fi
+          mkdir -p assets/stretching
+          unzip -j -o "$archive" '*.jpg' -d assets/stretching
+          node scripts/verify-stretching-assets.mjs
+          rm "$archive"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets/stretching assets/stretching-source
+          git commit -m "assets(stretching): import 40 original illustrations"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+
+      - name: Pruebas unitarias de estiramientos, entrenamiento y concurrencia
+        run: node --test tests/stretching.test.mjs tests/progress-report.test.mjs tests/training.test.mjs tests/concurrent-merge.test.mjs
+
+      - name: Verificar construcción reproducible y recursos
+        run: node scripts/verify-release.mjs
+
+      - name: Instalar Playwright para Node y Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Prueba real de descarga PDF y shell offline
+        run: node --test tests/progress-report.browser.test.mjs
+
+      - name: Instalar Playwright para Python
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Preparar servidor local con ámbito /GYMLOG/
+        run: |
+          ln -s . GYMLOG
+          python -m http.server 8765 > /tmp/gymlog-http.log 2>&1 &
+          for i in $(seq 1 20); do
+            curl -fsS http://127.0.0.1:8765/GYMLOG/ >/dev/null && break
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8765/GYMLOG/ >/dev/null
+
+      - name: Verificar editor móvil y concurrencia en Chromium
+        env:
+          GYMLOG_TEST_URL: http://127.0.0.1:8765/GYMLOG/
+        run: python tests/routine-editor.browser.py
+
+      - name: Verificar 40 imágenes y arranque offline en Chromium
+        env:
+          GYMLOG_TEST_URL: http://127.0.0.1:8765/GYMLOG/
+        run: python tests/pwa-offline.browser.py
