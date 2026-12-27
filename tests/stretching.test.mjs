@@ -1,0 +1,61 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import '../js/stretching.js';
+
+const Stretching=globalThis.GymStretching;
+
+test('el catálogo contiene 40 estiramientos únicos y completos',()=>{
+ assert.equal(Stretching.catalog.length,40);
+ assert.equal(new Set(Stretching.catalog.map(x=>x.id)).size,40);
+ assert.equal(new Set(Stretching.catalog.map(x=>x.image)).size,40);
+ for(const item of Stretching.catalog){
+  assert.ok(item.name);
+  assert.ok(item.muscle);
+  assert.ok(item.instructions);
+  assert.match(item.image,/^\d{2}_[a-z0-9_]+\.jpg$/);
+  assert.ok(['sides','both','alternating'].includes(item.mode));
+ }
+});
+
+test('los tiempos unilaterales y alternos se dividen correctamente por lado',()=>{
+ const unilateral=Stretching.catalog.find(x=>x.id==='cuello-lateral');
+ assert.deepEqual(Stretching.phasesFor(unilateral),[
+  {label:'Izquierdo',seconds:30},{label:'Derecho',seconds:30}
+ ]);
+ const alternating=Stretching.catalog.find(x=>x.id==='rotacion-90-90');
+ assert.deepEqual(Stretching.phasesFor(alternating),[
+  {label:'Lado izquierdo',seconds:30},{label:'Lado derecho',seconds:30}
+ ]);
+ const bilateral=Stretching.catalog.find(x=>x.id==='mariposa');
+ assert.deepEqual(Stretching.phasesFor(bilateral),[{label:'Ambos lados',seconds:45}]);
+});
+
+test('los fijados mantienen el orden de fijación y preceden al catálogo',()=>{
+ const ids=['trapecio','cuello-lateral','mariposa'];
+ const sorted=Stretching.sortPinned(Stretching.catalog,ids);
+ assert.deepEqual(sorted.slice(0,3).map(x=>x.id),ids);
+ assert.deepEqual(sorted.slice(3).map(x=>x.id),Stretching.catalog.filter(x=>!ids.includes(x.id)).map(x=>x.id));
+});
+
+test('se reutilizan fichas de movilidad existentes sin duplicarlas en el catálogo de fuerza',()=>{
+ assert.equal(Stretching.catalog.find(x=>x.id==='movilidad-tobillo').existingExerciseId,'tamadu-1865');
+ assert.ok(Stretching.existing.some(x=>x.id==='tamadu-1865'));
+ assert.ok(Stretching.existing.some(x=>x.id==='tamadu-1966'));
+ assert.ok(Stretching.existing.some(x=>x.id==='tamadu-1028'));
+ assert.ok(Stretching.existing.some(x=>x.id==='tamadu-1884'));
+ assert.match(Stretching.existing.find(x=>x.id==='tamadu-1884').detail,/no es una ficha exacta/i);
+});
+
+test('la vista avisa de seguridad y no introduce el catálogo en sesiones de fuerza',()=>{
+ const html=Stretching.view({settings:{stretchingFavorites:['mariposa','trapecio']}});
+ assert.match(html,/Tensión suave, sin dolor\. Si duele, para\./);
+ assert.ok(html.indexOf('Mariposa')<html.indexOf('Cuello lateral'));
+ assert.match(html,/assets\/stretching\/01_cuello_lateral\.jpg/);
+ assert.doesNotMatch(html,/db\.sessions|GymStats|volume|records/i);
+});
+
+test('el formato del temporizador es estable',()=>{
+ assert.equal(Stretching.formatTime(0),'00:00');
+ assert.equal(Stretching.formatTime(30),'00:30');
+ assert.equal(Stretching.formatTime(61),'01:01');
+});
