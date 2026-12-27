@@ -285,7 +285,8 @@ def verify_concurrent_tabs(browser):
     save_editor(first,"test-routine")
     after_first=state_record(first)
     second.locator('#saveRoutine').click()
-    second.wait_for_timeout(400)
+    # Wait for the real save failure UI; a fixed sleep can race IndexedDB/Chromium.
+    second.wait_for_selector('#saveProblemBanner',timeout=10000)
     after_second=state_record(first)
     banner_count=second.locator('#saveProblemBanner button').count()
     print("CONCURRENCY CONFLICT DEBUG",{"before_second_revision":before_second["revision"],"after_first_revision":after_first["revision"],"after_second_revision":after_second["revision"],"dialogs":dialogs,"banner":banner_count},flush=True)
