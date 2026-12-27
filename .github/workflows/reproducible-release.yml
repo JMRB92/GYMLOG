@@ -1,0 +1,38 @@
+name: Reproducible static release verification
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+    branches: [main]
+  push:
+    branches: [fix/phase3-forensic-recovery-20261226]
+    paths:
+      - 'scripts/verify-release.mjs'
+      - 'index.html'
+      - 'sw.js'
+      - 'manifest.webmanifest'
+      - '.github/workflows/reproducible-release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gymlog-reproducible-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify-static-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify local resources, PWA policy and version consistency
+        run: |
+          node scripts/verify-release.mjs > /tmp/release-manifest-a.json
+          node scripts/verify-release.mjs > /tmp/release-manifest-b.json
+          cmp /tmp/release-manifest-a.json /tmp/release-manifest-b.json
+          sha256sum /tmp/release-manifest-a.json
+          node -e "const m=require('/tmp/release-manifest-a.json'); console.log(JSON.stringify({version:m.applicationVersion,cache:m.serviceWorkerCache,resources:m.resources.length,core:m.resourcePolicy.coreResources,deferredRoutineImages:m.resourcePolicy.deferredRoutineImages,catalog:m.resourcePolicy.catalogImages},null,2))"
