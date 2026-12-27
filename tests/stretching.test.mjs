@@ -81,9 +81,10 @@ test('la vista avisa de seguridad y no introduce el catálogo en sesiones de fue
 
 test('el botón de vuelta a la calma se ofrece después del guardado y no antes',async()=>{
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
- const saveGuard=html.indexOf("if(!await save())");
- const cooldownButton=html.indexOf("summary.append(cooldown)");
- assert.ok(saveGuard>=0&&cooldownButton>saveGuard);
+ const finish=html.indexOf("else if(a==='finish-session')");
+ const saveGuard=html.indexOf("if(!await save())",finish);
+ const cooldownButton=html.indexOf("summary.append(cooldown)",finish);
+ assert.ok(finish>=0&&saveGuard>finish&&cooldownButton>saveGuard);
  assert.match(html,/Añadir vuelta a la calma \(5 min\)/);
  assert.match(html,/GymStretching\.openRoutine\(cooldownId\)/);
 });
