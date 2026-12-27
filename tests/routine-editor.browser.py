@@ -213,7 +213,8 @@ def verify_doblej(browser,day_index,exercise_name,expected_sets):
     expect(page.locator('[data-action="finish-session"]')).to_be_visible()
     if day_index==2:
         os.makedirs("/tmp/gymlog-visual-review",exist_ok=True)
-        page.screenshot(path="/tmp/gymlog-visual-review/01-entrenamiento-movil.png",full_page=True)
+        page.evaluate("window.scrollTo(0,0)")
+        page.screenshot(path="/tmp/gymlog-visual-review/01-entrenamiento-movil.png")
     active=state(page)["activeSession"]
     assert active and active["status"]=="active"
     exercise=next(item for item in active["exercises"] if item["name"]==exercise_name)
