@@ -1969,7 +1969,7 @@ $('#floatingTimerToggle').onclick=()=>action({dataset:{action:'timer-toggle'}});
   warmImages(reg.active||reg.waiting||reg.installing);
   return reg;
  };
- window.addEventListener('load',()=>updateRegistration(true).catch(e=>console.warn('No se pudo registrar el modo instalable:',e)));
+ updateRegistration(true).catch(e=>console.warn('No se pudo registrar el modo instalable:',e));
  window.addEventListener('online',()=>{lastUpdateCheck=0;updateRegistration(true).catch(()=>{})});
  window.addEventListener('focus',()=>updateRegistration(false).catch(()=>{}));
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateRegistration(false).catch(()=>{})});
