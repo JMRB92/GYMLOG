@@ -19,7 +19,8 @@ FIXTURE={
 
 with sync_playwright() as playwright:
     browser=playwright.chromium.launch(headless=True)
-    context=browser.new_context(viewport={"width":390,"height":844})
+    context=browser.new_context(viewport={"width":390,"height":844},service_workers="allow")
+    context.set_offline(False)
     page=context.new_page()
     page_errors=[]
     console_messages=[]
@@ -57,7 +58,7 @@ with sync_playwright() as playwright:
         supported,autoRegistered:!!before,manualError,
         scope:reg?.scope||null,active:reg?.active?.state||null,
         waiting:reg?.waiting?.state||null,installing:reg?.installing?.state||null,
-        secureContext:isSecureContext,href:location.href
+        secureContext:isSecureContext,online:navigator.onLine,href:location.href
       };
     }""")
     print("Service Worker diagnostic:",diagnostic)
