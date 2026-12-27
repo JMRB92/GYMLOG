@@ -93,10 +93,8 @@ with sync_playwright() as playwright:
 
     # Si el ZIP ya se ha importado, comprobar que la visita a Estiramientos precarga
     # las 40 imágenes y que todas se sirven después desde caché sin conexión.
-    assets_present=page.evaluate("""async()=>{
-      try{return (await fetch('./assets/stretching/01_cuello_lateral.jpg',{method:'HEAD'})).ok}
-      catch{return false}
-    }""")
+    asset_probe=page.request.get(BASE.rstrip('/')+'/assets/stretching/01_cuello_lateral.jpg')
+    assets_present=asset_probe.ok
     if assets_present:
         page.locator('#nav [data-page="stretching"]').click()
         page.wait_for_function("""async()=>{
