@@ -106,28 +106,48 @@
    oscillator.start();oscillator.stop(audio.currentTime+.3);
   }catch(e){}
  }
+ function totalRemaining(){
+  if(!timer)return 0;
+  let total=timer.remaining;
+  for(let i=timer.phase+1;i<timer.phases.length;i++)total+=timer.phases[i].seconds;
+  const routine=routineById(timer.routineId);
+  if(routine)for(let i=timer.routineIndex+1;i<routine.items.length;i++)total+=phasesFor(byId(routine.items[i])).reduce((sum,phase)=>sum+phase.seconds,0);
+  return Math.ceil(total);
+ }
+ function completeTimer(status='Completado'){
+  timer.running=false;timer.completed=true;timer.remaining=0;timer.status=status;
+  if(timerInterval){clearInterval(timerInterval);timerInterval=null}
+  soundAndVibrate(true);
+ }
  function updateTimer(){
   if(!timer)return;
   if(timer.running){
    timer.remaining=Math.max(0,(timer.endAt-Date.now())/1000);
    if(timer.remaining<=0){
-    const phases=timer.phases;
-    if(timer.phase<phases.length-1){
-     timer.phase++;timer.remaining=phases[timer.phase].seconds;timer.endAt=Date.now()+timer.remaining*1000;soundAndVibrate(false);
+    if(timer.phase<timer.phases.length-1){
+     timer.phase++;timer.remaining=timer.phases[timer.phase].seconds;timer.endAt=Date.now()+timer.remaining*1000;soundAndVibrate(false);
     }else{
-     timer.running=false;timer.completed=true;timer.remaining=0;timer.status='Completado';if(timerInterval){clearInterval(timerInterval);timerInterval=null}soundAndVibrate(true);
+     const routine=routineById(timer.routineId);
+     if(routine&&timer.routineIndex<routine.items.length-1){
+      timer.routineIndex++;timer.id=routine.items[timer.routineIndex];timer.phases=phasesFor(byId(timer.id));timer.phase=0;
+      timer.remaining=timer.phases[0].seconds;timer.endAt=Date.now()+timer.remaining*1000;soundAndVibrate(false);
+     }else completeTimer();
     }
    }
   }
   const card=document.querySelector('[data-stretch-timer-card]');
   if(!card)return;
-  const phase=timer.phases[timer.phase];
+  const phase=timer.phases[timer.phase],routine=routineById(timer.routineId),item=byId(timer.id);
   const digits=card.querySelector('[data-stretch-timer-digits]');
   const side=card.querySelector('[data-stretch-timer-side]');
   const status=card.querySelector('[data-stretch-timer-status]');
+  const title=card.querySelector('[data-stretch-timer-title]');
+  const progress=card.querySelector('[data-stretch-timer-progress]');
   if(digits)digits.textContent=formatTime(timer.remaining);
   if(side)side.textContent=phase?.label||'';
-  if(status)status.textContent=timer.completed?'Completado':timer.status||(timer.running?'En curso':'En pausa');
+  if(status)status.textContent=timer.completed?timer.status||'Completado':timer.status||(timer.running?'En curso':'En pausa');
+  if(title)title.textContent=routine?routine.name:item?.name||'Estiramiento';
+  if(progress)progress.textContent=routine?'Postura '+(timer.routineIndex+1)+' de '+routine.items.length+' · Restante '+formatTime(totalRemaining()):'';
   const pause=card.querySelector('[data-stretch-pause]');
   if(pause)pause.textContent=timer.running?'Pausar':'Reanudar';
  }
