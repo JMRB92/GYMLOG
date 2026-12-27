@@ -46,6 +46,18 @@ with sync_playwright() as playwright:
     page.locator('[data-stretch-start="mariposa"]').click()
     expect(page.locator('[data-stretch-timer-digits]')).to_have_text('00:45')
     expect(page.locator('[data-stretch-timer-side]')).to_have_text('Ambos lados')
+    page.locator('[data-stretch-skip]').click()
+
+    # Rutina encadenada: progreso, tiempo restante y salto a la siguiente postura.
+    page.locator('[data-stretch-tab="routines"]').click()
+    page.locator('[data-stretch-routine="cooldown-leg"]').click()
+    expect(page.get_by_text('Duración calculada:')).to_be_visible()
+    page.locator('[data-stretch-routine-start="cooldown-leg"]').click()
+    expect(page.locator('[data-stretch-timer-title]')).to_have_text('Vuelta a la calma · Pierna')
+    expect(page.locator('[data-stretch-timer-progress]')).to_have_text('Postura 1 de 6 · Restante 05:30')
+    expect(page.locator('[data-stretch-timer-side]')).to_have_text('Izquierdo')
+    page.locator('[data-stretch-skip]').click()
+    expect(page.locator('[data-stretch-timer-progress]')).to_have_text('Postura 2 de 6 · Restante 04:30')
 
     stored=page.evaluate("""async()=>new Promise((resolve,reject)=>{
       const req=indexedDB.open('gymlog-v2-production');
