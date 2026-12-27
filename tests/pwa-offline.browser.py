@@ -43,34 +43,28 @@ with sync_playwright() as playwright:
       };
     })""",FIXTURE)
     page.wait_for_function("navigator.serviceWorker.getRegistration().then(reg=>!!reg)",timeout=30000)
-    try:
-        page.wait_for_function("""async()=>{
-          const reg=await navigator.serviceWorker.getRegistration();
-          return reg?.active?.state==="activated";
-        }""",timeout=30000)
-    except Exception:
-        diagnostic=page.evaluate("""async()=>{
-          const reg=await navigator.serviceWorker.getRegistration();
-          return {
-            secureContext:isSecureContext,
-            serviceWorkerSupported:"serviceWorker" in navigator,
-            href:location.href,
-            registration:reg?{
-              scope:reg.scope,
-              active:reg.active?.state||null,
-              waiting:reg.waiting?.state||null,
-              installing:reg.installing?.state||null
-            }:null
-          };
-        }""")
-        print("Service Worker registration diagnostic:",diagnostic)
-        raise
     registration=page.evaluate("""async()=>{
-      const reg=await navigator.serviceWorker.getRegistration();
-      return {scope:reg.scope,active:reg.active?.state,controller:!!navigator.serviceWorker.controller};
+      const deadline=Date.now()+25000;
+      let reg=null;
+      while(Date.now()<deadline){
+        reg=await navigator.serviceWorker.getRegistration();
+        if(reg?.active?.state==="activated"){
+          return {scope:reg.scope,active:reg.active.state,controller:!!navigator.serviceWorker.controller,registered:true};
+        }
+        await new Promise(resolve=>setTimeout(resolve,100));
+      }
+      return {
+        registered:!!reg,
+        scope:reg?.scope||null,
+        active:reg?.active?.state||null,
+        waiting:reg?.waiting?.state||null,
+        installing:reg?.installing?.state||null,
+        secureContext:isSecureContext,
+        href:location.href
+      };
     }""")
     print("Service Worker registration:",registration)
-    assert registration["active"]=="activated",registration
+    assert registration["registered"] and registration["active"]=="activated",registration
     # El primer documento puede preceder a la activación; una recarga garantiza el control.
     page.reload(wait_until="domcontentloaded",timeout=30000)
     page.wait_for_function("navigator.serviceWorker.controller !== null",timeout=30000)
