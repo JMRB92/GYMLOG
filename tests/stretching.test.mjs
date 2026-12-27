@@ -63,6 +63,7 @@ test('los fijados mantienen el orden de fijación y preceden al catálogo',()=>{
 
 test('se reutilizan fichas de movilidad existentes sin duplicarlas en el catálogo de fuerza',()=>{
  assert.equal(Stretching.catalog.find(x=>x.id==='movilidad-tobillo').existingExerciseId,'tamadu-1865');
+ assert.equal(Stretching.catalog.find(x=>x.id==='rotacion-90-90').relatedExerciseId,'tamadu-1884');
  assert.ok(Stretching.existing.some(x=>x.id==='tamadu-1865'));
  assert.ok(Stretching.existing.some(x=>x.id==='tamadu-1966'));
  assert.ok(Stretching.existing.some(x=>x.id==='tamadu-1028'));
