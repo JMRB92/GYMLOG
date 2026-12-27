@@ -159,6 +159,15 @@
   timerInterval=setInterval(updateTimer,200);
   updateTimer();
  }
+ function startRoutine(id){
+  const routine=routineById(id),item=byId(routine?.items[0]);if(!routine||!item)return;
+  const phases=phasesFor(item);
+  timer={id:item.id,phases,phase:0,remaining:phases[0].seconds,endAt:Date.now()+phases[0].seconds*1000,running:true,completed:false,status:'En curso',routineId:id,routineIndex:0};
+  selectedRoutineId=id;activeTab='routines';
+  if(timerInterval)clearInterval(timerInterval);
+  timerInterval=setInterval(updateTimer,200);
+  updateTimer();
+ }
  function pause(){
   if(!timer||timer.completed)return;
   if(timer.running){
@@ -172,12 +181,21 @@
  }
  function skip(){
   if(!timer)return;
-  timer.running=false;timer.completed=true;timer.remaining=0;timer.status='Postura saltada';if(timerInterval){clearInterval(timerInterval);timerInterval=null}updateTimer();
+  const routine=routineById(timer.routineId);
+  if(routine&&timer.routineIndex<routine.items.length-1){
+   timer.routineIndex++;timer.id=routine.items[timer.routineIndex];timer.phases=phasesFor(byId(timer.id));timer.phase=0;
+   timer.remaining=timer.phases[0].seconds;timer.endAt=Date.now()+timer.remaining*1000;timer.running=true;timer.completed=false;timer.status='En curso';soundAndVibrate(false);
+   if(!timerInterval)timerInterval=setInterval(updateTimer,200);
+  }else{
+   timer.running=false;timer.completed=true;timer.remaining=0;timer.status='Postura saltada';
+   if(timerInterval){clearInterval(timerInterval);timerInterval=null}
+  }
+  updateTimer();
  }
  function timerMarkup(){
   if(!timer)return '';
-  const item=byId(timer.id),phase=timer.phases[timer.phase];
-  return '<section class="card gl-stretch-timer" data-stretch-timer-card aria-live="polite"><div class="row between"><strong>'+item.name+'</strong><span data-stretch-timer-status>'+(timer.completed?(timer.status||'Completado'):timer.running?'En curso':'En pausa')+'</span></div><div class="gl-stretch-clock" data-stretch-timer-digits>'+formatTime(timer.remaining)+'</div><p data-stretch-timer-side>'+phase.label+'</p><div class="row"><button type="button" class="secondary" data-stretch-pause>'+(timer.running?'Pausar':'Reanudar')+'</button><button type="button" class="ghost" data-stretch-skip>Saltar</button></div></section>';
+  const item=byId(timer.id),phase=timer.phases[timer.phase],routine=routineById(timer.routineId);
+  return '<section class="card gl-stretch-timer" data-stretch-timer-card aria-live="polite"><div class="row between"><strong data-stretch-timer-title>'+(routine?routine.name:item.name)+'</strong><span data-stretch-timer-status>'+(timer.completed?(timer.status||'Completado'):timer.running?'En curso':'En pausa')+'</span></div>'+(routine?'<p data-stretch-timer-progress>Postura '+(timer.routineIndex+1)+' de '+routine.items.length+' · Restante '+formatTime(totalRemaining())+'</p>':'<p data-stretch-timer-progress></p>')+'<div class="gl-stretch-clock" data-stretch-timer-digits>'+formatTime(timer.remaining)+'</div><p data-stretch-timer-side>'+phase.label+'</p><div class="row"><button type="button" class="secondary" data-stretch-pause>'+(timer.running?'Pausar':'Reanudar')+'</button><button type="button" class="ghost" data-stretch-skip>Saltar</button></div></section>';
  }
  function card(item,pinnedIds){
   const pinned=pinnedIds.includes(item.id);
