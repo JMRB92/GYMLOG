@@ -53,7 +53,7 @@ self.addEventListener('message',event=>{
 self.addEventListener('install',event=>{const scope=new URL(self.registration.scope);
  const host=scope.origin==='https://jmrb92.github.io'||['localhost','127.0.0.1','[::1]'].includes(scope.hostname);
  if(!host||scope.pathname!=='/GYMLOG/'){event.waitUntil(Promise.reject(Error('Ámbito de producción no autorizado')));return}
- event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting()))});
+ event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{
  // La actualización solo gestiona la caché de la aplicación. Conserva todas las cachés previas;
  // nunca accede a IndexedDB, localStorage ni sessionStorage.
