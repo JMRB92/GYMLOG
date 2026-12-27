@@ -43,9 +43,30 @@ with sync_playwright() as playwright:
       };
     })""",FIXTURE)
     page.wait_for_function("navigator.serviceWorker.getRegistration().then(reg=>!!reg)",timeout=30000)
+    try:
+        page.wait_for_function("""async()=>{
+          const reg=await navigator.serviceWorker.getRegistration();
+          return reg?.active?.state==="activated";
+        }""",timeout=30000)
+    except Exception:
+        diagnostic=page.evaluate("""async()=>{
+          const reg=await navigator.serviceWorker.getRegistration();
+          return {
+            secureContext:isSecureContext,
+            serviceWorkerSupported:"serviceWorker" in navigator,
+            href:location.href,
+            registration:reg?{
+              scope:reg.scope,
+              active:reg.active?.state||null,
+              waiting:reg.waiting?.state||null,
+              installing:reg.installing?.state||null
+            }:null
+          };
+        }""")
+        print("Service Worker registration diagnostic:",diagnostic)
+        raise
     registration=page.evaluate("""async()=>{
       const reg=await navigator.serviceWorker.getRegistration();
-      await navigator.serviceWorker.ready;
       return {scope:reg.scope,active:reg.active?.state,controller:!!navigator.serviceWorker.controller};
     }""")
     print("Service Worker registration:",registration)
