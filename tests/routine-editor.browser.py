@@ -164,6 +164,38 @@ def verify_reorder(browser,viewport):
     assert not errors,errors
     context.close()
 
+def verify_day_reorder(browser,viewport):
+    context=browser.new_context(viewport=viewport,service_workers="block")
+    fixture=copy.deepcopy(FIXTURE)
+    routine=fixture["routines"][0]
+    routine["days"][0]["id"]="day-one"
+    routine["days"][0]["name"]="Día 1"
+    routine["days"][0]["exercises"][0]["notes"]="Conservar nota del día uno"
+    routine["days"].append({
+        "id":"day-two","name":"Día 2",
+        "exercises":[{
+            "id":"day-two-ex","exerciseId":"tamadu-75","name":"Press Día 2",
+            "sets":4,"reps":"10","rest":120,"notes":"Conservar nota del día dos",
+            "variant":"máquina","metric":"reps","targetRir":2
+        }]
+    })
+    page=boot_with_fixture(context,fixture)
+    open_editor(page)
+    names=page.locator('#daysEdit [data-dayname]').evaluate_all("nodes=>nodes.map(node=>node.value)")
+    assert names==["Día 1","Día 2"],names
+    page.locator('#daysEdit [data-move-day="1"][data-direction="-1"]').click()
+    names=page.locator('#daysEdit [data-dayname]').evaluate_all("nodes=>nodes.map(node=>node.value)")
+    assert names==["Día 2","Día 1"],names
+    page.locator('#saveRoutine').click()
+    page.wait_for_selector('[data-action="routine-edit"][data-id="test-routine"]')
+    saved=state(page)
+    days=next(item for item in saved["routines"] if item["id"]=="test-routine")["days"]
+    assert [day["id"] for day in days]==["day-two","day-one"],[day["id"] for day in days]
+    assert days[0]["exercises"][0]["notes"]=="Conservar nota del día dos"
+    assert days[0]["exercises"][0]["targetRir"]==2
+    assert days[1]["exercises"][0]["notes"]=="Conservar nota del día uno"
+    context.close()
+
 def verify_doblej(browser,day_index,exercise_name,expected_sets):
     context=browser.new_context(viewport={"width":390,"height":844},service_workers="block")
     empty_fixture={**FIXTURE,"routines":[]}
@@ -303,6 +335,8 @@ with sync_playwright() as playwright:
     browser=playwright.chromium.launch(headless=True)
     for width in (320,360,390,430,1280):
         verify_reorder(browser,{"width":width,"height":844 if width<600 else 900})
+    verify_day_reorder(browser,{"width":390,"height":844})
+    verify_day_reorder(browser,{"width":1280,"height":900})
     verify_doblej(browser,0,"Máquina fondo tríceps",0)
     verify_doblej(browser,2,"Zancadas",1)
     verify_concurrent_tabs(browser)
