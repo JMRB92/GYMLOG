@@ -91,7 +91,7 @@
     if(timer.phase<phases.length-1){
      timer.phase++;timer.remaining=phases[timer.phase].seconds;timer.endAt=Date.now()+timer.remaining*1000;soundAndVibrate(false);
     }else{
-     timer.running=false;timer.completed=true;timer.remaining=0;timer.status='Completado';soundAndVibrate(true);
+     timer.running=false;timer.completed=true;timer.remaining=0;timer.status='Completado';if(timerInterval){clearInterval(timerInterval);timerInterval=null}soundAndVibrate(true);
     }
    }
   }
@@ -111,7 +111,6 @@
   const item=byId(id);if(!item)return;
   const phases=phasesFor(item);
   timer={id,phases,phase:0,remaining:phases[0].seconds,endAt:Date.now()+phases[0].seconds*1000,running:true,completed:false,status:'En curso'};
-  soundAndVibrate(false);
   if(timerInterval)clearInterval(timerInterval);
   timerInterval=setInterval(updateTimer,200);
   updateTimer();
@@ -124,7 +123,7 @@
  }
  function skip(){
   if(!timer)return;
-  timer.running=false;timer.completed=true;timer.remaining=0;timer.status='Postura saltada';updateTimer();
+  timer.running=false;timer.completed=true;timer.remaining=0;timer.status='Postura saltada';if(timerInterval){clearInterval(timerInterval);timerInterval=null}updateTimer();
  }
  function timerMarkup(){
   if(!timer)return '';
@@ -150,12 +149,12 @@
   return content+timerMarkup();
  }
  async function togglePin(id,context){
-  const current=Array.isArray(context.db.settings.stretchingFavorites)?context.db.settings.stretchingFavorites.slice():[];
-  const index=current.indexOf(id);
+  const previous=Array.isArray(context.db.settings.stretchingFavorites)?context.db.settings.stretchingFavorites.slice():[];
+  const current=previous.slice(),index=current.indexOf(id);
   if(index>=0)current.splice(index,1);else if(byId(id))current.push(id);
   context.db.settings.stretchingFavorites=current;
   if(!await context.save(false,undefined,{blockUI:false})){
-   context.db.settings.stretchingFavorites=index>=0?current.concat(id):current.filter(x=>x!==id);
+   context.db.settings.stretchingFavorites=previous;
    return;
   }
   context.render();
