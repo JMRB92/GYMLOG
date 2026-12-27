@@ -49,7 +49,13 @@
   {id:'tamadu-1028',name:'Rotación torácica en cuadrupedia',detail:'Movilidad torácica existente'},
   {id:'tamadu-1884',name:'Estiramiento shinbox en rotación interna',detail:'Movimiento de cadera relacionado; no es una ficha exacta de Rotación 90/90'}
  ];
- let selectedId=null,query='',timer=null,timerInterval=null,audio=null,warmRequested=false;
+ const ROUTINES=[
+  {id:'cooldown-leg',name:'Vuelta a la calma · Pierna',items:['flexor-cadera','cuadriceps-pie','isquios-sentado','figura-4','mariposa','gemelo-pared']},
+  {id:'cooldown-torso',name:'Vuelta a la calma · Torso',items:['pecho-puerta','dorsal-pared','triceps-tras-nuca','deltoides-posterior','gato-vaca','cuello-lateral']},
+  {id:'cooldown-full',name:'Cuerpo completo exprés',items:['cuello-lateral','pecho-esquina','postura-nino','flexor-cadera','isquios-pie','gemelo-pared','respiracion-diafragmatica']},
+  {id:'cooldown-pelvis',name:'Pelvis y espalda baja',items:['rodillas-pecho','postura-nino','mariposa','puente-gluteos','postura-cachorro','torsion-tumbado']}
+ ];
+ let selectedId=null,selectedRoutineId=null,activeTab='catalog',query='',timer=null,timerInterval=null,audio=null,warmRequested=false;
  const byId=id=>CATALOG.find(item=>item.id===id)||null;
  function sortPinned(items,pinnedIds=[]){
   const rank=new Map((Array.isArray(pinnedIds)?pinnedIds:[]).map((id,index)=>[id,index]));
