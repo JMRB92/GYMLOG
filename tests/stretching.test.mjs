@@ -37,6 +37,23 @@ test('los tiempos unilaterales y alternos se dividen correctamente por lado',()=
  assert.deepEqual(Stretching.phasesFor(bilateral),[{label:'Ambos lados',seconds:45}]);
 });
 
+test('las cuatro rutinas guiadas conservan secuencia y duración calculada',()=>{
+ assert.equal(Stretching.routines.length,4);
+ assert.deepEqual(Stretching.routines.map(r=>r.id),['cooldown-leg','cooldown-torso','cooldown-full','cooldown-pelvis']);
+ assert.deepEqual(Stretching.routines.map(r=>Stretching.routineDuration(r)),[330,360,405,285]);
+ assert.deepEqual(Stretching.routines[0].items,['flexor-cadera','cuadriceps-pie','isquios-sentado','figura-4','mariposa','gemelo-pared']);
+ assert.deepEqual(Stretching.routines[1].items,['pecho-puerta','dorsal-pared','triceps-tras-nuca','deltoides-posterior','gato-vaca','cuello-lateral']);
+ assert.deepEqual(Stretching.routines[2].items,['cuello-lateral','pecho-esquina','postura-nino','flexor-cadera','isquios-pie','gemelo-pared','respiracion-diafragmatica']);
+ assert.deepEqual(Stretching.routines[3].items,['rodillas-pecho','postura-nino','mariposa','puente-gluteos','postura-cachorro','torsion-tumbado']);
+});
+
+test('la vuelta a la calma sugerida depende del día y la musculatura entrenada',()=>{
+ assert.equal(Stretching.suggestRoutine({dayNameSnapshot:'Pierna'},[]),'cooldown-leg');
+ assert.equal(Stretching.suggestRoutine({dayNameSnapshot:'Torso'},[]),'cooldown-torso');
+ assert.equal(Stretching.suggestRoutine({routineNameSnapshot:'Torso-pierna 4 días',dayNameSnapshot:'Día B',exercises:[{group:'Espalda',sets:[{completed:true},{completed:true}]}]},[]),'cooldown-torso');
+ assert.equal(Stretching.suggestRoutine({routineNameSnapshot:'Rutina general',dayNameSnapshot:'Día libre',exercises:[]},[]),'cooldown-full');
+});
+
 test('los fijados mantienen el orden de fijación y preceden al catálogo',()=>{
  const ids=['trapecio','cuello-lateral','mariposa'];
  const sorted=Stretching.sortPinned(Stretching.catalog,ids);
