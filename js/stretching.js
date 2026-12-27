@@ -79,8 +79,8 @@
  function suggestRoutine(completed,catalog=[]){
   const normalize=value=>String(value||'').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const day=normalize(completed?.dayNameSnapshot),routineName=normalize(completed?.routineNameSnapshot);
-  if(/pierna|lower|leg day/.test(day))return 'cooldown-leg';
-  if(/torso|upper/.test(day))return 'cooldown-torso';
+  if(/pierna|lower|leg day/.test(day)&&!/torso/.test(day))return 'cooldown-leg';
+  if(/torso|upper/.test(day)&&!/pierna/.test(day))return 'cooldown-torso';
   if(/pierna|lower|leg day/.test(routineName)&&!/torso/.test(routineName))return 'cooldown-leg';
   if(/torso|upper/.test(routineName)&&!/pierna/.test(routineName))return 'cooldown-torso';
   let leg=0,torso=0;
