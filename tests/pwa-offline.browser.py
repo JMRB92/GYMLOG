@@ -3,7 +3,7 @@ import os
 from playwright.sync_api import sync_playwright, expect
 
 BASE=os.environ.get("GYMLOG_TEST_URL","http://127.0.0.1:8765/GYMLOG/")
-CACHE="gymlog-production-v3.010-concurrent-merge-resource-r2"
+CACHE="gymlog-production-v3.011-stretching-offline-r1"
 FIXTURE={
  "version":1,"library":[],
  "routines":[{
@@ -87,7 +87,7 @@ with sync_playwright() as playwright:
       const shell=await cache.match(new URL('./index.html',location.href).href);
       const merge=await cache.match(new URL('./js/concurrent-merge.js?v=1',location.href).href);
       const stretch=await cache.match(new URL('./js/stretching.js?v=1',location.href).href);
-      const css=await cache.match(new URL('./css/ui.css?v=version-header-3.010',location.href).href);
+      const css=await cache.match(new URL('./css/ui.css?v=version-header-3.011',location.href).href);
       return !!(shell&&merge&&stretch&&css);
     }""",arg=CACHE,timeout=30000)
 
@@ -110,7 +110,7 @@ with sync_playwright() as playwright:
     expect(page.locator('#nav [data-page="home"]')).to_be_visible(timeout=30000)
     assert page.evaluate("navigator.onLine") is False
     assert page.evaluate("!!navigator.serviceWorker.controller") is True
-    assert page.title()=="GYM LOG 3.010",page.title()
+    assert page.title()=="GYM LOG 3.011",page.title()
     if assets_present:
         page.locator('#nav [data-page="stretching"]').click()
         page.wait_for_function("""async()=>{
