@@ -1,4 +1,8 @@
 name: Validar exportación PDF de progreso
+
+concurrency:
+  group: gymlog-phase3-${{ github.ref }}
+  cancel-in-progress: false
 on:
   pull_request:
     types: [opened, synchronize, reopened, edited]
@@ -12,6 +16,10 @@ on:
       - 'tests/routine-editor.browser.py'
       - 'js/progress-report.js'
       - 'sw.js'
+      - 'css/ui.css'
+      - 'tests/storage-identity.test.mjs'
+      - 'tests/storage-recovery.test.mjs'
+      - 'tests/storage-recovery.browser.test.mjs'
       - 'tests/progress-report.test.mjs'
       - '.github/workflows/validate-progress-pdf.yml'
   push:
@@ -23,6 +31,10 @@ on:
       - 'tests/routine-editor.browser.py'
       - 'js/progress-report.js'
       - 'sw.js'
+      - 'css/ui.css'
+      - 'tests/storage-identity.test.mjs'
+      - 'tests/storage-recovery.test.mjs'
+      - 'tests/storage-recovery.browser.test.mjs'
       - 'tests/progress-report.test.mjs'
       - '.github/workflows/validate-progress-pdf.yml'
 jobs:
