@@ -85,7 +85,7 @@
   if(/torso|upper/.test(routineName)&&!/pierna/.test(routineName))return 'cooldown-torso';
   let leg=0,torso=0;
   for(const exercise of completed?.exercises||[]){
-   const linked=catalog.find(item=>[exercise.exerciseId,exercise.referenceExerciseId,exercise.id].filter(Boolean).includes(item.id)||normalize(item.name)===normalize(exercise.name));
+   const linked=catalog.find(item=>[exercise.exerciseId,exercise.exerciseIdSnapshot,exercise.referenceExerciseId,exercise.catalogId,exercise.id].filter(Boolean).includes(item.id)||normalize(item.name)===normalize(exercise.name||exercise.exerciseNameSnapshot));
    const labels=normalize([exercise.group,exercise.muscle,exercise.muscleGroup,linked?.group,...(linked?.primary||[]),...(linked?.secondary||[])].filter(Boolean).join(' '));
    const sets=(exercise.sets||[]).filter(set=>set.completed===true).length||1;
    if(/pierna|cuadriceps|isquiotib|femor|glute|gemelo|soleo|aductor|abductor|psoas|tibial/.test(labels))leg+=sets;
