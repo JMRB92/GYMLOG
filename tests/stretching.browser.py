@@ -29,7 +29,7 @@ with sync_playwright() as playwright:
     if page.locator('#adClose').count():
         page.locator('#adClose').click()
     page.locator('#nav [data-page="stretching"]').click()
-    expect(page.locator('.gl-stretch-card').first().locator('strong')).to_have_text('Cuello lateral')
+    expect(page.locator('.gl-stretch-card').first.locator('strong')).to_have_text('Cuello lateral')
     expect(page.locator('[data-stretch-pin="cuello-lateral"]')).to_have_attribute('aria-pressed','true')
 
     # Ficha y aviso de seguridad permanente.
