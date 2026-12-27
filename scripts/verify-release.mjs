@@ -74,7 +74,8 @@ if (!sw.includes("url.href.startsWith(scopeUrl('./assets/'))&&url.pathname.endsW
   fail("Falta la caché bajo demanda para imágenes locales del catálogo.");
 }
 if (sw.includes("caches.delete(") || sw.includes("cache.delete(")) fail("El Service Worker no debe borrar cachés ni expulsar imágenes.");
-if (/\b(?:indexedDB|localStorage|sessionStorage)\s*\./i.test(sw)) fail("El Service Worker no debe acceder al almacenamiento de datos del usuario.");
+const executableSw = sw.replace(/^\s*\/\/.*$/gm, "");
+if (/\b(?:indexedDB|localStorage|sessionStorage)\s*\./i.test(executableSw)) fail("El Service Worker no debe acceder al almacenamiento de datos del usuario.");
 
 const resources = [];
 for (const file of [...new Set([...shellPaths, ...catalogImages])].sort()) {
