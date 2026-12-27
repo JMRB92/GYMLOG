@@ -25,7 +25,7 @@
   {id:'gluteo-medio',name:'Glúteo medio',muscle:'Glúteo medio',image:'21_gluteo_medio.jpg',mode:'sides',seconds:30,instructions:'Cruza una pierna y lleva la cadera suavemente hacia el lado contrario, sin girar el tronco.'},
   {id:'flexor-cadera',name:'Flexor de cadera',muscle:'Psoas',image:'22_flexor_de_cadera.jpg',mode:'sides',seconds:30,instructions:'En posición de zancada con una rodilla apoyada, lleva la pelvis ligeramente hacia delante manteniendo el abdomen activo.'},
   {id:'mariposa',name:'Mariposa',muscle:'Aductores',image:'23_mariposa.jpg',mode:'both',seconds:45,instructions:'Junta las plantas de los pies y deja que las rodillas bajen por su propio peso. Mantén la espalda larga.'},
-  {id:'rotacion-90-90',name:'Rotación 90/90',muscle:'Cadera',image:'24_rotacion_90_90.jpg',mode:'alternating',seconds:30,instructions:'Sentado con ambas rodillas flexionadas, cambia lentamente las piernas de un lado al otro manteniendo el tronco erguido.'},
+  {id:'rotacion-90-90',name:'Rotación 90/90',muscle:'Cadera',image:'24_rotacion_90_90.jpg',mode:'alternating',seconds:30,relatedExerciseId:'tamadu-1884',instructions:'Sentado con ambas rodillas flexionadas, cambia lentamente las piernas de un lado al otro manteniendo el tronco erguido.'},
   {id:'cuadriceps-pie',name:'Cuádriceps de pie',muscle:'Cuádriceps',image:'25_cuadriceps_de_pie.jpg',mode:'sides',seconds:30,instructions:'De pie, acerca el talón al glúteo sujetando el empeine. Mantén las rodillas próximas y la pelvis neutra.'},
   {id:'isquios-sentado',name:'Isquios sentado',muscle:'Isquiotibiales',image:'26_isquios_sentado.jpg',mode:'both',seconds:45,instructions:'Extiende las piernas sentado y flexiona desde la cadera con la espalda larga. No rebotes ni busques tocar los pies.'},
   {id:'isquios-pie',name:'Isquios de pie',muscle:'Isquiotibiales',image:'27_isquios_de_pie.jpg',mode:'sides',seconds:30,instructions:'Apoya un talón delante con la rodilla extendida y lleva la cadera atrás, manteniendo la espalda recta.'},
@@ -213,7 +213,9 @@
  function detail(item,pinnedIds){
   const pinned=pinnedIds.includes(item.id);
   const time=item.mode==='sides'?'30 segundos por lado':item.mode==='alternating'?'30 segundos por lado, alternando':item.seconds+' segundos';
-  const existingLink=item.existingExerciseId?'<button type="button" class="ghost" data-stretch-existing="'+item.existingExerciseId+'">Abrir ficha original de movilidad</button>':'';
+  const existingId=item.existingExerciseId||item.relatedExerciseId;
+  const existingLabel=item.relatedExerciseId?'Abrir ficha relacionada: Shinbox (no es una ficha 90/90 exacta)':'Abrir ficha original de movilidad';
+  const existingLink=existingId?'<button type="button" class="ghost" data-stretch-existing="'+existingId+'">'+existingLabel+'</button>':'';
   return '<button type="button" class="ghost" data-stretch-back>← Volver al catálogo</button><section class="card gl-stretch-detail"><img src="assets/stretching/'+item.image+'" alt="Ilustración anatómica de '+item.name+'" class="gl-stretch-detail-image"><div><h2>'+item.name+'</h2><p><strong>Músculo:</strong> '+item.muscle+'</p><p><strong>Tiempo:</strong> '+time+'</p><p>'+item.instructions+'</p><p class="gl-stretch-warning" role="note">Tensión suave, sin dolor. Si duele, para.</p><div class="row"><button type="button" class="secondary" data-stretch-start="'+item.id+'">Iniciar temporizador</button><button type="button" class="ghost" data-stretch-pin="'+item.id+'" aria-pressed="'+pinned+'">'+(pinned?'📌 Fijado':'＋ Fijar')+'</button></div>'+existingLink+'</div></section>';
  }
  function detailView(id,db={}){const item=byId(id),favorites=Array.isArray(db.settings?.stretchingFavorites)?db.settings.stretchingFavorites:[];return item?detail(item,favorites):'';}
