@@ -24,8 +24,17 @@ with sync_playwright() as playwright:
     page=context.new_page()
     page_errors=[]
     console_messages=[]
+    worker_messages=[]
+    network={}
     page.on("pageerror",lambda error:page_errors.append(str(error)))
     page.on("console",lambda message:console_messages.append(f"{message.type}: {message.text}"))
+    page.on("request",lambda request:network.__setitem__(request.url,"pending"))
+    page.on("requestfinished",lambda request:network.__setitem__(request.url,"finished"))
+    page.on("requestfailed",lambda request:network.__setitem__(request.url,"failed: "+str(request.failure)))
+    def observe_worker(worker):
+        worker.on("console",lambda message:worker_messages.append(f"{message.type}: {message.text}"))
+        worker.on("pageerror",lambda error:worker_messages.append("pageerror: "+str(error)))
+    context.on("serviceworker",observe_worker)
 
     # Arranque inicial en perfil nuevo y semilla de IndexedDB exclusiva de CI.
     page.goto(BASE)
@@ -68,10 +77,25 @@ with sync_playwright() as playwright:
     if not diagnostic["supported"] or diagnostic["manualError"] or not diagnostic["scope"]:
         print("Browser console:",console_messages)
         raise AssertionError(diagnostic)
-    page.wait_for_function("""async()=>{
-      const reg=await navigator.serviceWorker.getRegistration();
-      return reg?.active?.state==="activated";
-    }""",timeout=30000)
+    try:
+        page.wait_for_function("""async()=>{
+          const reg=await navigator.serviceWorker.getRegistration();
+          return reg?.active?.state==="activated";
+        }""",timeout=30000)
+    except Exception:
+        install_state=page.evaluate("""async cacheName=>{
+          const reg=await navigator.serviceWorker.getRegistration();
+          const names=await caches.keys();
+          let entries=[];
+          if(names.includes(cacheName))entries=(await (await caches.open(cacheName)).keys()).map(request=>new URL(request.url).pathname);
+          return {active:reg?.active?.state||null,waiting:reg?.waiting?.state||null,installing:reg?.installing?.state||null,cacheNames:names,cacheEntries:entries};
+        }""",CACHE)
+        print("Service Worker install timeout diagnostics:",install_state)
+        print("Service Worker console:",worker_messages)
+        print("Page console:",console_messages)
+        print("Pending/failed network requests:",{k:v for k,v in network.items() if v!="finished"})
+        print("Page errors:",page_errors)
+        raise
     registration=page.evaluate("""async()=>{
       const reg=await navigator.serviceWorker.getRegistration();
       return {scope:reg?.scope||null,active:reg?.active?.state||null,controller:!!navigator.serviceWorker.controller};
