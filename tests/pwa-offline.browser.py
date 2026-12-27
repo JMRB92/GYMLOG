@@ -1,5 +1,6 @@
 """Prueba aislada de instalación del Service Worker y arranque offline de GYM LOG."""
 import os
+from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 BASE=os.environ.get("GYMLOG_TEST_URL","http://127.0.0.1:8765/GYMLOG/")
@@ -16,6 +17,10 @@ FIXTURE={
  "sessions":[],"activeSession":None,
  "settings":{"unit":"kg","backupReminder":{"mode":"never","until":0}}
 }
+
+ASSET_DIR=Path(__file__).resolve().parents[1]/"assets"/"stretching"
+STRETCHING_IMAGES=sorted(ASSET_DIR.glob("*.jpg")) if ASSET_DIR.is_dir() else []
+assert len(STRETCHING_IMAGES)==40, f"Se requieren exactamente 40 JPG en {ASSET_DIR}; encontrados: {len(STRETCHING_IMAGES)}"
 
 with sync_playwright() as playwright:
     browser=playwright.chromium.launch(headless=True)
@@ -119,16 +124,18 @@ with sync_playwright() as playwright:
 
     # Si el ZIP ya se ha importado, comprobar que la visita a Estiramientos precarga
     # las 40 imágenes y que todas se sirven después desde caché sin conexión.
-    asset_probe=page.request.get(BASE.rstrip('/')+'/assets/stretching/01_cuello_lateral.jpg')
-    assets_present=asset_probe.ok
-    if assets_present:
-        page.locator('#nav [data-page="stretching"]').click()
-        page.wait_for_function("""async()=>{
-          const cache=await caches.open('gymlog-illustrations-v1');
-          const marker=await cache.match(new URL('./.stretch-images-ready',location.href).href);
-          const images=(await cache.keys()).filter(request=>new URL(request.url).pathname.includes('/assets/stretching/'));
-          return !!marker&&images.length===40;
-        }""",timeout=90000)
+    failed_assets=[]
+    for asset in STRETCHING_IMAGES:
+        response=page.request.get(BASE.rstrip("/")+"/assets/stretching/"+asset.name)
+        if not response.ok: failed_assets.append(f"{asset.name}: HTTP {response.status}")
+    assert not failed_assets, "Imágenes JPG inaccesibles: "+", ".join(failed_assets)
+    page.locator('#nav [data-page="stretching"]').click()
+    page.wait_for_function("""async()=>{
+      const cache=await caches.open('gymlog-illustrations-v1');
+      const marker=await cache.match(new URL('./.stretch-images-ready',location.href).href);
+      const images=(await cache.keys()).filter(request=>new URL(request.url).pathname.includes('/assets/stretching/')&&new URL(request.url).pathname.toLowerCase().endsWith('.jpg'));
+      return !!marker&&images.length===40;
+    }""",timeout=90000)
 
     # Simula pérdida de conexión y recarga real a través del Service Worker.
     context.set_offline(True)
@@ -137,15 +144,14 @@ with sync_playwright() as playwright:
     assert page.evaluate("navigator.onLine") is False
     assert page.evaluate("!!navigator.serviceWorker.controller") is True
     assert page.title()=="GYM LOG 3.011",page.title()
-    if assets_present:
-        page.locator('#nav [data-page="stretching"]').click()
-        page.wait_for_function("""async()=>{
-          const images=[...document.querySelectorAll('.gl-stretch-card img')];
-          if(images.length!==40)return false;
-          images.forEach(image=>image.loading='eager');
-          try{await Promise.all(images.map(image=>image.decode()));return images.every(image=>image.naturalWidth>0)}
-          catch{return false}
-        }""",timeout=60000)
+    page.locator('#nav [data-page="stretching"]').click()
+    page.wait_for_function("""async()=>{
+      const images=[...document.querySelectorAll('.gl-stretch-card img')];
+      if(images.length!==40)return false;
+      images.forEach(image=>image.loading='eager');
+      try{await Promise.all(images.map(image=>image.decode()));return images.every(image=>image.naturalWidth>0)}
+      catch{return false}
+    }""",timeout=60000)
     assert not page_errors,page_errors
 
     print("PWA Chromium: Service Worker, shell, módulo de Estiramientos y arranque offline correctos: OK.")

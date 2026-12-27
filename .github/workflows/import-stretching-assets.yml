@@ -23,7 +23,7 @@ jobs:
       - name: Checkout de la rama del PR
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: fix/phase3-forensic-recovery-20261226
           fetch-depth: 0
 
       - name: Configurar Node.js
@@ -35,6 +35,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if [[ "$GITHUB_REF" != "refs/heads/fix/phase3-forensic-recovery-20261226" ]]; then
+            echo "::error::Este workflow solo puede escribir en fix/phase3-forensic-recovery-20261226; destino rechazado: $GITHUB_REF"
+            exit 1
+          fi
           archive="assets/stretching-source/estiramientos_40.zip"
           if [ ! -f "$archive" ]; then
             echo "::error::Sube estiramientos_40.zip a assets/stretching-source/ en la rama del PR #20."
@@ -48,7 +52,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A assets/stretching assets/stretching-source
           git commit -m "assets(stretching): import 40 original illustrations"
-          git push origin "HEAD:$GITHUB_REF_NAME"
+          git push origin "HEAD:refs/heads/fix/phase3-forensic-recovery-20261226"
 
       - name: Pruebas unitarias de estiramientos, entrenamiento y concurrencia
         run: node --test tests/stretching.test.mjs tests/progress-report.test.mjs tests/training.test.mjs tests/concurrent-merge.test.mjs

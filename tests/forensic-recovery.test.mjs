@@ -71,3 +71,28 @@ test("reordered exercises or sets with shared IDs are flagged instead of silentl
  assert.equal(r.entities.sessions.active.length,0);
  assert.ok(r.conflicts.some(x=>x.path.endsWith("[order]")));
 });
+
+test("an explicitly empty sets array is not treated as missing data",()=>{
+ const a=snap("new",{sessions:[{id:"s1",exercises:[{id:"e1",sets:[]}]}]});
+ const b=snap("old",{sessions:[{id:"s1",exercises:[{id:"e1",sets:[{id:"set1",weight:20,reps:8}]}]}]});
+ const r=analyzeSnapshots([a,b]);
+ assert.equal(r.entities.sessions.active.length,0);
+ assert.deepEqual(r.entities.sessions.quarantined[0].mergedPreview.exercises[0].sets,[]);
+ assert.ok(r.conflicts.some(x=>x.path.endsWith(".sets")&&x.reason==="explicit-empty-array-vs-populated-array"));
+});
+test("an explicitly empty exercises array is not repopulated from an older backup",()=>{
+ const a=snap("new",{sessions:[{id:"s1",exercises:[]}]});
+ const b=snap("old",{sessions:[{id:"s1",exercises:[{id:"e1",name:"Press",sets:[]}]}]});
+ const r=analyzeSnapshots([a,b]);
+ assert.equal(r.entities.sessions.active.length,0);
+ assert.deepEqual(r.entities.sessions.quarantined[0].mergedPreview.exercises,[]);
+ assert.ok(r.conflicts.some(x=>x.path==="$.exercises"));
+});
+test("nested empty arrays with differing contents are quarantined as conflicts",()=>{
+ const a=snap("new",{sessions:[{id:"s1",exercises:[{id:"e1",sets:[]}]}]});
+ const b=snap("old",{sessions:[{id:"s1",exercises:[{id:"e1",sets:[{id:"set1",weight:10,reps:10}]}]}]});
+ const r=analyzeSnapshots([a,b]);
+ assert.equal(r.entities.sessions.quarantined.length,1);
+ assert.equal(r.entities.sessions.quarantined[0].status,"conflict");
+ assert.ok(r.conflicts.some(x=>x.path.includes("sets")));
+});

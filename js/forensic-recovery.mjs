@@ -1,5 +1,5 @@
 const ENTITY_FIELDS = ["sessions","routines","measurements","photos","plans","library","athletes","assignments","coachReports"];
-const EMPTY = value => value == null || value === "" || (Array.isArray(value) && value.length === 0) || (value && typeof value === "object" && !Array.isArray(value) && Object.keys(value).length === 0);
+const EMPTY = value => value == null || value === "" || (value && typeof value === "object" && !Array.isArray(value) && Object.keys(value).length === 0);
 const clone = value => value === undefined ? undefined : JSON.parse(JSON.stringify(value));
 const stable = value => {
   if (Array.isArray(value)) return "[" + value.map(stable).join(",") + "]";
@@ -139,6 +139,11 @@ function mergeValue(a,b,path,sourceA,sourceB,conflicts,provenance,entityType,id)
   if(a===undefined || EMPTY(a)) { provenance[path]=[sourceB]; return clone(b); }
   if(b===undefined || EMPTY(b)) { provenance[path]=[sourceA]; return clone(a); }
   if(stable(a)===stable(b)){provenance[path]=[sourceA,sourceB];return clone(a);}
+  if(Array.isArray(a)&&Array.isArray(b)&&(a.length===0||b.length===0)){
+    conflicts.push({entityType,id,path,values:[{source:sourceA,value:clone(a)},{source:sourceB,value:clone(b)}],reason:"explicit-empty-array-vs-populated-array"});
+    provenance[path]=[sourceA,sourceB];
+    return clone(a);
+  }
   if(Array.isArray(a)&&Array.isArray(b)){
     const bothHaveIds=[...a,...b].every(x=>x&&typeof x==="object"&&!Array.isArray(x)&&x.id);
     const out=[];

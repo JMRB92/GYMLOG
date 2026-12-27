@@ -45,8 +45,9 @@ async function walkFiles(directory) {
 }
 const catalogImages = (await walkFiles("assets/technogym")).filter((file) => /\.webp$/i.test(file)).sort();
 let stretchingImages = [];
-try { stretchingImages = (await walkFiles("assets/stretching")).filter((file) => /\.jpg$/i.test(file)).sort(); } catch {}
-if (stretchingImages.length && stretchingImages.length !== 40) fail("El catálogo de estiramientos debe contener exactamente 40 imágenes JPG; encontradas: " + stretchingImages.length);
+try { stretchingImages = (await walkFiles("assets/stretching")).filter((file) => /\.jpg$/i.test(file)).sort(); }
+catch { fail("Falta assets/stretching: se requieren exactamente 40 imágenes JPG originales."); }
+if (stretchingImages.length !== 40) fail("El catálogo de estiramientos debe contener exactamente 40 imágenes JPG; encontradas: " + stretchingImages.length);
 
 const htmlRefs = [...html.matchAll(/\b(?:src|href)=["']([^"']+)["']/g)]
   .map((match) => match[1]).map(normalize).filter(Boolean);

@@ -39,6 +39,6 @@ jobs:
       - name: Publish deterministic release manifest artifact
         uses: actions/upload-artifact@v4
         with:
-          name: gymlog-v3.010-release-manifest
+          name: gymlog-v3.011-release-manifest
           path: /tmp/release-manifest-a.json
           if-no-files-found: error
