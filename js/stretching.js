@@ -263,7 +263,7 @@
   main.querySelectorAll('[data-stretch-tab]').forEach(button=>button.onclick=()=>{activeTab=button.dataset.stretchTab;selectedId=null;selectedRoutineId=null;context.render()});
   main.querySelectorAll('[data-stretch-routine]').forEach(button=>button.onclick=()=>{selectedRoutineId=button.dataset.stretchRoutine;context.render()});
   main.querySelectorAll('[data-stretch-routine-back]').forEach(button=>button.onclick=()=>{selectedRoutineId=null;context.render()});
-  main.querySelectorAll('[data-stretch-routine-start]').forEach(button=>button.onclick=()=>{startRoutine(button.dataset.stretchRoutine);context.render()});
+  main.querySelectorAll('[data-stretch-routine-start]').forEach(button=>button.onclick=()=>{startRoutine(button.dataset.stretchRoutineStart);context.render()});
   main.querySelectorAll('[data-stretch-open]').forEach(button=>button.onclick=()=>{selectedId=button.dataset.stretchOpen;context.render()});
   main.querySelectorAll('[data-stretch-back]').forEach(button=>button.onclick=()=>{selectedId=null;context.render()});
   main.querySelectorAll('[data-stretch-pin]').forEach(button=>button.onclick=()=>togglePin(button.dataset.stretchPin,context));
