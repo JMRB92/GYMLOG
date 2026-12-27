@@ -23,6 +23,7 @@ const shell = [...shellSource.matchAll(/'([^']+)'/g)].map((match) => match[1]);
 if (!shell.length) fail("El inventario SHELL está vacío.");
 
 function normalize(value) {
+  if (value.includes("${") || value.includes("}")) return null;
   if (/^(https?:|data:|blob:|mailto:|tel:|javascript:|#)/i.test(value)) return null;
   let pathname = value.split(/[?#]/, 1)[0].replace(/^\.\//, "").replace(/^\//, "");
   if (!pathname || pathname === ".") pathname = "index.html";
