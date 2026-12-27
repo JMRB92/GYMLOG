@@ -117,8 +117,13 @@
  }
  function pause(){
   if(!timer||timer.completed)return;
-  if(timer.running){timer.remaining=Math.max(0,(timer.endAt-Date.now())/1000);timer.running=false;timer.status='En pausa'}
-  else{timer.running=true;timer.status='En curso';timer.endAt=Date.now()+timer.remaining*1000}
+  if(timer.running){
+   timer.remaining=Math.max(0,(timer.endAt-Date.now())/1000);timer.running=false;timer.status='En pausa';
+   if(timerInterval){clearInterval(timerInterval);timerInterval=null}
+  }else{
+   timer.running=true;timer.status='En curso';timer.endAt=Date.now()+timer.remaining*1000;
+   if(timerInterval)clearInterval(timerInterval);timerInterval=setInterval(updateTimer,200);
+  }
   updateTimer();
  }
  function skip(){
