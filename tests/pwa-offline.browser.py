@@ -88,7 +88,7 @@ with sync_playwright() as playwright:
       const merge=await cache.match(new URL('./js/concurrent-merge.js?v=1',location.href).href);
       const css=await cache.match(new URL('./css/ui.css?v=version-header-3.010',location.href).href);
       return !!(shell&&merge&&css);
-    }""",CACHE,timeout=30000)
+    }""",arg=CACHE,timeout=30000)
 
     # Simula pérdida de conexión y recarga real a través del Service Worker.
     context.set_offline(True)
