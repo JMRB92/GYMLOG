@@ -209,13 +209,27 @@
   return '<button type="button" class="ghost" data-stretch-back>← Volver al catálogo</button><section class="card gl-stretch-detail"><img src="assets/stretching/'+item.image+'" alt="Ilustración anatómica de '+item.name+'" class="gl-stretch-detail-image"><div><h2>'+item.name+'</h2><p><strong>Músculo:</strong> '+item.muscle+'</p><p><strong>Tiempo:</strong> '+time+'</p><p>'+item.instructions+'</p><p class="gl-stretch-warning" role="note">Tensión suave, sin dolor. Si duele, para.</p><div class="row"><button type="button" class="secondary" data-stretch-start="'+item.id+'">Iniciar temporizador</button><button type="button" class="ghost" data-stretch-pin="'+item.id+'" aria-pressed="'+pinned+'">'+(pinned?'📌 Fijado':'＋ Fijar')+'</button></div>'+existingLink+'</div></section>';
  }
  function detailView(id,db={}){const item=byId(id),favorites=Array.isArray(db.settings?.stretchingFavorites)?db.settings.stretchingFavorites:[];return item?detail(item,favorites):'';}
+ function routineCard(routine){
+  return '<article class="card gl-stretch-routine-card"><h3>'+routine.name+'</h3><p class="muted small">'+routine.items.length+' posturas · '+formatTime(routineDuration(routine))+'</p><button type="button" class="secondary" data-stretch-routine="'+routine.id+'">Ver rutina</button></article>';
+ }
+ function routineDetail(routine){
+  const rows=routine.items.map((id,index)=>{const item=byId(id),seconds=phasesFor(item).reduce((sum,phase)=>sum+phase.seconds,0);return '<li><span>'+item.name+'</span><span class="muted small">'+formatTime(seconds)+'</span></li>'}).join('');
+  return '<button type="button" class="ghost" data-stretch-routine-back>← Volver a rutinas</button><section class="card gl-stretch-routine-detail"><h2>'+routine.name+'</h2><p>Duración calculada: <strong>'+formatTime(routineDuration(routine))+'</strong></p><ol>'+rows+'</ol><button type="button" class="secondary" data-stretch-routine-start="'+routine.id+'">Iniciar rutina guiada</button></section>';
+ }
  function view(db,escapeHtml){
   const esc=escapeHtml||((v)=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
-  const favorites=Array.isArray(db?.settings?.stretchingFavorites)?db.settings.stretchingFavorites.filter(id=>byId(id)):[],item=byId(selectedId);
-  const sorted=sortPinned(CATALOG,favorites).filter(x=>!query||[x.name,x.muscle].some(v=>v.toLowerCase().includes(query.toLowerCase())));
-  const pinned=sorted.filter(x=>favorites.includes(x.id)),others=sorted.filter(x=>!favorites.includes(x.id));
-  const content=item?detail(item,favorites):'<div class="title">Estiramientos</div><p class="muted small">40 estiramientos · Los fijados aparecen primero.</p><label class="gl-stretch-search-label" for="glStretchSearch">Buscar estiramiento</label><input id="glStretchSearch" value="'+esc(query)+'" placeholder="Nombre o músculo"><div class="gl-stretch-grid">'+(pinned.length?'<h2 class="gl-stretch-section-title">Fijados</h2>'+pinned.map(x=>card(x,favorites)).join(''):'')+(others.length?'<h2 class="gl-stretch-section-title">Todos</h2>'+others.map(x=>card(x,favorites)).join(''):'<p class="muted">No hay coincidencias.</p>')+'</div><section class="card gl-stretch-existing"><h2>Fichas de movilidad existentes</h2><p class="small muted">Se abren las fichas originales de la biblioteca; no se crean ejercicios duplicados.</p>'+EXISTING.map(x=>'<button type="button" class="ghost" data-stretch-existing="'+x.id+'"><strong>'+x.name+'</strong><span class="small muted"> · '+x.detail+'</span></button>').join('')+'</section>';
-  return content+timerMarkup();
+  const header='<div class="title">Estiramientos</div><div class="gl-stretch-tabs"><button type="button" class="'+(activeTab==='catalog'?'active':'ghost')+'" data-stretch-tab="catalog">Catálogo</button><button type="button" class="'+(activeTab==='routines'?'active':'ghost')+'" data-stretch-tab="routines">Vuelta a la calma</button></div>';
+  let content='';
+  if(activeTab==='routines'){
+   const routine=routineById(selectedRoutineId);
+   content=routine?routineDetail(routine):'<div class="gl-stretch-routines">'+ROUTINES.map(routineCard).join('')+'</div>';
+  }else{
+   const favorites=Array.isArray(db?.settings?.stretchingFavorites)?db.settings.stretchingFavorites.filter(id=>byId(id)):[];
+   const item=byId(selectedId),sorted=sortPinned(CATALOG,favorites).filter(x=>!query||[x.name,x.muscle].some(v=>v.toLowerCase().includes(query.toLowerCase())));
+   const pinned=sorted.filter(x=>favorites.includes(x.id)),others=sorted.filter(x=>!favorites.includes(x.id));
+   content=item?detail(item,favorites):'<p class="muted small">40 estiramientos · Los fijados aparecen primero.</p><label class="gl-stretch-search-label" for="glStretchSearch">Buscar estiramiento</label><input id="glStretchSearch" value="'+esc(query)+'" placeholder="Nombre o músculo"><div class="gl-stretch-grid">'+(pinned.length?'<h2 class="gl-stretch-section-title">Fijados</h2>'+pinned.map(x=>card(x,favorites)).join(''):'')+(others.length?'<h2 class="gl-stretch-section-title">Todos</h2>'+others.map(x=>card(x,favorites)).join(''):'<p class="muted">No hay coincidencias.</p>')+'</div><section class="card gl-stretch-existing"><h2>Fichas de movilidad existentes</h2><p class="small muted">Se abren las fichas originales de la biblioteca; no se crean ejercicios duplicados.</p>'+EXISTING.map(x=>'<button type="button" class="ghost" data-stretch-existing="'+x.id+'"><strong>'+x.name+'</strong><span class="small muted"> · '+x.detail+'</span></button>').join('')+'</section>';
+  }
+  return header+content+timerMarkup();
  }
  async function togglePin(id,context){
   const previous=Array.isArray(context.db.settings.stretchingFavorites)?context.db.settings.stretchingFavorites.slice():[];
