@@ -42,6 +42,16 @@ with sync_playwright() as playwright:
         tx.onabort=()=>{db.close();reject(tx.error)};
       };
     })""",FIXTURE)
+    page.wait_for_function("navigator.serviceWorker.getRegistration().then(reg=>!!reg)",timeout=30000)
+    registration=page.evaluate("""async()=>{
+      const reg=await navigator.serviceWorker.getRegistration();
+      await navigator.serviceWorker.ready;
+      return {scope:reg.scope,active:reg.active?.state,controller:!!navigator.serviceWorker.controller};
+    }""")
+    print("Service Worker registration:",registration)
+    assert registration["active"]=="activated",registration
+    # El primer documento puede preceder a la activación; una recarga garantiza el control.
+    page.reload(wait_until="domcontentloaded",timeout=30000)
     page.wait_for_function("navigator.serviceWorker.controller !== null",timeout=30000)
     page.wait_for_function("""async cacheName=>{
       const names=await caches.keys();
