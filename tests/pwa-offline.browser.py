@@ -22,7 +22,9 @@ with sync_playwright() as playwright:
     context=browser.new_context(viewport={"width":390,"height":844})
     page=context.new_page()
     page_errors=[]
+    console_messages=[]
     page.on("pageerror",lambda error:page_errors.append(str(error)))
+    page.on("console",lambda message:console_messages.append(f"{message.type}: {message.text}"))
 
     # Arranque inicial en perfil nuevo y semilla de IndexedDB exclusiva de CI.
     page.goto(BASE)
@@ -43,28 +45,34 @@ with sync_playwright() as playwright:
       };
     })""",FIXTURE)
     page.wait_for_function("navigator.serviceWorker.getRegistration().then(reg=>!!reg)",timeout=30000)
-    registration=page.evaluate("""async()=>{
-      const deadline=Date.now()+25000;
-      let reg=null;
-      while(Date.now()<deadline){
-        reg=await navigator.serviceWorker.getRegistration();
-        if(reg?.active?.state==="activated"){
-          return {scope:reg.scope,active:reg.active.state,controller:!!navigator.serviceWorker.controller,registered:true};
-        }
-        await new Promise(resolve=>setTimeout(resolve,100));
+    diagnostic=page.evaluate("""async()=>{
+      const supported="serviceWorker" in navigator;
+      const before=supported?await navigator.serviceWorker.getRegistration():null;
+      let reg=before,manualError=null;
+      if(supported&&!reg){
+        try{reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})}
+        catch(error){manualError=String(error)}
       }
       return {
-        registered:!!reg,
-        scope:reg?.scope||null,
-        active:reg?.active?.state||null,
-        waiting:reg?.waiting?.state||null,
-        installing:reg?.installing?.state||null,
-        secureContext:isSecureContext,
-        href:location.href
+        supported,autoRegistered:!!before,manualError,
+        scope:reg?.scope||null,active:reg?.active?.state||null,
+        waiting:reg?.waiting?.state||null,installing:reg?.installing?.state||null,
+        secureContext:isSecureContext,href:location.href
       };
     }""")
-    print("Service Worker registration:",registration)
-    assert registration["registered"] and registration["active"]=="activated",registration
+    print("Service Worker diagnostic:",diagnostic)
+    if not diagnostic["supported"] or diagnostic["manualError"] or not diagnostic["scope"]:
+        print("Browser console:",console_messages)
+        raise AssertionError(diagnostic)
+    page.wait_for_function("""async()=>{
+      const reg=await navigator.serviceWorker.getRegistration();
+      return reg?.active?.state==="activated";
+    }""",timeout=30000)
+    registration=page.evaluate("""async()=>{
+      const reg=await navigator.serviceWorker.getRegistration();
+      return {scope:reg?.scope||null,active:reg?.active?.state||null,controller:!!navigator.serviceWorker.controller};
+    }""")
+    print("Service Worker active:",registration)
     # El primer documento puede preceder a la activación; una recarga garantiza el control.
     page.reload(wait_until="domcontentloaded",timeout=30000)
     page.wait_for_function("navigator.serviceWorker.controller !== null",timeout=30000)
