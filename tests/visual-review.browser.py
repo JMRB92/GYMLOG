@@ -66,7 +66,8 @@ with sync_playwright() as playwright:
   page.locator('#nav [data-page="routines"]').click()
   page.locator('[data-action="routine-edit"][data-id="visual-routine"]').click()
   expect(page.locator('#daysEdit')).to_be_visible(timeout=15000)
-  page.screenshot(path=str(OUT/"02-rutinas-movil.png"),full_page=True)
+  page.evaluate("window.scrollTo(0,0)")
+  page.screenshot(path=str(OUT/"02-rutinas-movil.png"))
   context.close()
 
   # Panel Progreso con dos registros de ejemplo aislados.
@@ -75,7 +76,8 @@ with sync_playwright() as playwright:
   ready(page)
   page.locator('#nav [data-page="progress"]').click()
   expect(page.locator('[data-prog-days]')).to_have_count(4,timeout=15000)
-  page.screenshot(path=str(OUT/"03-progreso-movil.png"),full_page=True)
+  page.evaluate("window.scrollTo(0,0)")
+  page.screenshot(path=str(OUT/"03-progreso-movil.png"))
   context.close()
 
   print("Capturas visuales aisladas generadas:",*[str(p) for p in sorted(OUT.glob("*.png"))],sep="\n")
