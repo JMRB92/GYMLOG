@@ -55,8 +55,8 @@ test('las actualizaciones de arranque conservan copia antes de normalizar curren
 test('la caché PWA se actualiza sin borrar cachés de otras aplicaciones',()=>{
  assert.ok(html.includes('GYM LOG 3.011'));
  assert.ok(html.includes('Versión 3.011'));
- assert.ok(sw.includes('gymlog-production-v3.011-concurrent-merge-resource-r2'));
- assert.ok(sw.includes("gymlog-production-v3.011-concurrent-merge-resource-r2"));
+ assert.ok(sw.includes('gymlog-production-v3.011-stretching-offline-r1'));
+ assert.ok(sw.includes("gymlog-production-v3.011-stretching-offline-r1"));
  assert.ok(!sw.includes('caches.delete('),'La actualización no debe borrar cachés anteriores.');
  assert.ok(!/(?:indexedDB|localStorage|sessionStorage)\\s*\\.\\s*(?:open|getItem|setItem|clear|deleteDatabase|removeItem)/i.test(sw),'El Service Worker no debe tocar datos de usuario.');
 });
