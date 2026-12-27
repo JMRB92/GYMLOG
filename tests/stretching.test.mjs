@@ -48,7 +48,8 @@ test('se reutilizan fichas de movilidad existentes sin duplicarlas en el catálo
 
 test('la vista avisa de seguridad y no introduce el catálogo en sesiones de fuerza',()=>{
  const html=Stretching.view({settings:{stretchingFavorites:['mariposa','trapecio']}});
- assert.match(html,/Tensión suave, sin dolor\. Si duele, para\./);
+ const detail=Stretching.detailView('cuello-lateral',{settings:{}});
+ assert.match(detail,/Tensión suave, sin dolor\. Si duele, para\./);
  assert.ok(html.indexOf('Mariposa')<html.indexOf('Cuello lateral'));
  assert.match(html,/assets\/stretching\/01_cuello_lateral\.jpg/);
  assert.doesNotMatch(html,/db\.sessions|GymStats|volume|records/i);
