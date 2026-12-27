@@ -33,7 +33,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: progress-pdf-${{ github.ref }}
+  group: progress-pdf-v2-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
