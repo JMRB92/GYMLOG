@@ -47,7 +47,19 @@ with sync_playwright() as playwright:
     expect(page.locator('[data-stretch-timer-digits]')).to_have_text('00:45')
     expect(page.locator('[data-stretch-timer-side]')).to_have_text('Ambos lados')
 
+    stored=page.evaluate("""async()=>new Promise((resolve,reject)=>{
+      const req=indexedDB.open('gymlog-v2-production');
+      req.onerror=()=>reject(req.error);
+      req.onsuccess=()=>{
+        const db=req.result,tx=db.transaction('records','readonly');
+        const get=tx.objectStore('records').get('current');
+        get.onsuccess=()=>{try{const value=JSON.parse(get.result.raw);db.close();resolve({sessions:value.sessions||[],library:value.library||[]})}catch(error){db.close();reject(error)}};
+        get.onerror=()=>{db.close();reject(get.error)};
+      };
+    })""")
+    assert len(stored["sessions"])==0,"Los estiramientos no deben crear entrenamientos."
+    assert not any(item.get("id","").startswith("stretch-") for item in stored["library"]),"No se duplican en la biblioteca de fuerza."
     assert not errors,errors
-    print("Estiramientos Chromium: 40 fichas, favoritos persistentes, aviso de seguridad y temporizador: OK.")
+    print("Estiramientos Chromium: 40 fichas, favoritos persistentes, aviso, temporizador y separación de fuerza: OK.")
     context.close()
     browser.close()
