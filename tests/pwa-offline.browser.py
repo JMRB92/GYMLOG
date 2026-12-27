@@ -1,0 +1,67 @@
+"""Prueba aislada de instalación del Service Worker y arranque offline de GYM LOG."""
+import os
+from playwright.sync_api import sync_playwright, expect
+
+BASE=os.environ.get("GYMLOG_TEST_URL","http://127.0.0.1:8765/GYMLOG/")
+CACHE="gymlog-production-v3.010-concurrent-merge-resource-r2"
+FIXTURE={
+ "version":1,"library":[],
+ "routines":[{
+  "id":"pwa-test-routine","name":"Rutina PWA","isTemplate":False,"active":True,
+  "days":[{"id":"pwa-test-day","name":"Día 1","exercises":[{
+   "id":"pwa-test-ex","exerciseId":"tamadu-73","name":"Press PWA",
+   "sets":3,"reps":"8–12","rest":90,"notes":"","metric":"reps"
+  }]}]
+ }],
+ "sessions":[],"activeSession":None,
+ "settings":{"unit":"kg","backupReminder":{"mode":"never","until":0}}
+}
+
+with sync_playwright() as playwright:
+    browser=playwright.chromium.launch(headless=True)
+    context=browser.new_context(viewport={"width":390,"height":844})
+    page=context.new_page()
+    page_errors=[]
+    page.on("pageerror",lambda error:page_errors.append(str(error)))
+
+    # Semilla exclusiva del perfil Chromium de CI; nunca toca almacenamiento real.
+    page.goto(BASE+"manifest.webmanifest")
+    page.evaluate("""fixture => new Promise((resolve,reject)=>{
+      const req=indexedDB.open('gymlog-v2-production',1);
+      req.onupgradeneeded=()=>req.result.createObjectStore('records');
+      req.onerror=()=>reject(req.error);
+      req.onsuccess=()=>{
+        const db=req.result;
+        if(!db.objectStoreNames.contains('records')){db.close();reject(Error('records store missing'));return;}
+        const tx=db.transaction('records','readwrite');
+        tx.objectStore('records').put({revision:0,raw:JSON.stringify(fixture),savedAt:new Date().toISOString()},'current');
+        tx.oncomplete=()=>{db.close();resolve()};
+        tx.onabort=()=>{db.close();reject(tx.error)};
+      };
+    })""",FIXTURE)
+
+    page.goto(BASE)
+    expect(page.locator('#nav [data-page="home"]')).to_be_visible(timeout=30000)
+    page.wait_for_function("navigator.serviceWorker.controller !== null",timeout=30000)
+    page.wait_for_function("""async cacheName=>{
+      const names=await caches.keys();
+      if(!names.includes(cacheName))return false;
+      const cache=await caches.open(cacheName);
+      const shell=await cache.match(new URL('./index.html',location.href).href);
+      const merge=await cache.match(new URL('./js/concurrent-merge.js?v=1',location.href).href);
+      const css=await cache.match(new URL('./css/ui.css?v=version-header-3.010',location.href).href);
+      return !!(shell&&merge&&css);
+    }""",CACHE,timeout=30000)
+
+    # Simula pérdida de conexión y recarga real a través del Service Worker.
+    context.set_offline(True)
+    page.reload(wait_until="domcontentloaded",timeout=30000)
+    expect(page.locator('#nav [data-page="home"]')).to_be_visible(timeout=30000)
+    assert page.evaluate("navigator.onLine") is False
+    assert page.evaluate("!!navigator.serviceWorker.controller") is True
+    assert page.title()=="GYM LOG 3.010",page.title()
+    assert not page_errors,page_errors
+
+    print("PWA Chromium: Service Worker instalado, shell/CSS/motor de concurrencia cacheados y arranque offline correcto: OK.")
+    context.close()
+    browser.close()
