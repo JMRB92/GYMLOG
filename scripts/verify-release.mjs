@@ -121,7 +121,9 @@ const output = {
     coreResources: resources.filter((item) => item.cacheClass === "core").length,
     deferredRoutineImages: resources.filter((item) => item.cacheClass === "deferred-routine-image").length,
     lazyCatalogImages: resources.filter((item) => item.cacheClass === "lazy-catalog-image").length,
-    catalogImages: "cached on first request; not bulk-prefetched"
+    lazyStretchImages: resources.filter((item) => item.cacheClass === "lazy-stretching-image").length,
+    catalogImages: "cached on first request; not bulk-prefetched",
+    stretchingImages: "warmed on first visit to Estiramientos for offline use"
   },
   resources
 };
