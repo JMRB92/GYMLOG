@@ -79,6 +79,15 @@ with sync_playwright() as playwright:
     })""")
     assert len(stored["sessions"])==0,"Los estiramientos no deben crear entrenamientos."
     assert not any(item.get("id","").startswith("stretch-") for item in stored["library"]),"No se duplican en la biblioteca de fuerza."
+
+    page.locator('[data-stretch-tab="catalog"]').click()
+    page.set_viewport_size({"width":1280,"height":900})
+    desktop_columns=page.locator('.gl-stretch-grid').evaluate("(el)=>getComputedStyle(el).gridTemplateColumns.split(' ').length")
+    assert desktop_columns>=3,desktop_columns
+    page.set_viewport_size({"width":390,"height":844})
+    mobile_columns=page.locator('.gl-stretch-grid').evaluate("(el)=>getComputedStyle(el).gridTemplateColumns.split(' ').length")
+    assert mobile_columns==2,mobile_columns
+
     assert not errors,errors
     print("Estiramientos Chromium: 40 fichas, favoritos persistentes, aviso, temporizador y separación de fuerza: OK.")
     context.close()
