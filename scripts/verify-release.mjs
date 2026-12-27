@@ -1,0 +1,103 @@
+import { createHash } from "node:crypto";
+import { readFile, stat } from "node:fs/promises";
+import path from "node:path";
+
+const root = process.cwd();
+const read = (file) => readFile(path.join(root, file), "utf8");
+const fail = (message) => { throw new Error("[GYM LOG release] " + message); };
+const [html, sw] = await Promise.all([read("index.html"), read("sw.js")]);
+
+const titleVersion = html.match(/<title>GYM LOG ([0-9.]+)<\/title>/)?.[1];
+const headerVersion = html.match(/class="version-tag" aria-label="Versión ([0-9.]+)">v([0-9.]+)<\/div>/);
+if (!titleVersion || !headerVersion || headerVersion[1] !== titleVersion || headerVersion[2] !== titleVersion) {
+  fail("La versión del título y la etiqueta de cabecera no coinciden.");
+}
+if ((html.match(/class="version-tag"/g) || []).length !== 1) fail("Debe existir una sola etiqueta de versión.");
+
+const cacheName = sw.match(/const CACHE='([^']+)'/)?.[1];
+if (!cacheName || !cacheName.includes("v" + titleVersion)) fail("La caché PWA no corresponde a la versión visible.");
+
+const shellSource = sw.match(/const SHELL=(\[[\s\S]*?\]);/)?.[1];
+if (!shellSource) fail("No se pudo leer el inventario SHELL del Service Worker.");
+const shell = [...shellSource.matchAll(/'([^']+)'/g)].map((match) => match[1]);
+if (!shell.length) fail("El inventario SHELL está vacío.");
+
+function normalize(value) {
+  if (/^(https?:|data:|blob:|mailto:|tel:|#)/i.test(value)) return null;
+  let pathname = value.split(/[?#]/, 1)[0].replace(/^\.\//, "").replace(/^\//, "");
+  if (!pathname || pathname === ".") pathname = "index.html";
+  return pathname;
+}
+
+const shellPaths = [...new Set(shell.map(normalize).filter(Boolean))];
+const htmlRefs = [...html.matchAll(/\b(?:src|href)=["']([^"']+)["']/g)]
+  .map((match) => match[1]).map(normalize).filter(Boolean);
+const manifest = JSON.parse(await read("manifest.webmanifest"));
+const manifestRefs = (manifest.icons || []).map((icon) => normalize(icon.src)).filter(Boolean);
+const required = [...new Set(["index.html", "sw.js", "manifest.webmanifest", ...shellPaths, ...htmlRefs, ...manifestRefs])];
+
+const missing = [];
+for (const file of required) {
+  try {
+    const info = await stat(path.join(root, file));
+    if (!info.isFile()) missing.push(file + " (no es archivo)");
+  } catch {
+    missing.push(file);
+  }
+}
+if (missing.length) fail("Faltan recursos locales: " + missing.join(", "));
+
+const shellSet = new Set(shellPaths);
+const uncachedCritical = htmlRefs.filter((file) => /\.(?:js|css)$/i.test(file) && !shellSet.has(file));
+if (uncachedCritical.length) fail("Scripts/estilos críticos no incluidos en SHELL: " + [...new Set(uncachedCritical)].join(", "));
+
+if (!html.includes('src="js/concurrent-merge.js?v=1"') || !shellSet.has("js/concurrent-merge.js")) {
+  fail("El motor de concurrencia no está cargado y precargado por la PWA.");
+}
+if (!sw.includes("const DEFERRED_IMAGES=SHELL.filter(path=>path.endsWith('.webp'))")) {
+  fail("La política de imágenes diferidas no coincide con el inventario SHELL.");
+}
+if (sw.includes("TECHNOGYM_IMAGES")) fail("No se debe precargar masivamente el catálogo de imágenes.");
+if (!sw.includes("url.href.startsWith(scopeUrl('./assets/'))&&url.pathname.endsWith('.webp')")) {
+  fail("Falta la caché bajo demanda para imágenes locales del catálogo.");
+}
+if (sw.includes("caches.delete(") || sw.includes("cache.delete(")) fail("El Service Worker no debe borrar cachés ni expulsar imágenes.");
+if (/\b(?:indexedDB|localStorage|sessionStorage)\s*\./i.test(sw)) fail("El Service Worker no debe acceder al almacenamiento de datos del usuario.");
+
+const resources = [];
+for (const file of shellPaths.sort()) {
+  const bytes = await readFile(path.join(root, file));
+  resources.push({
+    path: file,
+    bytes: bytes.length,
+    sha256: createHash("sha256").update(bytes).digest("hex"),
+    cacheClass: /\.webp$/i.test(file) ? "deferred-routine-image" : "core"
+  });
+}
+for (const file of ["index.html", "sw.js"]) {
+  const bytes = await readFile(path.join(root, file));
+  if (!resources.some((item) => item.path === file)) {
+    resources.push({
+      path: file,
+      bytes: bytes.length,
+      sha256: createHash("sha256").update(bytes).digest("hex"),
+      cacheClass: "release-control"
+    });
+  }
+}
+resources.sort((a, b) => a.path.localeCompare(b.path));
+
+const output = {
+  schemaVersion: 1,
+  application: "GYM LOG",
+  applicationVersion: titleVersion,
+  serviceWorkerCache: cacheName,
+  buildMode: "static-no-bundler",
+  resourcePolicy: {
+    coreResources: resources.filter((item) => item.cacheClass === "core").length,
+    deferredRoutineImages: resources.filter((item) => item.cacheClass === "deferred-routine-image").length,
+    catalogImages: "cached on first request; not bulk-prefetched"
+  },
+  resources
+};
+process.stdout.write(JSON.stringify(output, null, 2) + "\n");
