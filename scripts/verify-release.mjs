@@ -39,7 +39,7 @@ async function walkFiles(directory) {
   }
   return found;
 }
-const catalogImages = (await walkFiles("assets/technogym")).filter((file) => /\\.webp$/i.test(file)).sort();
+const catalogImages = (await walkFiles("assets/technogym")).filter((file) => /\.webp$/i.test(file)).sort();
 
 const htmlRefs = [...html.matchAll(/\b(?:src|href)=["']([^"']+)["']/g)]
   .map((match) => match[1]).map(normalize).filter(Boolean);
@@ -82,7 +82,7 @@ for (const file of [...new Set([...shellPaths, ...catalogImages])].sort()) {
     path: file,
     bytes: bytes.length,
     sha256: createHash("sha256").update(bytes).digest("hex"),
-    cacheClass: /\.webp$/i.test(file) ? "deferred-routine-image" : "core"
+    cacheClass: file.startsWith("assets/technogym/") ? "lazy-catalog-image" : (/\.webp$/i.test(file) ? "deferred-routine-image" : "core")
   });
 }
 for (const file of ["index.html", "sw.js"]) {
