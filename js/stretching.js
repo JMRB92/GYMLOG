@@ -77,13 +77,16 @@
   return (routine?.items||[]).reduce((total,id)=>total+phasesFor(byId(id)).reduce((sum,phase)=>sum+phase.seconds,0),0);
  }
  function suggestRoutine(completed,catalog=[]){
-  const summary=String((completed?.routineNameSnapshot||'')+' '+(completed?.dayNameSnapshot||'')).toLocaleLowerCase('es');
-  if(/pierna|lower|leg day|cuadriceps|isquios|gluteos|gemelos/.test(summary))return 'cooldown-leg';
-  if(/torso|upper|pecho|espalda|hombros|biceps|triceps/.test(summary))return 'cooldown-torso';
+  const normalize=value=>String(value||'').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const day=normalize(completed?.dayNameSnapshot),routineName=normalize(completed?.routineNameSnapshot);
+  if(/pierna|lower|leg day/.test(day))return 'cooldown-leg';
+  if(/torso|upper/.test(day))return 'cooldown-torso';
+  if(/pierna|lower|leg day/.test(routineName)&&!/torso/.test(routineName))return 'cooldown-leg';
+  if(/torso|upper/.test(routineName)&&!/pierna/.test(routineName))return 'cooldown-torso';
   let leg=0,torso=0;
   for(const exercise of completed?.exercises||[]){
-   const linked=catalog.find(item=>[exercise.exerciseId,exercise.referenceExerciseId,exercise.id].filter(Boolean).includes(item.id)||String(item.name||'').toLowerCase()===String(exercise.name||'').toLowerCase());
-   const labels=[exercise.group,exercise.muscle,exercise.muscleGroup,linked?.group,...(linked?.primary||[]),...(linked?.secondary||[])].filter(Boolean).join(' ').toLocaleLowerCase('es');
+   const linked=catalog.find(item=>[exercise.exerciseId,exercise.referenceExerciseId,exercise.id].filter(Boolean).includes(item.id)||normalize(item.name)===normalize(exercise.name));
+   const labels=normalize([exercise.group,exercise.muscle,exercise.muscleGroup,linked?.group,...(linked?.primary||[]),...(linked?.secondary||[])].filter(Boolean).join(' '));
    const sets=(exercise.sets||[]).filter(set=>set.completed===true).length||1;
    if(/pierna|cuadriceps|isquiotib|femor|glute|gemelo|soleo|aductor|abductor|psoas|tibial/.test(labels))leg+=sets;
    if(/pectoral|pecho|espalda|dorsal|hombro|deltoid|trapecio|biceps|triceps|brazo|abdominal|antebrazo/.test(labels))torso+=sets;
@@ -180,7 +183,7 @@
   updateTimer();
  }
  function skip(){
-  if(!timer)return;
+  if(!timer||timer.completed)return;
   const routine=routineById(timer.routineId);
   if(routine&&timer.routineIndex<routine.items.length-1){
    timer.routineIndex++;timer.id=routine.items[timer.routineIndex];timer.phases=phasesFor(byId(timer.id));timer.phase=0;
