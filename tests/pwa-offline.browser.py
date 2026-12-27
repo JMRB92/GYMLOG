@@ -61,6 +61,9 @@ with sync_playwright() as playwright:
       };
     }""")
     print("Service Worker diagnostic:",diagnostic)
+    if not diagnostic["autoRegistered"]:
+        print("Automatic registration was not visible after app load; browser console:",console_messages)
+        print("Page errors:",page_errors)
     if not diagnostic["supported"] or diagnostic["manualError"] or not diagnostic["scope"]:
         print("Browser console:",console_messages)
         raise AssertionError(diagnostic)
