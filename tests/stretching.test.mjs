@@ -1,3 +1,4 @@
+import {readFile} from 'node:fs/promises';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import '../js/stretching.js';
@@ -15,6 +16,12 @@ test('el catálogo contiene 40 estiramientos únicos y completos',()=>{
   assert.match(item.image,/^\d{2}_[a-z0-9_]+\.jpg$/);
   assert.ok(['sides','both','alternating'].includes(item.mode));
  }
+});
+
+test('el Service Worker incluye exactamente las 40 imágenes del catálogo',async()=>{
+ const sw=await readFile(new URL('../sw.js',import.meta.url),'utf8');
+ const paths=[...sw.matchAll(/'\.\/assets\/stretching\/([^']+\.jpg)'/g)].map(match=>match[1]).sort();
+ assert.deepEqual(paths,Stretching.catalog.map(item=>item.image).sort());
 });
 
 test('los tiempos unilaterales y alternos se dividen correctamente por lado',()=>{
