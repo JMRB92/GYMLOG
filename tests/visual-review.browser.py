@@ -66,7 +66,12 @@ with sync_playwright() as playwright:
   page.locator('#nav [data-page="routines"]').click()
   page.locator('[data-action="choose-start"][data-id="v9qglsh2mw4twqx2"]').click()
   page.locator('[data-action="start-day"][data-routine="v9qglsh2mw4twqx2"]').first.click()
-  expect(page.locator('[data-action="finish-session"]')).to_be_visible(timeout=30000)
+  if page.locator('#adClose').count():page.locator('#adClose').click()
+  try:
+   expect(page.locator('[data-action="finish-session"]')).to_be_visible(timeout=30000)
+  except Exception:
+   print("VISUAL TRAINING DEBUG:",page.url,page.locator('#main').inner_text()[:2500],flush=True)
+   raise
   page.screenshot(path=str(OUT/"01-entrenamiento-movil.png"),full_page=True)
   context.close()
 
