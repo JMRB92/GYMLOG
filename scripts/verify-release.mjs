@@ -19,6 +19,8 @@ if (!cacheName || !cacheName.includes("v" + titleVersion)) fail("La caché PWA n
 
 const shellSource = sw.match(/const SHELL=(\[[\s\S]*?\]);/)?.[1];
 if (!shellSource) fail("No se pudo leer el inventario SHELL del Service Worker.");
+if (/\bCORE\b/.test(sw) && !/\b(?:const|let|var)\s+CORE\b/.test(sw)) fail("El instalador referencia CORE sin declararlo.");
+if (!/cache\.addAll\(SHELL\.map\(path=>new Request\(path,\{cache:'reload'\}\)\)\)/.test(sw)) fail("El Service Worker debe precargar el inventario SHELL declarado.");
 const shell = [...shellSource.matchAll(/'([^']+)'/g)].map((match) => match[1]);
 if (!shell.length) fail("El inventario SHELL está vacío.");
 
