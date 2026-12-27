@@ -60,6 +60,12 @@ for (const file of required) {
 if (missing.length) fail("Faltan recursos locales: " + missing.join(", "));
 
 const shellSet = new Set(shellPaths);
+const shellExact = new Set(shell.map((value) => value.replace(/^\\.\\//, "")));
+const criticalAssetRefs = [...html.matchAll(/\\b(?:src|href)=["']([^"']+)["']/g)]
+  .map((match) => match[1])
+  .filter((value) => !value.includes("${") && !value.includes("}") && /\\.(?:js|css)(?:\\?|$)/i.test(value));
+const mismatchedCacheKeys = criticalAssetRefs.filter((value) => !shellExact.has(value.replace(/^\\.\\//, "")));
+if (mismatchedCacheKeys.length) fail("Las referencias de scripts/estilos no coinciden exactamente con las claves PWA: " + mismatchedCacheKeys.join(", "));
 const uncachedCritical = htmlRefs.filter((file) => /\.(?:js|css)$/i.test(file) && !shellSet.has(file));
 if (uncachedCritical.length) fail("Scripts/estilos críticos no incluidos en SHELL: " + [...new Set(uncachedCritical)].join(", "));
 
