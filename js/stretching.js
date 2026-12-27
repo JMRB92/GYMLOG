@@ -72,6 +72,24 @@
   return [{label:item.movement?'Movimiento lento':'Ambos lados',seconds:item.seconds}];
  }
  function formatTime(seconds){const n=Math.max(0,Math.ceil(seconds));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+ const routineById=id=>ROUTINES.find(routine=>routine.id===id)||null;
+ function routineDuration(routine){
+  return (routine?.items||[]).reduce((total,id)=>total+phasesFor(byId(id)).reduce((sum,phase)=>sum+phase.seconds,0),0);
+ }
+ function suggestRoutine(completed,catalog=[]){
+  const summary=String((completed?.routineNameSnapshot||'')+' '+(completed?.dayNameSnapshot||'')).toLocaleLowerCase('es');
+  if(/pierna|lower|leg day|cuadriceps|isquios|gluteos|gemelos/.test(summary))return 'cooldown-leg';
+  if(/torso|upper|pecho|espalda|hombros|biceps|triceps/.test(summary))return 'cooldown-torso';
+  let leg=0,torso=0;
+  for(const exercise of completed?.exercises||[]){
+   const linked=catalog.find(item=>[exercise.exerciseId,exercise.referenceExerciseId,exercise.id].filter(Boolean).includes(item.id)||String(item.name||'').toLowerCase()===String(exercise.name||'').toLowerCase());
+   const labels=[exercise.group,exercise.muscle,exercise.muscleGroup,linked?.group,...(linked?.primary||[]),...(linked?.secondary||[])].filter(Boolean).join(' ').toLocaleLowerCase('es');
+   const sets=(exercise.sets||[]).filter(set=>set.completed===true).length||1;
+   if(/pierna|cuadriceps|isquiotib|femor|glute|gemelo|soleo|aductor|abductor|psoas|tibial/.test(labels))leg+=sets;
+   if(/pectoral|pecho|espalda|dorsal|hombro|deltoid|trapecio|biceps|triceps|brazo|abdominal|antebrazo/.test(labels))torso+=sets;
+  }
+  return leg>torso?'cooldown-leg':torso>leg?'cooldown-torso':'cooldown-full';
+ }
  function soundAndVibrate(final=false){
   try{if(navigator.vibrate)navigator.vibrate(final?[260,100,260]:[140,70,140])}catch(e){}
   try{
