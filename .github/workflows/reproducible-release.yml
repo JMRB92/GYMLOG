@@ -36,3 +36,9 @@ jobs:
           cmp /tmp/release-manifest-a.json /tmp/release-manifest-b.json
           sha256sum /tmp/release-manifest-a.json
           node -e "const m=require('/tmp/release-manifest-a.json'); console.log(JSON.stringify({version:m.applicationVersion,cache:m.serviceWorkerCache,resources:m.resources.length,core:m.resourcePolicy.coreResources,deferredRoutineImages:m.resourcePolicy.deferredRoutineImages,lazyCatalogImages:m.resourcePolicy.lazyCatalogImages,catalog:m.resourcePolicy.catalogImages},null,2))"
+      - name: Publish deterministic release manifest artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gymlog-v3.010-release-manifest
+          path: /tmp/release-manifest-a.json
+          if-no-files-found: error
