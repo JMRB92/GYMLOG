@@ -246,9 +246,14 @@
   const serviceWorker=root.navigator?.serviceWorker;if(!serviceWorker||warmRequested||root.navigator?.onLine===false)return;
   warmRequested=true;serviceWorker.ready.then(reg=>reg.active?.postMessage({type:'gymlog-warm-stretching'})).catch(()=>{warmRequested=false});
  }
+ function openRoutine(id){if(!routineById(id))return;activeTab='routines';selectedRoutineId=id;selectedId=null;query='';}
  function bind(main,context){
   if(!main||!context)return;
   requestOfflineWarm();
+  main.querySelectorAll('[data-stretch-tab]').forEach(button=>button.onclick=()=>{activeTab=button.dataset.stretchTab;selectedId=null;selectedRoutineId=null;context.render()});
+  main.querySelectorAll('[data-stretch-routine]').forEach(button=>button.onclick=()=>{selectedRoutineId=button.dataset.stretchRoutine;context.render()});
+  main.querySelectorAll('[data-stretch-routine-back]').forEach(button=>button.onclick=()=>{selectedRoutineId=null;context.render()});
+  main.querySelectorAll('[data-stretch-routine-start]').forEach(button=>button.onclick=()=>{startRoutine(button.dataset.stretchRoutine);context.render()});
   main.querySelectorAll('[data-stretch-open]').forEach(button=>button.onclick=()=>{selectedId=button.dataset.stretchOpen;context.render()});
   main.querySelectorAll('[data-stretch-back]').forEach(button=>button.onclick=()=>{selectedId=null;context.render()});
   main.querySelectorAll('[data-stretch-pin]').forEach(button=>button.onclick=()=>togglePin(button.dataset.stretchPin,context));
@@ -259,7 +264,7 @@
   const search=main.querySelector('#glStretchSearch');
   if(search)search.oninput=()=>{query=search.value;const pos=search.selectionStart;context.render();const next=main.querySelector('#glStretchSearch');next?.focus();next?.setSelectionRange(pos,pos)};
  }
- function reset(){selectedId=null;query='';timer=null;if(timerInterval){clearInterval(timerInterval);timerInterval=null}}
+ function reset(){selectedId=null;selectedRoutineId=null;activeTab='catalog';query='';timer=null;if(timerInterval){clearInterval(timerInterval);timerInterval=null}}
  if(root.addEventListener)root.addEventListener('online',()=>{warmRequested=false;requestOfflineWarm()});
- root.GymStretching=Object.freeze({catalog:CATALOG,existing:EXISTING,sortPinned,phasesFor,formatTime,detailView,view,bind,start,pause,skip,reset});
+ root.GymStretching=Object.freeze({catalog:CATALOG,existing:EXISTING,routines:ROUTINES,sortPinned,phasesFor,formatTime,routineDuration,suggestRoutine,detailView,view,bind,start,startRoutine,openRoutine,pause,skip,reset});
 })(typeof window==='undefined'?globalThis:window);
