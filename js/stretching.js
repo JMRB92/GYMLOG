@@ -140,6 +140,7 @@
   const time=item.mode==='sides'?'30 segundos por lado':item.mode==='alternating'?'30 segundos por lado, alternando':item.seconds+' segundos';
   return '<button type="button" class="ghost" data-stretch-back>← Volver al catálogo</button><section class="card gl-stretch-detail"><img src="assets/stretching/'+item.image+'" alt="Ilustración anatómica de '+item.name+'" class="gl-stretch-detail-image"><div><h2>'+item.name+'</h2><p><strong>Músculo:</strong> '+item.muscle+'</p><p><strong>Tiempo:</strong> '+time+'</p><p>'+item.instructions+'</p><p class="gl-stretch-warning" role="note">Tensión suave, sin dolor. Si duele, para.</p><div class="row"><button type="button" class="secondary" data-stretch-start="'+item.id+'">Iniciar temporizador</button><button type="button" class="ghost" data-stretch-pin="'+item.id+'" aria-pressed="'+pinned+'">'+(pinned?'📌 Fijado':'＋ Fijar')+'</button></div></div></section>';
  }
+ function detailView(id,db={}){const item=byId(id),favorites=Array.isArray(db.settings?.stretchingFavorites)?db.settings.stretchingFavorites:[];return item?detail(item,favorites):'';}
  function view(db,escapeHtml){
   const esc=escapeHtml||((v)=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
   const favorites=Array.isArray(db?.settings?.stretchingFavorites)?db.settings.stretchingFavorites.filter(id=>byId(id)):[],item=byId(selectedId);
@@ -172,5 +173,5 @@
   if(search)search.oninput=()=>{query=search.value;const pos=search.selectionStart;context.render();const next=main.querySelector('#glStretchSearch');next?.focus();next?.setSelectionRange(pos,pos)};
  }
  function reset(){selectedId=null;query='';timer=null;if(timerInterval){clearInterval(timerInterval);timerInterval=null}}
- root.GymStretching=Object.freeze({catalog:CATALOG,existing:EXISTING,sortPinned,phasesFor,formatTime,view,bind,start,pause,skip,reset});
+ root.GymStretching=Object.freeze({catalog:CATALOG,existing:EXISTING,sortPinned,phasesFor,formatTime,detailView,view,bind,start,pause,skip,reset});
 })(typeof window==='undefined'?globalThis:window);
