@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: gymlog-stretching-assets-\${{ github.ref }}
+  group: gymlog-stretching-assets-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -23,7 +23,7 @@ jobs:
       - name: Checkout de la rama del PR
         uses: actions/checkout@v4
         with:
-          ref: \${{ github.ref_name }}
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
 
       - name: Configurar Node.js
