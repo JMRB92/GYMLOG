@@ -1705,6 +1705,10 @@ else if(a==='finish-session'){
  detail.textContent='Ver resumen completo';
  detail.onclick=()=>{viewSession(completed.id);window.scrollTo(0,0)};
  summary.append(detail);
+ const cooldownId=GymStretching.suggestRoutine(completed,eligibleExercises());
+ const cooldown=document.createElement('button');cooldown.className='secondary';cooldown.textContent='Añadir vuelta a la calma (5 min)';
+ cooldown.onclick=()=>{go('stretching');GymStretching.openRoutine(cooldownId);render();window.scrollTo(0,0)};
+ summary.append(cooldown);
  $('#main').prepend(summary);
  offerBackupReminder()
 }
