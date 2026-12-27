@@ -1,7 +1,7 @@
 name: Validar exportación PDF de progreso
 
 concurrency:
-  group: gymlog-phase3-${{ github.ref }}
+  group: gymlog-pwa-validation-v2-${{ github.ref }}
   cancel-in-progress: false
 on:
   pull_request:
