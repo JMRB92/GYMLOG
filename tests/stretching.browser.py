@@ -12,6 +12,12 @@ with sync_playwright() as playwright:
     page.on("pageerror",lambda error:errors.append(str(error)))
     page.goto(BASE)
     expect(page.locator('#nav [data-page="home"]')).to_be_visible(timeout=30000)
+    if page.locator('#adClose').count():
+        page.locator('#adClose').click()
+    if page.locator('#privacyHide').count():
+        page.locator('#privacyHide').click()
+    elif page.locator('#privacyAccept').count():
+        page.locator('#privacyAccept').click()
     page.locator('#nav [data-page="stretching"]').click()
     expect(page.locator('.gl-stretch-card')).to_have_count(40,timeout=30000)
 
@@ -20,6 +26,8 @@ with sync_playwright() as playwright:
     pin.click()
     expect(page.locator('[data-stretch-pin="cuello-lateral"]')).to_have_attribute('aria-pressed','true')
     page.reload(wait_until="domcontentloaded")
+    if page.locator('#adClose').count():
+        page.locator('#adClose').click()
     page.locator('#nav [data-page="stretching"]').click()
     expect(page.locator('.gl-stretch-card').first().locator('strong')).to_have_text('Cuello lateral')
     expect(page.locator('[data-stretch-pin="cuello-lateral"]')).to_have_attribute('aria-pressed','true')
