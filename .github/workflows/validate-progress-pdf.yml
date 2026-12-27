@@ -14,6 +14,7 @@ on:
       - 'js/stretching.js'
       - 'tests/stretching.test.mjs'
       - 'tests/stretching.browser.py'
+      - 'tests/visual-review.browser.py'
       - 'tests/concurrent-merge.test.mjs'
       - 'tests/training.test.mjs'
       - 'tests/routine-editor.browser.py'
@@ -78,3 +79,16 @@ jobs:
         env:
           GYMLOG_TEST_URL: http://127.0.0.1:8765/GYMLOG/
         run: python tests/pwa-offline.browser.py
+      - name: Capturar revisión visual móvil de entrenamiento, rutinas y Progreso
+        if: always()
+        env:
+          GYMLOG_TEST_URL: http://127.0.0.1:8765/GYMLOG/
+        run: python tests/visual-review.browser.py
+      - name: Publicar capturas visuales para inspección
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gymlog-pr20-visual-review
+          path: /tmp/gymlog-visual-review/*.png
+          if-no-files-found: warn
+          retention-days: 3
