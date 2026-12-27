@@ -91,6 +91,21 @@ with sync_playwright() as playwright:
       return !!(shell&&merge&&stretch&&css);
     }""",arg=CACHE,timeout=30000)
 
+    # Si el ZIP ya se ha importado, comprobar que la visita a Estiramientos precarga
+    # las 40 imágenes y que todas se sirven después desde caché sin conexión.
+    assets_present=page.evaluate("""async()=>{
+      try{return (await fetch('./assets/stretching/01_cuello_lateral.jpg',{method:'HEAD'})).ok}
+      catch{return false}
+    }""")
+    if assets_present:
+        page.locator('#nav [data-page="stretching"]').click()
+        page.wait_for_function("""async()=>{
+          const cache=await caches.open('gymlog-illustrations-v1');
+          const marker=await cache.match(new URL('./.stretch-images-ready',location.href).href);
+          const images=(await cache.keys()).filter(request=>new URL(request.url).pathname.includes('/assets/stretching/'));
+          return !!marker&&images.length===40;
+        }""",timeout=90000)
+
     # Simula pérdida de conexión y recarga real a través del Service Worker.
     context.set_offline(True)
     page.reload(wait_until="domcontentloaded",timeout=30000)
@@ -98,8 +113,17 @@ with sync_playwright() as playwright:
     assert page.evaluate("navigator.onLine") is False
     assert page.evaluate("!!navigator.serviceWorker.controller") is True
     assert page.title()=="GYM LOG 3.010",page.title()
+    if assets_present:
+        page.locator('#nav [data-page="stretching"]').click()
+        page.wait_for_function("""async()=>{
+          const images=[...document.querySelectorAll('.gl-stretch-card img')];
+          if(images.length!==40)return false;
+          images.forEach(image=>image.loading='eager');
+          try{await Promise.all(images.map(image=>image.decode()));return images.every(image=>image.naturalWidth>0)}
+          catch{return false}
+        }""",timeout=60000)
     assert not page_errors,page_errors
 
-    print("PWA Chromium: Service Worker instalado, shell/CSS/motor de concurrencia cacheados y arranque offline correcto: OK.")
+    print("PWA Chromium: Service Worker, shell, módulo de Estiramientos y arranque offline correctos: OK.")
     context.close()
     browser.close()
