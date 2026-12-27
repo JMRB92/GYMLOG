@@ -24,24 +24,24 @@ with sync_playwright() as playwright:
     page_errors=[]
     page.on("pageerror",lambda error:page_errors.append(str(error)))
 
-    # Semilla exclusiva del perfil Chromium de CI; nunca toca almacenamiento real.
-    page.goto(BASE+"manifest.webmanifest")
+    # Arranque inicial en perfil nuevo y semilla de IndexedDB exclusiva de CI.
+    page.goto(BASE)
+    expect(page.locator('#nav [data-page="home"]')).to_be_visible(timeout=30000)
     page.evaluate("""fixture => new Promise((resolve,reject)=>{
-      const req=indexedDB.open('gymlog-v2-production',1);
-      req.onupgradeneeded=()=>req.result.createObjectStore('records');
+      const req=indexedDB.open('gymlog-v2-production');
       req.onerror=()=>reject(req.error);
       req.onsuccess=()=>{
         const db=req.result;
         if(!db.objectStoreNames.contains('records')){db.close();reject(Error('records store missing'));return;}
-        const tx=db.transaction('records','readwrite');
-        tx.objectStore('records').put({revision:0,raw:JSON.stringify(fixture),savedAt:new Date().toISOString()},'current');
+        const tx=db.transaction('records','readwrite'),store=tx.objectStore('records');
+        store.put({revision:2,raw:JSON.stringify(fixture),savedAt:new Date().toISOString()},'current');
+        store.put(2,'backupIndex');
+        store.put(true,'release-v3-checked');
+        store.put({app:'GYMLOG',environment:'production',database:'gymlog-v2-production',identityVersion:1},'__gymlog_storage_identity__');
         tx.oncomplete=()=>{db.close();resolve()};
         tx.onabort=()=>{db.close();reject(tx.error)};
       };
     })""",FIXTURE)
-
-    page.goto(BASE)
-    expect(page.locator('#nav [data-page="home"]')).to_be_visible(timeout=30000)
     page.wait_for_function("navigator.serviceWorker.controller !== null",timeout=30000)
     page.wait_for_function("""async cacheName=>{
       const names=await caches.keys();
