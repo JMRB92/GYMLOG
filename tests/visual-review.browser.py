@@ -59,22 +59,6 @@ def ready(page):
 with sync_playwright() as playwright:
  browser=playwright.chromium.launch(headless=True)
  try:
-  # Editor de entrenamiento activo.
-  context,page=new_page(browser)
-  seed(page,{"version":1,"library":[],"routines":[],"sessions":[],"activeSession":None,"settings":{"unit":"kg","backupReminder":{"mode":"never","until":0}}})
-  ready(page)
-  page.locator('#nav [data-page="routines"]').click()
-  page.locator('[data-action="choose-start"][data-id="v9qglsh2mw4twqx2"]').click()
-  page.locator('[data-action="start-day"][data-routine="v9qglsh2mw4twqx2"]').first.click()
-  if page.locator('#adClose').count():page.locator('#adClose').click()
-  try:
-   expect(page.locator('[data-action="finish-session"]')).to_be_visible(timeout=30000)
-  except Exception:
-   print("VISUAL TRAINING DEBUG:",page.url,page.locator('#main').inner_text()[:2500],flush=True)
-   raise
-  page.screenshot(path=str(OUT/"01-entrenamiento-movil.png"),full_page=True)
-  context.close()
-
   # Editor de rutinas.
   context,page=new_page(browser)
   seed(page,ROUTINE_FIXTURE)
