@@ -11,6 +11,8 @@ on:
       - 'index.html'
       - 'js/training.js'
       - 'js/concurrent-merge.js'
+      - 'js/stretching.js'
+      - 'tests/stretching.test.mjs'
       - 'tests/concurrent-merge.test.mjs'
       - 'tests/training.test.mjs'
       - 'tests/routine-editor.browser.py'
@@ -49,6 +51,8 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/progress-report.test.mjs
+      - name: Validar catálogo y temporizadores de estiramientos
+        run: node --test tests/stretching.test.mjs
       - name: Ejecutar regresiones unitarias de entrenamiento, rutinas y concurrencia
         run: node --test tests/training.test.mjs tests/concurrent-merge.test.mjs
       - name: Instalar Playwright y Chromium para el editor de rutinas
