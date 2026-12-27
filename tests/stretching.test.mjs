@@ -79,6 +79,15 @@ test('la vista avisa de seguridad y no introduce el catálogo en sesiones de fue
  assert.doesNotMatch(html,/db\.sessions|GymStats|volume|records/i);
 });
 
+test('el botón de vuelta a la calma se ofrece después del guardado y no antes',async()=>{
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const saveGuard=html.indexOf("if(!await save())");
+ const cooldownButton=html.indexOf("summary.append(cooldown)");
+ assert.ok(saveGuard>=0&&cooldownButton>saveGuard);
+ assert.match(html,/Añadir vuelta a la calma \(5 min\)/);
+ assert.match(html,/GymStretching\.openRoutine\(cooldownId\)/);
+});
+
 test('el formato del temporizador es estable',()=>{
  assert.equal(Stretching.formatTime(0),'00:00');
  assert.equal(Stretching.formatTime(30),'00:30');
