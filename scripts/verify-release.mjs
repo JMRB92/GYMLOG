@@ -43,12 +43,15 @@ async function walkFiles(directory) {
   return found;
 }
 const catalogImages = (await walkFiles("assets/technogym")).filter((file) => /\.webp$/i.test(file)).sort();
+let stretchingImages = [];
+try { stretchingImages = (await walkFiles("assets/stretching")).filter((file) => /\.jpg$/i.test(file)).sort(); } catch {}
+if (stretchingImages.length && stretchingImages.length !== 40) fail("El catálogo de estiramientos debe contener exactamente 40 imágenes JPG; encontradas: " + stretchingImages.length);
 
 const htmlRefs = [...html.matchAll(/\b(?:src|href)=["']([^"']+)["']/g)]
   .map((match) => match[1]).map(normalize).filter(Boolean);
 const manifest = JSON.parse(await read("manifest.webmanifest"));
 const manifestRefs = (manifest.icons || []).map((icon) => normalize(icon.src)).filter(Boolean);
-const required = [...new Set(["index.html", "sw.js", "manifest.webmanifest", ...shellPaths, ...htmlRefs, ...manifestRefs, ...catalogImages])];
+const required = [...new Set(["index.html", "sw.js", "manifest.webmanifest", ...shellPaths, ...htmlRefs, ...manifestRefs, ...catalogImages, ...stretchingImages])];
 
 const missing = [];
 for (const file of required) {
@@ -86,13 +89,13 @@ const executableSw = sw.replace(/^\s*\/\/.*$/gm, "");
 if (/\b(?:indexedDB|localStorage|sessionStorage)\s*\./i.test(executableSw)) fail("El Service Worker no debe acceder al almacenamiento de datos del usuario.");
 
 const resources = [];
-for (const file of [...new Set([...shellPaths, ...catalogImages])].sort()) {
+for (const file of [...new Set([...shellPaths, ...catalogImages, ...stretchingImages])].sort()) {
   const bytes = await readFile(path.join(root, file));
   resources.push({
     path: file,
     bytes: bytes.length,
     sha256: createHash("sha256").update(bytes).digest("hex"),
-    cacheClass: file.startsWith("assets/technogym/") ? "lazy-catalog-image" : (/\.webp$/i.test(file) ? "deferred-routine-image" : "core")
+    cacheClass: file.startsWith("assets/technogym/") ? "lazy-catalog-image" : (file.startsWith("assets/stretching/") ? "lazy-stretching-image" : (/\.webp$/i.test(file) ? "deferred-routine-image" : "core"))
   });
 }
 for (const file of ["index.html", "sw.js"]) {
