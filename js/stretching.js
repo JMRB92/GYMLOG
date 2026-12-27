@@ -93,6 +93,9 @@
   }
   return leg>torso?'cooldown-leg':torso>leg?'cooldown-torso':'cooldown-full';
  }
+ function unlockAudio(){
+  try{const AudioContext=root.AudioContext||root.webkitAudioContext;if(!AudioContext)return;audio=audio||new AudioContext();if(audio.state==='suspended')audio.resume().catch(()=>{})}catch(e){}
+ }
  function soundAndVibrate(final=false){
   try{if(navigator.vibrate)navigator.vibrate(final?[260,100,260]:[140,70,140])}catch(e){}
   try{
@@ -156,6 +159,7 @@
  }
  function start(id){
   const item=byId(id);if(!item)return;
+  unlockAudio();
   const phases=phasesFor(item);
   timer={id,phases,phase:0,remaining:phases[0].seconds,endAt:Date.now()+phases[0].seconds*1000,running:true,completed:false,status:'En curso'};
   if(timerInterval)clearInterval(timerInterval);
@@ -164,6 +168,7 @@
  }
  function startRoutine(id){
   const routine=routineById(id),item=byId(routine?.items[0]);if(!routine||!item)return;
+  unlockAudio();
   const phases=phasesFor(item);
   timer={id:item.id,phases,phase:0,remaining:phases[0].seconds,endAt:Date.now()+phases[0].seconds*1000,running:true,completed:false,status:'En curso',routineId:id,routineIndex:0};
   selectedRoutineId=id;activeTab='routines';
