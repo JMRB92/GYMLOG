@@ -79,7 +79,7 @@ if (uncachedCritical.length) fail("Scripts/estilos críticos no incluidos en SHE
 if (!html.includes('src="js/concurrent-merge.js?v=1"') || !shellSet.has("js/concurrent-merge.js")) {
   fail("El motor de concurrencia no está cargado y precargado por la PWA.");
 }
-if (!sw.includes("const DEFERRED_IMAGES=SHELL.filter(path=>path.endsWith('.webp')&&path!=='./gym-log-logo.webp')")) {
+if (!sw.includes("const DEFERRED_IMAGES=SHELL.filter(path=>path.endsWith('.webp')&&path!=='./gym-log-logo.webp'&&path!=='./assets-gymlog247-qr.webp')")) {
   fail("La política de imágenes diferidas no coincide con el inventario SHELL.");
 }
 if (sw.includes("TECHNOGYM_IMAGES")) fail("No se debe precargar masivamente el catálogo de imágenes.");
@@ -97,7 +97,7 @@ for (const file of [...new Set([...shellPaths, ...catalogImages, ...stretchingIm
     path: file,
     bytes: bytes.length,
     sha256: createHash("sha256").update(bytes).digest("hex"),
-    cacheClass: file.startsWith("assets/technogym/") ? "lazy-catalog-image" : (file.startsWith("assets/stretching/") ? "lazy-stretching-image" : (file === "gym-log-logo.webp" ? "core" : (/\.webp$/i.test(file) ? "deferred-routine-image" : "core")))
+    cacheClass: file.startsWith("assets/technogym/") ? "lazy-catalog-image" : (file.startsWith("assets/stretching/") ? "lazy-stretching-image" : ((["gym-log-logo.webp","assets-gymlog247-qr.webp"].includes(file) ? "core" : (/\.webp$/i.test(file) ? "deferred-routine-image" : "core")))
   });
 }
 for (const file of ["index.html", "sw.js"]) {

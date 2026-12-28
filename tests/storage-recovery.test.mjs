@@ -60,8 +60,8 @@ test('la caché PWA se actualiza sin borrar cachés de otras aplicaciones',()=>{
  assert.ok(!/(?:indexedDB|localStorage|sessionStorage)\\s*\\.\\s*(?:open|getItem|setItem|clear|deleteDatabase|removeItem)/i.test(sw),'El Service Worker no debe tocar datos de usuario.');
 });
 test('las imágenes de catálogo se cachean bajo demanda y no se precargan todas al abrir',()=>{
- assert.ok(sw.includes("const DEFERRED_IMAGES=SHELL.filter(path=>path.endsWith('.webp')&&path!=='./gym-log-logo.webp')"));
- assert.ok(sw.includes("const CORE_SHELL=SHELL.filter(path=>!path.endsWith('.webp')||path==='./gym-log-logo.webp')"));
+ assert.ok(sw.includes("const DEFERRED_IMAGES=SHELL.filter(path=>path.endsWith('.webp')&&path!=='./gym-log-logo.webp'&&path!=='./assets-gymlog247-qr.webp')"));
+ assert.ok(sw.includes("const CORE_SHELL=SHELL.filter(path=>!path.endsWith('.webp')||path==='./gym-log-logo.webp'||path==='./assets-gymlog247-qr.webp')"));
  assert.ok(sw.includes("cache.addAll(CORE_SHELL.map(path=>new Request(path,{cache:'reload'})))"));
  assert.ok(!sw.includes('TECHNOGYM_IMAGES'));
  assert.ok(sw.includes("url.href.startsWith(scopeUrl('./assets/'))&&url.pathname.endsWith('.webp')"));

@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 BASE=os.environ.get("GYMLOG_TEST_URL","http://127.0.0.1:8765/GYMLOG/")
-CACHE="gymlog-production-v3.011-stretching-offline-r3-webp"
+CACHE="gymlog-production-v3.011-stretching-offline-r4-webp-qr"
 FIXTURE={
  "version":1,"library":[],
  "routines":[{
@@ -126,9 +126,10 @@ with sync_playwright() as playwright:
       const stretch=await cache.match(new URL('./js/stretching.js?v=3.011',location.href).href);
       const css=await cache.match(new URL('./css/ui.css?v=version-header-3.011',location.href).href);
       const logo=await cache.match(new URL('./gym-log-logo.webp',location.href).href);
+      const qr=await cache.match(new URL('./assets-gymlog247-qr.webp',location.href).href);
       const entries=await cache.keys();
-      const deferred=entries.filter(request=>new URL(request.url).pathname.endsWith('.webp')&&!new URL(request.url).pathname.endsWith('/gym-log-logo.webp'));
-      return !!(shell&&merge&&stretch&&css&&logo)&&deferred.length===0;
+      const deferred=entries.filter(request=>new URL(request.url).pathname.endsWith('.webp')&&!new URL(request.url).pathname.endsWith('/gym-log-logo.webp')&&!new URL(request.url).pathname.endsWith('/assets-gymlog247-qr.webp'));
+      return !!(shell&&merge&&stretch&&css&&logo&&qr)&&deferred.length===0;
     }""",arg=CACHE,timeout=30000)
 
     # Si el ZIP ya se ha importado, comprobar que la visita a Estiramientos precarga
