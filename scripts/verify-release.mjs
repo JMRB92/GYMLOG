@@ -90,6 +90,13 @@ if (sw.includes("caches.delete(") || sw.includes("cache.delete(")) fail("El Serv
 const executableSw = sw.replace(/^\s*\/\/.*$/gm, "");
 if (/\b(?:indexedDB|localStorage|sessionStorage)\s*\./i.test(executableSw)) fail("El Service Worker no debe acceder al almacenamiento de datos del usuario.");
 
+function classifyCache(file) {
+  if (file.startsWith("assets/technogym/")) return "lazy-catalog-image";
+  if (file.startsWith("assets/stretching/")) return "lazy-stretching-image";
+  if (["gym-log-logo.webp", "assets-gymlog247-qr.webp"].includes(file)) return "core";
+  return /\\.webp$/i.test(file) ? "deferred-routine-image" : "core";
+}
+
 const resources = [];
 for (const file of [...new Set([...shellPaths, ...catalogImages, ...stretchingImages])].sort()) {
   const bytes = await readFile(path.join(root, file));
@@ -97,7 +104,7 @@ for (const file of [...new Set([...shellPaths, ...catalogImages, ...stretchingIm
     path: file,
     bytes: bytes.length,
     sha256: createHash("sha256").update(bytes).digest("hex"),
-    cacheClass: file.startsWith("assets/technogym/") ? "lazy-catalog-image" : (file.startsWith("assets/stretching/") ? "lazy-stretching-image" : ((["gym-log-logo.webp","assets-gymlog247-qr.webp"].includes(file) ? "core" : (/\.webp$/i.test(file) ? "deferred-routine-image" : "core")))
+    cacheClass: classifyCache(file)
   });
 }
 for (const file of ["index.html", "sw.js"]) {
