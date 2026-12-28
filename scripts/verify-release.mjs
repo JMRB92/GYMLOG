@@ -52,7 +52,7 @@ if (stretchingImages.length !== 40) fail("El catálogo de estiramientos debe con
 
 const htmlRefs = [...html.matchAll(/\b(?:src|href)=["']([^"']+)["']/g)]
   .map((match) => match[1]).map(normalize).filter(Boolean);
-const manifest = JSON.parse(await read("manifest.webmanifest"));
+
 const manifestRefs = (manifest.icons || []).map((icon) => normalize(icon.src)).filter(Boolean);
 const required = [...new Set(["index.html", "sw.js", "manifest.webmanifest", ...shellPaths, ...htmlRefs, ...manifestRefs, ...catalogImages, ...stretchingImages])];
 
