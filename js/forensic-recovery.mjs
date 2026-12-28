@@ -1,5 +1,5 @@
 const ENTITY_FIELDS = ["sessions","routines","measurements","photos","plans","library","athletes","assignments","coachReports"];
-const EMPTY = value => value == null || value === "" || (value && typeof value === "object" && !Array.isArray(value) && Object.keys(value).length === 0);
+const EMPTY = value => value == null || value === "";
 const clone = value => value === undefined ? undefined : JSON.parse(JSON.stringify(value));
 const stable = value => {
   if (Array.isArray(value)) return "[" + value.map(stable).join(",") + "]";
@@ -119,6 +119,13 @@ function tombstoneType(entry) {
   if(t.includes("photo")||t.includes("foto")) return "photos";
   return null;
 }
+function snapshotTimestamp(value) { const n=Date.parse(value??""); return Number.isFinite(n)?n:null; }
+function isLaterThanTombstone(versionMeta,tombstone) {
+  const activeAt=snapshotTimestamp(versionMeta?.savedAt);
+  const deletedAt=snapshotTimestamp(tombstone.deletedAt) ?? snapshotTimestamp(tombstone.sourceSavedAt);
+  // Sin dos fechas comparables, conservar la cuarentena: no inferir restauraciones por orden de entrada.
+  return activeAt!==null && deletedAt!==null && activeAt>deletedAt;
+}
 function collectTombstones(sources) {
   const map=new Map();
   for(const source of sources){
@@ -130,7 +137,7 @@ function collectTombstones(sources) {
       if(!id||!type) continue;
       const key=type+"|"+id;
       if(!map.has(key))map.set(key,[]);
-      map.get(key).push({source:source.name,deletedAt:entry.deletedAt||entry.deleted_at||entry.timestamp||null,entry:clone(entry)});
+      map.get(key).push({source:source.name,deletedAt:entry.deletedAt||entry.deleted_at||entry.timestamp||null,sourceSavedAt:source.meta?.savedAt??source.data?.exportedAt??null,entry:clone(entry)});
     }
   }
   return map;
@@ -169,6 +176,11 @@ function mergeValue(a,b,path,sourceA,sourceB,conflicts,provenance,entityType,id)
     provenance[path]=[sourceA,sourceB];
     return out;
   }
+  if(a&&b&&typeof a==="object"&&typeof b==="object"&&!Array.isArray(a)&&!Array.isArray(b)&&((Object.keys(a).length===0)!==(Object.keys(b).length===0))){
+    conflicts.push({entityType,id,path,values:[{source:sourceA,value:clone(a)},{source:sourceB,value:clone(b)}],reason:"explicit-empty-object-vs-populated-object"});
+    provenance[path]=[sourceA,sourceB];
+    return clone(a);
+  }
   if(a&&b&&typeof a==="object"&&typeof b==="object"&&!Array.isArray(a)&&!Array.isArray(b)){
     const out={};
     for(const key of new Set([...Object.keys(a),...Object.keys(b)])){
@@ -198,14 +210,15 @@ function entityVersions(sources,field,tombstones,conflicts,duplicates) {
       const versions=groups.get(id);
       const prior=versions.find(v=>v.signature===signature);
       if(prior){prior.sources.push(source.name);duplicates.push({entityType:field,id,source:source.name,duplicateOf:prior.sources[0]});}
-      else versions.push({source:source.name,item:clone(item),signature,sources:[source.name]});
+      else versions.push({source:source.name,item:clone(item),signature,sources:[source.name],meta:{...source.meta,savedAt:source.meta?.savedAt??source.data?.exportedAt??null}});
       if(seen.has(id)&&seen.get(id)!==signature) conflicts.push({entityType:field,id,path:"$duplicate-id",values:[{source:source.name,value:seen.get(id)},{source:source.name,value:signature}]});
       seen.set(id,signature);
     }
   }
   const active=[],quarantined=[],records=[];
   for(const [id,versions] of groups){
-    const tomb=tombstones.get(field+"|"+id)||[];
+    const allTombstones=tombstones.get(field+"|"+id)||[];
+    const tomb=allTombstones.filter(mark=>!versions.some(version=>isLaterThanTombstone(version.meta,mark)));
     const localConflicts=[];
     let merged=clone(versions[0].item), provenance={};
     collectFieldProvenance(merged,"$",versions[0].source,provenance);

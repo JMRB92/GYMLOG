@@ -96,3 +96,45 @@ test("nested empty arrays with differing contents are quarantined as conflicts",
  assert.equal(r.entities.sessions.quarantined[0].status,"conflict");
  assert.ok(r.conflicts.some(x=>x.path.includes("sets")));
 });
+
+
+test("a later timestamped restoration supersedes an older tombstone",()=>{
+ const r=analyzeSnapshots([
+  {name:"deleted",data:{sessions:[],trash:[{type:"session",deletedAt:"2026-12-25T10:00:00Z",item:{id:"s1"}}]},meta:{savedAt:"2026-12-25T10:01:00Z"}},
+  {name:"restored",data:{sessions:[{id:"s1",status:"completed"}]},meta:{savedAt:"2026-12-26T09:00:00Z"}}
+ ]);
+ assert.equal(r.entities.sessions.active.length,1);
+ assert.equal(r.entities.sessions.quarantined.length,0);
+ assert.equal(r.entities.sessions.active[0].id,"s1");
+});
+
+test("a tombstone remains effective when snapshot chronology is unknown",()=>{
+ const r=analyzeSnapshots([
+  snap("old",{sessions:[{id:"s1",status:"completed"}]}),
+  snap("deleted",{sessions:[],trash:[{type:"session",item:{id:"s1"}}]})
+ ]);
+ assert.equal(r.entities.sessions.active.length,0);
+ assert.equal(r.entities.sessions.quarantined.length,1);
+ assert.equal(r.entities.sessions.quarantined[0].status,"deleted-or-conflicted");
+});
+
+test("an explicitly empty object conflicts with a populated object and stays empty in preview",()=>{
+ const r=analyzeSnapshots([
+  snap("new",{sessions:[{id:"s1",metadata:{}}]}),
+  snap("old",{sessions:[{id:"s1",metadata:{source:"legacy",note:"historic"}}]})
+ ]);
+ assert.equal(r.entities.sessions.active.length,0);
+ assert.equal(r.entities.sessions.quarantined.length,1);
+ assert.deepEqual(r.entities.sessions.quarantined[0].mergedPreview.metadata,{});
+ assert.ok(r.conflicts.some(x=>x.path==="$.metadata"&&x.reason==="explicit-empty-object-vs-populated-object"));
+});
+
+test("an absent object property may be filled from a populated snapshot without conflict",()=>{
+ const r=analyzeSnapshots([
+  snap("new",{sessions:[{id:"s1"}]}),
+  snap("old",{sessions:[{id:"s1",metadata:{source:"legacy"}}]})
+ ]);
+ assert.equal(r.entities.sessions.active.length,1);
+ assert.deepEqual(r.entities.sessions.active[0].metadata,{source:"legacy"});
+ assert.equal(r.conflicts.length,0);
+});
