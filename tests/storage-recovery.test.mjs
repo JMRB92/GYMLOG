@@ -53,9 +53,9 @@ test('las actualizaciones de arranque conservan copia antes de normalizar curren
  assert.ok(script.includes('const snapshot=existing?(checked?undefined:existing.raw)'));
 });
 test('la caché PWA se actualiza sin borrar cachés de otras aplicaciones',()=>{
- assert.ok(html.includes('GYM LOG 3.012'));
- assert.ok(html.includes('Versión 3.012'));
- assert.match(sw,/const CACHE='gymlog-production-v3\.012-stretching-offline-r\d+-webp(?:-qr)?'/);
+ assert.ok(html.includes('GYM LOG 3.013'));
+ assert.ok(html.includes('Versión 3.013'));
+ assert.match(sw,/const CACHE='gymlog-production-v3\.013-stretching-offline-r\d+-webp(?:-qr)?'/);
  assert.ok(!sw.includes('caches.delete('),'La actualización no debe borrar cachés anteriores.');
  assert.ok(!/(?:indexedDB|localStorage|sessionStorage)\\s*\\.\\s*(?:open|getItem|setItem|clear|deleteDatabase|removeItem)/i.test(sw),'El Service Worker no debe tocar datos de usuario.');
 });
@@ -120,4 +120,43 @@ test('el guardado fusiona ediciones concurrentes independientes y conserva la re
  assert.ok(saveSource.includes('mergeFn(baseRaw,liveRaw,result.raw)'));
  assert.ok(saveSource.includes('commitGymState(storeConnection,storeRevision,mergedRaw,{backup:false})'));
  assert.ok(!script.includes('Otra pestaña ha cambiado los datos. Descarga una copia y vuelve a abrir la aplicación.'));
+});
+
+
+test('v3.013: iniciar entrenamiento en consulta protegida se rechaza antes de bloquear el botón o intentar guardar',()=>{
+ const start=script.indexOf('async function startSession('),end=script.indexOf('// R9: datos ficticios',start);
+ const source=script.slice(start,end);
+ assert.ok(source.indexOf('if(recoveryReadOnly)')<source.indexOf('window._startingSession=true'));
+ assert.ok(source.indexOf('if(recoveryReadOnly)')<source.indexOf('await save()'));
+ assert.match(source,/modo de consulta protegida/i);
+ assert.ok(source.includes('options.button.disabled=false'));
+});
+test('v3.013: aviso protegido compacto conserva indicador y permite desplegar/plegar detalles',()=>{
+ const start=script.indexOf('function showRecoveryReadOnlyBanner('),end=script.indexOf('function showStorageRecovery()',start);
+ const source=script.slice(start,end);
+ assert.ok(source.includes('Consulta protegida · Solo lectura'));
+ assert.ok(source.includes("toggle.textContent='Detalles'"));
+ assert.ok(source.includes("toggle.textContent=open?'Ocultar':'Detalles'"));
+ assert.ok(source.includes("toggle.setAttribute('aria-expanded',String(open))"));
+ assert.ok(source.includes('recoveryReadOnlyReason'));
+});
+test('v3.013: navegación móvil muestra siete destinos sin scroll horizontal',()=>{
+ const styles=readFileSync(new URL('../css/ui.css',import.meta.url),'utf8');
+ const block=styles.slice(styles.indexOf('/* v3.013 — navegación inferior completa'),styles.length);
+ assert.match(block,/overflow-x:hidden/);
+ assert.match(block,/flex:1 1 0/);
+ assert.match(block,/min-width:0/);
+ assert.match(block,/width:14\.2857%/);
+ assert.ok(!block.includes('overflow-x:auto'));
+ const ui=readFileSync(new URL('../js/ui.js',import.meta.url),'utf8');
+ assert.equal((ui.match(/\['(?:home|routines|stretching|library|progress|water|more)'/g)||[]).length,7);
+});
+test('v3.013: la protección de escritura y el inventario de copias siguen intactos',()=>{
+ const saveStart=script.indexOf('async function save('),saveEnd=script.indexOf('function showGymSaveProblem(',saveStart);
+ const saveSource=script.slice(saveStart,saveEnd);
+ assert.match(saveSource,/if\(recoveryReadOnly\)\{showRecoveryReadOnlyBanner\(\);return false;\}/);
+ for(const key of ['current','backup-0','backup-1','backup-2','backup-3','backup-4','before-release-v3'])assert.ok(script.includes("'"+key+"'"));
+ assert.ok(!script.includes('indexedDB.deleteDatabase('));
+ assert.ok(!script.includes('localStorage.clear('));
+ assert.ok(!script.includes('sessionStorage.clear('));
 });

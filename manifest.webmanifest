@@ -1,7 +1,7 @@
 {
-  "name": "GYM LOG 3.012",
+  "name": "GYM LOG 3.013",
   "short_name": "GYM LOG",
-  "version": "3.012",
+  "version": "3.013",
   "description": "Registra tus rutinas, entrenamientos y progreso.",
   "start_url": "./",
   "scope": "./",
