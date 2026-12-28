@@ -124,7 +124,7 @@ with sync_playwright() as playwright:
       const shell=await cache.match(new URL('./index.html',location.href).href);
       const merge=await cache.match(new URL('./js/concurrent-merge.js?v=1',location.href).href);
       const stretch=await cache.match(new URL('./js/stretching.js?v=3.011',location.href).href);
-      const css=await cache.match(new URL('./css/ui.css?v=version-header-3.011',location.href).href);
+      const css=await cache.match(new URL('./css/ui.css?v=visual-fixes-3.012',location.href).href);
       const logo=await cache.match(new URL('./gym-log-logo.webp',location.href).href);
       const qr=await cache.match(new URL('./assets-gymlog247-qr.webp',location.href).href);
       const entries=await cache.keys();
