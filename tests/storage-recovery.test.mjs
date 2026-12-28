@@ -171,7 +171,7 @@ test('v3.013: aviso protegido compacto conserva indicador y permite desplegar/pl
 });
 test('v3.013: navegación móvil muestra siete destinos sin scroll horizontal',()=>{
  const styles=readFileSync(new URL('../css/ui.css',import.meta.url),'utf8');
- const block=styles.slice(styles.indexOf('/* v3.013 — navegación inferior completa'),styles.length);
+ const block=styles.slice(styles.indexOf('/* v3.013 — navegación inferior:'),styles.length);
  assert.match(block,/overflow-x:hidden/);
  assert.match(block,/flex:1 1 0/);
  assert.match(block,/min-width:0/);
