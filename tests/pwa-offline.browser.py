@@ -147,6 +147,29 @@ with sync_playwright() as playwright:
       return !!marker&&images.length===40;
     }""",timeout=90000)
 
+    # Comprueba la cascada CSS efectiva, no solo la presencia de reglas en el archivo.
+    for width in (320, 360, 390, 430):
+        page.set_viewport_size({"width":width,"height":844})
+        layout=page.evaluate("""()=>{
+          const nav=document.querySelector('#nav');
+          const buttons=[...nav.querySelectorAll('button[data-page]')];
+          const nr=nav.getBoundingClientRect();
+          return {
+            count:buttons.length,
+            display:getComputedStyle(nav).display,
+            columns:getComputedStyle(nav).gridTemplateColumns.split(' ').length,
+            clientWidth:nav.clientWidth,scrollWidth:nav.scrollWidth,
+            inside:buttons.every(button=>{
+              const r=button.getBoundingClientRect();
+              return r.left>=nr.left-1&&r.right<=nr.right+1&&r.width>0;
+            })
+          };
+        }""")
+        assert layout["count"]==7, f"Se esperan siete botones a {width}px: {layout}"
+        assert layout["display"]=="grid" and layout["columns"]==7, f"La cascada CSS no aplica siete columnas a {width}px: {layout}"
+        assert layout["scrollWidth"]<=layout["clientWidth"]+1 and layout["inside"], f"Navegación desbordada a {width}px: {layout}"
+    page.set_viewport_size({"width":390,"height":844})
+
     # Simula pérdida de conexión y recarga real a través del Service Worker.
     context.set_offline(True)
     page.reload(wait_until="domcontentloaded",timeout=30000)
