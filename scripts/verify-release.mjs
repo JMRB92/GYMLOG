@@ -20,7 +20,7 @@ if (!cacheName || !cacheName.includes("v" + titleVersion)) fail("La caché PWA n
 const shellSource = sw.match(/const SHELL=(\[[\s\S]*?\]);/)?.[1];
 if (!shellSource) fail("No se pudo leer el inventario SHELL del Service Worker.");
 if (/\bCORE\b/.test(sw) && !/\b(?:const|let|var)\s+CORE\b/.test(sw)) fail("El instalador referencia CORE sin declararlo.");
-if (!/const CORE_SHELL=SHELL\.filter\(path=>!path\.endsWith\('\.webp'\)\)/.test(sw)) fail("Las imágenes WebP diferidas no deben bloquear la instalación del Service Worker.");
+if (!/const CORE_SHELL=SHELL\.filter\(path=>!path\.endsWith\('\.webp'\)\|\|path==='\.\/gym-log-logo\.webp'\)/.test(sw)) fail("El logotipo WebP debe instalarse en la caché principal junto al shell.");
 if (!/cache\.addAll\(CORE_SHELL\.map\(path=>new Request\(path,\{cache:'reload'\}\)\)\)/.test(sw)) fail("El Service Worker debe precargar únicamente el inventario CORE_SHELL.");
 const shell = [...shellSource.matchAll(/'([^']+)'/g)].map((match) => match[1]);
 if (!shell.length) fail("El inventario SHELL está vacío.");
@@ -45,9 +45,9 @@ async function walkFiles(directory) {
 }
 const catalogImages = (await walkFiles("assets/technogym")).filter((file) => /\.webp$/i.test(file)).sort();
 let stretchingImages = [];
-try { stretchingImages = (await walkFiles("assets/stretching")).filter((file) => /\.jpg$/i.test(file)).sort(); }
-catch { fail("Falta assets/stretching: se requieren exactamente 40 imágenes JPG originales."); }
-if (stretchingImages.length !== 40) fail("El catálogo de estiramientos debe contener exactamente 40 imágenes JPG; encontradas: " + stretchingImages.length);
+try { stretchingImages = (await walkFiles("assets/stretching")).filter((file) => /\.webp$/i.test(file)).sort(); }
+catch { fail("Falta assets/stretching: se requieren exactamente 40 imágenes WebP originales."); }
+if (stretchingImages.length !== 40) fail("El catálogo de estiramientos debe contener exactamente 40 imágenes WebP; encontradas: " + stretchingImages.length);
 
 const htmlRefs = [...html.matchAll(/\b(?:src|href)=["']([^"']+)["']/g)]
   .map((match) => match[1]).map(normalize).filter(Boolean);
@@ -79,7 +79,7 @@ if (uncachedCritical.length) fail("Scripts/estilos críticos no incluidos en SHE
 if (!html.includes('src="js/concurrent-merge.js?v=1"') || !shellSet.has("js/concurrent-merge.js")) {
   fail("El motor de concurrencia no está cargado y precargado por la PWA.");
 }
-if (!sw.includes("const DEFERRED_IMAGES=SHELL.filter(path=>path.endsWith('.webp'))")) {
+if (!sw.includes("const DEFERRED_IMAGES=SHELL.filter(path=>path.endsWith('.webp')&&path!=='./gym-log-logo.webp')")) {
   fail("La política de imágenes diferidas no coincide con el inventario SHELL.");
 }
 if (sw.includes("TECHNOGYM_IMAGES")) fail("No se debe precargar masivamente el catálogo de imágenes.");
@@ -97,7 +97,7 @@ for (const file of [...new Set([...shellPaths, ...catalogImages, ...stretchingIm
     path: file,
     bytes: bytes.length,
     sha256: createHash("sha256").update(bytes).digest("hex"),
-    cacheClass: file.startsWith("assets/technogym/") ? "lazy-catalog-image" : (file.startsWith("assets/stretching/") ? "lazy-stretching-image" : (/\.webp$/i.test(file) ? "deferred-routine-image" : "core"))
+    cacheClass: file.startsWith("assets/technogym/") ? "lazy-catalog-image" : (file.startsWith("assets/stretching/") ? "lazy-stretching-image" : (file === "gym-log-logo.webp" ? "core" : (/\.webp$/i.test(file) ? "deferred-routine-image" : "core")))
   });
 }
 for (const file of ["index.html", "sw.js"]) {

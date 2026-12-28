@@ -5,7 +5,7 @@ import '../js/stretching.js';
 
 const directory='assets/stretching';
 const expected=globalThis.GymStretching.catalog.map(item=>item.image).sort();
-const actual=(await readdir(directory)).filter(name=>name.toLowerCase().endsWith('.jpg')).sort();
+const actual=(await readdir(directory)).filter(name=>name.toLowerCase().endsWith('.webp')).sort();
 const missing=expected.filter(name=>!actual.includes(name));
 const extra=actual.filter(name=>!expected.includes(name));
 if(missing.length||extra.length||actual.length!==40){

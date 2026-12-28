@@ -16,7 +16,18 @@ if not ASSET_DIR.is_dir():
 items = []
 source_total = 0
 webp_total = 0
-for source in sorted(ASSET_DIR.glob("*.jpg")):
+sources = sorted(ASSET_DIR.glob("*.jpg"))
+if not sources:
+    existing = sorted(ASSET_DIR.glob("*.webp"))
+    if len(existing) != 40:
+        raise RuntimeError(f"Expected 40 source JPGs or 40 optimized WebPs; found {len(sources)} JPG and {len(existing)} WebP")
+    for image_path in existing:
+        with Image.open(image_path) as image:
+            if image.format != "WEBP" or image.width < 1 or image.height < 1:
+                raise RuntimeError(f"Invalid optimized image: {image_path.name}")
+    print(json.dumps({"stretching_count": 40, "existing_webp_validated": True}, ensure_ascii=False))
+    raise SystemExit(0)
+for source in sources:
     with Image.open(source) as opened:
         original = ImageOps.exif_transpose(opened).convert("RGB")
         dimensions = list(original.size)

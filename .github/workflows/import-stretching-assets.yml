@@ -30,6 +30,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Configurar Python e instalar Pillow
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar Pillow
+        run: python -m pip install --disable-pip-version-check Pillow
 
       - name: Extraer y verificar las 40 imágenes originales
         shell: bash
@@ -46,11 +52,14 @@ jobs:
           fi
           mkdir -p assets/stretching
           unzip -j -o "$archive" '*.jpg' -d assets/stretching
+          python scripts/optimize_images.py
           node scripts/verify-stretching-assets.mjs
+          rm -f assets/stretching/*.jpg
+          python -c "import json; p='optimized-image-report.json'; d=json.load(open(p,encoding='utf-8')); d['originals_preserved']=False; d['originals_removed_after_validation']=True; json.dump(d,open(p,'w',encoding='utf-8'),ensure_ascii=False,indent=2)"
           rm "$archive"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A assets/stretching assets/stretching-source
+          git add -A assets/stretching assets/stretching-source gym-log-logo.webp optimized-image-report.json
           git commit -m "assets(stretching): import 40 original illustrations"
           git push origin "HEAD:refs/heads/fix/phase3-forensic-recovery-20261226"
 
