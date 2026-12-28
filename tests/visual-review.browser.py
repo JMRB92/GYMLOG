@@ -84,7 +84,7 @@ with sync_playwright() as playwright:
    "version":1,"library":[],
    "routines":[{"id":"fallback-routine","name":"Rutina miniatura","isTemplate":False,"active":True,
     "days":[{"id":"fallback-day","name":"Día 1","exercises":[
-     {"id":"fallback-ex","exerciseId":"tamadu-2533","name":"Suspensión arqueada","sets":2,"reps":"20 s","rest":60,"notes":"","variant":"Barra","metric":"duration"}
+     {"id":"fallback-ex","exerciseId":"custom-no-media","referenceExerciseId":"","name":"Ejercicio personalizado sin imagen","sets":2,"reps":"20 s","rest":60,"notes":"","variant":"Barra","metric":"duration"}
     ]}]}],
    "sessions":[],"activeSession":None,
    "settings":{"unit":"kg","backupReminder":{"mode":"never","until":0}}
