@@ -38,10 +38,10 @@ def sample(page,name):
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True)
     context=browser.new_context(viewport={"width":390,"height":844},service_workers="block")
-    context.add_init_script("""()=>{
+    context.add_init_script("""
       window.__GYM_EVENT_TIMINGS=[];
       try{new PerformanceObserver(list=>window.__GYM_EVENT_TIMINGS.push(...list.getEntries().map(e=>({name:e.name,duration:e.duration,processingStart:e.processingStart,processingEnd:e.processingEnd})))).observe({type:'event',buffered:true,durationThreshold:16)}catch{}
-    }""")
+    """)
     page=context.new_page()
     page.goto(BASE+"manifest.webmanifest")
     page.evaluate("""fixture=>new Promise((resolve,reject)=>{
@@ -130,7 +130,7 @@ with sync_playwright() as p:
       "progress_panel_render_ms":round(progress_panel["lastMs"],2),
       "metric_button_response_ms":round(metric_button_ms,1),
       "indexeddb_save_ms":round(save_metric["lastMs"],2),
-      "click_event_entries_over_16ms":len(page.evaluate("window.__GYM_EVENT_TIMINGS")),
+      "click_event_entries_over_16ms":len(page.evaluate("window.__GYM_EVENT_TIMINGS") or []),
       "full_render_count":sample(page,"render:full")["count"]
     }
     print("GYM LOG Chromium performance metrics:",json.dumps(metrics,ensure_ascii=False,sort_keys=True))
