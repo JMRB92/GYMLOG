@@ -180,7 +180,7 @@ test('v3.013: navegación móvil muestra siete destinos sin scroll horizontal',(
 test('v3.013: la protección de escritura y el inventario de copias siguen intactos',()=>{
  const saveStart=script.indexOf('async function save('),saveEnd=script.indexOf('function showGymSaveProblem(',saveStart);
  const saveSource=script.slice(saveStart,saveEnd);
- assert.match(saveSource,/if\(recoveryReadOnly\)\{showRecoveryReadOnlyBanner\(\);return false;\}/);
+ assert.match(saveSource,/if\(recoveryReadOnly\)\{showRecoveryReadOnlyBanner\(\);if\(canSaveVolatileWorkout\(\)\)return true;return false;\}/);
  for(const key of ['current','backup-0','backup-1','backup-2','backup-3','backup-4','before-release-v3'])assert.ok(script.includes("'"+key+"'"));
  assert.ok(!script.includes('indexedDB.deleteDatabase('));
  assert.ok(!script.includes('localStorage.clear('));
