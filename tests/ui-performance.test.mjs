@@ -35,3 +35,9 @@ test('library and progress search replace only their result panels', () => {
   assert.match(source, /function refreshProgressStrengthPanel\(position\)/);
   assert.match(source, /id="glProgressStrengthPanel"/);
 });
+
+test('render and partial refreshes expose in-memory timings', () => {
+  assert.match(source, /recordGymPerf\('render:full',performance\.now\(\)-renderStarted\)/);
+  assert.match(source, /recordGymPerf\('render:library-results',performance\.now\(\)-perfStarted\)/);
+  assert.match(source, /recordGymPerf\('render:progress-strength-panel',performance\.now\(\)-perfStarted\)/);
+});

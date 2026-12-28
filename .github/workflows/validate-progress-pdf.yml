@@ -26,6 +26,7 @@ on:
       - 'tests/storage-recovery.test.mjs'
       - 'tests/storage-recovery.browser.test.mjs'
       - 'tests/progress-report.test.mjs'
+      - 'tests/performance.browser.py'
       - '.github/workflows/validate-progress-pdf.yml'
   push:
     branches: [main]
@@ -79,6 +80,10 @@ jobs:
         env:
           GYMLOG_TEST_URL: http://127.0.0.1:8765/GYMLOG/
         run: python tests/pwa-offline.browser.py
+      - name: Medir latencia de botones, búsquedas, renderizados y guardado en Chromium
+        env:
+          GYMLOG_TEST_URL: http://127.0.0.1:8765/GYMLOG/
+        run: python tests/performance.browser.py
       - name: Capturar revisión visual móvil de entrenamiento, rutinas y Progreso
         if: always()
         env:
