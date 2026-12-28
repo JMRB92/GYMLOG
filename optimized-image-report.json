@@ -1,6 +1,6 @@
 {
   "format": "GYM LOG image optimization verification",
-  "conversion": "Pillow WebP; JPEG quality 82, method 6; logo lossless",
+  "conversion": "Pillow WebP; stretching JPEG quality 82; logo and QR lossless pixel-identical",
   "stretching_images": [
     {
       "source": "assets/stretching/01_cuello_lateral.jpg",
@@ -581,8 +581,21 @@
     ],
     "pixel_identical": true
   },
+  "qr": {
+    "source": "assets-gymlog247-qr.png",
+    "webp": "assets-gymlog247-qr.webp",
+    "source_bytes": 855454,
+    "webp_bytes": 473930,
+    "saving_bytes": 381524,
+    "dimensions": [
+      1782,
+      2048
+    ],
+    "pixel_identical": true,
+    "used_webp": true,
+    "verified": true
+  },
   "originals_preserved": false,
-  "qr_and_pwa_icons_untouched": true,
   "originals_removed_after_validation": true,
-  "originals_removed_from_current_tree_at": "5273cfff27a738a737ddf8e821b8a696f6760c86"
+  "pwa_icons_untouched": true
 }

@@ -1,7 +1,7 @@
 {
-  "count": 954,
-  "total_bytes": 33591754,
-  "total_megabytes": 32.04,
+  "count": 955,
+  "total_bytes": 34065684,
+  "total_megabytes": 32.49,
   "groups": [
     {
       "group": "assets/review-exercises",
@@ -45,13 +45,13 @@
     },
     {
       "group": "root",
-      "count": 9,
-      "total_bytes": 2612529,
-      "median_bytes": 66428,
+      "count": 10,
+      "total_bytes": 3086459,
+      "median_bytes": 80729,
       "max_bytes": 1202752,
       "max_dimension": 2048,
-      "over_1280px": 1,
-      "over_250kb": 3
+      "over_1280px": 2,
+      "over_250kb": 4
     },
     {
       "group": "assets/pro-routine-media",
@@ -110,6 +110,14 @@
       "height": 2048,
       "mode": "RGBA",
       "format": "PNG"
+    },
+    {
+      "path": "assets-gymlog247-qr.webp",
+      "bytes": 473930,
+      "width": 1782,
+      "height": 2048,
+      "mode": "RGBA",
+      "format": "WEBP"
     },
     {
       "path": "icon-512.png",
@@ -322,14 +330,6 @@
     {
       "path": "assets/stretching/18_oblicuo_de_pie.webp",
       "bytes": 86296,
-      "width": 1280,
-      "height": 1920,
-      "mode": "RGB",
-      "format": "WEBP"
-    },
-    {
-      "path": "assets/stretching/28_aductor_lateral.webp",
-      "bytes": 86068,
       "width": 1280,
       "height": 1920,
       "mode": "RGB",
