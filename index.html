@@ -628,7 +628,7 @@ async function startSession(routine,day,options={}){
  const d=routine.days.find(x=>x.id===day);if(!d){alert('No se encuentra el día seleccionado. Abre la rutina y vuelve a elegirlo.');go('routines');return}
  if(!options.skipAd&&!window._adConfirmed){window._pendingStart={routineId:routine.id,dayId:day};showStartAd(()=>{const p=window._pendingStart;window._pendingStart=null;window._adConfirmed=true;startSession(findRoutine(p.routineId),p.dayId);window._adConfirmed=false});return}
  if(db.activeSession&&db.activeSession.status==='active'){alert('Finaliza o descarta el entrenamiento pendiente antes de iniciar otro.');return}
- if(options.button){options.button.disabled=true;options.button.textContent='Preparando…';}
+ const originalButtonLabel=options.button?.textContent||'Empezar siguiente día';if(options.button){options.button.disabled=true;options.button.textContent='Preparando…';}
  window._startingSession=true;
  const previousSession=db.activeSession,previousMeta={lastRoutine:db.lastRoutine,lastDay:db.lastDay,activeDay};
  try {
@@ -636,7 +636,7 @@ async function startSession(routine,day,options={}){
  db.activeSession=session;db.lastRoutine=routine.id;db.lastDay=d.id;activeDay=d.id;
  if(!await save()){db.activeSession=previousSession;db.lastRoutine=previousMeta.lastRoutine;db.lastDay=previousMeta.lastDay;activeDay=previousMeta.activeDay;return}
  page='workout';render();window.scrollTo(0,0);
- } finally {window._startingSession=false;if(options.button?.isConnected){options.button.disabled=false;options.button.textContent='Empezar siguiente día';}}
+ } finally {window._startingSession=false;if(options.button?.isConnected){options.button.disabled=false;options.button.textContent=originalButtonLabel;}}
 }
 // R9: datos ficticios temporales en una base IndexedDB independiente.
 // No se incorporan a la base normal ni se modifica el archivo de rutinas.
