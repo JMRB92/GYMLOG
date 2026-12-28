@@ -8,6 +8,7 @@ on:
     branches: [fix/phase3-forensic-recovery-20261226]
     paths:
       - 'scripts/verify-release.mjs'
+      - 'scripts/audit-assets.mjs'
       - 'index.html'
       - 'sw.js'
       - 'manifest.webmanifest'
@@ -29,6 +30,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Audit image references, including dynamic directories
+        run: node scripts/audit-assets.mjs > /tmp/asset-audit-report.json
+      - name: Publish image audit summary
+        run: cat /tmp/asset-audit-report.json
       - name: Verify local resources, PWA policy and version consistency
         run: |
           node scripts/verify-release.mjs > /tmp/release-manifest-a.json
@@ -40,5 +45,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: gymlog-v3.011-release-manifest
-          path: /tmp/release-manifest-a.json
+          path: |
+            /tmp/release-manifest-a.json
+            /tmp/asset-audit-report.json
           if-no-files-found: error
