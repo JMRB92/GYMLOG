@@ -1,0 +1,110 @@
+{
+  "format": "GYM LOG lossless PNG optimization verification",
+  "count": 9,
+  "before_bytes": 1410428,
+  "after_bytes": 1410428,
+  "saved_bytes": 0,
+  "saved_percent": 0.0,
+  "all_pixel_identical": true,
+  "items": [
+    {
+      "path": "apple-touch-icon.png",
+      "before_bytes": 38461,
+      "after_bytes": 38461,
+      "saved_bytes": 0,
+      "pixel_identical": true,
+      "dimensions": [
+        180,
+        180
+      ]
+    },
+    {
+      "path": "assets/share-gymlog-qr.png",
+      "before_bytes": 651,
+      "after_bytes": 651,
+      "saved_bytes": 0,
+      "pixel_identical": true,
+      "dimensions": [
+        370,
+        370
+      ]
+    },
+    {
+      "path": "assets-gymlog247-qr.png",
+      "before_bytes": 855454,
+      "after_bytes": 855454,
+      "saved_bytes": 0,
+      "pixel_identical": true,
+      "dimensions": [
+        1782,
+        2048
+      ]
+    },
+    {
+      "path": "doblejota-logo.png",
+      "before_bytes": 27554,
+      "after_bytes": 27554,
+      "saved_bytes": 0,
+      "pixel_identical": true,
+      "dimensions": [
+        150,
+        150
+      ]
+    },
+    {
+      "path": "favicon-32.png",
+      "before_bytes": 2457,
+      "after_bytes": 2457,
+      "saved_bytes": 0,
+      "pixel_identical": true,
+      "dimensions": [
+        32,
+        32
+      ]
+    },
+    {
+      "path": "icon-192.png",
+      "before_bytes": 47738,
+      "after_bytes": 47738,
+      "saved_bytes": 0,
+      "pixel_identical": true,
+      "dimensions": [
+        192,
+        192
+      ]
+    },
+    {
+      "path": "icon-512-maskable.png",
+      "before_bytes": 95030,
+      "after_bytes": 95030,
+      "saved_bytes": 0,
+      "pixel_identical": true,
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "icon-512.png",
+      "before_bytes": 276655,
+      "after_bytes": 276655,
+      "saved_bytes": 0,
+      "pixel_identical": true,
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "smoke-mobile.png",
+      "before_bytes": 66428,
+      "after_bytes": 66428,
+      "saved_bytes": 0,
+      "pixel_identical": true,
+      "dimensions": [
+        390,
+        844
+      ]
+    }
+  ]
+}

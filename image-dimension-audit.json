@@ -1,0 +1,339 @@
+{
+  "count": 955,
+  "total_bytes": 34065684,
+  "total_megabytes": 32.49,
+  "groups": [
+    {
+      "group": "assets/review-exercises",
+      "count": 514,
+      "total_bytes": 16462972,
+      "median_bytes": 31242,
+      "max_bytes": 53906,
+      "max_dimension": 820,
+      "over_1280px": 0,
+      "over_250kb": 0
+    },
+    {
+      "group": "assets/technogym-illustrations",
+      "count": 170,
+      "total_bytes": 6348162,
+      "median_bytes": 37159,
+      "max_bytes": 51744,
+      "max_dimension": 820,
+      "over_1280px": 0,
+      "over_250kb": 0
+    },
+    {
+      "group": "assets/stretching",
+      "count": 40,
+      "total_bytes": 3795218,
+      "median_bytes": 92253,
+      "max_bytes": 149780,
+      "max_dimension": 2048,
+      "over_1280px": 40,
+      "over_250kb": 0
+    },
+    {
+      "group": "assets/technogym",
+      "count": 187,
+      "total_bytes": 3364914,
+      "median_bytes": 17678,
+      "max_bytes": 111324,
+      "max_dimension": 840,
+      "over_1280px": 0,
+      "over_250kb": 0
+    },
+    {
+      "group": "root",
+      "count": 10,
+      "total_bytes": 3086459,
+      "median_bytes": 80729,
+      "max_bytes": 1202752,
+      "max_dimension": 2048,
+      "over_1280px": 2,
+      "over_250kb": 4
+    },
+    {
+      "group": "assets/pro-routine-media",
+      "count": 9,
+      "total_bytes": 375484,
+      "median_bytes": 41858,
+      "max_bytes": 92610,
+      "max_dimension": 820,
+      "over_1280px": 0,
+      "over_250kb": 0
+    },
+    {
+      "group": "assets/exercises",
+      "count": 6,
+      "total_bytes": 324292,
+      "median_bytes": 55717,
+      "max_bytes": 67614,
+      "max_dimension": 820,
+      "over_1280px": 0,
+      "over_250kb": 0
+    },
+    {
+      "group": "assets/doblej-routine-media",
+      "count": 18,
+      "total_bytes": 307532,
+      "median_bytes": 17514,
+      "max_bytes": 20988,
+      "max_dimension": 820,
+      "over_1280px": 0,
+      "over_250kb": 0
+    },
+    {
+      "group": "assets/share-gymlog-qr.png",
+      "count": 1,
+      "total_bytes": 651,
+      "median_bytes": 651,
+      "max_bytes": 651,
+      "max_dimension": 370,
+      "over_1280px": 0,
+      "over_250kb": 0
+    }
+  ],
+  "largest_30": [
+    {
+      "path": "gym-log-logo.webp",
+      "bytes": 1202752,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets-gymlog247-qr.png",
+      "bytes": 855454,
+      "width": 1782,
+      "height": 2048,
+      "mode": "RGBA",
+      "format": "PNG"
+    },
+    {
+      "path": "assets-gymlog247-qr.webp",
+      "bytes": 473930,
+      "width": 1782,
+      "height": 2048,
+      "mode": "RGBA",
+      "format": "WEBP"
+    },
+    {
+      "path": "icon-512.png",
+      "bytes": 276655,
+      "width": 512,
+      "height": 512,
+      "mode": "RGB",
+      "format": "PNG"
+    },
+    {
+      "path": "assets/stretching/02_trapecio.webp",
+      "bytes": 149780,
+      "width": 1152,
+      "height": 2048,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/08_extensores_de_muneca.webp",
+      "bytes": 141918,
+      "width": 1280,
+      "height": 1920,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/05_triceps_tras_nuca.webp",
+      "bytes": 139766,
+      "width": 1152,
+      "height": 2048,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/12_dorsal_en_pared.webp",
+      "bytes": 138170,
+      "width": 1280,
+      "height": 1920,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/07_flexores_de_muneca.webp",
+      "bytes": 133132,
+      "width": 1280,
+      "height": 1920,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/04_deltoides_posterior.webp",
+      "bytes": 132196,
+      "width": 1280,
+      "height": 1920,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/11_espalda_alta.webp",
+      "bytes": 122474,
+      "width": 1152,
+      "height": 2048,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/03_deltoides_anterior.webp",
+      "bytes": 119906,
+      "width": 1152,
+      "height": 2048,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/33_planta_del_pie.webp",
+      "bytes": 115282,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/20_paloma_suave.webp",
+      "bytes": 112964,
+      "width": 1152,
+      "height": 2048,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/19_figura_4_tumbado.webp",
+      "bytes": 112826,
+      "width": 1152,
+      "height": 2048,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/technogym/50b21232ac4413b4eb92.webp",
+      "bytes": 111324,
+      "width": 840,
+      "height": 749,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/26_isquios_sentado.webp",
+      "bytes": 106316,
+      "width": 1280,
+      "height": 1920,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/13_gato_vaca.webp",
+      "bytes": 104258,
+      "width": 1152,
+      "height": 2048,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/32_tibial_anterior.webp",
+      "bytes": 102018,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/01_cuello_lateral.webp",
+      "bytes": 99374,
+      "width": 1152,
+      "height": 2048,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/38_escapulas_en_pared.webp",
+      "bytes": 98068,
+      "width": 1280,
+      "height": 1920,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/09_pecho_en_puerta.webp",
+      "bytes": 97766,
+      "width": 1280,
+      "height": 1920,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/37_pecho_en_esquina.webp",
+      "bytes": 97666,
+      "width": 1280,
+      "height": 1920,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/39_cadera_90_90_sentado.webp",
+      "bytes": 96186,
+      "width": 1280,
+      "height": 1920,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "icon-512-maskable.png",
+      "bytes": 95030,
+      "width": 512,
+      "height": 512,
+      "mode": "RGB",
+      "format": "PNG"
+    },
+    {
+      "path": "assets/stretching/30_gemelo_en_pared.webp",
+      "bytes": 94110,
+      "width": 1280,
+      "height": 1920,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/pro-routine-media/alternar-brazos.webp",
+      "bytes": 92610,
+      "width": 820,
+      "height": 820,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/23_mariposa.webp",
+      "bytes": 90396,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/35_rodillas_al_pecho.webp",
+      "bytes": 86306,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB",
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/stretching/18_oblicuo_de_pie.webp",
+      "bytes": 86296,
+      "width": 1280,
+      "height": 1920,
+      "mode": "RGB",
+      "format": "WEBP"
+    }
+  ]
+}

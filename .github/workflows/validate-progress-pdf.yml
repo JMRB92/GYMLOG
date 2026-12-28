@@ -1,15 +1,32 @@
 name: Validar exportación PDF de progreso
+
+concurrency:
+  group: gymlog-pwa-validation-v3-${{ github.ref }}
+  cancel-in-progress: false
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]
     branches: [main]
     paths:
       - 'index.html'
       - 'js/training.js'
+      - 'js/concurrent-merge.js'
+      - 'js/stretching.js'
+      - 'tests/stretching.test.mjs'
+      - 'tests/stretching.browser.py'
+      - 'tests/visual-review.browser.py'
+      - 'tests/concurrent-merge.test.mjs'
       - 'tests/training.test.mjs'
       - 'tests/routine-editor.browser.py'
+      - 'tests/pwa-offline.browser.py'
       - 'js/progress-report.js'
       - 'sw.js'
+      - 'css/ui.css'
+      - 'tests/storage-identity.test.mjs'
+      - 'tests/storage-recovery.test.mjs'
+      - 'tests/storage-recovery.browser.test.mjs'
       - 'tests/progress-report.test.mjs'
+      - 'tests/performance.browser.py'
       - '.github/workflows/validate-progress-pdf.yml'
   push:
     branches: [main]
@@ -18,21 +35,29 @@ on:
       - 'js/training.js'
       - 'tests/training.test.mjs'
       - 'tests/routine-editor.browser.py'
+      - 'tests/pwa-offline.browser.py'
       - 'js/progress-report.js'
       - 'sw.js'
+      - 'css/ui.css'
+      - 'tests/storage-identity.test.mjs'
+      - 'tests/storage-recovery.test.mjs'
+      - 'tests/storage-recovery.browser.test.mjs'
       - 'tests/progress-report.test.mjs'
       - '.github/workflows/validate-progress-pdf.yml'
 jobs:
   test-progress-pdf:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node --test tests/progress-report.test.mjs
-      - name: Ejecutar regresiones unitarias de entrenamiento y rutinas
-        run: node --test tests/training.test.mjs
+      - name: Validar catálogo y temporizadores de estiramientos
+        run: node --test tests/stretching.test.mjs
+      - name: Ejecutar regresiones unitarias de entrenamiento, rutinas y concurrencia
+        run: node --test tests/training.test.mjs tests/concurrent-merge.test.mjs
       - name: Instalar Playwright y Chromium para el editor de rutinas
         run: |
           python -m pip install playwright
@@ -47,3 +72,28 @@ jobs:
         env:
           GYMLOG_TEST_URL: http://127.0.0.1:8765/GYMLOG/
         run: python tests/routine-editor.browser.py
+      - name: Verificar catálogo, favoritos y temporizador de Estiramientos
+        env:
+          GYMLOG_TEST_URL: http://127.0.0.1:8765/GYMLOG/
+        run: python tests/stretching.browser.py
+      - name: Verificar instalación PWA y arranque sin conexión en Chromium
+        env:
+          GYMLOG_TEST_URL: http://127.0.0.1:8765/GYMLOG/
+        run: python tests/pwa-offline.browser.py
+      - name: Medir latencia de botones, búsquedas, renderizados y guardado en Chromium
+        env:
+          GYMLOG_TEST_URL: http://127.0.0.1:8765/GYMLOG/
+        run: python tests/performance.browser.py
+      - name: Capturar revisión visual móvil de entrenamiento, rutinas y Progreso
+        if: always()
+        env:
+          GYMLOG_TEST_URL: http://127.0.0.1:8765/GYMLOG/
+        run: python tests/visual-review.browser.py
+      - name: Publicar capturas visuales para inspección
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gymlog-pr20-visual-review
+          path: /tmp/gymlog-visual-review/*.png
+          if-no-files-found: warn
+          retention-days: 3

@@ -42,15 +42,16 @@ test('GYM LOG preserves transaction revision checks and existing backups',()=>{
 
 test('GYM LOG storage guard introduces no deletion or clearing',()=>{
   assert.ok(!sw.includes('caches.delete('),'No se deben borrar cachés completas.');
-  assert.match(sw,/if\(keys\.length>700\).*cache\.delete\(/s,'Se conserva únicamente la expulsión limitada preexistente de imágenes Tamadu.');
+  assert.ok(sw.includes('if(keys.length>=700)return false'),'Al alcanzar 700 imágenes no se deben añadir más entradas.');
+  assert.ok(!sw.includes('cache.delete('),'Las entradas multimedia existentes no se expulsan al alcanzar el límite.');
   assert.doesNotMatch(script,/indexedDB\.deleteDatabase|localStorage\.clear|sessionStorage\.clear|objectStore\([^)]*\)\.clear\(/);
 });
 
 test('GYM LOG visible version and cache are advanced for the guarded release',()=>{
-  assert.ok(html.includes('<title>GYM LOG 3.009</title>'));
-  assert.match(html,/Versión 3\.009/);
-  assert.match(sw,/gymlog-production-v3\.009/);
-  assert.ok(sw.includes('css/ui.css?v=version-footer-3.009'),'El shell offline debe incluir la hoja de estilos de la misma versión.');
+  assert.ok(html.includes('<title>GYM LOG 3.011</title>'));
+  assert.match(html,/Versión 3\.011/);
+  assert.match(sw,/gymlog-production-v3\.011-[a-z0-9-]+-r\d+/);
+  assert.ok(sw.includes('css/ui.css?v=visual-fixes-3.012'),'El shell offline debe incluir la hoja de estilos de la misma versión.');
 });
 
 test('recovery opens only an existing database without a version upgrade or schema mutation',()=>{

@@ -16,7 +16,7 @@ a,.media-links a{color:var(--gl-link)}:focus-visible{outline:2px solid var(--gl-
 .gl-week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.gl-day{display:grid;justify-items:center;gap:6px;color:var(--muted);font-size:12px}.gl-day-dot{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--surface-soft);color:var(--ink);font-weight:700}.gl-day-dot.is-done{background:#ffcc00;color:#111}
 .gl-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.gl-stats>div{background:var(--surface-soft);border-radius:12px;padding:13px;display:grid;gap:3px}.gl-stats span{color:var(--muted);font-size:12px}.gl-stats strong{font-size:25px;font-variant-numeric:tabular-nums}
 .gl-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.gl-shortcut{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:15px;display:flex;align-items:center;gap:10px;text-align:left;padding:16px;min-height:76px}.gl-shortcut:hover{background:var(--surface-soft)}.gl-shortcut .gl-icon{color:var(--gl-link)}
-@media(max-width:600px){.nav button{font-size:11px}.nav button[data-page="calculators"]{flex:1 1 0}.gl-hero{padding:18px}.gl-shortcut{font-size:13px;padding:12px}.gl-day-dot{width:30px;height:30px}}
+@media(max-width:600px){.nav{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity;gap:2px;padding-inline:6px}.nav::-webkit-scrollbar{display:none}.nav button{flex:0 0 80px;min-width:80px;max-width:80px;font-size:10px;white-space:nowrap;scroll-snap-align:start}.nav button span{max-width:100%;overflow:visible;text-overflow:clip;letter-spacing:-.15px}.nav button[data-page="calculators"]{flex:0 0 80px}.gl-hero{padding:18px}.gl-shortcut{font-size:13px;padding:12px}.gl-day-dot{width:30px;height:30px}}
 @media(min-width:700px){.nav{top:0;justify-content:center;padding:5px 16px}.nav button{flex:1 1 0;max-width:160px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
@@ -313,3 +313,64 @@ main{padding:18px 16px}.title{font-weight:780;letter-spacing:-.65px;font-size:cl
 
 /* Versión siempre visible, discreta y al final del contenido. */
 .version-tag{position:static!important;display:table!important;width:max-content;margin:12px 12px 12px auto!important;padding:2px 5px!important;border:0!important;border-radius:4px!important;background:transparent!important;color:var(--muted)!important;font-size:10px!important;line-height:1.2;opacity:.72;pointer-events:none;z-index:auto!important}
+
+
+/* GYM LOG 3.010: versión visible bajo el nombre en la cabecera. */
+.brandtext{display:grid;align-content:center;gap:0;line-height:1}
+.brandtext .version-tag{position:static!important;display:block!important;width:max-content!important;margin:1px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#aaa!important;font-size:10px!important;line-height:1.1!important;opacity:.85!important;pointer-events:none!important}
+
+
+/* Estiramientos: catálogo independiente del volumen de fuerza. */
+.nav button span{max-width:100%;overflow-wrap:anywhere;text-align:center}
+.gl-stretch-search-label{display:block;font-weight:700;margin:12px 0 6px}
+.gl-stretch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;margin-top:12px}
+.gl-stretch-section-title{grid-column:1/-1;margin:8px 0 0;font-size:17px}
+.gl-stretch-card{padding:0;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.gl-stretch-image-button{display:block;width:100%;padding:0;border:0;border-radius:0;background:#f4f4f4;overflow:hidden}
+.gl-stretch-image-button img{display:block;width:100%;height:230px;object-fit:contain;background:#f4f4f4}
+.gl-stretch-card-body{display:grid;gap:9px;padding:12px;min-width:0}
+.gl-stretch-card-body>.row:first-child{align-items:flex-start}
+.gl-stretch-card-body strong{line-height:1.25}
+.gl-stretch-pin{min-width:38px;padding:6px}
+.gl-stretch-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.gl-stretch-detail-image{width:100%;max-height:560px;object-fit:contain;background:#f4f4f4;border-radius:12px}
+.gl-stretch-detail h2{margin-top:0}
+.gl-stretch-warning{padding:12px;border-left:4px solid #d59b00;background:var(--surface-soft);border-radius:8px;font-weight:700}
+.gl-stretch-existing{display:grid;gap:8px;margin-top:16px}
+.gl-stretch-existing button{text-align:left;justify-content:flex-start}
+.gl-stretch-timer{margin:14px 0;display:grid;gap:8px;text-align:center}
+.gl-stretch-clock{font-size:clamp(36px,10vw,56px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.gl-stretch-timer [data-stretch-timer-side]{margin:0;color:var(--muted);font-weight:700}
+@media(max-width:600px){
+ .gl-stretch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .gl-stretch-image-button img{height:170px}
+ .gl-stretch-card-body{padding:9px;gap:7px}
+ .gl-stretch-card-body .row:last-child{gap:6px}
+ .gl-stretch-card-body .row:last-child button{flex:1;padding:8px 5px;font-size:12px}
+ .gl-stretch-detail{grid-template-columns:1fr;gap:12px}
+ .gl-stretch-detail-image{max-height:430px}
+}
+@media(max-width:360px){
+ .nav button{font-size:10px;padding-left:1px;padding-right:1px}
+ .nav .gl-icon{width:21px;height:21px}
+ .gl-stretch-grid{gap:7px}
+ .gl-stretch-image-button img{height:145px}
+}
+
+.gl-stretch-tabs{display:flex;gap:8px;margin:12px 0}
+.gl-stretch-tabs button{flex:1;min-width:0}
+.gl-stretch-tabs button.active{background:#ffcc00;color:#171717}
+.gl-stretch-routines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.gl-stretch-routine-card{display:grid;gap:10px}
+.gl-stretch-routine-card h3{margin:0}
+.gl-stretch-routine-card p{margin:0}
+.gl-stretch-routine-detail{display:grid;gap:12px}
+.gl-stretch-routine-detail h2{margin:0}
+.gl-stretch-routine-detail ol{display:grid;gap:9px;padding-left:22px}
+.gl-stretch-routine-detail li{padding-left:3px}
+.gl-stretch-routine-detail li span:last-child{float:right;font-variant-numeric:tabular-nums}
+.gl-stretch-timer [data-stretch-timer-progress]{margin:0;color:var(--muted);font-size:13px;font-weight:700}
+@media(max-width:600px){.gl-stretch-routines{grid-template-columns:1fr}}
+
+/* PR #20 visual repair: never rely on unsupported circled Unicode glyphs. */
+.exercise-open-icon{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:2px;border:1.5px solid currentColor;border-radius:50%;font:700 10px/1 Arial,sans-serif;color:#b48d35;vertical-align:1px}

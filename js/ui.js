@@ -6,6 +6,7 @@
  home:'<path d="M3 10 12 3l9 7v11h-6v-7H9v7H3z"/>',
  workout:'<path d="M6 4v16M3 8v8M18 4v16M21 8v8M6 12h12"/>',
  library:'<path d="M3 4h6v16H3zM10 4h5v16h-5zM16 5l4-1 4 15-4 1z"/>',
+ stretching:'<path d="M12 3v4M8 7l4 4 4-4M12 11v4M7 21l5-6 5 6M5 13h14"/>',
  progress:'<path d="M3 3v18h18M6 15l5-5 4 3 6-7"/>',
  more:'<path d="M4 6h16M4 12h16M4 18h16"/>',
  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>',
@@ -14,7 +15,7 @@
  timer:'<circle cx="12" cy="13" r="8"/><path d="M10 2h4M12 9v5l3 2"/>'
  };
  const icon=name=>'<svg class="gl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.more)+'</svg>';
- const navigation=[['home','Inicio','home'],['routines','Entrenar','workout'],['library','Ejercicios','library'],['progress','Progreso','progress'],['water','Agua','water'],['more','Más','more']];
+ const navigation=[['home','Inicio','home'],['routines','Entrenar','workout'],['stretching','Estiramientos','stretching'],['library','Ejercicios','library'],['progress','Progreso','progress'],['water','Agua','water'],['more','Más','more']];
  function navMarkup(){return navigation.map(([page,label,i])=>'<button type="button" data-page="'+page+'">'+icon(i)+'<span>'+label+'</span></button>').join('')}
  function activePage(page){return ['workout','timer','planner','generator'].includes(page)?'routines':['history','muscle','stats','records','body','goals','progress-detail'].includes(page)?'progress':['nutrition','pro','settings','calculators','sport-calcs','academy','exchange','coach'].includes(page)?'more':page}
  function theme(value){return ['light','dark','auto'].includes(value)?value:'auto'}

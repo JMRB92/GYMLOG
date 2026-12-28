@@ -1,0 +1,601 @@
+{
+  "format": "GYM LOG image optimization verification",
+  "conversion": "Pillow WebP; stretching JPEG quality 82; logo and QR lossless pixel-identical",
+  "stretching_images": [
+    {
+      "source": "assets/stretching/01_cuello_lateral.jpg",
+      "webp": "assets/stretching/01_cuello_lateral.webp",
+      "source_bytes": 269332,
+      "webp_bytes": 99374,
+      "saving_bytes": 169958,
+      "saving_percent": 63.1,
+      "dimensions": [
+        1152,
+        2048
+      ],
+      "rgb_rms_difference": 1.857,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/02_trapecio.jpg",
+      "webp": "assets/stretching/02_trapecio.webp",
+      "source_bytes": 395086,
+      "webp_bytes": 149780,
+      "saving_bytes": 245306,
+      "saving_percent": 62.09,
+      "dimensions": [
+        1152,
+        2048
+      ],
+      "rgb_rms_difference": 2.337,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/03_deltoides_anterior.jpg",
+      "webp": "assets/stretching/03_deltoides_anterior.webp",
+      "source_bytes": 366252,
+      "webp_bytes": 119906,
+      "saving_bytes": 246346,
+      "saving_percent": 67.26,
+      "dimensions": [
+        1152,
+        2048
+      ],
+      "rgb_rms_difference": 2.356,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/04_deltoides_posterior.jpg",
+      "webp": "assets/stretching/04_deltoides_posterior.webp",
+      "source_bytes": 377460,
+      "webp_bytes": 132196,
+      "saving_bytes": 245264,
+      "saving_percent": 64.98,
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "rgb_rms_difference": 2.331,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/05_triceps_tras_nuca.jpg",
+      "webp": "assets/stretching/05_triceps_tras_nuca.webp",
+      "source_bytes": 377490,
+      "webp_bytes": 139766,
+      "saving_bytes": 237724,
+      "saving_percent": 62.97,
+      "dimensions": [
+        1152,
+        2048
+      ],
+      "rgb_rms_difference": 2.371,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/06_biceps_en_pared.jpg",
+      "webp": "assets/stretching/06_biceps_en_pared.webp",
+      "source_bytes": 241602,
+      "webp_bytes": 84864,
+      "saving_bytes": 156738,
+      "saving_percent": 64.87,
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "rgb_rms_difference": 1.764,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/07_flexores_de_muneca.jpg",
+      "webp": "assets/stretching/07_flexores_de_muneca.webp",
+      "source_bytes": 408231,
+      "webp_bytes": 133132,
+      "saving_bytes": 275099,
+      "saving_percent": 67.39,
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "rgb_rms_difference": 2.371,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/08_extensores_de_muneca.jpg",
+      "webp": "assets/stretching/08_extensores_de_muneca.webp",
+      "source_bytes": 370465,
+      "webp_bytes": 141918,
+      "saving_bytes": 228547,
+      "saving_percent": 61.69,
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "rgb_rms_difference": 2.271,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/09_pecho_en_puerta.jpg",
+      "webp": "assets/stretching/09_pecho_en_puerta.webp",
+      "source_bytes": 285421,
+      "webp_bytes": 97766,
+      "saving_bytes": 187655,
+      "saving_percent": 65.75,
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "rgb_rms_difference": 1.972,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/10_pectoral_menor.jpg",
+      "webp": "assets/stretching/10_pectoral_menor.webp",
+      "source_bytes": 217210,
+      "webp_bytes": 71854,
+      "saving_bytes": 145356,
+      "saving_percent": 66.92,
+      "dimensions": [
+        1152,
+        2048
+      ],
+      "rgb_rms_difference": 1.754,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/11_espalda_alta.jpg",
+      "webp": "assets/stretching/11_espalda_alta.webp",
+      "source_bytes": 302530,
+      "webp_bytes": 122474,
+      "saving_bytes": 180056,
+      "saving_percent": 59.52,
+      "dimensions": [
+        1152,
+        2048
+      ],
+      "rgb_rms_difference": 2.198,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/12_dorsal_en_pared.jpg",
+      "webp": "assets/stretching/12_dorsal_en_pared.webp",
+      "source_bytes": 364055,
+      "webp_bytes": 138170,
+      "saving_bytes": 225885,
+      "saving_percent": 62.05,
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "rgb_rms_difference": 2.351,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/13_gato_vaca.jpg",
+      "webp": "assets/stretching/13_gato_vaca.webp",
+      "source_bytes": 292849,
+      "webp_bytes": 104258,
+      "saving_bytes": 188591,
+      "saving_percent": 64.4,
+      "dimensions": [
+        1152,
+        2048
+      ],
+      "rgb_rms_difference": 2.086,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/14_postura_del_nino.jpg",
+      "webp": "assets/stretching/14_postura_del_nino.webp",
+      "source_bytes": 213963,
+      "webp_bytes": 64628,
+      "saving_bytes": 149335,
+      "saving_percent": 69.79,
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "rgb_rms_difference": 1.752,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/15_postura_del_cachorro.jpg",
+      "webp": "assets/stretching/15_postura_del_cachorro.webp",
+      "source_bytes": 155154,
+      "webp_bytes": 49052,
+      "saving_bytes": 106102,
+      "saving_percent": 68.38,
+      "dimensions": [
+        1152,
+        2048
+      ],
+      "rgb_rms_difference": 1.376,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/16_torsion_tumbado.jpg",
+      "webp": "assets/stretching/16_torsion_tumbado.webp",
+      "source_bytes": 242709,
+      "webp_bytes": 75212,
+      "saving_bytes": 167497,
+      "saving_percent": 69.01,
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "rgb_rms_difference": 1.883,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/17_cobra_suave.jpg",
+      "webp": "assets/stretching/17_cobra_suave.webp",
+      "source_bytes": 154201,
+      "webp_bytes": 37378,
+      "saving_bytes": 116823,
+      "saving_percent": 75.76,
+      "dimensions": [
+        1152,
+        2048
+      ],
+      "rgb_rms_difference": 1.401,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/18_oblicuo_de_pie.jpg",
+      "webp": "assets/stretching/18_oblicuo_de_pie.webp",
+      "source_bytes": 251732,
+      "webp_bytes": 86296,
+      "saving_bytes": 165436,
+      "saving_percent": 65.72,
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "rgb_rms_difference": 1.847,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/19_figura_4_tumbado.jpg",
+      "webp": "assets/stretching/19_figura_4_tumbado.webp",
+      "source_bytes": 307398,
+      "webp_bytes": 112826,
+      "saving_bytes": 194572,
+      "saving_percent": 63.3,
+      "dimensions": [
+        1152,
+        2048
+      ],
+      "rgb_rms_difference": 2.15,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/20_paloma_suave.jpg",
+      "webp": "assets/stretching/20_paloma_suave.webp",
+      "source_bytes": 280252,
+      "webp_bytes": 112964,
+      "saving_bytes": 167288,
+      "saving_percent": 59.69,
+      "dimensions": [
+        1152,
+        2048
+      ],
+      "rgb_rms_difference": 1.976,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/21_gluteo_medio.jpg",
+      "webp": "assets/stretching/21_gluteo_medio.webp",
+      "source_bytes": 228954,
+      "webp_bytes": 83712,
+      "saving_bytes": 145242,
+      "saving_percent": 63.44,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "rgb_rms_difference": 2.288,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/22_flexor_de_cadera.jpg",
+      "webp": "assets/stretching/22_flexor_de_cadera.webp",
+      "source_bytes": 219330,
+      "webp_bytes": 85538,
+      "saving_bytes": 133792,
+      "saving_percent": 61,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "rgb_rms_difference": 2.281,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/23_mariposa.jpg",
+      "webp": "assets/stretching/23_mariposa.webp",
+      "source_bytes": 228483,
+      "webp_bytes": 90396,
+      "saving_bytes": 138087,
+      "saving_percent": 60.44,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "rgb_rms_difference": 2.28,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/24_rotacion_90_90.jpg",
+      "webp": "assets/stretching/24_rotacion_90_90.webp",
+      "source_bytes": 204185,
+      "webp_bytes": 77214,
+      "saving_bytes": 126971,
+      "saving_percent": 62.18,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "rgb_rms_difference": 2.152,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/25_cuadriceps_de_pie.jpg",
+      "webp": "assets/stretching/25_cuadriceps_de_pie.webp",
+      "source_bytes": 176348,
+      "webp_bytes": 61636,
+      "saving_bytes": 114712,
+      "saving_percent": 65.05,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "rgb_rms_difference": 1.973,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/26_isquios_sentado.jpg",
+      "webp": "assets/stretching/26_isquios_sentado.webp",
+      "source_bytes": 303869,
+      "webp_bytes": 106316,
+      "saving_bytes": 197553,
+      "saving_percent": 65.01,
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "rgb_rms_difference": 2.04,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/27_isquios_de_pie.jpg",
+      "webp": "assets/stretching/27_isquios_de_pie.webp",
+      "source_bytes": 250264,
+      "webp_bytes": 79908,
+      "saving_bytes": 170356,
+      "saving_percent": 68.07,
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "rgb_rms_difference": 1.817,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/28_aductor_lateral.jpg",
+      "webp": "assets/stretching/28_aductor_lateral.webp",
+      "source_bytes": 251052,
+      "webp_bytes": 86068,
+      "saving_bytes": 164984,
+      "saving_percent": 65.72,
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "rgb_rms_difference": 1.834,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/29_banda_iliotibial.jpg",
+      "webp": "assets/stretching/29_banda_iliotibial.webp",
+      "source_bytes": 226900,
+      "webp_bytes": 72144,
+      "saving_bytes": 154756,
+      "saving_percent": 68.2,
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "rgb_rms_difference": 1.719,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/30_gemelo_en_pared.jpg",
+      "webp": "assets/stretching/30_gemelo_en_pared.webp",
+      "source_bytes": 275876,
+      "webp_bytes": 94110,
+      "saving_bytes": 181766,
+      "saving_percent": 65.89,
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "rgb_rms_difference": 2.015,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/31_soleo.jpg",
+      "webp": "assets/stretching/31_soleo.webp",
+      "source_bytes": 227787,
+      "webp_bytes": 69532,
+      "saving_bytes": 158255,
+      "saving_percent": 69.47,
+      "dimensions": [
+        1152,
+        2048
+      ],
+      "rgb_rms_difference": 1.719,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/32_tibial_anterior.jpg",
+      "webp": "assets/stretching/32_tibial_anterior.webp",
+      "source_bytes": 233511,
+      "webp_bytes": 102018,
+      "saving_bytes": 131493,
+      "saving_percent": 56.31,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "rgb_rms_difference": 2.21,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/33_planta_del_pie.jpg",
+      "webp": "assets/stretching/33_planta_del_pie.webp",
+      "source_bytes": 272076,
+      "webp_bytes": 115282,
+      "saving_bytes": 156794,
+      "saving_percent": 57.63,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "rgb_rms_difference": 2.474,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/34_movilidad_de_tobillo.jpg",
+      "webp": "assets/stretching/34_movilidad_de_tobillo.webp",
+      "source_bytes": 246432,
+      "webp_bytes": 85376,
+      "saving_bytes": 161056,
+      "saving_percent": 65.36,
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "rgb_rms_difference": 1.837,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/35_rodillas_al_pecho.jpg",
+      "webp": "assets/stretching/35_rodillas_al_pecho.webp",
+      "source_bytes": 215175,
+      "webp_bytes": 86306,
+      "saving_bytes": 128869,
+      "saving_percent": 59.89,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "rgb_rms_difference": 2.228,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/36_puente_de_gluteos.jpg",
+      "webp": "assets/stretching/36_puente_de_gluteos.webp",
+      "source_bytes": 199312,
+      "webp_bytes": 66922,
+      "saving_bytes": 132390,
+      "saving_percent": 66.42,
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "rgb_rms_difference": 1.673,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/37_pecho_en_esquina.jpg",
+      "webp": "assets/stretching/37_pecho_en_esquina.webp",
+      "source_bytes": 282691,
+      "webp_bytes": 97666,
+      "saving_bytes": 185025,
+      "saving_percent": 65.45,
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "rgb_rms_difference": 2.098,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/38_escapulas_en_pared.jpg",
+      "webp": "assets/stretching/38_escapulas_en_pared.webp",
+      "source_bytes": 271286,
+      "webp_bytes": 98068,
+      "saving_bytes": 173218,
+      "saving_percent": 63.85,
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "rgb_rms_difference": 1.999,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/39_cadera_90_90_sentado.jpg",
+      "webp": "assets/stretching/39_cadera_90_90_sentado.webp",
+      "source_bytes": 263913,
+      "webp_bytes": 96186,
+      "saving_bytes": 167727,
+      "saving_percent": 63.55,
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "rgb_rms_difference": 1.953,
+      "verified": true
+    },
+    {
+      "source": "assets/stretching/40_respiracion_diafragmatica.jpg",
+      "webp": "assets/stretching/40_respiracion_diafragmatica.webp",
+      "source_bytes": 218616,
+      "webp_bytes": 67006,
+      "saving_bytes": 151610,
+      "saving_percent": 69.35,
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "rgb_rms_difference": 1.76,
+      "verified": true
+    }
+  ],
+  "stretching_count": 40,
+  "stretching_source_bytes": 10669452,
+  "stretching_webp_bytes": 3795218,
+  "stretching_saving_bytes": 6874234,
+  "stretching_saving_percent": 64.43,
+  "logo": {
+    "source": "gym-log-logo.png",
+    "webp": "gym-log-logo.webp",
+    "verified": true,
+    "source_bytes": 1702827,
+    "webp_bytes": 1202752,
+    "saving_bytes": 500075,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "pixel_identical": true
+  },
+  "qr": {
+    "source": "assets-gymlog247-qr.png",
+    "webp": "assets-gymlog247-qr.webp",
+    "source_bytes": 855454,
+    "webp_bytes": 473930,
+    "saving_bytes": 381524,
+    "dimensions": [
+      1782,
+      2048
+    ],
+    "pixel_identical": true,
+    "used_webp": true,
+    "verified": true
+  },
+  "originals_preserved": false,
+  "originals_removed_after_validation": true,
+  "pwa_icons_untouched": true
+}

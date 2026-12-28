@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GYM LOG — Recuperación forense</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#101114;color:#f2f2f2}body{max-width:980px;margin:0 auto;padding:24px}h1{font-size:1.6rem}p,small{color:#b8bbc4}.card{background:#1b1d22;border:1px solid #383b43;border-radius:12px;padding:18px;margin:16px 0}button,input{font:inherit}button{background:#ffcc00;color:#151515;border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer;margin:8px 8px 0 0}button:disabled{opacity:.45;cursor:not-allowed}.danger{color:#ffb4a9}.ok{color:#9fe0ad}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#111318;padding:12px;border-radius:8px;max-height:360px;overflow:auto}.muted{color:#aeb3be}label{display:block;margin:10px 0}input[type=file]{display:block;margin-top:8px;max-width:100%}
+</style></head><body>
+<h1>GYM LOG — Recuperación forense</h1>
+<p class="danger"><b>Herramienta independiente de solo lectura.</b> No abre IndexedDB, localStorage, sessionStorage, Cache Storage ni Service Workers. Solo analiza los archivos que selecciones. Nunca importa ni restaura datos en GYM LOG.</p>
+<section class="card"><label>Selecciona copias JSON, diagnósticos y CSV históricos<input id="files" type="file" accept=".json,.csv,application/json,text/csv" multiple></label><button id="analyze" disabled>Analizar copias</button><button id="report" disabled>Descargar informe</button><button id="candidate" disabled>Descargar candidato</button><p id="status" class="muted">No se ha leído ningún archivo.</p></section>
+<section class="card"><h2>Resultados</h2><pre id="results">Selecciona los archivos para comenzar.</pre></section>
+<script type="module">
+import {parseSnapshotFile,analyzeSnapshots} from "./js/forensic-recovery.mjs";
+const input=document.querySelector("#files"),run=document.querySelector("#analyze"),report=document.querySelector("#report"),candidate=document.querySelector("#candidate"),status=document.querySelector("#status"),results=document.querySelector("#results");
+let sources=[],analysis=null;
+input.addEventListener("change",()=>{run.disabled=!input.files.length;status.textContent=input.files.length+" archivo(s) seleccionado(s).";});
+function download(name,data){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+run.addEventListener("click",async()=>{
+ run.disabled=true;sources=[];analysis=null;status.textContent="Analizando…";
+ try{
+  for(const file of input.files){const text=await file.text();sources.push(...await parseSnapshotFile(file.name,text));}
+  analysis=analyzeSnapshots(sources);
+  const summary={fuentes:analysis.sourceSummary,conteos:analysis.counts,duplicados:analysis.duplicates.length,conflictos:analysis.conflicts.length,tombstones:analysis.tombstones.size,registrosEnCuarentena:Object.fromEntries(Object.entries(analysis.entities).map(([k,v])=>[k,v.quarantined.length])),avisos:sources.filter(s=>s.error).map(s=>({fuente:s.name,error:s.error}))};
+  results.textContent=JSON.stringify(summary,null,2);status.textContent="Análisis terminado. No se ha modificado ningún archivo ni almacenamiento.";report.disabled=false;candidate.disabled=false;
+ }catch(error){status.textContent="Error: "+error.message;results.textContent=error.stack||error.message;}
+ finally{run.disabled=false;}
+});
+report.addEventListener("click",()=>analysis&&download("gymlog-informe-forense.json",{generatedAt:new Date().toISOString(),sources:analysis.sourceSummary,counts:analysis.counts,conflicts:analysis.conflicts,duplicates:analysis.duplicates,tombstones:[...analysis.tombstones.entries()],quarantined:Object.fromEntries(Object.entries(analysis.entities).map(([k,v])=>[k,v.quarantined]))}));
+candidate.addEventListener("click",()=>analysis&&download("gymlog-candidato-forense-NO-IMPORTAR.json",analysis.candidate));
+</script></body></html>

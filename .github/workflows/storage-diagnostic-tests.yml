@@ -9,6 +9,7 @@ on:
       - 'tests/storage-safety.mjs'
       - '.github/workflows/storage-diagnostic-tests.yml'
   pull_request:
+    types: [opened, synchronize, reopened, edited]
     branches: [main]
     paths:
       - 'index.html'

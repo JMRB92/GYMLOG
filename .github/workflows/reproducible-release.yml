@@ -1,0 +1,80 @@
+name: Reproducible static release verification
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+    branches: [main]
+  push:
+    branches: [fix/phase3-forensic-recovery-20261226]
+    paths:
+      - 'scripts/verify-release.mjs'
+      - 'scripts/audit-assets.mjs'
+      - 'index.html'
+      - 'css/ui.css'
+      - 'tests/visual-review.browser.py'
+      - 'sw.js'
+      - 'manifest.webmanifest'
+      - '.github/workflows/reproducible-release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gymlog-reproducible-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify-static-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Audit image references, including dynamic directories
+        run: node scripts/audit-assets.mjs > /tmp/asset-audit-report.json
+      - name: Publish image audit summary
+        run: cat /tmp/asset-audit-report.json
+      - name: Verify local resources, PWA policy and version consistency
+        run: |
+          node scripts/verify-release.mjs > /tmp/release-manifest-a.json
+          node scripts/verify-release.mjs > /tmp/release-manifest-b.json
+          cmp /tmp/release-manifest-a.json /tmp/release-manifest-b.json
+          sha256sum /tmp/release-manifest-a.json
+          node -e "const m=require('/tmp/release-manifest-a.json'); console.log(JSON.stringify({version:m.applicationVersion,cache:m.serviceWorkerCache,resources:m.resources.length,core:m.resourcePolicy.coreResources,deferredRoutineImages:m.resourcePolicy.deferredRoutineImages,lazyCatalogImages:m.resourcePolicy.lazyCatalogImages,catalog:m.resourcePolicy.catalogImages},null,2))"
+      - name: Publish deterministic release manifest artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gymlog-v3.011-release-manifest
+          path: |
+            /tmp/release-manifest-a.json
+            /tmp/asset-audit-report.json
+          if-no-files-found: error
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated visual-review browser
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Serve the branch snapshot for isolated visual review
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 --directory .. >/tmp/gymlog-visual-server.log 2>&1 &
+          echo $! >/tmp/gymlog-visual-server.pid
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8765/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/gymlog-visual-server.log
+          exit 1
+      - name: Verify responsive navigation and workout fallback at 320, 360, 390, 430 and 1280 px
+        env:
+          GYMLOG_TEST_URL: http://127.0.0.1:8765/GYMLOG/
+        run: python tests/visual-review.browser.py
+      - name: Publish responsive visual-review screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: gymlog-pr20-visual-review-${{ github.sha }}
+          path: /tmp/gymlog-visual-review/*.png
+          if-no-files-found: error
