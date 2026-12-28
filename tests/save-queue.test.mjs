@@ -52,9 +52,10 @@ test('pending count reflects queued saves and returns to zero', async () => {
   assert.deepEqual(counts, [1, 2, 1, 0]);
 });
 
-test('save is non-blocking by default and preserves protected recovery guards', () => {
+test('save is non-blocking by default and permits only volatile workout mutations in protected mode', () => {
   assert.match(html, /async function save\(backup=false,releaseSnapshot=undefined,\{blockUI=false\}=\{\}\)/);
-  assert.match(html, /if\(recoveryReadOnly\)\{showRecoveryReadOnlyBanner\(\);return false;\}/);
+  assert.match(html, /if\(recoveryReadOnly\)\{showRecoveryReadOnlyBanner\(\);if\(canSaveVolatileWorkout\(\)\)return true;return false;\}/);
+  assert.match(html, /function canSaveVolatileWorkout\(\)\{return recoveryReadOnly&&volatileWorkoutSession/);
   assert.match(html, /return gymSaveQueue\.enqueue\(async\(\)=>\{/);
   assert.match(html, /saveConflictPending=true/);
   assert.match(html, /commitGymState\(storeConnection,storeRevision,mergedRaw,\{backup:false\}\)/);

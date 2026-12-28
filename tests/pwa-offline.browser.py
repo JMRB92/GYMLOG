@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 BASE=os.environ.get("GYMLOG_TEST_URL","http://127.0.0.1:8765/GYMLOG/")
-CACHE="gymlog-production-v3.012-stretching-offline-r1-webp-qr"
+CACHE="gymlog-production-v3.013-stretching-offline-r2-webp-qr"
 FIXTURE={
  "version":1,"library":[],
  "routines":[{
@@ -123,8 +123,8 @@ with sync_playwright() as playwright:
       const cache=await caches.open(cacheName);
       const shell=await cache.match(new URL('./index.html',location.href).href);
       const merge=await cache.match(new URL('./js/concurrent-merge.js?v=1',location.href).href);
-      const stretch=await cache.match(new URL('./js/stretching.js?v=3.012',location.href).href);
-      const css=await cache.match(new URL('./css/ui.css?v=visual-fixes-3.012',location.href).href);
+      const stretch=await cache.match(new URL('./js/stretching.js?v=3.013',location.href).href);
+      const css=await cache.match(new URL('./css/ui.css?v=visual-fixes-3.013',location.href).href);
       const logo=await cache.match(new URL('./gym-log-logo.webp',location.href).href);
       const qr=await cache.match(new URL('./assets-gymlog247-qr.webp',location.href).href);
       const entries=await cache.keys();
@@ -147,13 +147,36 @@ with sync_playwright() as playwright:
       return !!marker&&images.length===40;
     }""",timeout=90000)
 
+    # Comprueba la cascada CSS efectiva, no solo la presencia de reglas en el archivo.
+    for width in (320, 360, 390, 430):
+        page.set_viewport_size({"width":width,"height":844})
+        layout=page.evaluate("""()=>{
+          const nav=document.querySelector('#nav');
+          const buttons=[...nav.querySelectorAll('button[data-page]')];
+          const nr=nav.getBoundingClientRect();
+          return {
+            count:buttons.length,
+            display:getComputedStyle(nav).display,
+            columns:getComputedStyle(nav).gridTemplateColumns.split(' ').length,
+            clientWidth:nav.clientWidth,scrollWidth:nav.scrollWidth,
+            inside:buttons.every(button=>{
+              const r=button.getBoundingClientRect();
+              return r.left>=nr.left-1&&r.right<=nr.right+1&&r.width>0;
+            })
+          };
+        }""")
+        assert layout["count"]==7, f"Se esperan siete botones a {width}px: {layout}"
+        assert layout["display"]=="grid" and layout["columns"]==7, f"La cascada CSS no aplica siete columnas a {width}px: {layout}"
+        assert layout["scrollWidth"]<=layout["clientWidth"]+1 and layout["inside"], f"Navegación desbordada a {width}px: {layout}"
+    page.set_viewport_size({"width":390,"height":844})
+
     # Simula pérdida de conexión y recarga real a través del Service Worker.
     context.set_offline(True)
     page.reload(wait_until="domcontentloaded",timeout=30000)
     expect(page.locator('#nav [data-page="home"]')).to_be_visible(timeout=30000)
     assert page.evaluate("navigator.onLine") is False
     assert page.evaluate("!!navigator.serviceWorker.controller") is True
-    assert page.title()=="GYM LOG 3.012",page.title()
+    assert page.title()=="GYM LOG 3.013",page.title()
     page.locator('#nav [data-page="stretching"]').click()
     page.wait_for_function("""async()=>{
       const images=[...document.querySelectorAll('.gl-stretch-card img')];

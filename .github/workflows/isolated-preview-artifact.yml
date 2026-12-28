@@ -45,18 +45,18 @@ jobs:
           Serve this directory over HTTP(S); do not open index.html as file://.
           EOF
           cd /tmp
-          zip -qr gymlog-v3.012-android-preview.zip gymlog-preview
-          sha256sum gymlog-v3.012-android-preview.zip | tee gymlog-v3.012-android-preview.zip.sha256
+          zip -qr gymlog-v3.013-android-preview.zip gymlog-preview
+          sha256sum gymlog-v3.013-android-preview.zip | tee gymlog-v3.013-android-preview.zip.sha256
           echo "source_sha=$ACTUAL_SHA" >> "$GITHUB_OUTPUT"
-          echo "zip_sha256=$(cut -d' ' -f1 gymlog-v3.012-android-preview.zip.sha256)" >> "$GITHUB_OUTPUT"
+          echo "zip_sha256=$(cut -d' ' -f1 gymlog-v3.013-android-preview.zip.sha256)" >> "$GITHUB_OUTPUT"
 
       - name: Publish preview ZIP and checksum
         uses: actions/upload-artifact@v4
         with:
-          name: gymlog-v3.012-android-preview-${{ steps.package.outputs.source_sha }}
+          name: gymlog-v3.013-android-preview-${{ steps.package.outputs.source_sha }}
           path: |
-            /tmp/gymlog-v3.012-android-preview.zip
-            /tmp/gymlog-v3.012-android-preview.zip.sha256
+            /tmp/gymlog-v3.013-android-preview.zip
+            /tmp/gymlog-v3.013-android-preview.zip.sha256
           if-no-files-found: error
           retention-days: 7
 

@@ -53,9 +53,9 @@ test('las actualizaciones de arranque conservan copia antes de normalizar curren
  assert.ok(script.includes('const snapshot=existing?(checked?undefined:existing.raw)'));
 });
 test('la caché PWA se actualiza sin borrar cachés de otras aplicaciones',()=>{
- assert.ok(html.includes('GYM LOG 3.012'));
- assert.ok(html.includes('Versión 3.012'));
- assert.match(sw,/const CACHE='gymlog-production-v3\.012-stretching-offline-r\d+-webp(?:-qr)?'/);
+ assert.ok(html.includes('GYM LOG 3.013'));
+ assert.ok(html.includes('Versión 3.013'));
+ assert.match(sw,/const CACHE='gymlog-production-v3\.013-stretching-offline-r\d+-webp(?:-qr)?'/);
  assert.ok(!sw.includes('caches.delete('),'La actualización no debe borrar cachés anteriores.');
  assert.ok(!/(?:indexedDB|localStorage|sessionStorage)\\s*\\.\\s*(?:open|getItem|setItem|clear|deleteDatabase|removeItem)/i.test(sw),'El Service Worker no debe tocar datos de usuario.');
 });
@@ -104,9 +104,10 @@ test('si current parece menos completo que una copia, permite consulta protegida
  const saveStart=script.indexOf('async function save(');
  const saveEnd=script.indexOf('function showRecoveryReadOnlyBanner(',saveStart);
  const saveSource=script.slice(saveStart,saveEnd);
- assert.ok(saveSource.includes('if(recoveryReadOnly){showRecoveryReadOnlyBanner();return false;}'));
+ assert.ok(saveSource.includes('if(recoveryReadOnly){showRecoveryReadOnlyBanner();if(canSaveVolatileWorkout())return true;return false;}'));
  assert.ok(script.includes("if(!recoveryReadOnly){await syncExternalCatalog(catalogBuild);await syncExternalTemplates(templates)}"));
- assert.ok(script.includes("Los cambios quedan deshabilitados"));
+ assert.ok(script.includes("realizar entrenamientos temporales"));
+ assert.ok(script.includes("Los demás cambios y todas las escrituras permanentes siguen bloqueados"));
 });
 
 test('el guardado fusiona ediciones concurrentes independientes y conserva la revisión remota',()=>{
@@ -120,4 +121,71 @@ test('el guardado fusiona ediciones concurrentes independientes y conserva la re
  assert.ok(saveSource.includes('mergeFn(baseRaw,liveRaw,result.raw)'));
  assert.ok(saveSource.includes('commitGymState(storeConnection,storeRevision,mergedRaw,{backup:false})'));
  assert.ok(!script.includes('Otra pestaña ha cambiado los datos. Descarga una copia y vuelve a abrir la aplicación.'));
+});
+
+
+test('v3.013: el entrenamiento puede iniciarse en modo protegido como sesión volátil',()=>{
+ const start=script.indexOf('async function startSession('),end=script.indexOf('// R9: datos ficticios',start);
+ const source=script.slice(start,end);
+ assert.ok(source.includes('if(recoveryReadOnly)showRecoveryReadOnlyBanner()'));
+ assert.ok(!source.includes('No se puede iniciar ni guardar un entrenamiento'));
+ assert.ok(source.includes('volatileWorkoutSession=recoveryReadOnly'));
+ assert.ok(source.includes("page='workout'"));
+ assert.ok(source.indexOf('volatileWorkoutSession=recoveryReadOnly')<source.indexOf('await save()'));
+ assert.ok(source.includes('volatileWorkoutSession=false'));
+});
+test('v3.013: los entrenamientos libres también se inician temporalmente sin persistencia',()=>{
+ const start=script.indexOf('async function startFreeWorkout('),end=script.indexOf('async function startSession(',start);
+ const source=script.slice(start,end);
+ assert.ok(source.includes('volatileWorkoutSession=recoveryReadOnly'));
+ assert.ok(source.includes("page='workout'"));
+ assert.ok(source.includes('if(!await save())'));
+});
+test('v3.013: guardar una mutación de entrenamiento protegido solo confirma memoria y no entra en la cola de IndexedDB',()=>{
+ const saveStart=script.indexOf('async function save('),saveEnd=script.indexOf('function showGymSaveProblem(',saveStart);
+ const saveSource=script.slice(saveStart,saveEnd);
+ assert.match(script,/function canSaveVolatileWorkout\(\)\{return recoveryReadOnly&&volatileWorkoutSession&&\(window\._startingSession\|\|page==='workout'\|\|page==='timer'\);\}/);
+ assert.match(saveSource,/if\(recoveryReadOnly\)\{showRecoveryReadOnlyBanner\(\);if\(canSaveVolatileWorkout\(\)\)return true;return false;\}/);
+ assert.ok(saveSource.indexOf('canSaveVolatileWorkout()')<saveSource.indexOf('gymSaveQueue.enqueue'));
+ assert.ok(saveSource.includes('return false;'),'Las escrituras fuera del entrenamiento volátil deben seguir bloqueadas.');
+ assert.ok(script.includes('if(!await save()){db.activeSession=previousSession'));
+});
+test('v3.013: finalizar o descartar una sesión volátil no la presenta como guardada',()=>{
+ const finish=script.slice(script.indexOf("else if(a==='finish-session')"),script.indexOf("else if(a==='test-rest-sound')"));
+ assert.ok(finish.includes('const wasVolatile=volatileWorkoutSession;volatileWorkoutSession=false;'));
+ assert.ok(finish.includes('Entrenamiento finalizado · temporal'));
+ assert.ok(finish.includes('se perderá al cerrar o recargar GYM LOG'));
+ const discard=script.slice(script.indexOf("else if(a==='discard-session')"),script.indexOf("else if(a==='view-template')"));
+ assert.ok(discard.includes('volatileWorkoutSession=false'));
+});
+test('v3.013: aviso protegido compacto conserva indicador y permite desplegar/plegar detalles',()=>{
+ const start=script.indexOf('function showRecoveryReadOnlyBanner('),end=script.indexOf('function showStorageRecovery()',start);
+ const source=script.slice(start,end);
+ assert.ok(source.includes('Consulta protegida · Solo lectura'));
+ assert.ok(source.includes("toggle.textContent='Detalles'"));
+ assert.ok(source.includes("toggle.textContent=open?'Ocultar':'Detalles'"));
+ assert.ok(source.includes("toggle.setAttribute('aria-expanded',String(open))"));
+ assert.ok(source.includes('recoveryReadOnlyReason'));
+ assert.ok(source.includes('realizar entrenamientos temporales'));
+ assert.ok(source.includes('se pierde al cerrar o recargar'));
+});
+test('v3.013: navegación móvil muestra siete destinos sin scroll horizontal',()=>{
+ const styles=readFileSync(new URL('../css/ui.css',import.meta.url),'utf8');
+ const block=styles.slice(styles.indexOf('/* v3.013 — navegación inferior:'),styles.length);
+ assert.match(block,/overflow-x:hidden/);
+ assert.match(block,/grid-template-columns:repeat\(7,minmax\(0,1fr\)\)/);
+ assert.match(block,/min-width:0/);
+ assert.match(block,/#nav\.nav button/);
+ assert.ok(!block.includes('overflow-x:auto'));
+ const ui=readFileSync(new URL('../js/ui.js',import.meta.url),'utf8');
+ assert.equal((ui.match(/\['(?:home|routines|stretching|library|progress|water|more)'/g)||[]).length,7);
+});
+test('v3.013: la protección de escritura y el inventario de copias siguen intactos',()=>{
+ const saveStart=script.indexOf('async function save('),saveEnd=script.indexOf('function showGymSaveProblem(',saveStart);
+ const saveSource=script.slice(saveStart,saveEnd);
+ assert.match(saveSource,/if\(recoveryReadOnly\)\{showRecoveryReadOnlyBanner\(\);if\(canSaveVolatileWorkout\(\)\)return true;return false;\}/);
+ for(const key of ['current','backup-0','backup-1','backup-2','backup-3','backup-4','before-release-v3'])assert.ok(script.includes("'"+key+"'"));
+ assert.ok(!script.includes('indexedDB.deleteDatabase('));
+ assert.ok(!script.includes('localStorage.clear('));
+ assert.ok(!script.includes('sessionStorage.clear('));
 });
