@@ -165,6 +165,8 @@ test('v3.013: aviso protegido compacto conserva indicador y permite desplegar/pl
  assert.ok(source.includes("toggle.textContent=open?'Ocultar':'Detalles'"));
  assert.ok(source.includes("toggle.setAttribute('aria-expanded',String(open))"));
  assert.ok(source.includes('recoveryReadOnlyReason'));
+ assert.ok(source.includes('realizar entrenamientos temporales'));
+ assert.ok(source.includes('se pierde al cerrar o recargar'));
 });
 test('v3.013: navegación móvil muestra siete destinos sin scroll horizontal',()=>{
  const styles=readFileSync(new URL('../css/ui.css',import.meta.url),'utf8');
