@@ -97,6 +97,8 @@ with sync_playwright() as p:
     metric_button_ms=(time.perf_counter()-t)*1000
 
     page.locator('#nav [data-page="home"]').click()
+    expect(page.locator('[data-action="choose-start"]')).to_be_visible(timeout=15000)
+    page.locator('[data-action="choose-start"]').click()
     expect(page.locator('[data-action="start-day"]')).to_be_visible(timeout=15000)
     page.locator('[data-action="start-day"]').click()
     weight=page.locator('[data-set-field="weight"]').first
