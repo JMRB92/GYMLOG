@@ -8,7 +8,7 @@ files=[
 'GYM_LOG_v1.14_prueba.html','LICENSE','README.md','SECURITY.md',
 'apple-touch-icon.png','assets-gymlog247-qr.png','config/pro-config.json',
 'data/README.md','data/ejercicios.xlsx','data/exercises-fallback.json','data/routines.json',
-'doblejota-logo.png','favicon-32.png','favicon.svg','gym-log-logo.png',
+'doblejota-logo.png','favicon-32.png','favicon.svg','gym-log-logo.webp',
 'icon-192.png','icon-512-maskable.png','icon-512.png','index.html','manifest.webmanifest','sw.js']
 for f in files:assert (root/f).exists(),f
 p=release/'GYM_LOG_Web_v1.14_completa.zip'
