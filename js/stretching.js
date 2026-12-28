@@ -127,7 +127,7 @@
   if(next.phase<next.phases.length-1){next.phase++;next.remaining=next.phases[next.phase].seconds;next.phaseDuration=next.remaining;next.phaseStartedAt=now;next.endAt=now+next.remaining*1000;next.status='En curso';return next}
   const routine=routineById(next.routineId);
   if(routine&&next.routineIndex<routine.items.length-1){next.routineIndex++;next.id=routine.items[next.routineIndex];next.phases=phasesFor(byId(next.id));next.phase=0;next.remaining=next.phases[0].seconds;next.phaseDuration=next.remaining;next.phaseStartedAt=now;next.endAt=now+next.remaining*1000;next.status='En curso';return next}
-  next.running=false;next.completed=true;next.remaining=0;next.status='Rutina completada';return next
+  next.running=false;next.completed=true;next.remaining=0;next.status=routine?'Rutina completada':'Estiramiento completado';return next
  }
  function advanceTimer(){if(!timer||timer.completed)return false;Object.assign(timer,advanceState(timer,Date.now()));if(timer.completed){stopTimerInterval();soundAndVibrate(true);return false}timer.running=true;timer.status='En curso';if(!timerInterval)timerInterval=setInterval(updateTimer,200);soundAndVibrate(false);return true}
  function updateTimer(){

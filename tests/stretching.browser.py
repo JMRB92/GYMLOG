@@ -52,7 +52,7 @@ with sync_playwright() as playwright:
     expect(page.locator('[data-stretch-timer-side]')).to_have_text('Derecho')
     expect(page.locator('[data-stretch-timer-digits]')).to_have_text('00:30')
     page.locator('[data-stretch-skip]').click()
-    expect(page.locator('[data-stretch-timer-status]')).to_have_text('Rutina completada')
+    expect(page.locator('[data-stretch-timer-status]')).to_have_text('Estiramiento completado')
     page.locator('[data-stretch-cancel]').click()
     expect(page.locator('[data-stretch-timer-card]')).to_have_count(0)
 
