@@ -27,16 +27,8 @@ def fixture():
             "dayNameSnapshot":"Día 1","weightUnit":"kg","exercises":exercises
         })
     return {
-        "version":1,"library":[],"routines":[],"sessions":sessions,
-        "activeSession":{
-            "id":"perf-active-session","routineId":None,"dayId":None,
-            "routineNameSnapshot":"Sesión de prueba","dayNameSnapshot":"Día 1",
-            "startedAt":now.isoformat(),"weightUnit":"kg","status":"active",
-            "exercises":[{
-                "id":"perf-active-exercise","exerciseId":"tamadu-73","name":"Press de pecho",
-                "metric":"reps","sets":[{"id":"perf-active-set","weight":"","reps":"","completed":False,"type":"normal"}]
-            }]
-        },
+        "version":1,"library":[],"routines":[{"id":"perf-routine","name":"Rutina de rendimiento","active":True,"isTemplate":False,"days":[{"id":"perf-day","name":"Día 1","exercises":[{"id":"perf-plan-ex","exerciseId":"tamadu-73","name":"Press de pecho","sets":1,"reps":"8–12","rest":60,"notes":"","variant":"Máquina","metric":"reps"}]}]}],"sessions":sessions,
+        "activeSession":None,
         "settings":{"unit":"kg","backupReminder":{"mode":"never","until":0}}
     }
 
@@ -104,7 +96,8 @@ with sync_playwright() as p:
     expect(page.locator('#glProgressStrengthPanel [data-prog-metric="rm"]')).to_have_attribute("aria-pressed","true")
     metric_button_ms=(time.perf_counter()-t)*1000
 
-    page.locator('#nav [data-page="workout"]').click()
+    expect(page.locator('[data-action="start-day"]')).to_be_visible(timeout=15000)
+    page.locator('[data-action="start-day"]').click()
     weight=page.locator('[data-set-field="weight"]').first
     expect(weight).to_be_visible(timeout=15000)
     old_save=sample(page,"save")["count"]
