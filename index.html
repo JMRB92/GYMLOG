@@ -429,8 +429,8 @@ async function save(backup=false,releaseSnapshot=undefined,{blockUI=true}={}){
  if(recoveryReadOnly){showRecoveryReadOnlyBanner();return false;}
  if(saveBusy){alert('Hay un guardado en curso. Espera a que termine antes de cambiar datos.');return false}
  saveBusy=true;const wasInert=document.body.inert;
- let saveStatus=document.getElementById('gymlogSaveStatus');
- if(!saveStatus){saveStatus=document.createElement('div');saveStatus.id='gymlogSaveStatus';saveStatus.setAttribute('role','status');saveStatus.setAttribute('aria-live','polite');saveStatus.textContent='Guardando de forma segura…';saveStatus.style.cssText='position:fixed;z-index:10000;top:12px;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:#202a32;color:#fff;font:600 14px system-ui;box-shadow:0 4px 18px #0003;pointer-events:none';document.body.appendChild(saveStatus)}
+ let saveStatus=typeof document.getElementById==='function'?document.getElementById('gymlogSaveStatus'):null;
+ if(typeof document.createElement==='function'&&document.body?.appendChild&&!saveStatus){saveStatus=document.createElement('div');saveStatus.id='gymlogSaveStatus';saveStatus.setAttribute('role','status');saveStatus.setAttribute('aria-live','polite');saveStatus.textContent='Guardando de forma segura…';saveStatus.style.cssText='position:fixed;z-index:10000;top:12px;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:#202a32;color:#fff;font:600 14px system-ui;box-shadow:0 4px 18px #0003;pointer-events:none';document.body.appendChild(saveStatus)}
  if(blockUI)document.body.inert=true;
  try{
   if(!Array.isArray(db.trash))db.trash=[];
