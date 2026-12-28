@@ -22,12 +22,12 @@ def fixture():
                 ]
             })
         sessions.append({
-            "id":f"perf-session-{i}","status":"completed","startedAt":completed,
+            "id":f"perf-session-{i}","status":"completed","routineId":"perf-routine","dayId":"perf-day-1","startedAt":completed,
             "completedAt":completed,"routineNameSnapshot":"Rutina de rendimiento",
             "dayNameSnapshot":"Día 1","weightUnit":"kg","exercises":exercises
         })
     return {
-        "version":1,"library":[],"routines":[{"id":"perf-routine","name":"Rutina de rendimiento","active":True,"isTemplate":False,"days":[{"id":"perf-day","name":"Día 1","exercises":[{"id":"perf-plan-ex","exerciseId":"tamadu-73","name":"Press de pecho","sets":1,"reps":"8–12","rest":60,"notes":"","variant":"Máquina","metric":"reps"}]}]}],"sessions":sessions,
+        "version":1,"library":[],"routines":[{"id":"perf-routine","name":"Rutina de rendimiento","active":True,"isTemplate":False,"days":[{"id":"perf-day-1","name":"Día 1","exercises":[{"id":"perf-plan-ex-1","exerciseId":"tamadu-73","name":"Press de pecho","sets":1,"reps":"8–12","rest":60,"notes":"","variant":"Máquina","metric":"reps"}]},{"id":"perf-day-2","name":"Día 2","exercises":[{"id":"perf-plan-ex-2","exerciseId":"tamadu-75","name":"Press inclinado","sets":1,"reps":"8–12","rest":60,"notes":"","variant":"Máquina","metric":"reps"}]}]}],"sessions":sessions,
         "activeSession":None,
         "settings":{"unit":"kg","backupReminder":{"mode":"never","until":0}}
     }
@@ -97,14 +97,16 @@ with sync_playwright() as p:
     metric_button_ms=(time.perf_counter()-t)*1000
 
     page.locator('#nav [data-page="home"]').click()
-    expect(page.locator('[data-action="choose-start"]')).to_be_visible(timeout=15000)
-    page.locator('[data-action="choose-start"]').click()
-    expect(page.locator('[data-action="start-day"]')).to_be_visible(timeout=15000)
-    page.locator('[data-action="start-day"]').click()
-    expect(page.locator("#adClose")).to_be_visible(timeout=5000)
-    page.locator("#adClose").click()
+    next_day=page.locator('[data-action="start-day"][data-fast-start="true"]')
+    expect(next_day).to_be_visible(timeout=15000)
+    expect(next_day).to_contain_text('Empezar siguiente día')
+    expect(page.locator('.gl-next-workout')).to_contain_text('Día 2')
+    t=time.perf_counter()
+    next_day.click()
     weight=page.locator('[data-set-field="weight"]').first
     expect(weight).to_be_visible(timeout=15000)
+    next_day_start_ms=(time.perf_counter()-t)*1000
+    assert not page.locator('#adClose').is_visible(), 'Empezar siguiente día no debe bloquearse con la pantalla promocional'
     old_save=sample(page,"save")["count"]
     weight.fill("52.5")
     weight.press("Tab")
@@ -116,9 +118,11 @@ with sync_playwright() as p:
         const tx=db.transaction('records','readonly'),req=tx.objectStore('records').get('current');
         tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);
       });
-      db.close();return JSON.parse(value.raw).activeSession.exercises[0].sets[0].weight;
+      db.close();const state=JSON.parse(value.raw);return {weight:state.activeSession.exercises[0].sets[0].weight,day:state.activeSession.dayNameSnapshot,sessionCount:state.sessions.length};
     }""")
-    assert float(stored)==52.5, f"IndexedDB did not persist edited weight: {stored}"
+    assert float(stored['weight'])==52.5, f"IndexedDB did not persist edited weight: {stored}"
+    assert stored['day']=='Día 2', f"The next scheduled day was not selected: {stored}"
+    assert stored['sessionCount']==60, f"Starting the next day duplicated or removed history: {stored}"
 
     metrics={
       "library_navigation_ms":round(library_nav_ms,1),
@@ -129,12 +133,13 @@ with sync_playwright() as p:
       "progress_filter_callback_ms":round(progress_filter["lastMs"],2),
       "progress_panel_render_ms":round(progress_panel["lastMs"],2),
       "metric_button_response_ms":round(metric_button_ms,1),
+      "next_workout_start_ms":round(next_day_start_ms,1),
       "indexeddb_save_ms":round(save_metric["lastMs"],2),
       "click_event_entries_over_16ms":len(page.evaluate("window.__GYM_EVENT_TIMINGS") or []),
       "full_render_count":sample(page,"render:full")["count"]
     }
     print("GYM LOG Chromium performance metrics:",json.dumps(metrics,ensure_ascii=False,sort_keys=True))
-    assert library_search_ms<2500 and progress_search_ms<3000 and metric_button_ms<2000 and save_metric["lastMs"]<2500, metrics
+    assert library_search_ms<2500 and progress_search_ms<3000 and metric_button_ms<2000 and next_day_start_ms<2500 and save_metric["lastMs"]<2500, metrics
     assert not page.locator("#saveProblemBanner").count(), "Storage warning appeared during isolated save"
     context.close()
     browser.close()
