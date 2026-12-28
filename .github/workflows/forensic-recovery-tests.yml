@@ -10,6 +10,7 @@ on:
       - 'index.html'
       - 'tests/storage-recovery.test.mjs'
       - 'tests/legacy-retirement.test.mjs'
+      - 'tests/ui-performance.test.mjs'
       - 'GYM_LOG_v1.13_prueba.html'
       - 'GYM_LOG_v1.14_prueba.html'
       - 'GYM_LOG_v1.15_prueba.html'
@@ -29,6 +30,7 @@ on:
       - 'tests/storage-recovery.browser.test.mjs'
       - 'tests/routine-editor.browser.py'
       - 'tests/legacy-retirement.test.mjs'
+      - 'tests/ui-performance.test.mjs'
       - 'index.html'
       - 'sw.js'
       - 'css/ui.css'
@@ -44,4 +46,4 @@ jobs:
         with:
           node-version: '22'
       - name: Test deep recovery, provenance, duplicates and tombstones
-        run: node --test tests/forensic-recovery.test.mjs tests/concurrent-merge.test.mjs tests/storage-recovery.test.mjs tests/legacy-retirement.test.mjs
+        run: node --test tests/forensic-recovery.test.mjs tests/concurrent-merge.test.mjs tests/storage-recovery.test.mjs tests/legacy-retirement.test.mjs tests/ui-performance.test.mjs
