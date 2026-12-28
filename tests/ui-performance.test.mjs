@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const source = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+
+test('GYM LOG debounces expensive search refreshes', () => {
+  assert.match(source, /function scheduleGymFilter\(input,callback,delay=140\)/);
+  assert.match(source, /scheduleGymFilter\(q,\(\)=>\{render\(\)/);
+  assert.match(source, /scheduleGymFilter\(search,\(\)=>\{render\(\)/);
+  assert.match(source, /scheduleGymFilter\(pick\('#pickSearch'\),update,120\)/);
+  assert.match(source, /scheduleGymFilter\(\$\('#replaceSearch'\),update,120\)/);
+});
+
+test('GYM LOG exposes in-memory performance timings without persisting user data', () => {
+  assert.match(source, /window\.__GYMLOG_PERF/);
+  assert.match(source, /recordGymPerf\('save',performance\.now\(\)-perfStarted\)/);
+  assert.match(source, /recordGymPerf\('filter:'/);
+  assert.doesNotMatch(source, /localStorage\.setItem\(['"]gymlog_perf/);
+  assert.doesNotMatch(source, /indexedDB\.open\(['"]gymlog_perf/);
+});
+
+test('save integrity and protected recovery guards remain in place with visible feedback', () => {
+  assert.match(source, /assertGymStorageScope\(\);\s*if\(recoveryReadOnly\)/);
+  assert.match(source, /commitGymState\(storeConnection,storeRevision,raw/);
+  assert.match(source, /id='gymlogSaveStatus'/);
+  assert.match(source, /if\(blockUI\)document\.body\.inert=true/);
+  assert.match(source, /if\(blockUI\)document\.body\.inert=wasInert/);
+});
