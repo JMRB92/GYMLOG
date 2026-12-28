@@ -72,7 +72,7 @@ with sync_playwright() as playwright:
    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width,metrics)
    if width<=600:
     assert metrics["scrollWidth"]>metrics["width"], (width,metrics)
-    assert all(b["width"]==72 for b in metrics["buttons"]), (width,metrics)
+    assert all(b["width"]==80 for b in metrics["buttons"]), (width,metrics)
    else:
     assert metrics["scrollWidth"]<=metrics["width"]+1, (width,metrics)
    page.screenshot(path=str(OUT/f"00-nav-{width}px.png"))
