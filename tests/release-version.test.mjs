@@ -27,5 +27,5 @@ test('el Service Worker precarga las URLs versionadas exactas del HTML',()=>{
 test('la actualización no borra cachés ni accede a almacenamiento de usuario',()=>{
  assert.ok(!sw.includes('caches.delete('));
  assert.ok(!sw.includes('cache.delete('));
- assert.doesNotMatch(sw,/\b(?:indexedDB|localStorage|sessionStorage)\\s*\\./i);
+ assert.doesNotMatch(sw,/\b(?:indexedDB|localStorage|sessionStorage)\s*\\./i);
 });
