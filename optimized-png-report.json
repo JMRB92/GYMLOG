@@ -1,17 +1,17 @@
 {
   "format": "GYM LOG lossless PNG optimization verification",
   "count": 9,
-  "before_bytes": 1410512,
+  "before_bytes": 1410428,
   "after_bytes": 1410428,
-  "saved_bytes": 84,
-  "saved_percent": 0.01,
+  "saved_bytes": 0,
+  "saved_percent": 0.0,
   "all_pixel_identical": true,
   "items": [
     {
       "path": "apple-touch-icon.png",
-      "before_bytes": 38473,
+      "before_bytes": 38461,
       "after_bytes": 38461,
-      "saved_bytes": 12,
+      "saved_bytes": 0,
       "pixel_identical": true,
       "dimensions": [
         180,
@@ -64,9 +64,9 @@
     },
     {
       "path": "icon-192.png",
-      "before_bytes": 47750,
+      "before_bytes": 47738,
       "after_bytes": 47738,
-      "saved_bytes": 12,
+      "saved_bytes": 0,
       "pixel_identical": true,
       "dimensions": [
         192,
@@ -75,9 +75,9 @@
     },
     {
       "path": "icon-512-maskable.png",
-      "before_bytes": 95042,
+      "before_bytes": 95030,
       "after_bytes": 95030,
-      "saved_bytes": 12,
+      "saved_bytes": 0,
       "pixel_identical": true,
       "dimensions": [
         512,
@@ -86,9 +86,9 @@
     },
     {
       "path": "icon-512.png",
-      "before_bytes": 276703,
+      "before_bytes": 276655,
       "after_bytes": 276655,
-      "saved_bytes": 48,
+      "saved_bytes": 0,
       "pixel_identical": true,
       "dimensions": [
         512,
