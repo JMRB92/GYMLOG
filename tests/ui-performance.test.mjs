@@ -7,7 +7,7 @@ const source = await readFile(new URL('../index.html', import.meta.url), 'utf8')
 test('GYM LOG debounces expensive search refreshes', () => {
   assert.match(source, /function scheduleGymFilter\(input,callback,delay=140\)/);
   assert.match(source, /scheduleGymFilter\(q,\(\)=>refreshProgressStrengthPanel\(pos\)\)/);
-  assert.match(source, /scheduleGymFilter\(search,\(\)=>\{render\(\)/);
+  assert.match(source, /scheduleGymFilter\(search,\(\)=>refreshLibraryResults\(\)\)/);
   assert.match(source, /scheduleGymFilter\(pick\('#pickSearch'\),update,120\)/);
   assert.match(source, /scheduleGymFilter\(\$\('#replaceSearch'\),update,120\)/);
 });
