@@ -85,7 +85,7 @@ with sync_playwright() as p:
     assert library_panel["count"]>0, "Library results panel timing missing"
 
     page.locator('#nav [data-page="progress"]').click()
-    page.locator('[data-prog-tab="strength"]').click()
+    page.locator('#main .gl-progress-tabs [data-prog-tab="strength"]').click()
     expect(page.locator("#glProgressSearch")).to_be_visible(timeout=15000)
     full_before=sample(page,"render:full")["count"]
     old_filter=sample(page,"filter:glProgressSearch")["count"]
