@@ -526,7 +526,7 @@ function showRecoveryReadOnlyBanner(){
   const toggle=document.createElement('button');toggle.type='button';toggle.className='ghost gl-recovery-toggle';toggle.textContent='Detalles';toggle.setAttribute('aria-expanded','false');
   const details=document.createElement('div');details.className='gl-recovery-details';details.hidden=true;
   const reason=document.createElement('p');reason.className='gl-recovery-reason';reason.textContent=recoveryReadOnlyReason;
-  const note=document.createElement('p');note.textContent='Puedes consultar tus entrenamientos e historial. Los cambios quedan deshabilitados: no se guardará nada ni se modificará ninguna copia hasta resolver la comparación.';
+  const note=document.createElement('p');note.textContent='Puedes consultar tus datos y realizar entrenamientos temporales. La sesión solo permanece en memoria: no se guarda en el dispositivo y se pierde al cerrar o recargar. Los demás cambios y todas las escrituras permanentes siguen bloqueados.';
   details.append(reason,note);bar.append(label,toggle);banner.append(bar,details);document.querySelector('.app')?.prepend(banner);
   toggle.addEventListener('click',()=>{const open=details.hidden;details.hidden=!open;toggle.textContent=open?'Ocultar':'Detalles';toggle.setAttribute('aria-expanded',String(open));});
  }
