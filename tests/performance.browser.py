@@ -101,6 +101,8 @@ with sync_playwright() as p:
     page.locator('[data-action="choose-start"]').click()
     expect(page.locator('[data-action="start-day"]')).to_be_visible(timeout=15000)
     page.locator('[data-action="start-day"]').click()
+    expect(page.locator("#adClose")).to_be_visible(timeout=5000)
+    page.locator("#adClose").click()
     weight=page.locator('[data-set-field="weight"]').first
     expect(weight).to_be_visible(timeout=15000)
     old_save=sample(page,"save")["count"]
