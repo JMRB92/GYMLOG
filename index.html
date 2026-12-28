@@ -452,7 +452,7 @@ async function save(backup=false,releaseSnapshot=undefined,{blockUI=true}={}){
    const btn=document.createElement('button');btn.textContent='Descargar cambios no guardados';btn.onclick=()=>download(JSON.stringify({...validateGymData(failedRaw||JSON.stringify(db)),format:'gymlog-backup',exportedAt:now()}),'gymlog-cambios-no-guardados.json','application/json');banner.appendChild(btn);
   }
   alert(storageProblem);return false;
- }finally{saveBusy=false;if(blockUI)document.body.inert=wasInert;recordGymPerf('save',performance.now()-perfStarted);if(saveStatus?.isConnected)setTimeout(()=>saveStatus.remove(),350)}
+ }finally{saveBusy=false;if(blockUI)document.body.inert=wasInert;if(typeof recordGymPerf==='function')recordGymPerf('save',performance.now()-perfStarted);if(saveStatus?.isConnected)setTimeout(()=>saveStatus.remove(),350)}
 }
 function showRecoveryReadOnlyBanner(){
  if(!bootReady||!recoveryReadOnly)return;

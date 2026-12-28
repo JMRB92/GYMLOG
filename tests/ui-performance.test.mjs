@@ -14,7 +14,7 @@ test('GYM LOG debounces expensive search refreshes', () => {
 
 test('GYM LOG exposes in-memory performance timings without persisting user data', () => {
   assert.match(source, /window\.__GYMLOG_PERF/);
-  assert.match(source, /recordGymPerf\('save',performance\.now\(\)-perfStarted\)/);
+  assert.match(source, /if\(typeof recordGymPerf==='function'\)recordGymPerf\('save',performance\.now\(\)-perfStarted\)/);
   assert.match(source, /recordGymPerf\('filter:'/);
   assert.doesNotMatch(source, /localStorage\.setItem\(['"]gymlog_perf/);
   assert.doesNotMatch(source, /indexedDB\.open\(['"]gymlog_perf/);
