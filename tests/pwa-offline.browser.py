@@ -47,10 +47,10 @@ with sync_playwright() as playwright:
     # En un perfil nuevo, elegir "No volver a mostrar" guarda la preferencia
     # en el perfil efímero de CI y evita que el aviso reaparezca tras recargar.
     privacy_hide = page.locator("#privacyHide")
-    if privacy_hide.is_visible():
-        privacy_hide.click()
-        expect(page.locator(".modal-backdrop")).to_have_count(0)
-        assert page.evaluate("localStorage.getItem('gymlog_privacy_hide')") == "1"
+    privacy_hide.wait_for(state="visible", timeout=10000)
+    privacy_hide.click()
+    expect(page.locator(".modal-backdrop")).to_have_count(0)
+    assert page.evaluate("localStorage.getItem('gymlog_privacy_hide')") == "1"
     page.evaluate("""fixture => new Promise((resolve,reject)=>{
       const req=indexedDB.open('gymlog-v2-production');
       req.onerror=()=>reject(req.error);
