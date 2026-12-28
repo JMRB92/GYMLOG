@@ -27,3 +27,11 @@ test('save integrity and protected recovery guards remain in place with visible 
   assert.match(source, /if\(blockUI\)document\.body\.inert=true/);
   assert.match(source, /if\(blockUI\)document\.body\.inert=wasInert/);
 });
+
+test('library and progress search replace only their result panels', () => {
+  assert.match(source, /function refreshLibraryResults\(\)/);
+  assert.match(source, /current\.replaceWith\(next\)/);
+  assert.match(source, /id="glLibraryResults"/);
+  assert.match(source, /function refreshProgressStrengthPanel\(position\)/);
+  assert.match(source, /id="glProgressStrengthPanel"/);
+});
