@@ -106,7 +106,8 @@ test('si current parece menos completo que una copia, permite consulta protegida
  const saveSource=script.slice(saveStart,saveEnd);
  assert.ok(saveSource.includes('if(recoveryReadOnly){showRecoveryReadOnlyBanner();if(canSaveVolatileWorkout())return true;return false;}'));
  assert.ok(script.includes("if(!recoveryReadOnly){await syncExternalCatalog(catalogBuild);await syncExternalTemplates(templates)}"));
- assert.ok(script.includes("Los cambios quedan deshabilitados"));
+ assert.ok(script.includes("realizar entrenamientos temporales"));
+ assert.ok(script.includes("Los demás cambios y todas las escrituras permanentes siguen bloqueados"));
 });
 
 test('el guardado fusiona ediciones concurrentes independientes y conserva la revisión remota',()=>{
