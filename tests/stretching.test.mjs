@@ -100,7 +100,7 @@ test('el formato del temporizador es estable',()=>{
 test('saltar avanza primero al lado contrario y después termina sin atascarse',()=>{
  const item=Stretching.catalog.find(x=>x.id==='cuello-lateral'),start={id:item.id,phases:Stretching.phasesFor(item),phase:0,remaining:30,phaseDuration:30,phaseStartedAt:0,endAt:30000,running:false,completed:false,status:'En pausa'};
  const right=Stretching.advanceState(start,1000);assert.equal(right.phase,1);assert.equal(right.phases[right.phase].label,'Derecho');assert.equal(right.remaining,30);assert.equal(right.completed,false);
- const done=Stretching.advanceState(right,2000);assert.equal(done.completed,true);assert.equal(done.running,false);assert.equal(done.remaining,0);assert.equal(done.status,'Rutina completada');
+ const done=Stretching.advanceState(right,2000);assert.equal(done.completed,true);assert.equal(done.running,false);assert.equal(done.remaining,0);assert.equal(done.status,'Estiramiento completado');
 });
 test('saltar en una rutina guiada avanza al siguiente estiramiento después de completar ambos lados',()=>{
  const routine=Stretching.routines[0],item=Stretching.catalog.find(x=>x.id===routine.items[0]),start={id:item.id,phases:Stretching.phasesFor(item),phase:0,remaining:30,phaseDuration:30,phaseStartedAt:0,endAt:30000,running:false,completed:false,status:'En pausa',routineId:routine.id,routineIndex:0};
