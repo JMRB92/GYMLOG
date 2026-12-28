@@ -95,7 +95,7 @@ with sync_playwright() as playwright:
   page.locator('[data-action="start-day"][data-routine="fallback-routine"]').click()
   fallback=page.locator('.exercise[data-session-exercise="fallback-ex"] .exercise-inline-image')
   expect(fallback).to_be_visible(timeout=15000)
-  expect(fallback).to_have_attribute("src",lambda value:"sin-imagen.svg" in value)
+  assert "sin-imagen.svg" in (fallback.get_attribute("src") or "")
   info=page.locator('.exercise-open-icon').first
   expect(info).to_have_text("i")
   icon_style=info.evaluate("el=>({radius:getComputedStyle(el).borderRadius,border:getComputedStyle(el).borderTopWidth})")
