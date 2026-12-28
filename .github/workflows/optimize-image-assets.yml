@@ -10,13 +10,25 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+
+concurrency:
+  group: gymlog-image-optimization-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   optimize-images:
     runs-on: ubuntu-latest
     steps:
+      - name: Reject any target outside the PR branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" != "refs/heads/fix/phase3-forensic-recovery-20261226" ]]; then
+            echo "::error::Este workflow solo puede ejecutarse y escribir en fix/phase3-forensic-recovery-20261226; destino rechazado: $GITHUB_REF"
+            exit 1
+          fi
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: fix/phase3-forensic-recovery-20261226
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -40,4 +52,4 @@ jobs:
             exit 0
           fi
           git commit -m "perf(images): add verified WebP assets"
-          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+          git push origin "HEAD:refs/heads/fix/phase3-forensic-recovery-20261226"
