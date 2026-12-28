@@ -13,14 +13,14 @@ test('el catálogo contiene 40 estiramientos únicos y completos',()=>{
   assert.ok(item.name);
   assert.ok(item.muscle);
   assert.ok(item.instructions);
-  assert.match(item.image,/^\d{2}_[a-z0-9_]+\.jpg$/);
+  assert.match(item.image,/^\d{2}_[a-z0-9_]+\.webp$/);
   assert.ok(['sides','both','alternating'].includes(item.mode));
  }
 });
 
 test('el Service Worker incluye exactamente las 40 imágenes del catálogo',async()=>{
  const sw=await readFile(new URL('../sw.js',import.meta.url),'utf8');
- const paths=[...sw.matchAll(/'\.\/assets\/stretching\/([^']+\.jpg)'/g)].map(match=>match[1]).sort();
+ const paths=[...sw.matchAll(/'\.\/assets\/stretching\/([^']+\.webp)'/g)].map(match=>match[1]).sort();
  assert.deepEqual(paths,Stretching.catalog.map(item=>item.image).sort());
 });
 
@@ -76,7 +76,7 @@ test('la vista avisa de seguridad y no introduce el catálogo en sesiones de fue
  const detail=Stretching.detailView('cuello-lateral',{settings:{}});
  assert.match(detail,/Tensión suave, sin dolor\. Si duele, para\./);
  assert.ok(html.indexOf('Mariposa')<html.indexOf('Cuello lateral'));
- assert.match(html,/assets\/stretching\/01_cuello_lateral\.jpg/);
+ assert.match(html,/assets\/stretching\/01_cuello_lateral\.webp/);
  assert.doesNotMatch(html,/db\.sessions|GymStats|volume|records/i);
 });
 

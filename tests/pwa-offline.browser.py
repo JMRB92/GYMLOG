@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 BASE=os.environ.get("GYMLOG_TEST_URL","http://127.0.0.1:8765/GYMLOG/")
-CACHE="gymlog-production-v3.011-stretching-offline-r2"
+CACHE="gymlog-production-v3.011-stretching-offline-r3-webp"
 FIXTURE={
  "version":1,"library":[],
  "routines":[{
@@ -19,8 +19,8 @@ FIXTURE={
 }
 
 ASSET_DIR=Path(__file__).resolve().parents[1]/"assets"/"stretching"
-STRETCHING_IMAGES=sorted(ASSET_DIR.glob("*.jpg")) if ASSET_DIR.is_dir() else []
-assert len(STRETCHING_IMAGES)==40, f"Se requieren exactamente 40 JPG en {ASSET_DIR}; encontrados: {len(STRETCHING_IMAGES)}"
+STRETCHING_IMAGES=sorted(ASSET_DIR.glob("*.webp")) if ASSET_DIR.is_dir() else []
+assert len(STRETCHING_IMAGES)==40, f"Se requieren exactamente 40 WebP en {ASSET_DIR}; encontrados: {len(STRETCHING_IMAGES)}"
 
 with sync_playwright() as playwright:
     browser=playwright.chromium.launch(headless=True)
@@ -125,9 +125,10 @@ with sync_playwright() as playwright:
       const merge=await cache.match(new URL('./js/concurrent-merge.js?v=1',location.href).href);
       const stretch=await cache.match(new URL('./js/stretching.js?v=3.011',location.href).href);
       const css=await cache.match(new URL('./css/ui.css?v=version-header-3.011',location.href).href);
+      const logo=await cache.match(new URL('./gym-log-logo.webp',location.href).href);
       const entries=await cache.keys();
-      const deferred=entries.filter(request=>new URL(request.url).pathname.endsWith('.webp'));
-      return !!(shell&&merge&&stretch&&css)&&deferred.length===0;
+      const deferred=entries.filter(request=>new URL(request.url).pathname.endsWith('.webp')&&!new URL(request.url).pathname.endsWith('/gym-log-logo.webp'));
+      return !!(shell&&merge&&stretch&&css&&logo)&&deferred.length===0;
     }""",arg=CACHE,timeout=30000)
 
     # Si el ZIP ya se ha importado, comprobar que la visita a Estiramientos precarga
@@ -136,12 +137,12 @@ with sync_playwright() as playwright:
     for asset in STRETCHING_IMAGES:
         response=page.request.get(BASE.rstrip("/")+"/assets/stretching/"+asset.name)
         if not response.ok: failed_assets.append(f"{asset.name}: HTTP {response.status}")
-    assert not failed_assets, "Imágenes JPG inaccesibles: "+", ".join(failed_assets)
+    assert not failed_assets, "Imágenes WebP inaccesibles: "+", ".join(failed_assets)
     page.locator('#nav [data-page="stretching"]').click()
     page.wait_for_function("""async()=>{
       const cache=await caches.open('gymlog-illustrations-v1');
       const marker=await cache.match(new URL('./.stretch-images-ready',location.href).href);
-      const images=(await cache.keys()).filter(request=>new URL(request.url).pathname.includes('/assets/stretching/')&&new URL(request.url).pathname.toLowerCase().endsWith('.jpg'));
+      const images=(await cache.keys()).filter(request=>new URL(request.url).pathname.includes('/assets/stretching/')&&new URL(request.url).pathname.toLowerCase().endsWith('.webp'));
       return !!marker&&images.length===40;
     }""",timeout=90000)
 
