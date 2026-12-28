@@ -173,7 +173,7 @@ test('v3.013: navegación móvil muestra siete destinos sin scroll horizontal',(
  const styles=readFileSync(new URL('../css/ui.css',import.meta.url),'utf8');
  const block=styles.slice(styles.indexOf('/* v3.013 — navegación inferior:'),styles.length);
  assert.match(block,/overflow-x:hidden/);
- assert.match(block,/flex:1 1 0/);
+ assert.match(block,/grid-template-columns:repeat\(7,minmax\(0,1fr\)\)/);
  assert.match(block,/min-width:0/);
  assert.match(block,/width:14\.2857%/);
  assert.ok(!block.includes('overflow-x:auto'));
