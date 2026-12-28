@@ -94,6 +94,8 @@ with sync_playwright() as playwright:
   page.locator('#nav [data-page="routines"]').click()
   page.locator('[data-action="choose-start"][data-id="fallback-routine"]').click()
   page.locator('[data-action="start-day"][data-routine="fallback-routine"]').click()
+  if page.locator("#adClose").count():page.locator("#adClose").click()
+  expect(page.locator('[data-action="finish-session"]')).to_be_visible(timeout=15000)
   fallback=page.locator('.exercise[data-session-exercise="fallback-ex"] .exercise-inline-image')
   expect(fallback).to_be_visible(timeout=15000)
   assert "sin-imagen.svg" in (fallback.get_attribute("src") or "")
