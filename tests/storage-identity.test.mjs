@@ -49,7 +49,7 @@ test('GYM LOG storage guard introduces no deletion or clearing',()=>{
 
 test('GYM LOG visible version and cache are advanced for the guarded release',()=>{
   assert.ok(html.includes('<title>GYM LOG 3.012</title>'));
-  assert.match(html,/Versión 3\.011/);
+  assert.match(html,/Versión 3\.012/);
   assert.match(sw,/gymlog-production-v3\.012-[a-z0-9-]+-r\d+/);
   assert.ok(sw.includes('css/ui.css?v=visual-fixes-3.012'),'El shell offline debe incluir la hoja de estilos de la misma versión.');
 });
