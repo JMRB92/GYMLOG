@@ -76,7 +76,7 @@ with sync_playwright() as p:
     old_filter=sample(page,"filter:libSearch")["count"]
     t=time.perf_counter()
     page.locator("#libSearch").fill("press")
-    page.wait_for_function("(n)=>(window.__GYMLOG_PERF?.samples?.['filter:libSearch']?.count||0)>n",old_filter,timeout=5000)
+    page.wait_for_function("(n)=>(window.__GYMLOG_PERF?.samples?.['filter:libSearch']?.count||0)>n",arg=old_filter,timeout=5000)
     library_search_ms=(time.perf_counter()-t)*1000
     full_after=sample(page,"render:full")["count"]
     library_filter=sample(page,"filter:libSearch")
@@ -91,7 +91,7 @@ with sync_playwright() as p:
     old_filter=sample(page,"filter:glProgressSearch")["count"]
     t=time.perf_counter()
     page.locator("#glProgressSearch").fill("press")
-    page.wait_for_function("(n)=>(window.__GYMLOG_PERF?.samples?.['filter:glProgressSearch']?.count||0)>n",old_filter,timeout=8000)
+    page.wait_for_function("(n)=>(window.__GYMLOG_PERF?.samples?.['filter:glProgressSearch']?.count||0)>n",arg=old_filter,timeout=8000)
     progress_search_ms=(time.perf_counter()-t)*1000
     full_after=sample(page,"render:full")["count"]
     progress_filter=sample(page,"filter:glProgressSearch")
@@ -110,7 +110,7 @@ with sync_playwright() as p:
     old_save=sample(page,"save")["count"]
     weight.fill("52.5")
     weight.press("Tab")
-    page.wait_for_function("(n)=>(window.__GYMLOG_PERF?.samples?.save?.count||0)>n",old_save,timeout=10000)
+    page.wait_for_function("(n)=>(window.__GYMLOG_PERF?.samples?.save?.count||0)>n",arg=old_save,timeout=10000)
     save_metric=sample(page,"save")
     stored=page.evaluate("""async()=>{
       const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('gymlog-v2-production');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
