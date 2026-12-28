@@ -104,7 +104,7 @@ test('si current parece menos completo que una copia, permite consulta protegida
  const saveStart=script.indexOf('async function save(');
  const saveEnd=script.indexOf('function showRecoveryReadOnlyBanner(',saveStart);
  const saveSource=script.slice(saveStart,saveEnd);
- assert.ok(saveSource.includes('if(recoveryReadOnly){showRecoveryReadOnlyBanner();return false;}'));
+ assert.ok(saveSource.includes('if(recoveryReadOnly){showRecoveryReadOnlyBanner();if(canSaveVolatileWorkout())return true;return false;}'));
  assert.ok(script.includes("if(!recoveryReadOnly){await syncExternalCatalog(catalogBuild);await syncExternalTemplates(templates)}"));
  assert.ok(script.includes("Los cambios quedan deshabilitados"));
 });
@@ -123,13 +123,39 @@ test('el guardado fusiona ediciones concurrentes independientes y conserva la re
 });
 
 
-test('v3.013: iniciar entrenamiento en consulta protegida se rechaza antes de bloquear el botón o intentar guardar',()=>{
+test('v3.013: el entrenamiento puede iniciarse en modo protegido como sesión volátil',()=>{
  const start=script.indexOf('async function startSession('),end=script.indexOf('// R9: datos ficticios',start);
  const source=script.slice(start,end);
- assert.ok(source.indexOf('if(recoveryReadOnly)')<source.indexOf('window._startingSession=true'));
- assert.ok(source.indexOf('if(recoveryReadOnly)')<source.indexOf('await save()'));
- assert.match(source,/modo de consulta protegida/i);
- assert.ok(source.includes('options.button.disabled=false'));
+ assert.ok(source.includes('if(recoveryReadOnly)showRecoveryReadOnlyBanner()'));
+ assert.ok(!source.includes('No se puede iniciar ni guardar un entrenamiento'));
+ assert.ok(source.includes('volatileWorkoutSession=recoveryReadOnly'));
+ assert.ok(source.includes("page='workout'"));
+ assert.ok(source.indexOf('volatileWorkoutSession=recoveryReadOnly')<source.indexOf('await save()'));
+ assert.ok(source.includes('volatileWorkoutSession=false'));
+});
+test('v3.013: los entrenamientos libres también se inician temporalmente sin persistencia',()=>{
+ const start=script.indexOf('async function startFreeWorkout('),end=script.indexOf('async function startSession(',start);
+ const source=script.slice(start,end);
+ assert.ok(source.includes('volatileWorkoutSession=recoveryReadOnly'));
+ assert.ok(source.includes("page='workout'"));
+ assert.ok(source.includes('if(!await save())'));
+});
+test('v3.013: guardar una mutación de entrenamiento protegido solo confirma memoria y no entra en la cola de IndexedDB',()=>{
+ const saveStart=script.indexOf('async function save('),saveEnd=script.indexOf('function showGymSaveProblem(',saveStart);
+ const saveSource=script.slice(saveStart,saveEnd);
+ assert.match(script,/function canSaveVolatileWorkout\(\)\{return recoveryReadOnly&&volatileWorkoutSession&&\(window\._startingSession\|\|page==='workout'\|\|page==='timer'\);\}/);
+ assert.match(saveSource,/if\(recoveryReadOnly\)\{showRecoveryReadOnlyBanner\(\);if\(canSaveVolatileWorkout\(\)\)return true;return false;\}/);
+ assert.ok(saveSource.indexOf('canSaveVolatileWorkout()')<saveSource.indexOf('gymSaveQueue.enqueue'));
+ assert.ok(saveSource.includes('return false;'),'Las escrituras fuera del entrenamiento volátil deben seguir bloqueadas.');
+ assert.ok(script.includes('if(!await save()){db.activeSession=previousSession'));
+});
+test('v3.013: finalizar o descartar una sesión volátil no la presenta como guardada',()=>{
+ const finish=script.slice(script.indexOf("else if(a==='finish-session')"),script.indexOf("else if(a==='test-rest-sound')"));
+ assert.ok(finish.includes('const wasVolatile=volatileWorkoutSession;volatileWorkoutSession=false;'));
+ assert.ok(finish.includes('Entrenamiento finalizado · temporal'));
+ assert.ok(finish.includes('se perderá al cerrar o recargar GYM LOG'));
+ const discard=script.slice(script.indexOf("else if(a==='discard-session')"),script.indexOf("else if(a==='view-template')"));
+ assert.ok(discard.includes('volatileWorkoutSession=false'));
 });
 test('v3.013: aviso protegido compacto conserva indicador y permite desplegar/plegar detalles',()=>{
  const start=script.indexOf('function showRecoveryReadOnlyBanner('),end=script.indexOf('function showStorageRecovery()',start);
