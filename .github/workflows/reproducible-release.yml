@@ -21,7 +21,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: gymlog-reproducible-release-${{ github.ref }}
+  group: gymlog-reproducible-release-${{ github.ref }}-${{ github.event.pull_request.head.sha || github.sha }}
   cancel-in-progress: false
 
 jobs:
@@ -46,7 +46,7 @@ jobs:
       - name: Publish deterministic release manifest artifact
         uses: actions/upload-artifact@v4
         with:
-          name: gymlog-v3.011-release-manifest
+          name: gymlog-v3.012-release-manifest
           path: |
             /tmp/release-manifest-a.json
             /tmp/asset-audit-report.json

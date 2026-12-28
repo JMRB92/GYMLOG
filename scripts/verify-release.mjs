@@ -5,7 +5,7 @@ import path from "node:path";
 const root = process.cwd();
 const read = (file) => readFile(path.join(root, file), "utf8");
 const fail = (message) => { throw new Error("[GYM LOG release] " + message); };
-const [html, sw] = await Promise.all([read("index.html"), read("sw.js")]);
+const [html, sw, manifest] = await Promise.all([read("index.html"), read("sw.js"), read("manifest.webmanifest").then(JSON.parse)]);
 
 const titleVersion = html.match(/<title>GYM LOG ([0-9.]+)<\/title>/)?.[1];
 const headerVersion = html.match(/class="version-tag" aria-label="Versión ([0-9.]+)">v([0-9.]+)<\/div>/);
@@ -14,8 +14,9 @@ if (!titleVersion || !headerVersion || headerVersion[1] !== titleVersion || head
 }
 if ((html.match(/class="version-tag"/g) || []).length !== 1) fail("Debe existir una sola etiqueta de versión.");
 
+if (manifest.version !== titleVersion || manifest.name !== `GYM LOG ${titleVersion}`) fail("La versión del manifiesto PWA no coincide con la versión de la aplicación.");
 const cacheName = sw.match(/const CACHE='([^']+)'/)?.[1];
-if (!cacheName || !cacheName.includes("v" + titleVersion)) fail("La caché PWA no corresponde a la versión visible.");
+if (!cacheName || !cacheName.startsWith(`gymlog-production-v${titleVersion}-`) || !/-r\d+-webp(?:-qr)?$/.test(cacheName)) fail("La caché PWA no corresponde a la versión visible o carece de revisión explícita.");
 
 const shellSource = sw.match(/const SHELL=(\[[\s\S]*?\]);/)?.[1];
 if (!shellSource) fail("No se pudo leer el inventario SHELL del Service Worker.");
@@ -51,7 +52,7 @@ if (stretchingImages.length !== 40) fail("El catálogo de estiramientos debe con
 
 const htmlRefs = [...html.matchAll(/\b(?:src|href)=["']([^"']+)["']/g)]
   .map((match) => match[1]).map(normalize).filter(Boolean);
-const manifest = JSON.parse(await read("manifest.webmanifest"));
+
 const manifestRefs = (manifest.icons || []).map((icon) => normalize(icon.src)).filter(Boolean);
 const required = [...new Set(["index.html", "sw.js", "manifest.webmanifest", ...shellPaths, ...htmlRefs, ...manifestRefs, ...catalogImages, ...stretchingImages])];
 

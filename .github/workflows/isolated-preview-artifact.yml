@@ -1,0 +1,66 @@
+name: Isolated Android preview artifact
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gymlog-isolated-preview-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  package-static-preview:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact PR head (never the synthetic merge commit)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+
+      - name: Verify source and package complete tracked application
+        id: package
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          SOURCE_BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          set -euo pipefail
+          ACTUAL_SHA="$(git rev-parse HEAD)"
+          test "$ACTUAL_SHA" = "$SOURCE_SHA"
+          test -s index.html
+          mkdir -p /tmp/gymlog-preview
+          git archive --format=tar "$SOURCE_SHA" | tar -xf - -C /tmp/gymlog-preview
+          cat > /tmp/gymlog-preview/PREVIEW_BUILD.txt <<EOF
+          GYM LOG isolated static preview
+          Source repository: ${GITHUB_REPOSITORY}
+          Source branch: ${SOURCE_BRANCH}
+          Source commit: ${SOURCE_SHA}
+          Built from exact checked-out commit; no user data included.
+          Serve this directory over HTTP(S); do not open index.html as file://.
+          EOF
+          cd /tmp
+          zip -qr gymlog-v3.012-android-preview.zip gymlog-preview
+          sha256sum gymlog-v3.012-android-preview.zip | tee gymlog-v3.012-android-preview.zip.sha256
+          echo "source_sha=$ACTUAL_SHA" >> "$GITHUB_OUTPUT"
+          echo "zip_sha256=$(cut -d' ' -f1 gymlog-v3.012-android-preview.zip.sha256)" >> "$GITHUB_OUTPUT"
+
+      - name: Publish preview ZIP and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: gymlog-v3.012-android-preview-${{ steps.package.outputs.source_sha }}
+          path: |
+            /tmp/gymlog-v3.012-android-preview.zip
+            /tmp/gymlog-v3.012-android-preview.zip.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Print provenance
+        run: |
+          echo "Source commit: ${{ steps.package.outputs.source_sha }}"
+          echo "ZIP SHA-256: ${{ steps.package.outputs.zip_sha256 }}"

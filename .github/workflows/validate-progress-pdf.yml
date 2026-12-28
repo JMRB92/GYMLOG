@@ -84,6 +84,9 @@ jobs:
         env:
           GYMLOG_TEST_URL: http://127.0.0.1:8765/GYMLOG/
         run: python tests/performance.browser.py
+      - name: Asegurar Playwright para revisión visual
+        if: always()
+        run: python -m pip install --user playwright
       - name: Capturar revisión visual móvil de entrenamiento, rutinas y Progreso
         if: always()
         env:

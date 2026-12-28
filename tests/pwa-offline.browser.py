@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 BASE=os.environ.get("GYMLOG_TEST_URL","http://127.0.0.1:8765/GYMLOG/")
-CACHE="gymlog-production-v3.011-stretching-offline-r4-webp-qr"
+CACHE="gymlog-production-v3.012-stretching-offline-r1-webp-qr"
 FIXTURE={
  "version":1,"library":[],
  "routines":[{
@@ -123,7 +123,7 @@ with sync_playwright() as playwright:
       const cache=await caches.open(cacheName);
       const shell=await cache.match(new URL('./index.html',location.href).href);
       const merge=await cache.match(new URL('./js/concurrent-merge.js?v=1',location.href).href);
-      const stretch=await cache.match(new URL('./js/stretching.js?v=3.011',location.href).href);
+      const stretch=await cache.match(new URL('./js/stretching.js?v=3.012',location.href).href);
       const css=await cache.match(new URL('./css/ui.css?v=visual-fixes-3.012',location.href).href);
       const logo=await cache.match(new URL('./gym-log-logo.webp',location.href).href);
       const qr=await cache.match(new URL('./assets-gymlog247-qr.webp',location.href).href);
@@ -153,7 +153,7 @@ with sync_playwright() as playwright:
     expect(page.locator('#nav [data-page="home"]')).to_be_visible(timeout=30000)
     assert page.evaluate("navigator.onLine") is False
     assert page.evaluate("!!navigator.serviceWorker.controller") is True
-    assert page.title()=="GYM LOG 3.011",page.title()
+    assert page.title()=="GYM LOG 3.012",page.title()
     page.locator('#nav [data-page="stretching"]').click()
     page.wait_for_function("""async()=>{
       const images=[...document.querySelectorAll('.gl-stretch-card img')];

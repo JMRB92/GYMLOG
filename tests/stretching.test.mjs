@@ -95,3 +95,17 @@ test('el formato del temporizador es estable',()=>{
  assert.equal(Stretching.formatTime(30),'00:30');
  assert.equal(Stretching.formatTime(61),'01:01');
 });
+
+
+test('saltar avanza primero al lado contrario y después termina sin atascarse',()=>{
+ const item=Stretching.catalog.find(x=>x.id==='cuello-lateral'),start={id:item.id,phases:Stretching.phasesFor(item),phase:0,remaining:30,phaseDuration:30,phaseStartedAt:0,endAt:30000,running:false,completed:false,status:'En pausa'};
+ const right=Stretching.advanceState(start,1000);assert.equal(right.phase,1);assert.equal(right.phases[right.phase].label,'Derecho');assert.equal(right.remaining,30);assert.equal(right.completed,false);
+ const done=Stretching.advanceState(right,2000);assert.equal(done.completed,true);assert.equal(done.running,false);assert.equal(done.remaining,0);assert.equal(done.status,'Estiramiento completado');
+});
+test('saltar en una rutina guiada avanza al siguiente estiramiento después de completar ambos lados',()=>{
+ const routine=Stretching.routines[0],item=Stretching.catalog.find(x=>x.id===routine.items[0]),start={id:item.id,phases:Stretching.phasesFor(item),phase:0,remaining:30,phaseDuration:30,phaseStartedAt:0,endAt:30000,running:false,completed:false,status:'En pausa',routineId:routine.id,routineIndex:0};
+ const otherSide=Stretching.advanceState(start,1000),next=Stretching.advanceState(otherSide,2000);assert.equal(next.id,routine.items[1]);assert.equal(next.routineIndex,1);assert.equal(next.phase,0);assert.equal(next.completed,false);
+});
+test('la interfaz del temporizador incluye imagen, progreso accesible y cancelación',async()=>{
+ const source=await readFile(new URL('../js/stretching.js',import.meta.url),'utf8');assert.match(source,/data-stretch-timer-image/);assert.match(source,/role="progressbar"/);assert.match(source,/data-stretch-progress-fill/);assert.match(source,/data-stretch-cancel/);assert.match(source,/scrollIntoView\(\{behavior:'smooth',block:'center'\}\)/);
+});

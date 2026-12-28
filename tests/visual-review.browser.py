@@ -68,13 +68,10 @@ with sync_playwright() as playwright:
    expect(nav.locator("button")).to_have_count(7)
    assert nav.locator("button").all_text_contents() == ["Inicio","Entrenar","Estiramientos","Ejercicios","Progreso","Agua","Más"]
    metrics=nav.evaluate("""el=>({width:el.clientWidth,scrollWidth:el.scrollWidth,buttons:[...el.querySelectorAll('button')].map(b=>{const r=b.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width}})})""")
-   assert metrics["width"]>0 and all(b["width"]>=56 for b in metrics["buttons"]), (width,metrics)
+   assert metrics["width"]>0 and all(b["width"]>=40 for b in metrics["buttons"]), (width,metrics)
+   assert metrics["scrollWidth"]<=metrics["width"]+1, (width,metrics)
+   assert all(b["left"]>=-1 and b["right"]<=metrics["width"]+1 for b in metrics["buttons"]), (width,metrics)
    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width,metrics)
-   if width<=600:
-    assert metrics["scrollWidth"]>metrics["width"], (width,metrics)
-    assert all(b["width"]==80 for b in metrics["buttons"]), (width,metrics)
-   else:
-    assert metrics["scrollWidth"]<=metrics["width"]+1, (width,metrics)
    page.screenshot(path=str(OUT/f"00-nav-{width}px.png"))
    context.close()
 
