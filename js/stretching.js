@@ -120,103 +120,72 @@
   if(routine)for(let i=timer.routineIndex+1;i<routine.items.length;i++)total+=phasesFor(byId(routine.items[i])).reduce((sum,phase)=>sum+phase.seconds,0);
   return Math.ceil(total);
  }
- function completeTimer(status='Completado'){
-  timer.running=false;timer.completed=true;timer.remaining=0;timer.status=status;
-  if(timerInterval){clearInterval(timerInterval);timerInterval=null}
-  soundAndVibrate(true);
+ function stopTimerInterval(){if(timerInterval){clearInterval(timerInterval);timerInterval=null}}
+ function completeTimer(status='Completado'){if(!timer)return;timer.running=false;timer.completed=true;timer.remaining=0;timer.status=status;stopTimerInterval();soundAndVibrate(true)}
+ function advanceState(state,now=Date.now()){
+  const next={...state};
+  if(next.phase<next.phases.length-1){next.phase++;next.remaining=next.phases[next.phase].seconds;next.phaseDuration=next.remaining;next.phaseStartedAt=now;next.endAt=now+next.remaining*1000;next.status='En curso';return next}
+  const routine=routineById(next.routineId);
+  if(routine&&next.routineIndex<routine.items.length-1){next.routineIndex++;next.id=routine.items[next.routineIndex];next.phases=phasesFor(byId(next.id));next.phase=0;next.remaining=next.phases[0].seconds;next.phaseDuration=next.remaining;next.phaseStartedAt=now;next.endAt=now+next.remaining*1000;next.status='En curso';return next}
+  next.running=false;next.completed=true;next.remaining=0;next.status='Rutina completada';return next
  }
+ function advanceTimer(){if(!timer||timer.completed)return false;Object.assign(timer,advanceState(timer,Date.now()));if(timer.completed){stopTimerInterval();soundAndVibrate(true);return false}timer.running=true;timer.status='En curso';if(!timerInterval)timerInterval=setInterval(updateTimer,200);soundAndVibrate(false);return true}
  function updateTimer(){
   if(!timer)return;
-  if(timer.running){
-   timer.remaining=Math.max(0,(timer.endAt-Date.now())/1000);
-   if(timer.remaining<=0){
-    if(timer.phase<timer.phases.length-1){
-     timer.phase++;timer.remaining=timer.phases[timer.phase].seconds;timer.endAt=Date.now()+timer.remaining*1000;soundAndVibrate(false);
-    }else{
-     const routine=routineById(timer.routineId);
-     if(routine&&timer.routineIndex<routine.items.length-1){
-      timer.routineIndex++;timer.id=routine.items[timer.routineIndex];timer.phases=phasesFor(byId(timer.id));timer.phase=0;
-      timer.remaining=timer.phases[0].seconds;timer.endAt=Date.now()+timer.remaining*1000;soundAndVibrate(false);
-     }else completeTimer();
-    }
-   }
-  }
-  const card=document.querySelector('[data-stretch-timer-card]');
-  if(!card)return;
+  if(timer.running){timer.remaining=Math.max(0,(timer.endAt-Date.now())/1000);if(timer.remaining<=0)advanceTimer()}
+  const card=document.querySelector('[data-stretch-timer-card]');if(!card)return;
   const phase=timer.phases[timer.phase],routine=routineById(timer.routineId),item=byId(timer.id);
-  const digits=card.querySelector('[data-stretch-timer-digits]');
-  const side=card.querySelector('[data-stretch-timer-side]');
-  const status=card.querySelector('[data-stretch-timer-status]');
-  const title=card.querySelector('[data-stretch-timer-title]');
-  const progress=card.querySelector('[data-stretch-timer-progress]');
-  if(digits)digits.textContent=formatTime(timer.remaining);
-  if(side)side.textContent=phase?.label||'';
+  const digits=card.querySelector('[data-stretch-timer-digits]'),side=card.querySelector('[data-stretch-timer-side]'),status=card.querySelector('[data-stretch-timer-status]'),title=card.querySelector('[data-stretch-timer-title]'),progress=card.querySelector('[data-stretch-timer-progress]'),remaining=card.querySelector('[data-stretch-timer-remaining]'),image=card.querySelector('[data-stretch-timer-image]'),bar=card.querySelector('[data-stretch-progress-fill]'),track=card.querySelector('[data-stretch-progress]');
+  if(digits)digits.textContent=formatTime(timer.remaining);if(side)side.textContent=phase?.label||'';
   if(status)status.textContent=timer.completed?timer.status||'Completado':timer.status||(timer.running?'En curso':'En pausa');
-  if(title)title.textContent=routine?routine.name:item?.name||'Estiramiento';
-  if(progress)progress.textContent=routine?'Postura '+(timer.routineIndex+1)+' de '+routine.items.length+' · Restante '+formatTime(totalRemaining()):'';
-  const pause=card.querySelector('[data-stretch-pause]');
-  if(pause)pause.textContent=timer.running?'Pausar':'Reanudar';
+  if(title)title.textContent=item?.name||'Estiramiento';
+  if(progress)progress.textContent=routine?'Postura '+(timer.routineIndex+1)+' de '+routine.items.length+' · Tiempo total restante '+formatTime(totalRemaining()):item?.muscle||'';
+  if(remaining)remaining.textContent='Quedan '+formatTime(timer.remaining);
+  if(image&&item&&image.dataset.image!==item.image){image.src='assets/stretching/'+item.image;image.alt='Ilustración del estiramiento '+item.name;image.dataset.image=item.image}
+  const duration=Math.max(1,Number(timer.phaseDuration)||phase?.seconds||1),ratio=timer.completed?1:Math.max(0,Math.min(1,1-timer.remaining/duration)),percent=Math.round(ratio*100);
+  if(bar)bar.style.width=percent+'%';if(track)track.setAttribute('aria-valuenow',String(percent));
+  const pauseButton=card.querySelector('[data-stretch-pause]'),skipButton=card.querySelector('[data-stretch-skip]');
+  if(pauseButton){pauseButton.textContent=timer.running?'Pausar':'Reanudar';pauseButton.disabled=timer.completed}if(skipButton)skipButton.disabled=timer.completed;
  }
  function start(id){
-  const item=byId(id);if(!item)return;
+  const item=byId(id);if(!item||timer&&!timer.completed)return;
   unlockAudio();
   const phases=phasesFor(item);
-  timer={id,phases,phase:0,remaining:phases[0].seconds,endAt:Date.now()+phases[0].seconds*1000,running:true,completed:false,status:'En curso'};
+  const startedAt=Date.now();timer={id,phases,phase:0,remaining:phases[0].seconds,phaseDuration:phases[0].seconds,phaseStartedAt:startedAt,endAt:startedAt+phases[0].seconds*1000,running:true,completed:false,status:'En curso'};
   if(timerInterval)clearInterval(timerInterval);
   timerInterval=setInterval(updateTimer,200);
   updateTimer();
  }
  function startRoutine(id){
-  const routine=routineById(id),item=byId(routine?.items[0]);if(!routine||!item)return;
+  const routine=routineById(id),item=byId(routine?.items[0]);if(!routine||!item||timer&&!timer.completed)return;
   unlockAudio();
   const phases=phasesFor(item);
-  timer={id:item.id,phases,phase:0,remaining:phases[0].seconds,endAt:Date.now()+phases[0].seconds*1000,running:true,completed:false,status:'En curso',routineId:id,routineIndex:0};
+  const startedAt=Date.now();timer={id:item.id,phases,phase:0,remaining:phases[0].seconds,phaseDuration:phases[0].seconds,phaseStartedAt:startedAt,endAt:startedAt+phases[0].seconds*1000,running:true,completed:false,status:'En curso',routineId:id,routineIndex:0};
   selectedRoutineId=id;activeTab='routines';
   if(timerInterval)clearInterval(timerInterval);
   timerInterval=setInterval(updateTimer,200);
   updateTimer();
  }
- function pause(){
-  if(!timer||timer.completed)return;
-  if(timer.running){
-   timer.remaining=Math.max(0,(timer.endAt-Date.now())/1000);timer.running=false;timer.status='En pausa';
-   if(timerInterval){clearInterval(timerInterval);timerInterval=null}
-  }else{
-   timer.running=true;timer.status='En curso';timer.endAt=Date.now()+timer.remaining*1000;
-   if(timerInterval)clearInterval(timerInterval);timerInterval=setInterval(updateTimer,200);
-  }
-  updateTimer();
- }
- function skip(){
-  if(!timer||timer.completed)return;
-  const routine=routineById(timer.routineId);
-  if(routine&&timer.routineIndex<routine.items.length-1){
-   timer.routineIndex++;timer.id=routine.items[timer.routineIndex];timer.phases=phasesFor(byId(timer.id));timer.phase=0;
-   timer.remaining=timer.phases[0].seconds;timer.endAt=Date.now()+timer.remaining*1000;timer.running=true;timer.completed=false;timer.status='En curso';soundAndVibrate(false);
-   if(!timerInterval)timerInterval=setInterval(updateTimer,200);
-  }else{
-   timer.running=false;timer.completed=true;timer.remaining=0;timer.status='Postura saltada';
-   if(timerInterval){clearInterval(timerInterval);timerInterval=null}
-  }
-  updateTimer();
- }
+ function pause(){if(!timer||timer.completed)return;if(timer.running){timer.remaining=Math.max(0,(timer.endAt-Date.now())/1000);timer.running=false;timer.status='En pausa';stopTimerInterval();if(timer.remaining<=0){timer.running=true;advanceTimer();return}}else{timer.running=true;timer.status='En curso';timer.endAt=Date.now()+timer.remaining*1000;if(!timerInterval)timerInterval=setInterval(updateTimer,200)}updateTimer()}
+ function skip(){if(!timer||timer.completed)return;advanceTimer();updateTimer()}
+ function cancel(){stopTimerInterval();timer=null}
  function timerMarkup(){
   if(!timer)return '';
   const item=byId(timer.id),phase=timer.phases[timer.phase],routine=routineById(timer.routineId);
-  return '<section class="card gl-stretch-timer" data-stretch-timer-card aria-live="polite"><div class="row between"><strong data-stretch-timer-title>'+(routine?routine.name:item.name)+'</strong><span data-stretch-timer-status>'+(timer.completed?(timer.status||'Completado'):timer.running?'En curso':'En pausa')+'</span></div>'+(routine?'<p data-stretch-timer-progress>Postura '+(timer.routineIndex+1)+' de '+routine.items.length+' · Restante '+formatTime(totalRemaining())+'</p>':'<p data-stretch-timer-progress></p>')+'<div class="gl-stretch-clock" data-stretch-timer-digits>'+formatTime(timer.remaining)+'</div><p data-stretch-timer-side>'+phase.label+'</p><div class="row"><button type="button" class="secondary" data-stretch-pause>'+(timer.running?'Pausar':'Reanudar')+'</button><button type="button" class="ghost" data-stretch-skip>Saltar</button></div></section>';
+  const duration=Math.max(1,Number(timer.phaseDuration)||phase.seconds),percent=timer.completed?100:Math.round(Math.max(0,Math.min(1,1-timer.remaining/duration))*100);return '<section class="card gl-stretch-timer" data-stretch-timer-card aria-live="polite"><div class="row between"><strong data-stretch-timer-title>'+item.name+'</strong><span data-stretch-timer-status>'+(timer.completed?(timer.status||'Completado'):timer.running?'En curso':'En pausa')+'</span></div>'+(routine?'<p data-stretch-timer-progress>Postura '+(timer.routineIndex+1)+' de '+routine.items.length+' · Tiempo total restante '+formatTime(totalRemaining())+'</p>':'<p data-stretch-timer-progress>'+item.muscle+'</p>')+'<img class="gl-stretch-timer-image" data-stretch-timer-image data-image="'+item.image+'" src="assets/stretching/'+item.image+'" alt="Ilustración del estiramiento '+item.name+'" loading="eager" decoding="async"><div class="gl-stretch-clock" data-stretch-timer-digits>'+formatTime(timer.remaining)+'</div><p data-stretch-timer-side>'+phase.label+'</p><p class="gl-stretch-timer-remaining" data-stretch-timer-remaining>Quedan '+formatTime(timer.remaining)+'</p><div class="gl-stretch-progress" data-stretch-progress role="progressbar" aria-label="Progreso del estiramiento" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+percent+'"><span data-stretch-progress-fill style="width:'+percent+'%"></span></div><div class="row gl-stretch-timer-actions"><button type="button" class="secondary" data-stretch-pause '+(timer.completed?'disabled':'')+'>'+(timer.running?'Pausar':'Reanudar')+'</button><button type="button" class="ghost" data-stretch-skip '+(timer.completed?'disabled':'')+'>Saltar</button><button type="button" class="ghost" data-stretch-cancel>Cancelar</button></div></section>';
  }
  function card(item,pinnedIds){
   const pinned=pinnedIds.includes(item.id);
-  const time=item.mode==='sides'?'30 s/lado':item.mode==='alternating'?'60 s alternando':item.seconds+' s';
-  return '<article class="card gl-stretch-card"><button type="button" class="gl-stretch-image-button" data-stretch-open="'+item.id+'" aria-label="Abrir '+item.name+'"><img src="assets/stretching/'+item.image+'" alt="Ilustración anatómica de '+item.name+'" loading="lazy" decoding="async"></button><div class="gl-stretch-card-body"><div class="row between"><strong>'+item.name+'</strong><button type="button" class="ghost gl-stretch-pin" data-stretch-pin="'+item.id+'" aria-pressed="'+pinned+'" aria-label="'+(pinned?'Desfijar':'Fijar')+' '+item.name+'">'+(pinned?'📌':'＋')+'</button></div><span class="muted small">'+item.muscle+' · '+time+'</span><div class="row"><button type="button" class="secondary" data-stretch-open="'+item.id+'">Ficha</button><button type="button" class="ghost" data-stretch-start="'+item.id+'">Iniciar</button></div></div></article>';
+  const time=item.mode==='sides'?'30 s/lado':item.mode==='alternating'?'60 s alternando':item.seconds+' s',active=!!(timer&&!timer.completed);
+  return '<article class="card gl-stretch-card"><button type="button" class="gl-stretch-image-button" data-stretch-open="'+item.id+'" aria-label="Abrir '+item.name+'"><img src="assets/stretching/'+item.image+'" alt="Ilustración anatómica de '+item.name+'" loading="lazy" decoding="async"></button><div class="gl-stretch-card-body"><div class="row between"><strong>'+item.name+'</strong><button type="button" class="ghost gl-stretch-pin" data-stretch-pin="'+item.id+'" aria-pressed="'+pinned+'" aria-label="'+(pinned?'Desfijar':'Fijar')+' '+item.name+'">'+(pinned?'📌':'＋')+'</button></div><span class="muted small">'+item.muscle+' · '+time+'</span><div class="row"><button type="button" class="secondary" data-stretch-open="'+item.id+'">Ficha</button><button type="button" class="ghost" data-stretch-start="'+item.id+'" '+(active?'disabled aria-disabled="true"':'')+'>'+(active?'Temporizador activo':'Iniciar')+'</button></div></div></article>';
  }
  function detail(item,pinnedIds){
   const pinned=pinnedIds.includes(item.id);
   const time=item.mode==='sides'?'30 segundos por lado':item.mode==='alternating'?'30 segundos por lado, alternando':item.seconds+' segundos';
-  const existingId=item.existingExerciseId||item.relatedExerciseId;
+  const existingId=item.existingExerciseId||item.relatedExerciseId,active=!!(timer&&!timer.completed);
   const existingLabel=item.relatedExerciseId?'Abrir ficha relacionada: Shinbox (no es una ficha 90/90 exacta)':'Abrir ficha original de movilidad';
   const existingLink=existingId?'<button type="button" class="ghost" data-stretch-existing="'+existingId+'">'+existingLabel+'</button>':'';
-  return '<button type="button" class="ghost" data-stretch-back>← Volver al catálogo</button><section class="card gl-stretch-detail"><img src="assets/stretching/'+item.image+'" alt="Ilustración anatómica de '+item.name+'" class="gl-stretch-detail-image"><div><h2>'+item.name+'</h2><p><strong>Músculo:</strong> '+item.muscle+'</p><p><strong>Tiempo:</strong> '+time+'</p><p>'+item.instructions+'</p><p class="gl-stretch-warning" role="note">Tensión suave, sin dolor. Si duele, para.</p><div class="row"><button type="button" class="secondary" data-stretch-start="'+item.id+'">Iniciar temporizador</button><button type="button" class="ghost" data-stretch-pin="'+item.id+'" aria-pressed="'+pinned+'">'+(pinned?'📌 Fijado':'＋ Fijar')+'</button></div>'+existingLink+'</div></section>';
+  return '<button type="button" class="ghost" data-stretch-back>← Volver al catálogo</button><section class="card gl-stretch-detail"><img src="assets/stretching/'+item.image+'" alt="Ilustración anatómica de '+item.name+'" class="gl-stretch-detail-image"><div><h2>'+item.name+'</h2><p><strong>Músculo:</strong> '+item.muscle+'</p><p><strong>Tiempo:</strong> '+time+'</p><p>'+item.instructions+'</p><p class="gl-stretch-warning" role="note">Tensión suave, sin dolor. Si duele, para.</p><div class="row"><button type="button" class="secondary" data-stretch-start="'+item.id+'" '+(active?'disabled aria-disabled="true"':'')+'>'+(active?'Temporizador activo':'Iniciar temporizador')+'</button><button type="button" class="ghost" data-stretch-pin="'+item.id+'" aria-pressed="'+pinned+'">'+(pinned?'📌 Fijado':'＋ Fijar')+'</button></div>'+existingLink+'</div></section>';
  }
  function detailView(id,db={}){const item=byId(id),favorites=Array.isArray(db.settings?.stretchingFavorites)?db.settings.stretchingFavorites:[];return item?detail(item,favorites):'';}
  function routineCard(routine){
@@ -263,18 +232,19 @@
   main.querySelectorAll('[data-stretch-tab]').forEach(button=>button.onclick=()=>{activeTab=button.dataset.stretchTab;selectedId=null;selectedRoutineId=null;context.render()});
   main.querySelectorAll('[data-stretch-routine]').forEach(button=>button.onclick=()=>{selectedRoutineId=button.dataset.stretchRoutine;context.render()});
   main.querySelectorAll('[data-stretch-routine-back]').forEach(button=>button.onclick=()=>{selectedRoutineId=null;context.render()});
-  main.querySelectorAll('[data-stretch-routine-start]').forEach(button=>button.onclick=()=>{startRoutine(button.dataset.stretchRoutineStart);context.render()});
+  main.querySelectorAll('[data-stretch-routine-start]').forEach(button=>button.onclick=()=>{startRoutine(button.dataset.stretchRoutineStart);context.render();root.requestAnimationFrame?.(()=>document.querySelector('[data-stretch-timer-card]')?.scrollIntoView({behavior:'smooth',block:'center'}))});
   main.querySelectorAll('[data-stretch-open]').forEach(button=>button.onclick=()=>{selectedId=button.dataset.stretchOpen;context.render()});
   main.querySelectorAll('[data-stretch-back]').forEach(button=>button.onclick=()=>{selectedId=null;context.render()});
   main.querySelectorAll('[data-stretch-pin]').forEach(button=>button.onclick=()=>togglePin(button.dataset.stretchPin,context));
-  main.querySelectorAll('[data-stretch-start]').forEach(button=>button.onclick=()=>{start(button.dataset.stretchStart);context.render()});
+  main.querySelectorAll('[data-stretch-start]').forEach(button=>button.onclick=()=>{start(button.dataset.stretchStart);context.render();root.requestAnimationFrame?.(()=>document.querySelector('[data-stretch-timer-card]')?.scrollIntoView({behavior:'smooth',block:'center'}))});
   main.querySelectorAll('[data-stretch-pause]').forEach(button=>button.onclick=()=>pause());
   main.querySelectorAll('[data-stretch-skip]').forEach(button=>button.onclick=()=>skip());
+  main.querySelectorAll('[data-stretch-cancel]').forEach(button=>button.onclick=()=>{cancel();context.render()});
   main.querySelectorAll('[data-stretch-existing]').forEach(button=>button.onclick=()=>context.onOpenExisting?.(button.dataset.stretchExisting));
   const search=main.querySelector('#glStretchSearch');
   if(search)search.oninput=()=>{query=search.value;const pos=search.selectionStart;context.render();const next=main.querySelector('#glStretchSearch');next?.focus();next?.setSelectionRange(pos,pos)};
  }
- function reset(){selectedId=null;selectedRoutineId=null;activeTab='catalog';query='';timer=null;if(timerInterval){clearInterval(timerInterval);timerInterval=null}}
+ function reset(){selectedId=null;selectedRoutineId=null;activeTab='catalog';query='';cancel()}
  if(root.addEventListener)root.addEventListener('online',()=>{warmRequested=false;requestOfflineWarm()});
- root.GymStretching=Object.freeze({catalog:CATALOG,existing:EXISTING,routines:ROUTINES,sortPinned,phasesFor,formatTime,routineDuration,suggestRoutine,detailView,view,bind,start,startRoutine,openRoutine,pause,skip,reset});
+ root.GymStretching=Object.freeze({catalog:CATALOG,existing:EXISTING,routines:ROUTINES,sortPinned,phasesFor,formatTime,routineDuration,suggestRoutine,advanceState,detailView,view,bind,start,startRoutine,openRoutine,pause,skip,cancel,reset});
 })(typeof window==='undefined'?globalThis:window);

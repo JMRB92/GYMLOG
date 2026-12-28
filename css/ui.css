@@ -374,3 +374,12 @@ main{padding:18px 16px}.title{font-weight:780;letter-spacing:-.65px;font-size:cl
 
 /* PR #20 visual repair: never rely on unsupported circled Unicode glyphs. */
 .exercise-open-icon{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:2px;border:1.5px solid currentColor;border-radius:50%;font:700 10px/1 Arial,sans-serif;color:#b48d35;vertical-align:1px}
+
+
+/* GYM LOG v3.012: temporizador guiado y navegación inferior compacta. */
+.gl-stretch-timer-image{display:block;width:100%;max-height:clamp(190px,52vh,420px);object-fit:contain;background:#f4f4f4;border-radius:12px;margin:4px auto}
+.gl-stretch-timer-remaining{margin:0;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.gl-stretch-progress{height:12px;width:100%;overflow:hidden;border-radius:999px;background:var(--surface-soft,#e5e7eb);border:1px solid var(--line,#d1d5db)}
+.gl-stretch-progress span{display:block;height:100%;width:0;background:var(--accent,#d4af37);border-radius:inherit;transition:width .18s linear}
+.gl-stretch-timer-actions{justify-content:center;flex-wrap:wrap;gap:8px}.gl-stretch-timer-actions button{flex:1 1 90px}
+@media(max-width:600px){#nav.nav{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch;justify-content:initial!important;gap:0!important;overflow:hidden!important;padding:5px 2px calc(5px + env(safe-area-inset-bottom))!important}#nav.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:initial!important;min-width:0!important;max-width:none!important;width:100%;padding:4px 0!important;font-size:clamp(7px,2.1vw,9px)!important;line-height:1.05;white-space:normal!important;overflow:visible;text-align:center}#nav.nav button .gl-icon{width:18px;height:18px;flex:0 0 18px}#nav.nav button span{display:block;max-width:100%;overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;letter-spacing:-.12px}}

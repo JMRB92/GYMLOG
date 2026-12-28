@@ -11,7 +11,9 @@
  more:'<path d="M4 6h16M4 12h16M4 18h16"/>',
  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>',
  calculator:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',
- settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="M19 15a2 2 0 0 0 .3 2l-2 2a2 2 0 0 0-2-.3 2 2 0 0 0-1.2 1.8h-2.8a2 2 0 0 0-1.2-1.8 2 2 0 0 0-2 .3l-2-2a2 2 0 0 0 .3-2A2 2 0 0 0 4 14v-3a2 2 0 0 0 1.7-1.2 2 2 0 0 0-.3-2l2-2a2 2 0 0 0 2 .3A2 2 0 0 0 10.6 4h2.8a2 2 0 0 0 1.2 1.8 2 2 0 0 0 2-.3l2 2a2 2 0 0 0-.3 2A2 2 0 0 0 20 11v3a2 2 0 0 0-1 1z"/>',
+ pro:'<path d="m12 2 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 8.6l6.2-.9L12 2z"/>',
+ database:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/>',
  timer:'<circle cx="12" cy="13" r="8"/><path d="M10 2h4M12 9v5l3 2"/>'
  };
  const icon=name=>'<svg class="gl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.more)+'</svg>';
@@ -31,6 +33,6 @@
   const days=['L','M','X','J','V','S','D'].map((d,i)=>'<div class="gl-day"><span>'+d+'</span><span class="gl-day-dot '+(v.days[i]?'is-done':'')+'" aria-label="'+v.days[i]+' entrenamientos">'+(v.days[i]?v.days[i]:'–')+'</span></div>').join('');
   return '<div class="title">Tu entrenamiento</div><section class="card gl-week-panel"><div class="row between"><b>Esta semana</b><button class="ghost" data-go="history">Historial</button></div><div class="gl-stats"><div><strong>'+v.count+'</strong><span>Entrenamientos</span></div><div><strong>'+v.sets+'</strong><span>Series completadas</span></div></div><div class="gl-week-days">'+days+'</div></section>';
  }
- function moreMarkup(){return '<div class="title">Más herramientas</div><div class="gl-shortcuts">'+[['pro','GYM LOG PRO','settings'],['calculators','Calculadoras','calculator'],['timer','Temporizador','timer'],['academy','Formación y entrenador','library'],['exchange','Mis datos','settings'],['settings','Ajustes','settings']].map(([page,label,i])=>'<button class="gl-shortcut" data-go="'+page+'">'+icon(i)+'<span>'+label+'</span></button>').join('')+'</div><div class="card"><p class="muted small">Tus datos se guardan en este dispositivo.</p><button class="secondary" data-action="share-link">Compartir GYM LOG</button></div>'}
+ function moreMarkup(){return '<div class="title">Más herramientas</div><div class="gl-shortcuts">'+[['pro','GYM LOG PRO','pro'],['calculators','Calculadoras','calculator'],['timer','Temporizador','timer'],['academy','Formación y entrenador','library'],['exchange','Mis datos','database'],['settings','Ajustes','settings']].map(([page,label,i])=>'<button class="gl-shortcut" data-go="'+page+'">'+icon(i)+'<span>'+label+'</span></button>').join('')+'</div><div class="card"><p class="muted small">Tus datos se guardan en este dispositivo.</p><button class="secondary" data-action="share-link">Compartir GYM LOG</button></div>'}
  root.GymUI=Object.freeze({icon,navigation,navMarkup,activePage,theme,weeklySummary,dashboard,moreMarkup});
 })(typeof window==='undefined'?globalThis:window);
