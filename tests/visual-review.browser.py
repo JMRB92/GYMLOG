@@ -59,6 +59,50 @@ def ready(page):
 with sync_playwright() as playwright:
  browser=playwright.chromium.launch(headless=True)
  try:
+  # Responsive navigation at every requested viewport; each context is isolated.
+  for width in (320,360,390,430,1280):
+   context=browser.new_context(viewport={"width":width,"height":844},device_scale_factor=1,service_workers="block")
+   page=context.new_page()
+   ready(page)
+   nav=page.locator("#nav")
+   expect(nav.locator("button")).to_have_count(7)
+   metrics=nav.evaluate("""el=>({width:el.clientWidth,scrollWidth:el.scrollWidth,buttons:[...el.querySelectorAll('button')].map(b=>{const r=b.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width}})})""")
+   assert metrics["width"]>0 and all(b["width"]>=56 for b in metrics["buttons"]), (width,metrics)
+   assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width,metrics)
+   if width<=600:
+    assert metrics["scrollWidth"]>metrics["width"], (width,metrics)
+    assert all(b["width"]==72 for b in metrics["buttons"]), (width,metrics)
+   else:
+    assert metrics["scrollWidth"]<=metrics["width"]+1, (width,metrics)
+   page.screenshot(path=str(OUT/f"00-nav-{width}px.png"))
+   context.close()
+
+  # Active workout with an exercise whose catalogue entry intentionally has no image.
+  context,page=new_page(browser)
+  no_image_fixture={
+   "version":1,"library":[],
+   "routines":[{"id":"fallback-routine","name":"Rutina miniatura","isTemplate":False,"active":True,
+    "days":[{"id":"fallback-day","name":"Día 1","exercises":[
+     {"id":"fallback-ex","exerciseId":"tamadu-2533","name":"Suspensión arqueada","sets":2,"reps":"20 s","rest":60,"notes":"","variant":"Barra","metric":"duration"}
+    ]}]}],
+   "sessions":[],"activeSession":None,
+   "settings":{"unit":"kg","backupReminder":{"mode":"never","until":0}}
+  }
+  seed(page,no_image_fixture)
+  ready(page)
+  page.locator('#nav [data-page="routines"]').click()
+  page.locator('[data-action="choose-start"][data-id="fallback-routine"]').click()
+  page.locator('[data-action="start-day"][data-routine="fallback-routine"]').click()
+  fallback=page.locator('.exercise[data-session-exercise="fallback-ex"] .exercise-inline-image')
+  expect(fallback).to_be_visible(timeout=15000)
+  expect(fallback).to_have_attribute("src",lambda value:"sin-imagen.svg" in value)
+  info=page.locator('.exercise-open-icon').first
+  expect(info).to_have_text("i")
+  icon_style=info.evaluate("el=>({radius:getComputedStyle(el).borderRadius,border:getComputedStyle(el).borderTopWidth})")
+  assert icon_style["radius"]=="50%" and icon_style["border"]!="0px",icon_style
+  page.screenshot(path=str(OUT/"01-entrenamiento-fallback-movil.png"))
+  context.close()
+
   # Editor de rutinas.
   context,page=new_page(browser)
   seed(page,ROUTINE_FIXTURE)
