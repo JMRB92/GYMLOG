@@ -116,6 +116,8 @@ test('el guardado fusiona ediciones concurrentes independientes y conserva la re
  const start=script.indexOf('async function save('),end=script.indexOf('function showRecoveryReadOnlyBanner(',start);
  const saveSource=script.slice(start,end);
  assert.ok(saveSource.includes('persistedRaw=result.raw'));
- assert.ok(saveSource.includes('if(concurrentMerge){db=validateGymData(result.raw);raw=result.raw}'));
+ assert.ok(saveSource.includes('const liveRaw=JSON.stringify(db)'));
+ assert.ok(saveSource.includes('mergeFn(baseRaw,liveRaw,result.raw)'));
+ assert.ok(saveSource.includes('commitGymState(storeConnection,storeRevision,mergedRaw,{backup:false})'));
  assert.ok(!script.includes('Otra pestaña ha cambiado los datos. Descarga una copia y vuelve a abrir la aplicación.'));
 });
