@@ -75,6 +75,6 @@ jobs:
       - name: Publish responsive visual-review screenshots
         uses: actions/upload-artifact@v4
         with:
-          name: gymlog-pr20-visual-review-\${{ github.sha }}
+          name: gymlog-pr20-visual-review-${{ github.sha }}
           path: /tmp/gymlog-visual-review/*.png
           if-no-files-found: error
