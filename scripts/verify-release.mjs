@@ -16,7 +16,7 @@ if ((html.match(/class="version-tag"/g) || []).length !== 1) fail("Debe existir 
 
 if (manifest.version !== titleVersion || manifest.name !== `GYM LOG ${titleVersion}`) fail("La versión del manifiesto PWA no coincide con la versión de la aplicación.");
 const cacheName = sw.match(/const CACHE='([^']+)'/)?.[1];
-if (!cacheName || !cacheName.startsWith(`gymlog-production-v${titleVersion}-`) || !/-r\\d+-webp(?:-qr)?$/.test(cacheName)) fail("La caché PWA no corresponde a la versión visible o carece de revisión explícita.");
+if (!cacheName || !cacheName.startsWith(`gymlog-production-v${titleVersion}-`) || !/-r\d+-webp(?:-qr)?$/.test(cacheName)) fail("La caché PWA no corresponde a la versión visible o carece de revisión explícita.");
 
 const shellSource = sw.match(/const SHELL=(\[[\s\S]*?\]);/)?.[1];
 if (!shellSource) fail("No se pudo leer el inventario SHELL del Service Worker.");
