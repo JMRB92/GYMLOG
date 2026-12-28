@@ -5,6 +5,7 @@ on:
     paths:
       - 'scripts/optimize_images.py'
       - 'scripts/optimize_pngs.py'
+      - 'scripts/audit_image_dimensions.py'
       - '.github/workflows/optimize-image-assets.yml'
   workflow_dispatch:
 permissions:
@@ -25,6 +26,8 @@ jobs:
         run: python scripts/optimize_images.py
       - name: Losslessly optimize remaining PNGs and verify pixel identity
         run: python scripts/optimize_pngs.py
+      - name: Audit dimensions and size distribution of all raster assets
+        run: python scripts/audit_image_dimensions.py
       - name: Commit verified WebP outputs to the PR branch only
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
