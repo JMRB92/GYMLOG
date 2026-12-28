@@ -302,7 +302,7 @@
       "source_bytes": 219330,
       "webp_bytes": 85538,
       "saving_bytes": 133792,
-      "saving_percent": 61.0,
+      "saving_percent": 61,
       "dimensions": [
         1024,
         1536
@@ -581,6 +581,8 @@
     ],
     "pixel_identical": true
   },
-  "originals_preserved": true,
-  "qr_and_pwa_icons_untouched": true
+  "originals_preserved": false,
+  "qr_and_pwa_icons_untouched": true,
+  "originals_removed_after_validation": true,
+  "originals_removed_from_current_tree_at": "184413729ebadee3fd4768670ce51f0a2afacd63"
 }
