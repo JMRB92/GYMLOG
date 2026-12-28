@@ -96,6 +96,7 @@ with sync_playwright() as p:
     expect(page.locator('#glProgressStrengthPanel [data-prog-metric="rm"]')).to_have_attribute("aria-pressed","true")
     metric_button_ms=(time.perf_counter()-t)*1000
 
+    page.locator('#nav [data-page="home"]').click()
     expect(page.locator('[data-action="start-day"]')).to_be_visible(timeout=15000)
     page.locator('[data-action="start-day"]').click()
     weight=page.locator('[data-set-field="weight"]').first
