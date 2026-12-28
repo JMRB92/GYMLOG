@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 BASE=os.environ.get("GYMLOG_TEST_URL","http://127.0.0.1:8765/GYMLOG/")
-CACHE="gymlog-production-v3.012-stretching-offline-r4-webp-qr"
+CACHE="gymlog-production-v3.012-stretching-offline-r1-webp-qr"
 FIXTURE={
  "version":1,"library":[],
  "routines":[{
