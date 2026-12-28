@@ -20,7 +20,7 @@ if (!cacheName || !cacheName.includes("v" + titleVersion)) fail("La caché PWA n
 const shellSource = sw.match(/const SHELL=(\[[\s\S]*?\]);/)?.[1];
 if (!shellSource) fail("No se pudo leer el inventario SHELL del Service Worker.");
 if (/\bCORE\b/.test(sw) && !/\b(?:const|let|var)\s+CORE\b/.test(sw)) fail("El instalador referencia CORE sin declararlo.");
-if (!/const CORE_SHELL=SHELL\.filter\(path=>!path\.endsWith\('\.webp'\)\|\|path==='\.\/gym-log-logo\.webp'\)/.test(sw)) fail("El logotipo WebP debe instalarse en la caché principal junto al shell.");
+if (!/const CORE_SHELL=SHELL\.filter\(path=>!path\.endsWith\('\.webp'\)\|\|path==='\.\/gym-log-logo\.webp'\|\|path==='\.\/assets-gymlog247-qr\.webp'\)/.test(sw)) fail("El logotipo y el QR WebP deben instalarse en la caché principal junto al shell.");
 if (!/cache\.addAll\(CORE_SHELL\.map\(path=>new Request\(path,\{cache:'reload'\}\)\)\)/.test(sw)) fail("El Service Worker debe precargar únicamente el inventario CORE_SHELL.");
 const shell = [...shellSource.matchAll(/'([^']+)'/g)].map((match) => match[1]);
 if (!shell.length) fail("El inventario SHELL está vacío.");
@@ -94,7 +94,7 @@ function classifyCache(file) {
   if (file.startsWith("assets/technogym/")) return "lazy-catalog-image";
   if (file.startsWith("assets/stretching/")) return "lazy-stretching-image";
   if (["gym-log-logo.webp", "assets-gymlog247-qr.webp"].includes(file)) return "core";
-  return /\\.webp$/i.test(file) ? "deferred-routine-image" : "core";
+  return /\.webp$/i.test(file) ? "deferred-routine-image" : "core";
 }
 
 const resources = [];
