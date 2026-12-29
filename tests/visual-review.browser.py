@@ -66,7 +66,7 @@ with sync_playwright() as playwright:
    ready(page)
    nav=page.locator("#nav")
    expect(nav.locator("button")).to_have_count(7)
-   assert nav.locator("button").all_text_contents() == ["Inicio","Entrenar","Estiramientos","Ejercicios","Progreso","Agua","Más"]
+   assert nav.locator("button").all_text_contents() == ["Inicio","Entrenar","Estirar","Ejercicios","Progreso","Agua","Más"]
    metrics=nav.evaluate("""el=>({width:el.clientWidth,scrollWidth:el.scrollWidth,buttons:[...el.querySelectorAll('button')].map(b=>{const r=b.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width}})})""")
    assert metrics["width"]>0 and all(b["width"]>=40 for b in metrics["buttons"]), (width,metrics)
    assert metrics["scrollWidth"]<=metrics["width"]+1, (width,metrics)
