@@ -1,4 +1,4 @@
-const CACHE='gymlog-production-v3.014-protected-workout-refresh-r1';
+const CACHE='gymlog-production-v3.014-protected-workout-refresh-r1-webp-qr';
 const MEDIA='gymlog-tamadu-media-r18';
 const ILLUSTRATIONS='gymlog-illustrations-v1';
 let mediaCacheWrite=Promise.resolve();
