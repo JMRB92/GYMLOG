@@ -41,3 +41,12 @@ test('render and partial refreshes expose in-memory timings', () => {
   assert.match(source, /recordGymPerf\('render:library-results',performance\.now\(\)-perfStarted\)/);
   assert.match(source, /recordGymPerf\('render:progress-strength-panel',performance\.now\(\)-perfStarted\)/);
 });
+
+test('starting a workout reuses one indexed history lookup across all planned exercises', () => {
+  const start = source.indexOf('async function startSession(routine,day,options={})');
+  const end = source.indexOf('\\n// R9:', start);
+  assert.ok(start >= 0 && end > start, 'startSession must remain discoverable');
+  const implementation = source.slice(start, end);
+  assert.match(implementation, /exercises:withWorkoutLookup\\(\\(\\)=>\\s*\\(Array\\.isArray\\(d\\.exercises\\)\\?d\\.exercises:\\[\\]\\)\\.map\\(/);
+  assert.match(source, /const sessions=workoutLookupScope\\?\\(workoutLookupScope\\.sessions\\?\\?=sorted\\(\\)\\):sorted\\(\\)/);
+});
