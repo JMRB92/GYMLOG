@@ -57,7 +57,7 @@ jobs:
       - name: Validar catálogo y temporizadores de estiramientos
         run: node --test tests/stretching.test.mjs
       - name: Ejecutar regresiones unitarias de entrenamiento, rutinas y concurrencia
-        run: node --test tests/training.test.mjs tests/concurrent-merge.test.mjs
+        run: node --test tests/training.test.mjs tests/concurrent-merge.test.mjs tests/official-routines.test.mjs
       - name: Instalar Playwright y Chromium para el editor de rutinas
         run: |
           python -m pip install playwright
