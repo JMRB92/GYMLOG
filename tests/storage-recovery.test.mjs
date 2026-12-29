@@ -173,11 +173,37 @@ test('v3.014: iniciar otro día de rutina en modo protegido no queda bloqueado p
  assert.ok(source.includes('if(!recoveryReadOnly&&!options.skipAd&&!window._adConfirmed)'));
  assert.ok(source.includes("page='workout'"));
 });
-test('v3.014: el cambio de controlador PWA recarga la interfaz para aplicar la versión instalada',()=>{
- assert.ok(script.includes("navigator.serviceWorker.addEventListener('controllerchange'"));
- assert.ok(script.includes('controllerReloaded=true;location.reload()'));
+test('v3.014: controllerchange puede recargar en modo protegido sin alterar el historial persistido',()=>{
+ const start=script.indexOf("let controllerReloaded=false;navigator.serviceWorker.addEventListener('controllerchange'");
+ const end=script.indexOf('let registrationPromise=null,lastUpdateCheck=0;',start);
+ assert.ok(start>=0&&end>start,'No se encuentra el manejador de actualización PWA');
+ const handler=script.slice(start,end);
+ const persistedHistory=Object.freeze([
+  Object.freeze({id:'historic-1',date:'2026-09-21',exercises:Object.freeze([{id:'bench',sets:Object.freeze([{weight:40,reps:10}])}])}),
+  Object.freeze({id:'historic-2',date:'2026-12-19',exercises:Object.freeze([{id:'row',sets:Object.freeze([{weight:55,reps:8}])}])})
+ ]);
+ const before=JSON.stringify(persistedHistory);
+ let listener=null,reloads=0,storageWrites=0;
+ const context={
+  navigator:{serviceWorker:{controller:{postMessage(){}},addEventListener(type,callback){assert.equal(type,'controllerchange');listener=callback}}},
+  location:{reload(){reloads++}},
+  warmImages(){},
+  recoveryReadOnly:true,
+  volatileWorkoutSession:true,
+  persistedHistory,
+  commitGymState(){storageWrites++}
+ };
+ vm.runInNewContext(handler,context);
+ assert.equal(typeof listener,'function','Debe registrarse el evento controllerchange');
+ listener();
+ listener();
+ assert.equal(reloads,1,'La actualización puede recargar una sola vez');
+ assert.equal(storageWrites,0,'La recarga no debe guardar ni modificar registros históricos');
+ assert.equal(JSON.stringify(persistedHistory),before,'El historial persistido debe permanecer idéntico');
  assert.ok(html.includes('GYM LOG 3.014'));
  assert.ok(sw.includes('gymlog-production-v3.014-protected-workout-refresh-r1'));
+ assert.ok(sw.includes('self.skipWaiting()'));
+ assert.ok(sw.includes('self.clients.claim()'));
 });
 test('v3.014: aviso protegido compacto conserva indicador y permite desplegar/plegar detalles',()=>{
  const start=script.indexOf('function showRecoveryReadOnlyBanner('),end=script.indexOf('function showStorageRecovery()',start);
