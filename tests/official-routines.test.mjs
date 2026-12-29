@@ -48,8 +48,11 @@ test('las rutinas oficiales no exponen notas de producción ni el precio no conf
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
  assert.doesNotMatch(html,/r\.sourceNotes\?\s*\`<p class="small muted"><b>Notas:/);
  assert.doesNotMatch(html,/Precio:<\/strong>\s*no configurado/i);
- assert.match(html,/La rutina oficial PRO disponible actualmente/);
+ assert.match(html,/1 rutina oficial PRO disponible actualmente/);
  assert.match(html,/"gl-official-10":"Pierna protagonista 5 días"/);
  assert.match(html,/function routineLogo\(r\)\{\s*return dobleJRank\(r\)>0\?/);
  assert.doesNotMatch(html,/GYM LOG PRO.*width="30" height="30"/);
+ assert.match(html,/Filtros activos:/);
+ assert.match(html,/Limpiar filtros/);
+ assert.match(html,/items\.length\?pager\(\):''/);
 });
