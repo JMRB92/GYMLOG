@@ -50,8 +50,10 @@
   {id:'tamadu-1884',name:'Estiramiento shinbox en rotación interna',detail:'Movimiento de cadera relacionado; no es una ficha exacta de Rotación 90/90'}
  ];
  const ROUTINES=[
-  {id:'cooldown-leg',name:'Vuelta a la calma · Pierna',items:['flexor-cadera','cuadriceps-pie','isquios-sentado','figura-4','mariposa','gemelo-pared']},
-  {id:'cooldown-torso',name:'Vuelta a la calma · Torso',items:['pecho-puerta','dorsal-pared','triceps-tras-nuca','deltoides-posterior','gato-vaca','cuello-lateral']},
+  {id:'cooldown-leg',name:'Vuelta a la calma · Tren inferior',items:['flexor-cadera','cuadriceps-pie','isquios-sentado','figura-4','mariposa','gemelo-pared']},
+  {id:'cooldown-torso',name:'Vuelta a la calma · Tren superior',items:['pecho-puerta','dorsal-pared','triceps-tras-nuca','deltoides-posterior','gato-vaca','cuello-lateral']},
+  {id:'cooldown-chest-shoulders-triceps',name:'Pecho, hombro y tríceps',items:['pecho-puerta','pectoral-menor','deltoides-anterior','deltoides-posterior','triceps-tras-nuca','pecho-esquina']},
+  {id:'cooldown-back-shoulders-biceps',name:'Espalda, hombro y bíceps',items:['dorsal-pared','espalda-alta','postura-cachorro','deltoides-posterior','biceps-pared','flexores-muneca']},
   {id:'cooldown-full',name:'Cuerpo completo exprés',items:['cuello-lateral','pecho-esquina','postura-nino','flexor-cadera','isquios-pie','gemelo-pared','respiracion-diafragmatica']},
   {id:'cooldown-pelvis',name:'Pelvis y espalda baja',items:['rodillas-pecho','postura-nino','mariposa','puente-gluteos','postura-cachorro','torsion-tumbado']}
  ];
@@ -206,7 +208,7 @@
    const favorites=Array.isArray(db?.settings?.stretchingFavorites)?db.settings.stretchingFavorites.filter(id=>byId(id)):[];
    const item=byId(selectedId),sorted=sortPinned(CATALOG,favorites).filter(x=>!query||[x.name,x.muscle].some(v=>v.toLowerCase().includes(query.toLowerCase())));
    const pinned=sorted.filter(x=>favorites.includes(x.id)),others=sorted.filter(x=>!favorites.includes(x.id));
-   content=item?detail(item,favorites):'<p class="muted small">40 estiramientos · Los fijados aparecen primero.</p><p class="muted small">En la primera visita con conexión se preparan las imágenes para uso sin conexión.</p><label class="gl-stretch-search-label" for="glStretchSearch">Buscar estiramiento</label><input id="glStretchSearch" value="'+esc(query)+'" placeholder="Nombre o músculo"><div class="gl-stretch-grid">'+(pinned.length?'<h2 class="gl-stretch-section-title">Fijados</h2>'+pinned.map(x=>card(x,favorites)).join(''):'')+(others.length?'<h2 class="gl-stretch-section-title">Todos</h2>'+others.map(x=>card(x,favorites)).join(''):'<p class="muted">No hay coincidencias.</p>')+'</div><section class="card gl-stretch-existing"><h2>Fichas de movilidad existentes</h2><p class="small muted">Se abren las fichas originales de la biblioteca; no se crean ejercicios duplicados.</p>'+EXISTING.map(x=>'<button type="button" class="ghost" data-stretch-existing="'+x.id+'"><strong>'+x.name+'</strong><span class="small muted"> · '+x.detail+'</span></button>').join('')+'</section>';
+   content=item?detail(item,favorites):'<p class="muted small">40 estiramientos · Los fijados aparecen primero.</p><p class="muted small">En la primera visita con conexión se preparan las imágenes para uso sin conexión.</p><label class="gl-stretch-search-label" for="glStretchSearch">Buscar estiramiento</label><input id="glStretchSearch" value="'+esc(query)+'" placeholder="Nombre o músculo"><div class="gl-stretch-grid">'+(pinned.length?'<h2 class="gl-stretch-section-title">Fijados</h2>'+pinned.map(x=>card(x,favorites)).join(''):'')+(others.length?'<h2 class="gl-stretch-section-title">Todos</h2>'+others.map(x=>card(x,favorites)).join(''):'<p class="muted">No hay coincidencias.</p>')+'</div>';
   }
   return header+timerMarkup()+content;
  }
