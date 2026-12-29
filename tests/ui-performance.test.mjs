@@ -124,7 +124,7 @@ test('discarding an active workout clears only the draft and never creates a bac
     volatileWorkoutSession: false,
     recoveryReadOnly: false,
     confirm: () => true,
-    save: async (...args) => { saveArgs = args; return false; }
+    save: async (...args) => { saveArgs = args; throw new Error('synthetic storage failure'); }, console: { warn() {} }
   };
   const discard = vm.runInNewContext(source.slice(start, end) + '\ndiscardActiveWorkout', context);
   assert.equal(await discard(), true);
