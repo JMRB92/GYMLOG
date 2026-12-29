@@ -451,14 +451,13 @@ async function load(){
 async function save(backup=false,releaseSnapshot=undefined,{blockUI=false}={}){
  const perfStarted=performance.now();
  assertGymStorageScope();
- const volatileSave=canSaveVolatileWorkout();
- if(recoveryReadOnly){showRecoveryReadOnlyBanner();if(volatileSave)return true;return false;}
+ if(recoveryReadOnly){showRecoveryReadOnlyBanner();if(canSaveVolatileWorkout())return true;return false;}
  if(saveConflictPending){failedRaw=JSON.stringify(db);showGymSaveProblem(storageProblem||'Hay cambios simultáneos sin resolver. Descarga una copia antes de cerrar.',failedRaw);return true;}
  return gymSaveQueue.enqueue(async()=>{
   const wasInert=document.body.inert;
   if(blockUI)document.body.inert=true;
   try{
-   if(recoveryReadOnly){showRecoveryReadOnlyBanner();if(volatileSave)return true;return false;}
+   if(recoveryReadOnly){showRecoveryReadOnlyBanner();if(canSaveVolatileWorkout())return true;return false;}
    if(saveConflictPending){failedRaw=JSON.stringify(db);showGymSaveProblem(storageProblem||'Hay cambios simultáneos sin resolver. Descarga una copia antes de cerrar.',failedRaw);return true;}
    if(!Array.isArray(db.trash))db.trash=[];
    db.restTimer={running:timer.running,end:timer.end,remaining:getRemaining(),duration:timer.duration,open:!!timer.open,hidden:!!timer.hidden,paused:!!timer.paused};
