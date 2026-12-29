@@ -572,6 +572,21 @@ function latestFor(ex){
   }
  }
 }
+
+function prepareWorkoutExercises(exercises,doubleJ,unit){
+ return withWorkoutLookup(()=> (Array.isArray(exercises)?exercises:[]).map(e=>{
+  const prev=latestFor(e),count=GymTraining.plannedSetCount(e,doubleJ),sets=[];
+  for(let i=0;i<count;i++){
+   const candidate=prev?.sets?.[i];
+   const normal=candidate?.completed&&(!candidate.type||candidate.type==='normal')&&!Number(candidate.assistance||0);
+   const compatibleMetric=(prev?.metric||'reps')===(e.metric||'reps');
+   const p=normal&&compatibleMetric?candidate:null;
+   sets.push({id:uid(),weight:GymStats.weightFor(p?.weight,prev?.session?.weightUnit,unit),reps:p?.reps??'',duration:p?.duration??'',distance:p?.distance??'',resistance:p?.resistance??'',incline:p?.incline??'',completed:false});
+  }
+  return {...JSON.parse(JSON.stringify(e)),sets,exerciseNameSnapshot:e.name||'Ejercicio'};
+ }));
+}
+
 function addedSetReference(ex,session,{before=ex.sets.length,history=undefined}={}){
  const lastCompleted=sets=>Array.isArray(sets)?[...sets].reverse().find(set=>set?.completed):null;
  const local=lastCompleted(ex.sets.slice(0,before));
@@ -630,7 +645,15 @@ async function copyPreviousValues(button){
  try{await job}finally{if(pendingSetFieldSave===job)pendingSetFieldSave=null}
 }
 function previousSetLabel(prev,j){const x=prev?.sets?.[j];if(!x?.completed)return '—';const unit=GymStats.unitOf(prev.session);return (x.weight!==''&&x.weight!=null?String(x.weight)+' '+(unit==='unknown'?'kg':unit)+' × ':'')+String(x.reps??x.duration??'—')}
-async function startFreeWorkout(past,name){if(db.activeSession)return;const previousPage=page,s={id:uid(),routineId:null,dayId:null,routineNameSnapshot:name,dayNameSnapshot:past?'Registro pasado':'Sesión libre',startedAt:past?null:now(),retrospectiveAt:past,weightUnit:db.settings.unit,status:'active',exercises:[]};db.activeSession=s;volatileWorkoutSession=recoveryReadOnly;page='workout';if(!await save()){db.activeSession=null;volatileWorkoutSession=false;page=previousPage;return}go('workout')}
+async function discardActiveWorkout(){
+ if(!db.activeSession)return true;
+ if(!confirm('¿Descartar el entrenamiento en curso? Se eliminará sin guardarlo como entrenamiento ni crear una copia.'))return false;
+ db.activeSession=null;
+ volatileWorkoutSession=false;
+ if(!recoveryReadOnly){try{await save()}catch(error){console.warn('El entrenamiento se ha descartado en memoria; no se pudo persistir el descarte.',error)}}
+ return true;
+}
+async function startFreeWorkout(past,name){if(db.activeSession&&!await discardActiveWorkout())return;const previousPage=page,s={id:uid(),routineId:null,dayId:null,routineNameSnapshot:name,dayNameSnapshot:past?'Registro pasado':'Sesión libre',startedAt:past?null:now(),retrospectiveAt:past,weightUnit:db.settings.unit,status:'active',exercises:[]};db.activeSession=s;volatileWorkoutSession=recoveryReadOnly;page='workout';if(!await save()){db.activeSession=null;volatileWorkoutSession=false;page=previousPage;return}go('workout')}
 async function startSession(routine,day,options={}){
  if(window._startingSession)return;
  if(recoveryReadOnly)showRecoveryReadOnlyBanner();
@@ -638,12 +661,12 @@ async function startSession(routine,day,options={}){
  if(!routine||!Array.isArray(routine.days)){alert('No se encuentra la rutina. Vuelve a Mis rutinas y selecciona una rutina válida.');go('routines');return}
  const d=routine.days.find(x=>x.id===day);if(!d){alert('No se encuentra el día seleccionado. Abre la rutina y vuelve a elegirlo.');go('routines');return}
  if(!recoveryReadOnly&&!options.skipAd&&!window._adConfirmed){window._pendingStart={routineId:routine.id,dayId:day};showStartAd(()=>{const p=window._pendingStart;window._pendingStart=null;window._adConfirmed=true;startSession(findRoutine(p.routineId),p.dayId);window._adConfirmed=false});return}
- if(db.activeSession&&db.activeSession.status==='active'){alert('Finaliza o descarta el entrenamiento pendiente antes de iniciar otro.');return}
+ if(db.activeSession&&db.activeSession.status==='active'&&!await discardActiveWorkout())return;
  const originalButtonLabel=options.button?.textContent||'Empezar siguiente día';if(options.button){options.button.disabled=true;options.button.textContent='Preparando…';}
  window._startingSession=true;
  const previousSession=db.activeSession,previousMeta={lastRoutine:db.lastRoutine,lastDay:db.lastDay,activeDay};
  try {
- const session={id:uid(),...(routine.coachAssignment?{coachAssignmentId:routine.coachAssignment.id,coachAthleteId:routine.coachAssignment.athleteId,assignmentVersion:routine.coachAssignment.version}:{}),routineId:routine.id,routineNameSnapshot:routine.name,dayId:d.id,dayNameSnapshot:dobleJRank(routine)?d.name:'Día '+(routine.days.indexOf(d)+1),startedAt:now(),weightUnit:db.settings.unit,status:'active',exercises:(Array.isArray(d.exercises)?d.exercises:[]).map(e=>{const prev=latestFor(e);const count=GymTraining.plannedSetCount(e,dobleJRank(routine)>0);let sets=[];for(let i=0;i<count;i++){const candidate=prev?.sets?.[i];const normal=candidate?.completed&&(!candidate.type||candidate.type==='normal')&&!Number(candidate.assistance||0);const compatibleMetric=(prev?.metric||'reps')===(e.metric||'reps');const p=normal&&compatibleMetric?candidate:null;sets.push({id:uid(),weight:GymStats.weightFor(p?.weight,prev?.session?.weightUnit,db.settings.unit),reps:p?.reps??'',duration:p?.duration??'',distance:p?.distance??'',resistance:p?.resistance??'',incline:p?.incline??'',completed:false})}return {...JSON.parse(JSON.stringify(e)),sets,exerciseNameSnapshot:e.name||'Ejercicio'}})};
+ const session={id:uid(),...(routine.coachAssignment?{coachAssignmentId:routine.coachAssignment.id,coachAthleteId:routine.coachAssignment.athleteId,assignmentVersion:routine.coachAssignment.version}:{}),routineId:routine.id,routineNameSnapshot:routine.name,dayId:d.id,dayNameSnapshot:dobleJRank(routine)?d.name:'Día '+(routine.days.indexOf(d)+1),startedAt:now(),weightUnit:db.settings.unit,status:'active',exercises:prepareWorkoutExercises(d.exercises,dobleJRank(routine)>0,db.settings.unit)};
  db.activeSession=session;db.lastRoutine=routine.id;db.lastDay=d.id;activeDay=d.id;
  const previousPage=page;volatileWorkoutSession=recoveryReadOnly;page='workout';
  if(!await save()){db.activeSession=previousSession;db.lastRoutine=previousMeta.lastRoutine;db.lastDay=previousMeta.lastDay;activeDay=previousMeta.activeDay;volatileWorkoutSession=false;page=previousPage;return}
@@ -1236,7 +1259,7 @@ function routinesView(){
  const orderedRoutines=[...db.routines].filter(r=>visibleRoutine(r)).sort((a,b)=>routineListPriority(a)-routineListPriority(b)||a.name.localeCompare(b.name,'es'));
  return `<div class="routines-toolbar"><div class="title">Mis rutinas</div><div class="routines-toolbar-actions"><button class="secondary" data-action="manual-routine">＋ Crear rutina</button><button class="secondary" data-action="import-shared-routine">Importar rutina</button><input id="sharedRoutineFile" type="file" accept=".gymlog,.json,application/json" hidden></div></div><div class="template-note">Las rutinas de serie están protegidas: siempre aparecen aquí, no se pueden editar ni eliminar. Puedes duplicarlas y modificar la copia. Las rutinas que crees tú sí se pueden editar y eliminar.</div><div class="grid">${orderedRoutines.map(r=>`<div class="card"><div class="row between"><div class="subtitle">${routineLogo(r)}${esc(r.name)}</div><span class="routine-state ${r.active?'active':''}">${r.proOnly&&readStored('gymlog_pro_active')!=='1'?'🔒 PRO bloqueado':r.active?'Activa':'Inactiva'}</span></div><p class="muted small">${r.days.length} días · ${r.days.reduce((n,d)=>n+d.exercises.length,0)} ${r.days.reduce((n,d)=>n+d.exercises.length,0)===1?'ejercicio':'ejercicios'}${r.isTemplate?(r.proOnly?' · Plantilla oficial PRO':dobleJRank(r)?' · Plantilla Doble J':String(r.sourceTemplateId||r.id).startsWith('synergym-')?' · Plantilla oficial Synergym':' · Plantilla oficial'):' · Rutina personal'}</p><div class="actions"><button data-action="toggle-active" data-id="${esc(r.id)}" class="${r.active?'secondary':'ghost'}" ${r.proOnly&&readStored('gymlog_pro_active')!=='1'?'disabled title="Desbloquea GYM LOG PRO"':''}>${r.proOnly&&readStored('gymlog_pro_active')!=='1'?'🔒 PRO bloqueado':r.active?'Desactivar':'Activar en Inicio'}</button><button data-action="routine-edit" data-id="${esc(r.id)}" ${r.isTemplate?'disabled title="Duplica esta rutina para editarla"':''}>Editar</button><button data-action="choose-start" data-id="${esc(r.id)}" ${r.proOnly&&readStored('gymlog_pro_active')!=='1'?'disabled title="Desbloquea GYM LOG PRO"':''}>${r.proOnly&&readStored('gymlog_pro_active')!=='1'?'🔒 Activar rutina PRO':'Empezar'}</button>${r.isTemplate?`<button class="ghost" data-action="view-template" data-id="${esc(r.id)}">${r.proOnly&&readStored('gymlog_pro_active')!=='1'?'🔒 Ver rutina PRO':'Ver rutina'}</button>`:''}<button class="secondary" data-action="share-routine" data-id="${esc(r.id)}">Compartir rutina</button><button class="ghost" data-action="duplicate-routine" data-id="${esc(r.id)}" ${r.proOnly&&readStored('gymlog_pro_active')!=='1'?'disabled title="Desbloquea GYM LOG PRO"':''}>${r.proOnly&&readStored('gymlog_pro_active')!=='1'?'🔒 Duplicar PRO':'Duplicar'}</button>${r.isTemplate?'':'<button class="danger" data-action="delete-routine" data-id="'+r.id+'">Eliminar</button>'}</div></div>`).join('')}</div>`
 }
-function workoutView(){const s=db.activeSession;if(!s)return `<div class="empty">No hay entrenamiento activo.<br><button data-go="home">Volver al inicio</button></div>`;return `<div class="stickytools"><div class="row between"><button class="secondary" data-action="show-routine">← Rutina</button><button data-action="open-timer">⏱ Descanso ${timer.running?formatTime(getRemaining()):''}</button></div><div class="gl-workout-heading"><div><div class="subtitle">${esc(s.routineNameSnapshot)}</div></div></div></div><div class="card"><div class="section-head"><div class="subtitle">Ejercicios</div><button class="secondary" data-action="add-session-ex">＋ Añadir</button></div>${s.exercises.map((e,i)=>exerciseSessionView(e,i)).join('')}<div class="actions"><button data-action="finish-session">Finalizar y guardar</button></div></div>`}
+function workoutView(){const s=db.activeSession;if(!s)return `<div class="empty">No hay entrenamiento activo.<br><button data-go="home">Volver al inicio</button></div>`;return `<div class="stickytools"><div class="row between"><button class="secondary" data-action="show-routine">← Rutina</button><button data-action="open-timer">⏱ Descanso ${timer.running?formatTime(getRemaining()):''}</button></div><div class="gl-workout-heading"><div><div class="subtitle">${esc(s.routineNameSnapshot)}</div></div></div></div><div class="card"><div class="section-head"><div class="subtitle">Ejercicios</div><button class="secondary" data-action="add-session-ex">＋ Añadir</button></div>${s.exercises.map((e,i)=>exerciseSessionView(e,i)).join('')}<div class="actions"><button data-action="finish-session">Finalizar y guardar</button><button class="danger" data-action="discard-session">Descartar entrenamiento</button></div></div>`}
 function localizedExerciseName(e){return String(e?.name||'Ejercicio')}
 function timedSetView(e,s,j){
  const field=(key,label,max,step)=>'<label>'+label+'<input type="number" aria-label="'+label+' serie '+(j+1)+'" min="0" max="'+max+'" step="'+step+'" value="'+esc(s[key]??'')+'" data-set-field="'+key+'" data-ex="'+esc(e.id)+'" data-index="'+j+'" '+(s.completed?'disabled':'')+'></label>';
@@ -1757,9 +1780,9 @@ async function action(b){
  }
  if(b instanceof HTMLElement&&!b.isConnected)return;
 if(a==='resume'){resumeWorkout()}
-else if(a==='free-workout'||a==='past-workout'){if(db.activeSession){alert('Finaliza o descarta primero la sesión activa.');return}if(a==='past-workout'){$('#main').innerHTML='<div class="title">Registrar entrenamiento pasado</div><div class="card"><label>Nombre <input id="pastName" value="Entrenamiento libre" maxlength="120"></label><label>Fecha y hora de finalización <input id="pastDate" type="datetime-local"></label><button data-action="start-past">Registrar ejercicios</button><button class="ghost" data-go="home">Cancelar</button></div>';bind();return}await startFreeWorkout(null,'Entrenamiento libre')}
+else if(a==='free-workout'||a==='past-workout'){if(a==='past-workout'){$('#main').innerHTML='<div class="title">Registrar entrenamiento pasado</div><div class="card"><label>Nombre <input id="pastName" value="Entrenamiento libre" maxlength="120"></label><label>Fecha y hora de finalización <input id="pastDate" type="datetime-local"></label><button data-action="start-past">Registrar ejercicios</button><button class="ghost" data-go="home">Cancelar</button></div>';bind();return}await startFreeWorkout(null,'Entrenamiento libre')}
 else if(a==='start-past'){try{await startFreeWorkout(GymTraining.retrospectiveDate($('#pastDate').value),$('#pastName').value.trim().slice(0,120)||'Entrenamiento libre')}catch(e){alert(e.message)}}
-else if(a==='discard-session'){if(confirm(recoveryReadOnly&&volatileWorkoutSession?'¿Descartar este entrenamiento temporal? Se eliminará de la memoria y no se guardará ninguna copia.':'¿Descartar la sesión sin terminar? Se guardará una copia interna.')){if(recoveryReadOnly&&volatileWorkoutSession){db.activeSession=null;volatileWorkoutSession=false;render();return}const old=db.activeSession;db.activeSession=null;if(!await save(true)){db.activeSession=old;return}volatileWorkoutSession=false;render()}}
+else if(a==='discard-session'){if(await discardActiveWorkout())render()}
 else if(a==='view-template'){const r=findRoutine(id);if(r?.proOnly&&readStored('gymlog_pro_active')!=='1'){alert('Esta rutina está disponible exclusivamente con GYM LOG PRO.');return}viewTemplate(r)}
 else if(a==='choose-start'){const r=findRoutine(id);if(r?.proOnly&&readStored('gymlog_pro_active')!=='1'){alert('Esta rutina está disponible exclusivamente con GYM LOG PRO.');return}if(r){window.chooseRoutine=id;$('#main').innerHTML=chooseDayView(r);bind()}}
 else if(a==='start-day'){const routine=findRoutine(b.dataset.routine);if(!routine){alert('No se encuentra la rutina seleccionada.');go('routines');return}if(window._startingSession)return;startSession(routine,b.dataset.day,{skipAd:b.dataset.fastStart==='true',button:b})}
