@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
 
 const source = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 
@@ -42,11 +43,72 @@ test('render and partial refreshes expose in-memory timings', () => {
   assert.match(source, /recordGymPerf\('render:progress-strength-panel',performance\.now\(\)-perfStarted\)/);
 });
 
-test('starting a workout reuses one indexed history lookup across all planned exercises', () => {
+test('startSession prepares exercises with one history filter/sort and restores correct previous values', () => {
   const start = source.indexOf('async function startSession(routine,day,options={})');
   const end = source.indexOf('\n// R9:', start);
   assert.ok(start >= 0 && end > start, 'startSession must remain discoverable');
-  const implementation = source.slice(start, end);
-  assert.ok(implementation.includes('exercises:withWorkoutLookup(()=> (Array.isArray(d.exercises)?d.exercises:[]).map('));
-  assert.ok(source.includes('workoutLookupScope.sessions??=sorted()'));
+  assert.match(source.slice(start, end), /exercises:prepareWorkoutExercises\(d\.exercises,dobleJRank\(routine\)>0,db\.settings\.unit\)/);
+
+  const latestStart = source.indexOf('function latestFor(ex){');
+  const helperStart = source.indexOf('function prepareWorkoutExercises(');
+  const helperEnd = source.indexOf('\nfunction addedSetReference', helperStart);
+  const lookupStart = source.indexOf('function withWorkoutLookup(renderView){');
+  const lookupEnd = source.indexOf('\nfunction workoutIndexedCatalogMatch', lookupStart);
+  assert.ok(latestStart >= 0 && helperStart > latestStart && helperEnd > helperStart);
+  assert.ok(lookupStart >= 0 && lookupEnd > lookupStart);
+
+  const latest = source.slice(latestStart, helperStart);
+  const helper = source.slice(helperStart, helperEnd);
+  const lookup = source.slice(lookupStart, lookupEnd);
+  let filterCalls = 0;
+  let sortCalls = 0;
+  const history = [
+    { status: 'completed', completedAt: '2026-12-01T10:00:00Z', weightUnit: 'kg', exercises: [
+      { exerciseId: 'press', sets: [{ completed: true, weight: 35, reps: 10 }] },
+      { exerciseId: 'row', sets: [{ completed: true, weight: 30, reps: 12 }] }
+    ]},
+    { status: 'completed', completedAt: '2026-12-10T10:00:00Z', weightUnit: 'kg', exercises: [
+      { exerciseId: 'press', sets: [
+        { completed: true, type: 'normal', assistance: 0, weight: 40, reps: 8 },
+        { completed: true, type: 'normal', assistance: 0, weight: 42.5, reps: 6 }
+      ]},
+      { exerciseId: 'row', sets: [
+        { completed: true, type: 'normal', assistance: 0, weight: 32, reps: 10 },
+        { completed: true, type: 'normal', assistance: 0, weight: 34, reps: 8 }
+      ]}
+    ]}
+  ];
+  const nativeFilter = Array.prototype.filter;
+  history.filter = function(predicate) {
+    filterCalls++;
+    const result = nativeFilter.call(this, predicate);
+    const nativeSort = result.sort;
+    result.sort = function(compare) { sortCalls++; return nativeSort.call(this, compare); };
+    return result;
+  };
+  const context = {
+    db: { sessions: history, library: [], activeSession: null },
+    matchedCatalogExercise: () => null,
+    GymTraining: { plannedSetCount: exercise => Number(exercise.sets) },
+    GymStats: { weightFor: value => value },
+    uid: (() => { let n = 0; return () => 'synthetic-' + (++n); })(),
+    Date, Map, WeakMap, JSON
+  };
+  const prepare = vm.runInNewContext(
+    'let workoutLookupScope=null;\n' + lookup + '\n' + latest + '\n' + helper + '\nprepareWorkoutExercises',
+    context
+  );
+  const exercises = prepare([
+    { id: 'routine-press', exerciseId: 'press', name: 'Press', metric: 'reps', sets: 2 },
+    { id: 'routine-row', exerciseId: 'row', name: 'Remo', metric: 'reps', sets: 2 }
+  ], false, 'kg');
+
+  assert.equal(filterCalls, 1, 'the completed history must be filtered once per workout start');
+  assert.equal(sortCalls, 1, 'the completed history must be sorted once per workout start');
+  assert.deepEqual(exercises.map(ex => ex.sets.map(set => [set.weight, set.reps])), [
+    [[40, 8], [42.5, 6]],
+    [[32, 10], [34, 8]]
+  ]);
+  assert.ok(exercises.every(ex => ex.sets.every(set => set.completed === false)));
+  assert.equal(history.length, 2, 'synthetic history remains unchanged');
 });
