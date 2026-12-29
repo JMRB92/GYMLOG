@@ -650,7 +650,7 @@ async function discardActiveWorkout(){
  if(!confirm('¿Descartar el entrenamiento en curso? Se eliminará sin guardarlo como entrenamiento ni crear una copia.'))return false;
  db.activeSession=null;
  volatileWorkoutSession=false;
- if(!recoveryReadOnly)await save();
+ if(!recoveryReadOnly){try{await save()}catch(error){console.warn('El entrenamiento se ha descartado en memoria; no se pudo persistir el descarte.',error)}}
  return true;
 }
 async function startFreeWorkout(past,name){if(db.activeSession&&!await discardActiveWorkout())return;const previousPage=page,s={id:uid(),routineId:null,dayId:null,routineNameSnapshot:name,dayNameSnapshot:past?'Registro pasado':'Sesión libre',startedAt:past?null:now(),retrospectiveAt:past,weightUnit:db.settings.unit,status:'active',exercises:[]};db.activeSession=s;volatileWorkoutSession=recoveryReadOnly;page='workout';if(!await save()){db.activeSession=null;volatileWorkoutSession=false;page=previousPage;return}go('workout')}
