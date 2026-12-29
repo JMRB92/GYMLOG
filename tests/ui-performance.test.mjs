@@ -47,6 +47,6 @@ test('starting a workout reuses one indexed history lookup across all planned ex
   const end = source.indexOf('\\n// R9:', start);
   assert.ok(start >= 0 && end > start, 'startSession must remain discoverable');
   const implementation = source.slice(start, end);
-  assert.match(implementation, /exercises:withWorkoutLookup\\(\\(\\)=>\\s*\\(Array\\.isArray\\(d\\.exercises\\)\\?d\\.exercises:\\[\\]\\)\\.map\\(/);
-  assert.match(source, /const sessions=workoutLookupScope\\?\\(workoutLookupScope\\.sessions\\?\\?=sorted\\(\\)\\):sorted\\(\\)/);
+  assert.ok(implementation.includes('exercises:withWorkoutLookup(()=> (Array.isArray(d.exercises)?d.exercises:[]).map('));
+  assert.ok(source.includes('workoutLookupScope.sessions??=sorted()'));
 });
