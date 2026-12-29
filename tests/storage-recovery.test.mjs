@@ -236,3 +236,51 @@ test('v3.014: la protección de escritura y el inventario de copias siguen intac
  assert.ok(!script.includes('localStorage.clear('));
  assert.ok(!script.includes('sessionStorage.clear('));
 });
+
+
+test('v3.014: el guardado real en modo protegido no escribe historial antes ni después de controllerchange',async()=>{
+ const saveStart=script.indexOf('async function save('),saveEnd=script.indexOf('function showGymSaveProblem(',saveStart);
+ const saveSource=script.slice(saveStart,saveEnd);
+ assert.ok(saveStart>=0&&saveEnd>saveStart,'No se encuentra la función save real');
+ const guardStart=script.indexOf('function canSaveVolatileWorkout()');
+ const guardEnd=script.indexOf('}',guardStart)+1;
+ const guardSource=script.slice(guardStart,guardEnd);
+ assert.ok(guardStart>=0&&guardEnd>guardStart,'No se encuentra el guard de sesión temporal');
+ const storedHistory=Object.freeze([
+  Object.freeze({id:'historic-1',date:'2026-09-21',sets:31}),
+  Object.freeze({id:'historic-2',date:'2026-12-19',sets:24})
+ ]);
+ const before=JSON.stringify(storedHistory);
+ let writes=0,reloads=0,listener=null;
+ const context={
+  performance:{now:()=>0},
+  assertGymStorageScope(){},
+  recoveryReadOnly:true,
+  volatileWorkoutSession:true,
+  page:'workout',
+  window:{_startingSession:false},
+  showRecoveryReadOnlyBanner(){},
+  gymSaveQueue:{enqueue(){throw new Error('El guard protegido no debe entrar en la cola de escritura')}},
+  commitGymState(){writes++;},
+  storedHistory,
+  navigator:{serviceWorker:{controller:{postMessage(){}},addEventListener(type,fn){assert.equal(type,'controllerchange');listener=fn}}},
+  location:{reload(){reloads++}},
+  warmImages(){},
+  setTimeout(){},
+  requestIdleCallback:null
+ };
+ const save=vm.runInNewContext('(()=>{'+guardSource+';'+saveSource+';return save})()',context);
+ assert.equal(await save(),true,'La sesión temporal activa puede seguir siendo volátil');
+ const handlerStart=script.indexOf('let controllerReloaded=false;navigator.serviceWorker.addEventListener');
+ const handlerEnd=script.indexOf('let registrationPromise=null,lastUpdateCheck=0;',handlerStart);
+ assert.ok(handlerStart>=0&&handlerEnd>handlerStart,'No se encuentra controllerchange real');
+ vm.runInNewContext(script.slice(handlerStart,handlerEnd),context);
+ assert.equal(typeof listener,'function');
+ listener();
+ assert.equal(reloads,1,'La PWA puede recargar');
+ context.volatileWorkoutSession=false;
+ context.page='history';
+ assert.equal(await save(),false,'Fuera de la sesión temporal, el guard protegido bloquea el guardado');
+ assert.equal(writes,0,'No se debe invocar ninguna escritura persistente');
+ assert.equal(JSON.stringify(storedHistory),before,'Los entrenamientos históricos deben permanecer idénticos');
+});
