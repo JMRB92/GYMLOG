@@ -105,7 +105,7 @@ test('startSession prepares exercises with one history filter/sort and restores 
 
   assert.equal(filterCalls, 1, 'the completed history must be filtered once per workout start');
   assert.equal(sortCalls, 1, 'the completed history must be sorted once per workout start');
-  assert.deepEqual(exercises.map(ex => ex.sets.map(set => [set.weight, set.reps])), [
+  assert.deepEqual(JSON.parse(JSON.stringify(exercises.map(ex => ex.sets.map(set => [set.weight, set.reps])))), [
     [[40, 8], [42.5, 6]],
     [[32, 10], [34, 8]]
   ]);
