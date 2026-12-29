@@ -15,4 +15,36 @@ test('Alfa 28: una copia de conflicto idéntica no vuelve a importarse',()=>{con
 test('Exportación completa conserva historial, sesiones, series y datos auxiliares sin mutar el origen',()=>{const source={version:1,library:[{id:'ex1',name:'Press'}],routines:[{id:'r1',name:'Rutina editada',days:[{id:'d1',name:'Día 1',exercises:[{id:'e1',exerciseId:'ex1',sets:4,reps:'8-10'}]}]}],sessions:[{id:'s1',status:'completed',startedAt:'2026-12-01T10:00:00Z',completedAt:'2026-12-01T11:00:00Z',exercises:[{id:'se1',name:'Press',sets:[{id:'set1',weight:60,reps:9,completed:true}]}]}],measurements:[{date:'2026-12-01',values:{weight:80}}],settings:{unit:'kg'},trash:[{kind:'session',item:{id:'old'}}]};const before=JSON.stringify(source),out=E.fullBackup(source,{profile:{weight:80}},'2026-12-02T00:00:00.000Z');assert.equal(out.format,'gymlog-backup');assert.equal(out.routines[0].name,'Rutina editada');assert.equal(out.sessions[0].exercises[0].sets[0].reps,9);assert.equal(out.sessions[0].completedAt,'2026-12-01T11:00:00Z');assert.equal(out.trash[0].item.id,'old');assert.equal(out.nutrition.profile.weight,80);assert.equal(JSON.stringify(source),before)});
 test('Exportación individual conserva rutina completa y solo catálogo de ejercicios vinculados',()=>{const routine={id:'r1',name:'Rutina personalizada',days:[{id:'d1',name:'Día A',exercises:[{id:'e1',exerciseId:'custom1',name:'Press modificado',sets:4,reps:'8-12',rest:90}]}]};const library=[{id:'custom1',name:'Press modificado',isCustom:true},{id:'unused',name:'No exportar'}];const out=E.routinePackage(routine,library,'2026-12-02T00:00:00.000Z');assert.equal(out.format,'gymlog-routine');assert.equal(out.version,2);assert.equal(out.routine.days[0].exercises[0].reps,'8-12');assert.deepEqual(out.library,[library[0]]);assert.notEqual(out.routine,routine);assert.throws(()=>E.routinePackage(null,library))});
 
-test('Más → Mis datos muestra exclusivamente las dos exportaciones solicitadas',async()=>{const html=await readFile(new URL('../index.html',import.meta.url),'utf8');const start=html.indexOf('function exchangeView(){'),end=html.indexOf('\nfunction bodyChart()',start);assert.ok(start>=0&&end>start);const view=html.slice(start,end);assert.equal((view.match(/data-action=/g)||[]).length,2);assert.match(view,/data-action="export-all-data"/);assert.match(view,/data-action="export-one-routine"/);assert.doesNotMatch(view,/backupPanelView|recoveryToolsView|export-csv|export-xlsx|export-pdf|storage-diagnostic/)});
+test('Importación completa aditiva conserva los registros existentes y añade IDs nuevos',()=>{
+ const current={library:[{id:'ex1',name:'Original'}],routines:[{id:'r1',name:'Rutina original'}],sessions:[{id:'s1',notes:'No tocar'}],measurements:[{id:'m1',date:'2026-01-01',values:{weight:80}}],photos:[{id:'p1',date:'2026-01-01',data:'original'}],settings:{unit:'kg'},trash:[{kind:'session',item:{id:'deleted'}}],activeSession:{id:'active'}};
+ const incoming={format:'gymlog-backup',library:[{id:'ex1',name:'CAMBIADO'},{id:'ex2',name:'Nuevo'}],routines:[{id:'r1',name:'CAMBIADA'},{id:'r2',name:'Nueva'}],sessions:[{id:'s1',notes:'CAMBIADO'},{id:'s2',notes:'Nueva'}],measurements:[{id:'m1',date:'2026-01-01',values:{weight:99}},{id:'m2',date:'2026-02-01',values:{weight:79}}],photos:[{id:'p1',date:'2026-01-01',data:'alterada'},{id:'p2',date:'2026-02-01',data:'nueva'}]};
+ const before=JSON.stringify(current),out=E.safeMergeFullBackup(current,incoming);
+ assert.equal(JSON.stringify(current),before);
+ assert.equal(out.sessions.find(x=>x.id==='s1').notes,'No tocar');
+ assert.equal(out.routines.find(x=>x.id==='r1').name,'Rutina original');
+ assert.equal(out.library.find(x=>x.id==='ex1').name,'Original');
+ assert.equal(out.sessions.length,2);assert.equal(out.routines.length,2);assert.equal(out.library.length,2);
+ assert.equal(out.measurements.find(x=>x.id==='m1').values.weight,80);
+ assert.equal(out.photos.find(x=>x.id==='p1').data,'original');
+ assert.equal(out.settings.unit,'kg');assert.equal(out.trash[0].item.id,'deleted');assert.equal(out.activeSession.id,'active');
+});
+test('Importación completa rechaza formato, colecciones e IDs inválidos',()=>{
+ assert.throws(()=>E.safeMergeFullBackup({library:[],routines:[],sessions:[]},{format:'gymlog-routine'}));
+ assert.throws(()=>E.safeMergeFullBackup({library:[],routines:[],sessions:[]},{format:'gymlog-backup',library:[{id:'x'},{id:'x'}],routines:[],sessions:[]}));
+ assert.throws(()=>E.safeMergeFullBackup({library:[],routines:[],sessions:[]},{format:'gymlog-backup',library:'mal',routines:[],sessions:[]}));
+});
+test('Más → Mis datos ofrece exportar e importar copia completa',async()=>{
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const start=html.indexOf('function exchangeView(){'),end=html.indexOf('function bodyChart()',start);
+ assert.ok(start>=0&&end>start);const view=html.slice(start,end);
+ assert.ok(view.includes('data-action="export-all-data"'));
+ assert.ok(view.includes('data-action="import-full-backup"'));
+ assert.ok(view.includes('id="fullBackupImportFile"'));
+ assert.ok(view.includes('data-action="export-one-routine"'));
+ assert.ok(html.includes('async function importFullBackupSafely('));
+ const importStart=html.indexOf('async function importFullBackupSafely('),importEnd=html.indexOf('\\nfunction ',importStart);
+ const importer=html.slice(importStart,importEnd>importStart?importEnd:html.length);
+ assert.ok(importer.includes("store.put(record,'current')"));
+ assert.ok(!importer.includes("backup-"));
+ assert.ok(!importer.includes('save('));
+});
