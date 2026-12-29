@@ -17,7 +17,7 @@
  timer:'<circle cx="12" cy="13" r="8"/><path d="M10 2h4M12 9v5l3 2"/>'
  };
  const icon=name=>'<svg class="gl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.more)+'</svg>';
- const navigation=[['home','Inicio','home'],['routines','Entrenar','workout'],['stretching','Estiramientos','stretching'],['library','Ejercicios','library'],['progress','Progreso','progress'],['water','Agua','water'],['more','Más','more']];
+ const navigation=[['home','Inicio','home'],['routines','Entrenar','workout'],['stretching','Estirar','stretching'],['library','Ejercicios','library'],['progress','Progreso','progress'],['water','Agua','water'],['more','Más','more']];
  function navMarkup(){return navigation.map(([page,label,i])=>'<button type="button" data-page="'+page+'">'+icon(i)+'<span>'+label+'</span></button>').join('')}
  function activePage(page){return ['workout','timer','planner','generator'].includes(page)?'routines':['history','muscle','stats','records','body','goals','progress-detail'].includes(page)?'progress':['nutrition','pro','settings','calculators','sport-calcs','academy','exchange','coach'].includes(page)?'more':page}
  function theme(value){return ['light','dark','auto'].includes(value)?value:'auto'}
