@@ -42,6 +42,9 @@ test('Más → Mis datos ofrece exportar e importar copia completa',async()=>{
  assert.ok(view.includes('id="fullBackupImportFile"'));
  assert.ok(view.includes('data-action="export-one-routine"'));
  assert.ok(html.includes('async function importFullBackupSafely('));
- assert.ok(html.includes("store.put(record,'current')"));
- assert.ok(!html.includes("store.put(previous,'backup-"));
+ const importStart=html.indexOf('async function importFullBackupSafely('),importEnd=html.indexOf('\\nfunction ',importStart);
+ const importer=html.slice(importStart,importEnd>importStart?importEnd:html.length);
+ assert.ok(importer.includes("store.put(record,'current')"));
+ assert.ok(!importer.includes("backup-"));
+ assert.ok(!importer.includes('save('));
 });
