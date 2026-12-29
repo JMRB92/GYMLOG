@@ -155,16 +155,18 @@ test('v3.014: finalizar o descartar una sesión volátil no la presenta como gua
  assert.ok(finish.includes('const wasVolatile=volatileWorkoutSession;volatileWorkoutSession=false;'));
  assert.ok(finish.includes('Entrenamiento finalizado · temporal'));
  assert.ok(finish.includes('se perderá al cerrar o recargar GYM LOG'));
- const discard=script.slice(script.indexOf("else if(a==='discard-session')"),script.indexOf("else if(a==='view-template')"));
+ const discard=script.slice(script.indexOf('async function discardActiveWorkout(){'),script.indexOf('async function startFreeWorkout',script.indexOf('async function discardActiveWorkout(){')));
+ assert.ok(discard.includes('db.activeSession=null'));
  assert.ok(discard.includes('volatileWorkoutSession=false'));
+ assert.ok(discard.includes('if(!recoveryReadOnly)await save()'));
+ assert.ok(!discard.includes('save(true)'));
 });
-test('v3.014: descartar una sesión temporal funciona desde Inicio sin intentar guardarla',()=>{
+test('v3.015: descartar desde Inicio y desde el entrenamiento usa la misma acción sencilla',()=>{
  const start=script.indexOf("else if(a==='discard-session')");
  const end=script.indexOf("else if(a==='view-template')",start);
  const source=script.slice(start,end);
- assert.ok(source.includes('if(recoveryReadOnly&&volatileWorkoutSession)'));
- assert.ok(source.includes('db.activeSession=null;volatileWorkoutSession=false;render();return'));
- assert.ok(source.includes('no se guardará ninguna copia'));
+ assert.ok(source.includes('if(await discardActiveWorkout())render()'));
+ assert.match(script,/data-action="discard-session">Descartar entrenamiento/);
 });
 test('v3.014: iniciar otro día de rutina en modo protegido no queda bloqueado por el modal publicitario',()=>{
  const start=script.indexOf('async function startSession(');
