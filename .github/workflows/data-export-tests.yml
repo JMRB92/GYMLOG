@@ -1,0 +1,27 @@
+name: GYM LOG data export tests
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'js/exchange.js'
+      - 'tests/exchange.test.mjs'
+      - '.github/workflows/data-export-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  data-export:
+    name: Synthetic tests for complete and single-routine exports
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate full backup, routine package and the two-option UI
+        run: node --test tests/exchange.test.mjs
