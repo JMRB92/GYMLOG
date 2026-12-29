@@ -112,3 +112,24 @@ test('startSession prepares exercises with one history filter/sort and restores 
   assert.ok(exercises.every(ex => ex.sets.every(set => set.completed === false)));
   assert.equal(history.length, 2, 'synthetic history remains unchanged');
 });
+
+test('discarding an active workout clears only the draft and never creates a backup', async () => {
+  const start = source.indexOf('async function discardActiveWorkout(){');
+  const end = source.indexOf('\nasync function startFreeWorkout', start);
+  assert.ok(start >= 0 && end > start);
+  let saveArgs = null;
+  const history = [{ id: 'saved-history', status: 'completed' }];
+  const context = {
+    db: { activeSession: { id: 'temporary-draft' }, sessions: history },
+    volatileWorkoutSession: false,
+    recoveryReadOnly: false,
+    confirm: () => true,
+    save: async (...args) => { saveArgs = args; return false; }
+  };
+  const discard = vm.runInNewContext(source.slice(start, end) + '\ndiscardActiveWorkout', context);
+  assert.equal(await discard(), true);
+  assert.equal(context.db.activeSession, null);
+  assert.equal(context.volatileWorkoutSession, false);
+  assert.deepEqual(JSON.parse(JSON.stringify(context.db.sessions)), history);
+  assert.deepEqual(saveArgs, [], 'discard saves without requesting a backup');
+});
