@@ -37,14 +37,18 @@ test('los tiempos unilaterales y alternos se dividen correctamente por lado',()=
  assert.deepEqual(Stretching.phasesFor(bilateral),[{label:'Ambos lados',seconds:45}]);
 });
 
-test('las cuatro rutinas guiadas conservan secuencia y duración calculada',()=>{
- assert.equal(Stretching.routines.length,4);
- assert.deepEqual(Stretching.routines.map(r=>r.id),['cooldown-leg','cooldown-torso','cooldown-full','cooldown-pelvis']);
- assert.deepEqual(Stretching.routines.map(r=>Stretching.routineDuration(r)),[330,360,405,285]);
+test('las seis rutinas guiadas conservan secuencia, etiquetas y duración calculada',()=>{
+ assert.equal(Stretching.routines.length,6);
+ assert.deepEqual(Stretching.routines.map(r=>r.id),['cooldown-leg','cooldown-torso','cooldown-chest-shoulders-triceps','cooldown-back-shoulders-biceps','cooldown-full','cooldown-pelvis']);
+ assert.deepEqual(Stretching.routines.map(r=>Stretching.routineDuration(r)),[330,360,345,330,405,285]);
+ assert.match(Stretching.routines[0].name,/Tren inferior/);
+ assert.match(Stretching.routines[1].name,/Tren superior/);
+ assert.deepEqual(Stretching.routines[2].items,['pecho-puerta','pectoral-menor','deltoides-anterior','deltoides-posterior','triceps-tras-nuca','pecho-esquina']);
+ assert.deepEqual(Stretching.routines[3].items,['dorsal-pared','espalda-alta','postura-cachorro','deltoides-posterior','biceps-pared','flexores-muneca']);
  assert.deepEqual(Stretching.routines[0].items,['flexor-cadera','cuadriceps-pie','isquios-sentado','figura-4','mariposa','gemelo-pared']);
  assert.deepEqual(Stretching.routines[1].items,['pecho-puerta','dorsal-pared','triceps-tras-nuca','deltoides-posterior','gato-vaca','cuello-lateral']);
- assert.deepEqual(Stretching.routines[2].items,['cuello-lateral','pecho-esquina','postura-nino','flexor-cadera','isquios-pie','gemelo-pared','respiracion-diafragmatica']);
- assert.deepEqual(Stretching.routines[3].items,['rodillas-pecho','postura-nino','mariposa','puente-gluteos','postura-cachorro','torsion-tumbado']);
+ assert.deepEqual(Stretching.routines[4].items,['cuello-lateral','pecho-esquina','postura-nino','flexor-cadera','isquios-pie','gemelo-pared','respiracion-diafragmatica']);
+ assert.deepEqual(Stretching.routines[5].items,['rodillas-pecho','postura-nino','mariposa','puente-gluteos','postura-cachorro','torsion-tumbado']);
 });
 
 test('la vuelta a la calma sugerida depende del día y la musculatura entrenada',()=>{
