@@ -12,12 +12,12 @@ with sync_playwright() as playwright:
     page.on("pageerror",lambda error:errors.append(str(error)))
     page.goto(BASE)
     expect(page.locator('#nav [data-page="home"]')).to_be_visible(timeout=30000)
-    if page.locator('#adClose').count():
-        page.locator('#adClose').click()
-    if page.locator('#privacyHide').count():
-        page.locator('#privacyHide').click()
-    elif page.locator('#privacyAccept').count():
-        page.locator('#privacyAccept').click()
+    # La privacidad se monta después de inicializar la navegación. Esperar al
+    # diálogo real evita que la carrera deje un modal interceptando el siguiente clic.
+    privacy_accept=page.locator('#privacyAccept')
+    privacy_accept.wait_for(state="visible",timeout=30000)
+    privacy_accept.click()
+    expect(privacy_accept).to_have_count(0,timeout=10000)
     page.locator('#nav [data-page="stretching"]').click()
     expect(page.locator('.gl-stretch-card')).to_have_count(40,timeout=30000)
 
@@ -26,8 +26,12 @@ with sync_playwright() as playwright:
     pin.click()
     expect(page.locator('[data-stretch-pin="cuello-lateral"]')).to_have_attribute('aria-pressed','true')
     page.reload(wait_until="domcontentloaded")
-    if page.locator('#adClose').count():
-        page.locator('#adClose').click()
+    # En una recarga limpia vuelve a mostrarse el aviso; cerrarlo explícitamente
+    # antes de navegar mantiene la prueba determinista sin cambiar preferencias.
+    privacy_accept=page.locator('#privacyAccept')
+    privacy_accept.wait_for(state="visible",timeout=30000)
+    privacy_accept.click()
+    expect(privacy_accept).to_have_count(0,timeout=10000)
     page.locator('#nav [data-page="stretching"]').click()
     expect(page.locator('.gl-stretch-card').first.locator('strong')).to_have_text('Cuello lateral')
     expect(page.locator('[data-stretch-pin="cuello-lateral"]')).to_have_attribute('aria-pressed','true')
