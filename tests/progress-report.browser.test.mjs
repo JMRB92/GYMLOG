@@ -202,7 +202,7 @@ test('Service worker 3.014 conserva el shell y permite arrancar sin conexión',a
   await page.evaluate(()=>navigator.serviceWorker.ready);
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:30000});
   const cacheKeys=await page.evaluate(()=>caches.keys());
-  assert.ok(cacheKeys.includes('gymlog-production-v3.014-stretching-offline-r2-webp-qr'),'el service worker instala la caché 3.014');
+  assert.ok(cacheKeys.includes('gymlog-production-v3.014-protected-workout-refresh-r1-webp-qr'),'el service worker instala la caché 3.014');
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded',timeout:30000});
   await page.waitForFunction(()=>document.querySelector('#nav')?.children.length>0,null,{timeout:60000});
