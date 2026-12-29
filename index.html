@@ -2122,6 +2122,7 @@ async function importFullBackupSafely(ev){
        if(recoveryReadOnly)throw Error('El modo protegido está activo.');
        const previous=current.result;
        if(!previous||previous.revision!==revision)throw Error('La revisión guardada ha cambiado en otra pestaña. No se ha escrito nada.');
+       if(JSON.stringify(db)!==baseRaw)throw Error('La sesión ha cambiado durante la importación. No se ha escrito nada.');
        if(previous.raw!==persistedRaw)throw Error('La copia guardada no coincide con la revisión abierta. No se ha escrito nada.');
        record={revision:revision+1,raw:mergedRaw,savedAt:new Date().toISOString()};
        store.put(record,'current');
