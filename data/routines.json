@@ -993,7 +993,7 @@
         "exercises": [
           {
             "id": "5osnbcopmw4twqx1",
-            "exerciseId": "mqaxvqzxmw4twqwy",
+            "exerciseId": "excel-223",
             "name": "Aductor en máquina (cierre)",
             "variant": "",
             "sets": 3,
@@ -2383,8 +2383,8 @@
           },
           {
             "id": "gl-official-3-3-5",
-            "exerciseId": "mqaxvqzxmw4twqwy",
-            "referenceExerciseId": "mqaxvqzxmw4twqwy",
+            "exerciseId": "excel-223",
+            "referenceExerciseId": "excel-223",
             "name": "Aducción de cadera en máquina",
             "catalogName": "Aducción de cadera en máquina",
             "variant": "",
@@ -4215,8 +4215,8 @@
           },
           {
             "id": "gl-official-10-0-4",
-            "exerciseId": "mqaxvqzxmw4twqwy",
-            "referenceExerciseId": "mqaxvqzxmw4twqwy",
+            "exerciseId": "excel-223",
+            "referenceExerciseId": "excel-223",
             "name": "Aducción de cadera en máquina",
             "catalogName": "Aducción de cadera en máquina",
             "variant": "",
