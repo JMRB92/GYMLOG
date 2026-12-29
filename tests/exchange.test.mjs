@@ -35,11 +35,13 @@ test('Importación completa rechaza formato, colecciones e IDs inválidos',()=>{
 });
 test('Más → Mis datos ofrece exportar e importar copia completa',async()=>{
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
- const start=html.indexOf('function exchangeView(){'),end=html.indexOf('\\nfunction bodyChart()',start);
+ const start=html.indexOf('function exchangeView(){'),end=html.indexOf('function bodyChart()',start);
  assert.ok(start>=0&&end>start);const view=html.slice(start,end);
- assert.match(view,/data-action="export-all-data"/);assert.match(view,/data-action="import-full-backup"/);
- assert.match(view,/id="fullBackupImportFile"/);assert.match(view,/data-action="export-one-routine"/);
- assert.match(html,/async function importFullBackupSafely\\(/);
- assert.match(html,/store\\.put\\(record,'current'\\)/);
- assert.doesNotMatch(html,/store\\.put\\(previous,'backup-/);
+ assert.ok(view.includes('data-action="export-all-data"'));
+ assert.ok(view.includes('data-action="import-full-backup"'));
+ assert.ok(view.includes('id="fullBackupImportFile"'));
+ assert.ok(view.includes('data-action="export-one-routine"'));
+ assert.ok(html.includes('async function importFullBackupSafely('));
+ assert.ok(html.includes("store.put(record,'current')"));
+ assert.ok(!html.includes("store.put(previous,'backup-"));
 });
