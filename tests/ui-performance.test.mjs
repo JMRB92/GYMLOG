@@ -44,7 +44,7 @@ test('render and partial refreshes expose in-memory timings', () => {
 
 test('starting a workout reuses one indexed history lookup across all planned exercises', () => {
   const start = source.indexOf('async function startSession(routine,day,options={})');
-  const end = source.indexOf('\\n// R9:', start);
+  const end = source.indexOf('\n// R9:', start);
   assert.ok(start >= 0 && end > start, 'startSession must remain discoverable');
   const implementation = source.slice(start, end);
   assert.ok(implementation.includes('exercises:withWorkoutLookup(()=> (Array.isArray(d.exercises)?d.exercises:[]).map('));
