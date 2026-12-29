@@ -158,7 +158,7 @@ test('v3.014: finalizar o descartar una sesión volátil no la presenta como gua
  const discard=script.slice(script.indexOf('async function discardActiveWorkout(){'),script.indexOf('async function startFreeWorkout',script.indexOf('async function discardActiveWorkout(){')));
  assert.ok(discard.includes('db.activeSession=null'));
  assert.ok(discard.includes('volatileWorkoutSession=false'));
- assert.ok(discard.includes('if(!recoveryReadOnly)await save()'));
+ assert.ok(discard.includes('if(!recoveryReadOnly){try{await save()}catch(error)'));
  assert.ok(!discard.includes('save(true)'));
 });
 test('v3.015: descartar desde Inicio y desde el entrenamiento usa la misma acción sencilla',()=>{
