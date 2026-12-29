@@ -572,6 +572,21 @@ function latestFor(ex){
   }
  }
 }
+
+function prepareWorkoutExercises(exercises,doubleJ,unit){
+ return withWorkoutLookup(()=> (Array.isArray(exercises)?exercises:[]).map(e=>{
+  const prev=latestFor(e),count=GymTraining.plannedSetCount(e,doubleJ),sets=[];
+  for(let i=0;i<count;i++){
+   const candidate=prev?.sets?.[i];
+   const normal=candidate?.completed&&(!candidate.type||candidate.type==='normal')&&!Number(candidate.assistance||0);
+   const compatibleMetric=(prev?.metric||'reps')===(e.metric||'reps');
+   const p=normal&&compatibleMetric?candidate:null;
+   sets.push({id:uid(),weight:GymStats.weightFor(p?.weight,prev?.session?.weightUnit,unit),reps:p?.reps??'',duration:p?.duration??'',distance:p?.distance??'',resistance:p?.resistance??'',incline:p?.incline??'',completed:false});
+  }
+  return {...JSON.parse(JSON.stringify(e)),sets,exerciseNameSnapshot:e.name||'Ejercicio'};
+ }));
+}
+
 function addedSetReference(ex,session,{before=ex.sets.length,history=undefined}={}){
  const lastCompleted=sets=>Array.isArray(sets)?[...sets].reverse().find(set=>set?.completed):null;
  const local=lastCompleted(ex.sets.slice(0,before));
@@ -643,7 +658,7 @@ async function startSession(routine,day,options={}){
  window._startingSession=true;
  const previousSession=db.activeSession,previousMeta={lastRoutine:db.lastRoutine,lastDay:db.lastDay,activeDay};
  try {
- const session={id:uid(),...(routine.coachAssignment?{coachAssignmentId:routine.coachAssignment.id,coachAthleteId:routine.coachAssignment.athleteId,assignmentVersion:routine.coachAssignment.version}:{}),routineId:routine.id,routineNameSnapshot:routine.name,dayId:d.id,dayNameSnapshot:dobleJRank(routine)?d.name:'Día '+(routine.days.indexOf(d)+1),startedAt:now(),weightUnit:db.settings.unit,status:'active',exercises:withWorkoutLookup(()=> (Array.isArray(d.exercises)?d.exercises:[]).map(e=>{const prev=latestFor(e);const count=GymTraining.plannedSetCount(e,dobleJRank(routine)>0);let sets=[];for(let i=0;i<count;i++){const candidate=prev?.sets?.[i];const normal=candidate?.completed&&(!candidate.type||candidate.type==='normal')&&!Number(candidate.assistance||0);const compatibleMetric=(prev?.metric||'reps')===(e.metric||'reps');const p=normal&&compatibleMetric?candidate:null;sets.push({id:uid(),weight:GymStats.weightFor(p?.weight,prev?.session?.weightUnit,db.settings.unit),reps:p?.reps??'',duration:p?.duration??'',distance:p?.distance??'',resistance:p?.resistance??'',incline:p?.incline??'',completed:false})}return {...JSON.parse(JSON.stringify(e)),sets,exerciseNameSnapshot:e.name||'Ejercicio'}}))};
+ const session={id:uid(),...(routine.coachAssignment?{coachAssignmentId:routine.coachAssignment.id,coachAthleteId:routine.coachAssignment.athleteId,assignmentVersion:routine.coachAssignment.version}:{}),routineId:routine.id,routineNameSnapshot:routine.name,dayId:d.id,dayNameSnapshot:dobleJRank(routine)?d.name:'Día '+(routine.days.indexOf(d)+1),startedAt:now(),weightUnit:db.settings.unit,status:'active',exercises:prepareWorkoutExercises(d.exercises,dobleJRank(routine)>0,db.settings.unit)};
  db.activeSession=session;db.lastRoutine=routine.id;db.lastDay=d.id;activeDay=d.id;
  const previousPage=page;volatileWorkoutSession=recoveryReadOnly;page='workout';
  if(!await save()){db.activeSession=previousSession;db.lastRoutine=previousMeta.lastRoutine;db.lastDay=previousMeta.lastDay;activeDay=previousMeta.activeDay;volatileWorkoutSession=false;page=previousPage;return}
