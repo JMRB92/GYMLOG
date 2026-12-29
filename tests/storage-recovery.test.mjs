@@ -53,9 +53,9 @@ test('las actualizaciones de arranque conservan copia antes de normalizar curren
  assert.ok(script.includes('const snapshot=existing?(checked?undefined:existing.raw)'));
 });
 test('la caché PWA se actualiza sin borrar cachés de otras aplicaciones',()=>{
- assert.ok(html.includes('GYM LOG 3.014'));
- assert.ok(html.includes('Versión 3.014'));
- assert.match(sw,/const CACHE='gymlog-production-v3\.014-protected-workout-refresh-r\d+-webp(?:-qr)?'/);
+ assert.ok(html.includes('GYM LOG 3.015'));
+ assert.ok(html.includes('Versión 3.015'));
+ assert.match(sw,/const CACHE='gymlog-production-v3\.015-protected-workout-refresh-r\d+-webp(?:-qr)?'/);
  assert.ok(!sw.includes('caches.delete('),'La actualización no debe borrar cachés anteriores.');
  assert.ok(!/(?:indexedDB|localStorage|sessionStorage)\\s*\\.\\s*(?:open|getItem|setItem|clear|deleteDatabase|removeItem)/i.test(sw),'El Service Worker no debe tocar datos de usuario.');
 });
@@ -124,7 +124,7 @@ test('el guardado fusiona ediciones concurrentes independientes y conserva la re
 });
 
 
-test('v3.014: el entrenamiento puede iniciarse en modo protegido como sesión volátil',()=>{
+test('v3.015: el entrenamiento puede iniciarse en modo protegido como sesión volátil',()=>{
  const start=script.indexOf('async function startSession('),end=script.indexOf('// R9: datos ficticios',start);
  const source=script.slice(start,end);
  assert.ok(source.includes('if(recoveryReadOnly)showRecoveryReadOnlyBanner()'));
@@ -134,14 +134,14 @@ test('v3.014: el entrenamiento puede iniciarse en modo protegido como sesión vo
  assert.ok(source.indexOf('volatileWorkoutSession=recoveryReadOnly')<source.indexOf('await save()'));
  assert.ok(source.includes('volatileWorkoutSession=false'));
 });
-test('v3.014: los entrenamientos libres también se inician temporalmente sin persistencia',()=>{
+test('v3.015: los entrenamientos libres también se inician temporalmente sin persistencia',()=>{
  const start=script.indexOf('async function startFreeWorkout('),end=script.indexOf('async function startSession(',start);
  const source=script.slice(start,end);
  assert.ok(source.includes('volatileWorkoutSession=recoveryReadOnly'));
  assert.ok(source.includes("page='workout'"));
  assert.ok(source.includes('if(!await save())'));
 });
-test('v3.014: guardar una mutación de entrenamiento protegido solo confirma memoria y no entra en la cola de IndexedDB',()=>{
+test('v3.015: guardar una mutación de entrenamiento protegido solo confirma memoria y no entra en la cola de IndexedDB',()=>{
  const saveStart=script.indexOf('async function save('),saveEnd=script.indexOf('function showGymSaveProblem(',saveStart);
  const saveSource=script.slice(saveStart,saveEnd);
  assert.match(script,/function canSaveVolatileWorkout\(\)\{return recoveryReadOnly&&volatileWorkoutSession&&\(window\._startingSession\|\|page==='workout'\|\|page==='timer'\);\}/);
@@ -150,7 +150,7 @@ test('v3.014: guardar una mutación de entrenamiento protegido solo confirma mem
  assert.ok(saveSource.includes('return false;'),'Las escrituras fuera del entrenamiento volátil deben seguir bloqueadas.');
  assert.ok(script.includes('if(!await save()){db.activeSession=previousSession'));
 });
-test('v3.014: finalizar o descartar una sesión volátil no la presenta como guardada',()=>{
+test('v3.015: finalizar o descartar una sesión volátil no la presenta como guardada',()=>{
  const finish=script.slice(script.indexOf("else if(a==='finish-session')"),script.indexOf("else if(a==='test-rest-sound')"));
  assert.ok(finish.includes('const wasVolatile=volatileWorkoutSession;volatileWorkoutSession=false;'));
  assert.ok(finish.includes('Entrenamiento finalizado · temporal'));
@@ -168,14 +168,14 @@ test('v3.015: descartar desde Inicio y desde el entrenamiento usa la misma acci�
  assert.ok(source.includes('if(await discardActiveWorkout())render()'));
  assert.match(script,/data-action="discard-session">Descartar entrenamiento/);
 });
-test('v3.014: iniciar otro día de rutina en modo protegido no queda bloqueado por el modal publicitario',()=>{
+test('v3.015: iniciar otro día de rutina en modo protegido no queda bloqueado por el modal publicitario',()=>{
  const start=script.indexOf('async function startSession(');
  const end=script.indexOf('// R9: datos ficticios',start);
  const source=script.slice(start,end);
  assert.ok(source.includes('if(!recoveryReadOnly&&!options.skipAd&&!window._adConfirmed)'));
  assert.ok(source.includes("page='workout'"));
 });
-test('v3.014: controllerchange puede recargar en modo protegido sin alterar el historial persistido',()=>{
+test('v3.015: controllerchange puede recargar en modo protegido sin alterar el historial persistido',()=>{
  const start=script.indexOf("let controllerReloaded=false;navigator.serviceWorker.addEventListener('controllerchange'");
  const end=script.indexOf('let registrationPromise=null,lastUpdateCheck=0;',start);
  assert.ok(start>=0&&end>start,'No se encuentra el manejador de actualización PWA');
@@ -202,12 +202,12 @@ test('v3.014: controllerchange puede recargar en modo protegido sin alterar el h
  assert.equal(reloads,1,'La actualización puede recargar una sola vez');
  assert.equal(storageWrites,0,'La recarga no debe guardar ni modificar registros históricos');
  assert.equal(JSON.stringify(persistedHistory),before,'El historial persistido debe permanecer idéntico');
- assert.ok(html.includes('GYM LOG 3.014'));
- assert.ok(sw.includes('gymlog-production-v3.014-protected-workout-refresh-r1'));
+ assert.ok(html.includes('GYM LOG 3.015'));
+ assert.ok(sw.includes('gymlog-production-v3.015-protected-workout-refresh-r1'));
  assert.ok(sw.includes('self.skipWaiting()'));
  assert.ok(sw.includes('self.clients.claim()'));
 });
-test('v3.014: aviso protegido compacto conserva indicador y permite desplegar/plegar detalles',()=>{
+test('v3.015: aviso protegido compacto conserva indicador y permite desplegar/plegar detalles',()=>{
  const start=script.indexOf('function showRecoveryReadOnlyBanner('),end=script.indexOf('function showStorageRecovery()',start);
  const source=script.slice(start,end);
  assert.ok(source.includes('Consulta protegida · Solo lectura'));
@@ -218,9 +218,9 @@ test('v3.014: aviso protegido compacto conserva indicador y permite desplegar/pl
  assert.ok(source.includes('realizar entrenamientos temporales'));
  assert.ok(source.includes('se pierde al cerrar o recargar'));
 });
-test('v3.014: navegación móvil muestra siete destinos sin scroll horizontal',()=>{
+test('v3.015: navegación móvil muestra siete destinos sin scroll horizontal',()=>{
  const styles=readFileSync(new URL('../css/ui.css',import.meta.url),'utf8');
- const block=styles.slice(styles.indexOf('/* v3.014 — navegación inferior:'),styles.length);
+ const block=styles.slice(styles.indexOf('/* v3.015 — navegación inferior:'),styles.length);
  assert.match(block,/overflow-x:hidden/);
  assert.match(block,/grid-template-columns:repeat\(7,minmax\(0,1fr\)\)/);
  assert.match(block,/min-width:0/);
@@ -229,7 +229,7 @@ test('v3.014: navegación móvil muestra siete destinos sin scroll horizontal',(
  const ui=readFileSync(new URL('../js/ui.js',import.meta.url),'utf8');
  assert.equal((ui.match(/\['(?:home|routines|stretching|library|progress|water|more)'/g)||[]).length,7);
 });
-test('v3.014: la protección de escritura y el inventario de copias siguen intactos',()=>{
+test('v3.015: la protección de escritura y el inventario de copias siguen intactos',()=>{
  const saveStart=script.indexOf('async function save('),saveEnd=script.indexOf('function showGymSaveProblem(',saveStart);
  const saveSource=script.slice(saveStart,saveEnd);
  assert.match(saveSource,/if\(recoveryReadOnly\)\{showRecoveryReadOnlyBanner\(\);if\(canSaveVolatileWorkout\(\)\)return true;return false;\}/);
@@ -240,7 +240,7 @@ test('v3.014: la protección de escritura y el inventario de copias siguen intac
 });
 
 
-test('v3.014: el guardado real en modo protegido no escribe historial antes ni después de controllerchange',async()=>{
+test('v3.015: el guardado real en modo protegido no escribe historial antes ni después de controllerchange',async()=>{
  const saveStart=script.indexOf('async function save('),saveEnd=script.indexOf('function showGymSaveProblem(',saveStart);
  const saveSource=script.slice(saveStart,saveEnd);
  assert.ok(saveStart>=0&&saveEnd>saveStart,'No se encuentra la función save real');
