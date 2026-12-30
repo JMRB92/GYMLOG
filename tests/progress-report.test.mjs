@@ -149,3 +149,19 @@ test('La vista Descargar progreso conserva la barra de navegación de pestañas'
  assert.match(html,/const tabbar=.*gl-progress-tabs.*data-prog-tab/,'la barra compartida contiene las cinco pestañas');
  assert.match(html,/if\(tab==='download'\)return .*\+tabbar\+body;/,'la vista de descarga incluye la barra antes del formulario PDF');
 });
+
+
+test('La descarga PDF ofrece exactamente último mes, últimos tres meses e histórico',async()=>{
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const start=html.indexOf("}else if(tab==='download'){");
+ const end=html.indexOf("}else if(tab==='muscles')",start);
+ assert.ok(start>=0&&end>start,'vista de descarga localizada');
+ const view=html.slice(start,end);
+ for(const label of ['Último mes','Últimos 3 meses','Histórico','Descargar PDF'])assert.ok(view.includes(label),label);
+ assert.equal((view.match(/data-export-period=/g)||[]).length,1,'los selectores se generan desde una única lista de tres opciones');
+ assert.ok(view.includes("[['month','Último mes'],['quarter','Últimos 3 meses'],['history','Histórico']]"));
+ const handler=html.slice(html.indexOf("else if(a==='export-progress-pdf')"),html.indexOf("else if(a==='session-pdf')"));
+ assert.ok(handler.includes("api.fullHistoryRange(db.sessions,new Date())"),'el histórico utiliza todas las sesiones completadas');
+ assert.ok(handler.includes('api.period(30,new Date())'),'último mes usa 30 días');
+ assert.ok(handler.includes('api.period(90,new Date())'),'tres meses usa 90 días');
+});
