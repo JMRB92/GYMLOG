@@ -56,6 +56,6 @@ test('Mis datos mantiene las tres tarjetas visibles y carga exchange.js versiona
  assert.ok(start>=0&&end>start);
  const compact=html.slice(start,end);
  assert.ok(!compact.includes("['goals','coach','exchange','settings']"));
- assert.match(html,/<script src="js\\/exchange\\.js\\?v=3\\.016"><\\/script>/);
- assert.match(html,/aria-label="Versión 3\\.016"/);
+ assert.ok(html.includes('<script src="js/exchange.js?v=3.016"></script>'));
+ assert.ok(html.includes('aria-label="Versión 3.016"'));
 });
