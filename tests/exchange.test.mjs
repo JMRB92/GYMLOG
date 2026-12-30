@@ -59,3 +59,26 @@ test('Mis datos mantiene las tres tarjetas visibles y carga exchange.js versiona
  assert.ok(html.includes('<script src="js/exchange.js?v=3.016"></script>'));
  assert.ok(html.includes('aria-label="Versión 3.016"'));
 });
+
+test('fullBackup genera una copia completa serializable con formato, datos y nutrición',()=>{
+ const source={library:[{id:'ex-1',name:'Press banca'}],routines:[{id:'rt-1',name:'Rutina sintética'}],sessions:[{id:'ss-1',date:'2026-01-02',exercises:[{exerciseId:'ex-1',sets:[{weight:50,reps:8}]}]}],measurements:[{id:'m-1',weight:80}],photos:[{id:'ph-1',date:'2026-01-02',dataUrl:'data:image/png;base64,c3ludGhldGlj'}],settings:{theme:'dark'},trash:[{id:'trash-1'}]};
+ const nutrition={entries:[{id:'nut-1',date:'2026-01-02',kcal:2100}],goals:{kcal:2200}};
+ const exportedAt='2026-12-30T12:00:00.000Z';
+ const backup=E.fullBackup(source,nutrition,exportedAt);
+ assert.equal(backup.format,'gymlog-backup');
+ assert.equal(backup.exportedAt,exportedAt);
+ assert.deepEqual(backup.library,source.library);
+ assert.deepEqual(backup.routines,source.routines);
+ assert.deepEqual(backup.sessions,source.sessions);
+ assert.deepEqual(backup.measurements,source.measurements);
+ assert.deepEqual(backup.photos,source.photos);
+ assert.deepEqual(backup.settings,source.settings);
+ assert.deepEqual(backup.trash,source.trash);
+ assert.deepEqual(backup.nutrition,nutrition);
+ const serialized=JSON.stringify(backup);
+ const downloadedFilePayload=JSON.parse(serialized);
+ assert.deepEqual(downloadedFilePayload,backup);
+ assert.equal(downloadedFilePayload.nutrition.entries[0].kcal,2100);
+ assert.notEqual(backup,source,'la exportación no debe reutilizar el objeto vivo');
+ assert.throws(()=>E.fullBackup(null,nutrition,exportedAt));
+});
