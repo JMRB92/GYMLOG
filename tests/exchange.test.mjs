@@ -48,3 +48,14 @@ test('Más → Mis datos ofrece exportar e importar copia completa',async()=>{
  assert.ok(!importer.includes("backup-"));
  assert.ok(!importer.includes('save('));
 });
+
+
+test('Mis datos mantiene las tres tarjetas visibles y carga exchange.js versionado',async()=>{
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const start=html.indexOf('function compactPresentation('),end=html.indexOf('\\nfunction ',start);
+ assert.ok(start>=0&&end>start);
+ const compact=html.slice(start,end);
+ assert.ok(!compact.includes("['goals','coach','exchange','settings']"));
+ assert.match(html,/<script src="js\\/exchange\\.js\\?v=3\\.016"><\\/script>/);
+ assert.match(html,/aria-label="Versión 3\\.016"/);
+});
