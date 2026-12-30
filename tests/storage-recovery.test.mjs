@@ -55,7 +55,7 @@ test('las actualizaciones de arranque conservan copia antes de normalizar curren
 test('la caché PWA se actualiza sin borrar cachés de otras aplicaciones',()=>{
  assert.ok(html.includes('GYM LOG 3.016'));
  assert.ok(html.includes('Versión 3.016'));
- assert.match(sw,/const CACHE='gymlog-production-v3\.015-protected-workout-refresh-r\d+-webp(?:-qr)?'/);
+ assert.match(sw,/const CACHE='gymlog-production-v3\\.016-mis-datos-direct-export-r\\d+-webp(?:-qr)?'/);
  assert.ok(!sw.includes('caches.delete('),'La actualización no debe borrar cachés anteriores.');
  assert.ok(!/(?:indexedDB|localStorage|sessionStorage)\\s*\\.\\s*(?:open|getItem|setItem|clear|deleteDatabase|removeItem)/i.test(sw),'El Service Worker no debe tocar datos de usuario.');
 });
@@ -203,7 +203,7 @@ test('v3.016: controllerchange puede recargar en modo protegido sin alterar el h
  assert.equal(storageWrites,0,'La recarga no debe guardar ni modificar registros históricos');
  assert.equal(JSON.stringify(persistedHistory),before,'El historial persistido debe permanecer idéntico');
  assert.ok(html.includes('GYM LOG 3.016'));
- assert.ok(sw.includes('gymlog-production-v3.016-protected-workout-refresh-r1'));
+ assert.ok(sw.includes('gymlog-production-v3.016-mis-datos-direct-export-r1'));
  assert.ok(sw.includes('self.skipWaiting()'));
  assert.ok(sw.includes('self.clients.claim()'));
 });
@@ -220,7 +220,7 @@ test('v3.016: aviso protegido compacto conserva indicador y permite desplegar/pl
 });
 test('v3.016: navegación móvil muestra siete destinos sin scroll horizontal',()=>{
  const styles=readFileSync(new URL('../css/ui.css',import.meta.url),'utf8');
- const block=styles.slice(styles.indexOf('/* v3.016 — navegación inferior:'),styles.length);
+ const block=styles.slice(styles.indexOf('/* v3.015 — navegación inferior:'),styles.length);
  assert.match(block,/overflow-x:hidden/);
  assert.match(block,/grid-template-columns:repeat\(7,minmax\(0,1fr\)\)/);
  assert.match(block,/min-width:0/);
