@@ -176,7 +176,7 @@ with sync_playwright() as playwright:
     expect(page.locator('#nav [data-page="home"]')).to_be_visible(timeout=30000)
     assert page.evaluate("navigator.onLine") is False
     assert page.evaluate("!!navigator.serviceWorker.controller") is True
-    assert page.title()=="GYM LOG 3.015",page.title()
+    assert page.title()=="GYM LOG 3.016",page.title()
     page.locator('#nav [data-page="stretching"]').click()
     page.wait_for_function("""async()=>{
       const images=[...document.querySelectorAll('.gl-stretch-card img')];
