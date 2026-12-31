@@ -660,8 +660,11 @@ async function startSession(routine,day,options={}){
  if(routine?.proOnly&&readStored('gymlog_pro_active')!=='1'){alert('Esta rutina está disponible exclusivamente con GYM LOG PRO.');go('routines');return}
  if(!routine||!Array.isArray(routine.days)){alert('No se encuentra la rutina. Vuelve a Mis rutinas y selecciona una rutina válida.');go('routines');return}
  const d=routine.days.find(x=>x.id===day);if(!d){alert('No se encuentra el día seleccionado. Abre la rutina y vuelve a elegirlo.');go('routines');return}
- if(!recoveryReadOnly&&!options.skipAd&&!window._adConfirmed){window._pendingStart={routineId:routine.id,dayId:day};showStartAd(()=>{const p=window._pendingStart;window._pendingStart=null;window._adConfirmed=true;startSession(findRoutine(p.routineId),p.dayId);window._adConfirmed=false});return}
- if(db.activeSession&&db.activeSession.status==='active'&&!await discardActiveWorkout())return;
+ if(!recoveryReadOnly&&!options.skipAd&&!window._startAdShownThisSession){window._startAdShownThisSession=true;showStartAd(()=>{startSession(findRoutine(routine.id),day,{...options,skipAd:true})});return}
+ if(db.activeSession&&db.activeSession.status==='active'){
+  if(confirm('Hay un entrenamiento pendiente. ¿Reanudar el pendiente? Pulsa Cancelar para sustituirlo por esta rutina.')){page='workout';render();window.scrollTo(0,0);return}
+  if(!await discardActiveWorkout())return;
+ }
  const originalButtonLabel=options.button?.textContent||'Empezar siguiente día';if(options.button){options.button.disabled=true;options.button.textContent='Preparando…';}
  window._startingSession=true;
  const previousSession=db.activeSession,previousMeta={lastRoutine:db.lastRoutine,lastDay:db.lastDay,activeDay};
