@@ -8,3 +8,14 @@ test('Preferencias válidas y valor por defecto',()=>{assert.equal(ui.theme('dar
 test('Resumen semanal usa solo sesiones completadas dentro de la semana',()=>{const at=new Date(2026,10,26,12);const completedAt=new Date(2026,10,23,12).toISOString();const sessions=[{status:'completed',completedAt,exercises:[{sets:[{completed:true},{completed:false}]}]},{status:'active',completedAt},{status:'completed',completedAt:new Date(2026,10,22,12).toISOString()},{status:'completed',completedAt:new Date(2026,10,28,12).toISOString()}];assert.deepEqual(ui.weeklySummary(sessions,at),{count:1,sets:1,days:[1,0,0,0,0,0,0]})});
 test('Pantalla inicial no inventa sesiones y conserva destinos',()=>{const html=ui.dashboard({sessions:[]},String,new Date(2026,10,26));assert.match(html,/<strong>0<\/strong><span>Entrenamientos<\/span>/);assert.match(html,/<strong>0<\/strong><span>Series completadas<\/span>/);assert.match(html,/data-go="history"/);for(const x of ['calculators','history','timer','settings'])assert.match(ui.moreMarkup(),new RegExp('data-go="'+x+'"'))});
 test('Render utiliza selector múltiple y carga los componentes',()=>{const h=readFileSync(new URL('../index.html',import.meta.url),'utf8');assert.ok(h.includes("$$('.nav button').forEach"));assert.match(h,/src="js\/ui.js"/);assert.match(h,/href="css\/ui.css"/);assert.ok(h.includes('GymUI.navMarkup()'))});
+
+test('descanso: cancelar siempre está disponible, −30 s cierra al llegar a cero y no muestra duración ficticia de 1 s',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(html,/id="floatingTimerCancel" aria-label="Cancelar descanso">Cancelar/);
+ assert.match(html,/data-action="timer-cancel">Cancelar/);
+ assert.match(html,/if\(step<0\)\{timer\.open=false;timer\.hidden=true\}/);
+ assert.match(html,/page=db\.activeSession\?'workout':'home';render\(\)/);
+ assert.match(html,/remaining>0\?'<div class="fieldgrid">/);
+ assert.match(html,/Descanso finalizado\. Puedes iniciar otro o cancelar\./);
+ assert.match(html,/const visible=bootReady&&page==='workout'&&db\.activeSession\?\.status==='active'&&timer\.open&&!timer\.hidden/);
+});
