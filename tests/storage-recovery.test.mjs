@@ -158,7 +158,9 @@ test('v3.016: finalizar o descartar una sesión volátil no la presenta como gua
  const discard=script.slice(script.indexOf('async function discardActiveWorkout(){'),script.indexOf('async function startFreeWorkout',script.indexOf('async function discardActiveWorkout(){')));
  assert.ok(discard.includes('db.activeSession=null'));
  assert.ok(discard.includes('volatileWorkoutSession=false'));
- assert.ok(discard.includes('if(!recoveryReadOnly){try{await save()}catch(error)'));
+ assert.ok(discard.includes('if(!protectedDraft){try{await save()}catch(error)'));
+ assert.ok(discard.includes('alert(protectedDraft?'));
+ assert.ok(discard.includes('El historial y las copias internas permanecen intactos'));
  assert.ok(!discard.includes('save(true)'));
 });
 test('v3.016: descartar desde Inicio y desde el entrenamiento usa la misma acción sencilla',()=>{
@@ -172,7 +174,9 @@ test('v3.016: iniciar otro día de rutina en modo protegido no queda bloqueado p
  const start=script.indexOf('async function startSession(');
  const end=script.indexOf('// R9: datos ficticios',start);
  const source=script.slice(start,end);
- assert.ok(source.includes('if(!recoveryReadOnly&&!options.skipAd&&!window._adConfirmed)'));
+ assert.ok(source.includes('if(!recoveryReadOnly&&!options.skipAd&&!window._startAdShownThisSession)'));
+ assert.ok(source.includes('showStartAd(()=>{startSession(findRoutine(routine.id),day,{...options,skipAd:true})})'));
+ assert.ok(source.includes('if(recoveryReadOnly)showRecoveryReadOnlyBanner()'));
  assert.ok(source.includes("page='workout'"));
 });
 test('v3.016: controllerchange puede recargar en modo protegido sin alterar el historial persistido',()=>{

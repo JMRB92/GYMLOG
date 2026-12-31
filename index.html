@@ -647,10 +647,13 @@ async function copyPreviousValues(button){
 function previousSetLabel(prev,j){const x=prev?.sets?.[j];if(!x?.completed)return '—';const unit=GymStats.unitOf(prev.session);return (x.weight!==''&&x.weight!=null?String(x.weight)+' '+(unit==='unknown'?'kg':unit)+' × ':'')+String(x.reps??x.duration??'—')}
 async function discardActiveWorkout(){
  if(!db.activeSession)return true;
- if(!confirm('¿Descartar el entrenamiento en curso? Se eliminará sin guardarlo como entrenamiento ni crear una copia.'))return false;
+ const protectedDraft=!!recoveryReadOnly;
+ const prompt=protectedDraft?'¿Descartar la sesión temporal? Solo se quitará de esta pantalla; el historial y las copias protegidas no se modificarán.':'¿Descartar el entrenamiento en curso? Se eliminará sin guardarlo como entrenamiento ni crear una copia.';
+ if(!confirm(prompt))return false;
  db.activeSession=null;
  volatileWorkoutSession=false;
- if(!recoveryReadOnly){try{await save()}catch(error){console.warn('El entrenamiento se ha descartado en memoria; no se pudo persistir el descarte.',error)}}
+ if(!protectedDraft){try{await save()}catch(error){console.warn('El entrenamiento se ha descartado en memoria; no se pudo persistir el descarte.',error)}}
+ alert(protectedDraft?'Sesión temporal descartada. El historial y las copias internas permanecen intactos.':'Entrenamiento descartado. No se ha añadido al historial.');
  return true;
 }
 async function startFreeWorkout(past,name){if(db.activeSession&&!await discardActiveWorkout())return;const previousPage=page,s={id:uid(),routineId:null,dayId:null,routineNameSnapshot:name,dayNameSnapshot:past?'Registro pasado':'Sesión libre',startedAt:past?null:now(),retrospectiveAt:past,weightUnit:db.settings.unit,status:'active',exercises:[]};db.activeSession=s;volatileWorkoutSession=recoveryReadOnly;page='workout';if(!await save()){db.activeSession=null;volatileWorkoutSession=false;page=previousPage;return}go('workout')}
