@@ -19,3 +19,15 @@ test('descanso: cancelar siempre está disponible, −30 s cierra al llegar a ce
  assert.match(html,/Descanso finalizado\. Puedes iniciar otro o cancelar\./);
  assert.match(html,/const visible=bootReady&&page==='workout'&&db\.activeSession\?\.status==='active'&&timer\.open&&!timer\.hidden/);
 });
+
+
+test('marcar una serie comunica el error de validación sin completar ni guardar la serie',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const start=html.indexOf("else if(a==='toggle-set')"),end=html.indexOf("else if(a==='block-rest')",start);
+ assert.ok(start>=0&&end>start,'No se encuentra la acción real de marcar serie');
+ const action=html.slice(start,end);
+ assert.match(action,/GymTraining\.completionError\(set,e\.metric\)/);
+ assert.match(action,/if\(error\)\{alert\(error\);return\}/);
+ assert.ok(action.indexOf('if(error)')<action.indexOf('set.completed=!done'),'La validación debe ocurrir antes de cambiar el estado de la serie');
+ assert.ok(action.indexOf('if(error)')<action.indexOf('await save()'),'La validación debe ocurrir antes de guardar');
+});
