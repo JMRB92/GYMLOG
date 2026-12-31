@@ -401,3 +401,12 @@ main{padding:18px 16px}.title{font-weight:780;letter-spacing:-.65px;font-size:cl
 .gl-recovery-details[hidden]{display:none}
 .gl-recovery-details p{margin:7px 0 0}
 .gl-recovery-reason{font-weight:650}
+
+
+/* PR #30 · vista previa bloqueada y activación PRO con contraste accesible. */
+.gl-pro-lock-warning{margin:12px 0;padding:12px;border:2px solid #a87500;border-radius:10px;background:#fff3c4;color:#382600;font-weight:650}
+.gl-pro-lock-warning p{margin:6px 0 0;font-weight:500}
+.gl-pro-locked-exercise{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 4px;border-bottom:1px solid var(--line);color:var(--ink)}
+.gl-pro-locked-exercise .small{font-size:11px}
+.gl-pro-activate{background:#f2c94c!important;color:#211900!important;border:2px solid #775400!important;font-weight:800!important;min-height:44px}
+.gl-pro-activate:focus-visible{outline:3px solid #174ea6!important;outline-offset:3px}

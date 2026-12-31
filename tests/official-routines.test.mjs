@@ -56,3 +56,20 @@ test('las rutinas oficiales no exponen notas de producción ni el precio no conf
  assert.match(html,/Limpiar filtros/);
  assert.match(html,/items\.length\?pager\(\):''/);
 });
+
+
+test('la rutina PRO bloqueada abre una vista previa con aviso y candados, sin exponer prescripciones',async()=>{
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(html,/function viewTemplate\(r,locked=false\)/);
+ const start=html.indexOf('function viewTemplate(r,locked=false)');
+ const end=html.indexOf('\\n// Lector XLSX ligero',start);
+ const view=html.slice(start,end);
+ assert.match(view,/Vista previa de GYM LOG PRO/);
+ assert.match(view,/gl-pro-locked-exercise/);
+ assert.match(view,/Contenido PRO/);
+ assert.match(view,/data-go="pro"/);
+ assert.match(html,/viewTemplate\(r,!!\(r\?\.proOnly&&readStored\('gymlog_pro_active'\)!=='1'\)\)/);
+ assert.match(html,/La descarga PDF de progreso está disponible gratis y no requiere PRO/);
+ assert.match(html,/Código de activación PRO/);
+ assert.match(html,/class="gl-pro-activate"/);
+});
