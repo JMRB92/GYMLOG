@@ -51,7 +51,7 @@ function visual(row){if(isCatalogId(row.id)&&row.id.startsWith('technogym-')){
  const cover=exercise||equipment;
  return {image:cover?.image||'',end:'',demo:'',source:cover?.source||'',kind:exercise?'execution':equipment?'equipment':''};
  }const canonical=brandedById.get(row.id);const local=canonical&&row.localImage===canonical.localImage?media({...row,image:row.localImage}):'';const localEnd=canonical&&row.localImageFinal===canonical.localImageFinal?media({...row,image:row.localImageFinal}):'';const image=local||media(row),end=localEnd||media({...row,image:row.imageFinal});
- if(!image&&!end&&imageReviewIds.has(row.id))return {image:'assets/review-exercises/'+row.id+'-inicio.webp',end:'assets/review-exercises/'+row.id+'-final.webp',demo:'',source:'Ilustraciones de GYM LOG generadas con IA; borradores pendientes de revisión',lyfta:''};
+ if(!image&&!end&&imageReviewIds.has(row.id))return {image:'assets/review-exercises/'+row.id+'-inicio.webp',end:'assets/review-exercises/'+row.id+'-final.webp',demo:'',source:'',lyfta:''};
  return {image,end,demo:'',source:row.source||'',lyfta:''}}
 root.GymCatalog=Object.freeze({pilot,isCatalogId,visual,normalize,validate,media,match,search,toApp,canonicalId,seriesChanges});
 })(typeof window==='undefined'?globalThis:window);
