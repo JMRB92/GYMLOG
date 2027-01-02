@@ -216,16 +216,17 @@ test('v3.016: controllerchange puede recargar en modo protegido sin alterar el h
  assert.ok(sw.includes('self.skipWaiting()'));
  assert.ok(sw.includes('self.clients.claim()'));
 });
-test('v3.016: aviso protegido compacto conserva indicador y permite desplegar/plegar detalles',()=>{
+test('v3.016: aviso protegido discreto aparece solo en Más y se cierra con Aceptar',()=>{
  const start=script.indexOf('function showRecoveryReadOnlyBanner('),end=script.indexOf('function showStorageRecovery()',start);
  const source=script.slice(start,end);
  assert.ok(source.includes('Consulta protegida · Solo lectura'));
- assert.ok(source.includes("toggle.textContent='Detalles'"));
- assert.ok(source.includes("toggle.textContent=open?'Ocultar':'Detalles'"));
- assert.ok(source.includes("toggle.setAttribute('aria-expanded',String(open))"));
+ assert.ok(source.includes("page!=='more'"));
+ assert.ok(source.includes('gl-recovery-indicator'));
+ assert.ok(source.includes("accept.textContent='Aceptar'"));
+ assert.ok(source.includes('window.__glRecoveryNoticeDismissed=true;notice.remove()'));
  assert.ok(source.includes('recoveryReadOnlyReason'));
- assert.ok(source.includes('realizar entrenamientos temporales'));
- assert.ok(source.includes('se pierde al cerrar o recargar'));
+ assert.ok(source.includes('Los cambios permanentes del historial'));
+ assert.ok(!source.includes("document.querySelector('.app')?.prepend(banner)"));
 });
 test('v3.016: navegación móvil muestra siete destinos sin scroll horizontal',()=>{
  const styles=readFileSync(new URL('../css/ui.css',import.meta.url),'utf8');
