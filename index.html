@@ -422,7 +422,7 @@ function applyProtectedRoutineOverlay(){
   const templates=db.routines.filter(r=>r.isTemplate);
   const candidate=validateGymData(JSON.stringify({...db,routines:[...templates,...routines]}));
   db.routines=candidate.routines;
- }catch(error){console.warn('No se ha aplicado el espacio aislado de rutinas:',error)}
+ }catch(error){console?.warn?.('No se ha aplicado el espacio aislado de rutinas:',error)}
 }
 function saveProtectedRoutineOverlay(){
  if(!recoveryReadOnly||!recoveryProtectedBaseline)return false;
@@ -432,7 +432,7 @@ function saveProtectedRoutineOverlay(){
   const templates=db.routines.filter(r=>r.isTemplate),routines=db.routines.filter(r=>!r.isTemplate);
   const candidate=validateGymData(JSON.stringify({...db,routines:[...templates,...routines]}));
   return writeStored(protectedRoutineOverlayKey,JSON.stringify(candidate.routines.filter(r=>!r.isTemplate)));
- }catch(error){console.warn('No se pudieron guardar las rutinas en el espacio aislado:',error);return false}
+ }catch(error){console?.warn?.('No se pudieron guardar las rutinas en el espacio aislado:',error);return false}
 }
 async function load(){
  let legacyRaw=null;
