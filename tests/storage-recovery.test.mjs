@@ -104,10 +104,12 @@ test('si current parece menos completo que una copia, permite consulta protegida
  const saveStart=script.indexOf('async function save(');
  const saveEnd=script.indexOf('function showRecoveryReadOnlyBanner(',saveStart);
  const saveSource=script.slice(saveStart,saveEnd);
- assert.ok(saveSource.includes('if(recoveryReadOnly){showRecoveryReadOnlyBanner();if(canSaveVolatileWorkout())return true;return false;}'));
+ assert.ok(saveSource.includes('if(recoveryReadOnly){showRecoveryReadOnlyBanner();if(saveProtectedRoutineOverlay())return true;if(canSaveVolatileWorkout())return true;return false;}'));
+ assert.ok(saveSource.includes('function saveProtectedRoutineOverlay'));
  assert.ok(script.includes("if(!recoveryReadOnly){await syncExternalCatalog(catalogBuild);await syncExternalTemplates(templates)}"));
  assert.ok(script.includes("realizar entrenamientos temporales"));
- assert.ok(script.includes("Los demás cambios y todas las escrituras permanentes siguen bloqueados"));
+ assert.ok(script.includes("La importación y los cambios permanentes del historial y las copias internas están bloqueados"));
+ assert.ok(script.includes("Las rutinas se guardan en un espacio local aislado"));
 });
 
 test('el guardado fusiona ediciones concurrentes independientes y conserva la revisión remota',()=>{
