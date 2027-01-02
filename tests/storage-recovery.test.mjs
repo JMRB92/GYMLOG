@@ -268,6 +268,7 @@ test('v3.016: el guardado real en modo protegido no escribe historial antes ni d
   page:'workout',
   window:{_startingSession:false},
   showRecoveryReadOnlyBanner(){},
+  saveProtectedRoutineOverlay(){return false;},
   gymSaveQueue:{enqueue(){throw new Error('El guard protegido no debe entrar en la cola de escritura')}},
   commitGymState(){writes++;},
   storedHistory,
