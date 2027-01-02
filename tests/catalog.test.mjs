@@ -5,3 +5,17 @@ test('No recuperar catálogos antiguos',()=>{assert.ok(!html.includes("fetch('da
 
 test('Búsqueda por palabras independientes, músculos y acentos',()=>{const r={name:'Press de banca',equipment:'Barra',primary:['Pectoral mayor']};assert.ok(C.search(r,'barra pectoral préss'));assert.ok(!C.search(r,'mancuerna'));});
 test('Mejoras solo entre series comparables completadas',()=>{const a={weight:60,reps:10,completed:true},b={weight:62.5,reps:11,completed:true};assert.deepEqual(C.seriesImprovement(b,a,'kg','kg'),['+2.5 kg','+1 reps']);assert.deepEqual(C.seriesImprovement(b,a,'kg','lb'),[]);assert.deepEqual(C.seriesImprovement({...b,reps:8},a,'kg','kg'),[]);assert.deepEqual(C.seriesImprovement({...b,completed:false},a,'kg','kg'),[]);});
+
+
+test('Las fichas no exponen notas internas sobre borradores de ilustración IA',()=>{
+ const catalogSource=read('js/catalog.js'),proMediaSource=read('js/pro-routine-media.js');
+ for(const source of [catalogSource,proMediaSource]){
+  assert.doesNotMatch(source,/Ilustraciones de GYM LOG generadas con IA/i);
+  assert.doesNotMatch(source,/borradores pendientes de revisión/i);
+  assert.doesNotMatch(source,/Ilustración anatómica genérica de GYM LOG generada con IA/i);
+ }
+ const visual=C.visual({id:'tamadu-1022',image:'',imageFinal:''});
+ assert.equal(visual.image,'assets/review-exercises/tamadu-1022-inicio.webp');
+ assert.equal(visual.end,'assets/review-exercises/tamadu-1022-final.webp');
+ assert.equal(visual.source,'');
+});

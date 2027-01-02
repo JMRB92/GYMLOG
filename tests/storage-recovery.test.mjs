@@ -104,10 +104,12 @@ test('si current parece menos completo que una copia, permite consulta protegida
  const saveStart=script.indexOf('async function save(');
  const saveEnd=script.indexOf('function showRecoveryReadOnlyBanner(',saveStart);
  const saveSource=script.slice(saveStart,saveEnd);
- assert.ok(saveSource.includes('if(recoveryReadOnly){showRecoveryReadOnlyBanner();if(canSaveVolatileWorkout())return true;return false;}'));
+ assert.ok(saveSource.includes('if(recoveryReadOnly){showRecoveryReadOnlyBanner();if(saveProtectedRoutineOverlay())return true;if(canSaveVolatileWorkout())return true;return false;}'));
+ assert.ok(script.includes('function saveProtectedRoutineOverlay'));
  assert.ok(script.includes("if(!recoveryReadOnly){await syncExternalCatalog(catalogBuild);await syncExternalTemplates(templates)}"));
  assert.ok(script.includes("realizar entrenamientos temporales"));
- assert.ok(script.includes("Los demás cambios y todas las escrituras permanentes siguen bloqueados"));
+ assert.ok(script.includes("La importación y los cambios permanentes del historial y las copias internas están bloqueados"));
+ assert.ok(script.includes("Las rutinas se guardan en un espacio local aislado"));
 });
 
 test('el guardado fusiona ediciones concurrentes independientes y conserva la revisión remota',()=>{
@@ -145,7 +147,7 @@ test('v3.016: guardar una mutación de entrenamiento protegido solo confirma mem
  const saveStart=script.indexOf('async function save('),saveEnd=script.indexOf('function showGymSaveProblem(',saveStart);
  const saveSource=script.slice(saveStart,saveEnd);
  assert.match(script,/function canSaveVolatileWorkout\(\)\{return recoveryReadOnly&&volatileWorkoutSession&&\(window\._startingSession\|\|page==='workout'\|\|page==='timer'\);\}/);
- assert.match(saveSource,/if\(recoveryReadOnly\)\{showRecoveryReadOnlyBanner\(\);if\(canSaveVolatileWorkout\(\)\)return true;return false;\}/);
+ assert.match(saveSource,/if\(recoveryReadOnly\)\{showRecoveryReadOnlyBanner\(\);if\(saveProtectedRoutineOverlay\(\)\)return true;if\(canSaveVolatileWorkout\(\)\)return true;return false;\}/);
  assert.ok(saveSource.indexOf('canSaveVolatileWorkout()')<saveSource.indexOf('gymSaveQueue.enqueue'));
  assert.ok(saveSource.includes('return false;'),'Las escrituras fuera del entrenamiento volátil deben seguir bloqueadas.');
  assert.ok(script.includes('if(!await save()){db.activeSession=previousSession'));
@@ -158,7 +160,9 @@ test('v3.016: finalizar o descartar una sesión volátil no la presenta como gua
  const discard=script.slice(script.indexOf('async function discardActiveWorkout(){'),script.indexOf('async function startFreeWorkout',script.indexOf('async function discardActiveWorkout(){')));
  assert.ok(discard.includes('db.activeSession=null'));
  assert.ok(discard.includes('volatileWorkoutSession=false'));
- assert.ok(discard.includes('if(!recoveryReadOnly){try{await save()}catch(error)'));
+ assert.ok(discard.includes('if(!protectedDraft){try{await save()}catch(error)'));
+ assert.ok(discard.includes('alert(protectedDraft?'));
+ assert.ok(discard.includes('El historial y las copias internas permanecen intactos'));
  assert.ok(!discard.includes('save(true)'));
 });
 test('v3.016: descartar desde Inicio y desde el entrenamiento usa la misma acción sencilla',()=>{
@@ -172,7 +176,9 @@ test('v3.016: iniciar otro día de rutina en modo protegido no queda bloqueado p
  const start=script.indexOf('async function startSession(');
  const end=script.indexOf('// R9: datos ficticios',start);
  const source=script.slice(start,end);
- assert.ok(source.includes('if(!recoveryReadOnly&&!options.skipAd&&!window._adConfirmed)'));
+ assert.ok(source.includes('if(!recoveryReadOnly&&!options.skipAd&&!window._startAdShownThisSession)'));
+ assert.ok(source.includes('showStartAd(()=>{startSession(findRoutine(routine.id),day,{...options,skipAd:true})})'));
+ assert.ok(source.includes('if(recoveryReadOnly)showRecoveryReadOnlyBanner()'));
  assert.ok(source.includes("page='workout'"));
 });
 test('v3.016: controllerchange puede recargar en modo protegido sin alterar el historial persistido',()=>{
@@ -232,7 +238,7 @@ test('v3.016: navegación móvil muestra siete destinos sin scroll horizontal',(
 test('v3.016: la protección de escritura y el inventario de copias siguen intactos',()=>{
  const saveStart=script.indexOf('async function save('),saveEnd=script.indexOf('function showGymSaveProblem(',saveStart);
  const saveSource=script.slice(saveStart,saveEnd);
- assert.match(saveSource,/if\(recoveryReadOnly\)\{showRecoveryReadOnlyBanner\(\);if\(canSaveVolatileWorkout\(\)\)return true;return false;\}/);
+ assert.match(saveSource,/if\(recoveryReadOnly\)\{showRecoveryReadOnlyBanner\(\);if\(saveProtectedRoutineOverlay\(\)\)return true;if\(canSaveVolatileWorkout\(\)\)return true;return false;\}/);
  for(const key of ['current','backup-0','backup-1','backup-2','backup-3','backup-4','before-release-v3'])assert.ok(script.includes("'"+key+"'"));
  assert.ok(!script.includes('indexedDB.deleteDatabase('));
  assert.ok(!script.includes('localStorage.clear('));
@@ -262,6 +268,7 @@ test('v3.016: el guardado real en modo protegido no escribe historial antes ni d
   page:'workout',
   window:{_startingSession:false},
   showRecoveryReadOnlyBanner(){},
+  saveProtectedRoutineOverlay(){return false;},
   gymSaveQueue:{enqueue(){throw new Error('El guard protegido no debe entrar en la cola de escritura')}},
   commitGymState(){writes++;},
   storedHistory,
@@ -271,7 +278,7 @@ test('v3.016: el guardado real en modo protegido no escribe historial antes ni d
   setTimeout(){},
   requestIdleCallback:null
  };
- const save=vm.runInNewContext('(()=>{'+guardSource+';'+saveSource+';return save})()',context);
+ const save=vm.runInNewContext('(()=>{'+guardSource+';const saveProtectedRoutineOverlay=()=>false;'+saveSource+';return save})()',context);
  assert.equal(await save(),true,'La sesión temporal activa puede seguir siendo volátil');
  const handlerStart=script.indexOf('let controllerReloaded=false;navigator.serviceWorker.addEventListener');
  const handlerEnd=script.indexOf('let registrationPromise=null,lastUpdateCheck=0;',handlerStart);
@@ -285,4 +292,19 @@ test('v3.016: el guardado real en modo protegido no escribe historial antes ni d
  assert.equal(await save(),false,'Fuera de la sesión temporal, el guard protegido bloquea el guardado');
  assert.equal(writes,0,'No se debe invocar ninguna escritura persistente');
  assert.equal(JSON.stringify(storedHistory),before,'Los entrenamientos históricos deben permanecer idénticos');
+});
+
+
+test('modo protegido permite únicamente agua, favoritos y rutinas en claves locales aisladas',()=>{
+ const start=script.indexOf('function protectedStorageWriteAllowed('),end=script.indexOf('function installRecoveryReadOnlyGuards(',start);
+ assert.ok(start>=0&&end>start);
+ const guard=script.slice(start,end);
+ assert.match(guard,/method!=='setItem'/);
+ assert.match(guard,/storage!==window\.localStorage/);
+ assert.match(guard,/gymlog_nutrition_v3_alpha_meta/);
+ assert.match(guard,/current\.target!==next\.target/);
+ assert.match(guard,/gymlog_exercise_favorites_v1/);
+ assert.match(guard,/gymlog_stretching_favorites_v1/);
+ assert.match(guard,/gymlog_protected_routines_v1/);
+ assert.match(guard,/r\.isTemplate!==true/);
 });

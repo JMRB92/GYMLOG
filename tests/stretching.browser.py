@@ -39,11 +39,15 @@ with sync_playwright() as playwright:
     # Ficha y aviso de seguridad permanente.
     page.locator('[data-stretch-open="cuello-lateral"]').first.click()
     expect(page.get_by_text('Tensión suave, sin dolor. Si duele, para.')).to_be_visible()
+    expect(page.locator('.gl-stretch-detail-image')).to_have_count(1)
+    expect(page.locator('.gl-stretch-detail-image')).to_have_attribute('src','assets/stretching/01_cuello_lateral.webp')
     expect(page.get_by_text('30 segundos por lado')).to_be_visible()
 
     # Temporizador unilateral: lado, pausa, reanudación y salto.
     page.locator('[data-stretch-start="cuello-lateral"]').click()
     expect(page.locator('[data-stretch-timer-card]')).to_be_visible()
+    expect(page.locator('[data-stretch-timer-image]')).to_have_count(1)
+    expect(page.locator('.gl-stretch-detail-image')).to_have_count(0)
     expect(page.locator('[data-stretch-timer-side]')).to_have_text('Izquierdo')
     expect(page.locator('[data-stretch-timer-digits]')).to_have_text('00:30')
     expect(page.locator('[data-stretch-timer-image]')).to_have_attribute('src','assets/stretching/01_cuello_lateral.webp')

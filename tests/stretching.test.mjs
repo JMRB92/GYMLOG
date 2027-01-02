@@ -113,3 +113,15 @@ test('saltar en una rutina guiada avanza al siguiente estiramiento después de c
 test('la interfaz del temporizador incluye imagen, progreso accesible y cancelación',async()=>{
  const source=await readFile(new URL('../js/stretching.js',import.meta.url),'utf8');assert.match(source,/data-stretch-timer-image/);assert.match(source,/role="progressbar"/);assert.match(source,/data-stretch-progress-fill/);assert.match(source,/data-stretch-cancel/);assert.match(source,/scrollIntoView\(\{behavior:'smooth',block:'center'\}\)/);
 });
+
+
+test('Cuello lateral reutiliza una única ilustración en la ficha y durante su temporizador',()=>{
+ const item=Stretching.catalog.find(x=>x.id==='cuello-lateral');
+ assert.equal(item.image,'01_cuello_lateral.webp');
+ assert.equal(Stretching.catalog.filter(x=>x.name==='Cuello lateral').length,1);
+ const detail=Stretching.detailView('cuello-lateral',{settings:{}});
+ assert.equal(detail.split('<img').length-1,1);
+ assert.ok(detail.includes('<img src="assets/stretching/01_cuello_lateral.webp" alt="Ilustración anatómica de Cuello lateral"'));
+ const source=Stretching.view.toString();
+ assert.ok(source.includes("timer&&timer.id===item.id?'':detail(item,favorites)"));
+});

@@ -221,10 +221,10 @@ function find(ex,library,catalog){
  const row=matches(bySlot)?bySlot:copiedPairs.get(JSON.stringify([ex.exerciseId,reference]));
  if(!matches(row))return null;
  const [,,target,name,equipment,group,instructions]=row;
- if(target==='#alternar-brazos')return {ref:null,visual:{image:'assets/pro-routine-media/alternar-brazos.webp',end:'',kind:'muscle-group',source:'Ilustración anatómica genérica de GYM LOG generada con IA'},name,equipment,group,instructions};
+ if(target==='#alternar-brazos')return {ref:null,visual:{image:'assets/pro-routine-media/alternar-brazos.webp',end:'',kind:'muscle-group'},name,equipment,group,instructions};
  if(target.startsWith('@')){
   const path='assets/pro-routine-media/'+target.slice(1);
-  return {ref:null,visual:{image:path+'-inicio.webp',end:path+'-final.webp',source:'Ilustraciones de GYM LOG generadas con IA; borradores pendientes de revisión'},name,equipment,group,instructions};
+  return {ref:null,visual:{image:path+'-inicio.webp',end:path+'-final.webp'},name,equipment,group,instructions};
  }
  const ref=library.find(r=>r.id===target&&r.isExcel);
  if(!ref)return null;
