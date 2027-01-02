@@ -66,6 +66,7 @@ test('Agua: objetivo diario, porcentaje, historial de siete días y racha',()=>{
  assert.match(html,/data-water-progress/);
  assert.match(html,/data-water-days/);
  assert.match(html,/Racha actual:/);
+ assert.match(html,/if\(index>=0&&!rows\[index\]\.done\)index--/,'La racha sigue contando hasta ayer si hoy aún no se ha alcanzado el objetivo');
  assert.match(html,/waterTargetMl===undefined\|\|Number\.isInteger\(meta\.waterTargetMl\)/);
 });
 
