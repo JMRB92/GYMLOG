@@ -89,6 +89,7 @@ for(const source of ['local','session']){
   const expectedDb=await databaseSnapshot(page);
   await page.goto(baseUrl+'/GYMLOG/');
   await page.waitForSelector('.nav button[data-page="more"] .gl-recovery-indicator',{timeout:20000});
+  await page.locator('#privacyAccept').click();
   assert.equal(await page.locator('#recoveryReadOnlyNotice').count(),0,'El aviso no debe aparecer en Inicio');
   await page.locator('.nav button[data-page="more"]').click();
   await page.waitForSelector('#recoveryReadOnlyNotice',{timeout:5000});
