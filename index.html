@@ -550,7 +550,7 @@ function showRecoveryReadOnlyBanner(){
   const toggle=document.createElement('button');toggle.type='button';toggle.className='ghost gl-recovery-toggle';toggle.textContent='Detalles';toggle.setAttribute('aria-expanded','false');
   const details=document.createElement('div');details.className='gl-recovery-details';details.hidden=true;
   const reason=document.createElement('p');reason.className='gl-recovery-reason';reason.textContent=recoveryReadOnlyReason;
-  const note=document.createElement('p');note.textContent='Puedes consultar tus datos y realizar entrenamientos temporales; estos solo permanecen en memoria y se pierden al cerrar o recargar. La importación, la creación o edición permanente de rutinas y los cambios del historial y las copias internas están bloqueados. Los favoritos de Ejercicios, los estiramientos fijados y los registros de agua se guardan por separado en el almacenamiento local del navegador.';
+  const note=document.createElement('p');note.textContent='Puedes consultar tus datos y realizar entrenamientos temporales; estos solo permanecen en memoria y se pierden al cerrar o recargar. La importación y los cambios permanentes del historial y las copias internas están bloqueados. Las rutinas se guardan en un espacio local aislado, separado de current y de las copias internas. Los favoritos de Ejercicios, los estiramientos fijados y los registros de agua también se guardan por separado.';
   details.append(reason,note);bar.append(label,toggle);banner.append(bar,details);document.querySelector('.app')?.prepend(banner);
   toggle.addEventListener('click',()=>{const open=details.hidden;details.hidden=!open;toggle.textContent=open?'Ocultar':'Detalles';toggle.setAttribute('aria-expanded',String(open));});
  }
