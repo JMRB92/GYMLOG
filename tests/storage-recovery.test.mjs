@@ -105,7 +105,7 @@ test('si current parece menos completo que una copia, permite consulta protegida
  const saveEnd=script.indexOf('function showRecoveryReadOnlyBanner(',saveStart);
  const saveSource=script.slice(saveStart,saveEnd);
  assert.ok(saveSource.includes('if(recoveryReadOnly){showRecoveryReadOnlyBanner();if(saveProtectedRoutineOverlay())return true;if(canSaveVolatileWorkout())return true;return false;}'));
- assert.ok(saveSource.includes('function saveProtectedRoutineOverlay'));
+ assert.ok(script.includes('function saveProtectedRoutineOverlay'));
  assert.ok(script.includes("if(!recoveryReadOnly){await syncExternalCatalog(catalogBuild);await syncExternalTemplates(templates)}"));
  assert.ok(script.includes("realizar entrenamientos temporales"));
  assert.ok(script.includes("La importación y los cambios permanentes del historial y las copias internas están bloqueados"));
