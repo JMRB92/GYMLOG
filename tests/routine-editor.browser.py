@@ -221,7 +221,7 @@ def verify_muscle_filter_and_picker_pagination(browser):
     assert page.locator('#pickList [data-pick]').count()<=24
     assert page.locator('#pickPager [data-pick-page="1"]').count()==1
     page.locator('#pickPager [data-pick-page="1"]').click()
-    assert page.locator('#pickPager').inner_text().startswith('2 /')
+    assert page.locator('#pickPager span').inner_text().startswith('2 /')
     assert page.locator('#pickList [data-pick]').count()<=24
     page.locator('#pickCancel').click()
 
@@ -230,7 +230,7 @@ def verify_muscle_filter_and_picker_pagination(browser):
     assert page.locator('#pickList [data-pick]').count()<=24
     assert page.locator('#pickPager [data-pick-page="1"]').count()==1
     page.locator('#pickPager [data-pick-page="1"]').click()
-    assert page.locator('#pickPager').inner_text().startswith('2 /')
+    assert page.locator('#pickPager span').inner_text().startswith('2 /')
     assert page.locator('#pickList [data-pick]').count()<=24
     page.locator('#pickCancel').click()
     context.close()
