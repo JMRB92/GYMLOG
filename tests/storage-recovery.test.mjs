@@ -107,9 +107,12 @@ test('si current parece menos completo que una copia, permite consulta protegida
  assert.ok(saveSource.includes('if(recoveryReadOnly){showRecoveryReadOnlyBanner();if(saveProtectedRoutineOverlay())return true;if(canSaveVolatileWorkout())return true;return false;}'));
  assert.ok(script.includes('function saveProtectedRoutineOverlay'));
  assert.ok(script.includes("if(!recoveryReadOnly){await syncExternalCatalog(catalogBuild);await syncExternalTemplates(templates)}"));
- assert.ok(script.includes("realizar entrenamientos temporales"));
- assert.ok(script.includes("La importación y los cambios permanentes del historial y las copias internas están bloqueados"));
- assert.ok(script.includes("Las rutinas se guardan en un espacio local aislado"));
+ assert.ok(script.includes("Puedes consultar tu historial y utilizar las funciones permitidas."));
+ assert.ok(script.includes("La importación y los cambios permanentes del historial y de las copias internas siguen bloqueados"));
+ assert.ok(script.includes("window.__glRecoveryNoticeDismissed=true;notice.remove()"));
+ assert.ok(script.includes("page!=='more'"));
+ assert.ok(script.includes("gl-recovery-indicator"));
+ assert.ok(!script.includes("document.querySelector('.app')?.prepend(banner)"));
 });
 
 test('el guardado fusiona ediciones concurrentes independientes y conserva la revisión remota',()=>{
