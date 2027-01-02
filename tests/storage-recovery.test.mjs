@@ -225,7 +225,7 @@ test('v3.016: aviso protegido discreto aparece solo en Más y se cierra con Acep
  assert.ok(source.includes("accept.textContent='Aceptar'"));
  assert.ok(source.includes('window.__glRecoveryNoticeDismissed=true;notice.remove()'));
  assert.ok(source.includes('recoveryReadOnlyReason'));
- assert.ok(source.includes('Los cambios permanentes del historial'));
+ assert.ok(source.includes('La importación y los cambios permanentes del historial y de las copias internas siguen bloqueados'));
  assert.ok(!source.includes("document.querySelector('.app')?.prepend(banner)"));
 });
 test('v3.016: navegación móvil muestra siete destinos sin scroll horizontal',()=>{
