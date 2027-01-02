@@ -59,6 +59,7 @@
  ];
  let selectedId=null,selectedRoutineId=null,activeTab='catalog',query='',timer=null,timerInterval=null,audio=null,warmRequested=false,alertsEnabled=true;
  const byId=id=>CATALOG.find(item=>item.id===id)||null;
+ function pinnedIds(db){try{const raw=root.localStorage?.getItem('gymlog_stretching_favorites_v1');if(raw!==null&&raw!==undefined){const ids=JSON.parse(raw);return Array.isArray(ids)?ids.filter(id=>byId(id)):[]}}catch(e){}return Array.isArray(db?.settings?.stretchingFavorites)?db.settings.stretchingFavorites.filter(id=>byId(id)):[]}
  function sortPinned(items,pinnedIds=[]){
   const rank=new Map((Array.isArray(pinnedIds)?pinnedIds:[]).map((id,index)=>[id,index]));
   return [...items].sort((a,b)=>{
@@ -190,7 +191,7 @@
   const existingLink=existingId?'<button type="button" class="ghost" data-stretch-existing="'+existingId+'">'+existingLabel+'</button>':'';
   return '<button type="button" class="ghost" data-stretch-back>← Volver al catálogo</button><section class="card gl-stretch-detail"><img src="assets/stretching/'+item.image+'" alt="Ilustración anatómica de '+item.name+'" class="gl-stretch-detail-image"><div><h2>'+item.name+'</h2><p><strong>Músculo:</strong> '+item.muscle+'</p><p><strong>Tiempo:</strong> '+time+'</p><p>'+item.instructions+'</p><p class="gl-stretch-warning" role="note">Tensión suave, sin dolor. Si duele, para.</p><div class="row"><button type="button" class="secondary" data-stretch-start="'+item.id+'" '+(active?'disabled aria-disabled="true"':'')+'>'+(active?'Temporizador activo':'Iniciar temporizador')+'</button><button type="button" class="ghost" data-stretch-pin="'+item.id+'" aria-pressed="'+pinned+'">'+(pinned?'📌 Fijado':'＋ Fijar')+'</button></div>'+existingLink+'</div></section>';
  }
- function detailView(id,db={}){const item=byId(id),favorites=Array.isArray(db.settings?.stretchingFavorites)?db.settings.stretchingFavorites:[];return item?detail(item,favorites):'';}
+ function detailView(id,db={}){const item=byId(id),favorites=pinnedIds(db);return item?detail(item,favorites):'';}
  function routineCard(routine){
   return '<article class="card gl-stretch-routine-card"><h3>'+routine.name+'</h3><p class="muted small">'+routine.items.length+' posturas · '+formatTime(routineDuration(routine))+'</p><button type="button" class="secondary" data-stretch-routine="'+routine.id+'">Ver rutina</button></article>';
  }
@@ -206,7 +207,7 @@
    const routine=routineById(selectedRoutineId);
    content=routine?routineDetail(routine):'<div class="gl-stretch-routines">'+ROUTINES.map(routineCard).join('')+'</div>';
   }else{
-   const favorites=Array.isArray(db?.settings?.stretchingFavorites)?db.settings.stretchingFavorites.filter(id=>byId(id)):[];
+   const favorites=pinnedIds(db);
    const item=byId(selectedId),sorted=sortPinned(CATALOG,favorites).filter(x=>!query||[x.name,x.muscle].some(v=>v.toLowerCase().includes(query.toLowerCase())));
    const pinned=sorted.filter(x=>favorites.includes(x.id)),others=sorted.filter(x=>!favorites.includes(x.id));
    content=item?(timer&&timer.id===item.id?'':detail(item,favorites)):'<p class="muted small">40 estiramientos · Los fijados aparecen primero.</p><p class="muted small">En la primera visita con conexión se preparan las imágenes para uso sin conexión.</p><label class="gl-stretch-search-label" for="glStretchSearch">Buscar estiramiento</label><input id="glStretchSearch" value="'+esc(query)+'" placeholder="Nombre o músculo"><div class="gl-stretch-grid">'+(pinned.length?'<h2 class="gl-stretch-section-title">Fijados</h2>'+pinned.map(x=>card(x,favorites)).join(''):'')+(others.length?'<h2 class="gl-stretch-section-title">Todos</h2>'+others.map(x=>card(x,favorites)).join(''):'<p class="muted">No hay coincidencias.</p>')+'</div>';
@@ -214,12 +215,14 @@
   return header+timerMarkup()+content;
  }
  async function togglePin(id,context){
-  const previous=Array.isArray(context.db.settings.stretchingFavorites)?context.db.settings.stretchingFavorites.slice():[];
-  const current=previous.slice(),index=current.indexOf(id);
+  const previous=pinnedIds(context.db),current=previous.slice(),index=current.indexOf(id);
   if(index>=0)current.splice(index,1);else if(byId(id))current.push(id);
+  try{root.localStorage?.setItem('gymlog_stretching_favorites_v1',JSON.stringify(current));if(root.localStorage?.getItem('gymlog_stretching_favorites_v1')!==JSON.stringify(current))throw Error('No se pudo guardar el favorito.')}catch(error){return}
+  const priorSetting=context.db.settings.stretchingFavorites;
   context.db.settings.stretchingFavorites=current;
-  if(!await context.save(false,undefined,{blockUI:false})){
-   context.db.settings.stretchingFavorites=previous;
+  if(!context.recoveryReadOnly&&!await context.save(false,undefined,{blockUI:false})){
+   context.db.settings.stretchingFavorites=priorSetting;
+   try{root.localStorage?.setItem('gymlog_stretching_favorites_v1',JSON.stringify(previous))}catch(e){}
    return;
   }
   context.render();
