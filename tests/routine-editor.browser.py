@@ -207,7 +207,11 @@ def verify_muscle_filter_and_picker_pagination(browser):
     selector.select_option("1")
     assert selector.input_value()=="1"
     assert page.locator('.tamadu-body [data-muscle="1"]').get_attribute("aria-pressed")=="true"
-    page.locator('.tamadu-body [data-muscle="2"]').click()
+    # El SVG contiene zonas anatómicas superpuestas; usar su interacción de teclado accesible
+    # evita confundir un elemento cubierto con un fallo del binding del mapa.
+    muscle=page.locator('.tamadu-body [data-muscle="2"]')
+    muscle.focus()
+    muscle.press("Enter")
     assert page.locator('#libMuscleSelect').input_value()=="2"
     assert page.locator('.tamadu-body [data-muscle="2"]').get_attribute("aria-pressed")=="true"
 
