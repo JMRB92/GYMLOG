@@ -107,9 +107,12 @@ test('si current parece menos completo que una copia, permite consulta protegida
  assert.ok(saveSource.includes('if(recoveryReadOnly){showRecoveryReadOnlyBanner();if(saveProtectedRoutineOverlay())return true;if(canSaveVolatileWorkout())return true;return false;}'));
  assert.ok(script.includes('function saveProtectedRoutineOverlay'));
  assert.ok(script.includes("if(!recoveryReadOnly){await syncExternalCatalog(catalogBuild);await syncExternalTemplates(templates)}"));
- assert.ok(script.includes("realizar entrenamientos temporales"));
- assert.ok(script.includes("La importación y los cambios permanentes del historial y las copias internas están bloqueados"));
- assert.ok(script.includes("Las rutinas se guardan en un espacio local aislado"));
+ assert.ok(script.includes("Puedes consultar tu historial y utilizar las funciones permitidas."));
+ assert.ok(script.includes("La importación y los cambios permanentes del historial y de las copias internas siguen bloqueados"));
+ assert.ok(script.includes("window.__glRecoveryNoticeDismissed=true;notice.remove()"));
+ assert.ok(script.includes("page!=='more'"));
+ assert.ok(script.includes("gl-recovery-indicator"));
+ assert.ok(!script.includes("document.querySelector('.app')?.prepend(banner)"));
 });
 
 test('el guardado fusiona ediciones concurrentes independientes y conserva la revisión remota',()=>{
@@ -213,16 +216,17 @@ test('v3.016: controllerchange puede recargar en modo protegido sin alterar el h
  assert.ok(sw.includes('self.skipWaiting()'));
  assert.ok(sw.includes('self.clients.claim()'));
 });
-test('v3.016: aviso protegido compacto conserva indicador y permite desplegar/plegar detalles',()=>{
+test('v3.016: aviso protegido discreto aparece solo en Más y se cierra con Aceptar',()=>{
  const start=script.indexOf('function showRecoveryReadOnlyBanner('),end=script.indexOf('function showStorageRecovery()',start);
  const source=script.slice(start,end);
  assert.ok(source.includes('Consulta protegida · Solo lectura'));
- assert.ok(source.includes("toggle.textContent='Detalles'"));
- assert.ok(source.includes("toggle.textContent=open?'Ocultar':'Detalles'"));
- assert.ok(source.includes("toggle.setAttribute('aria-expanded',String(open))"));
+ assert.ok(source.includes("page!=='more'"));
+ assert.ok(source.includes('gl-recovery-indicator'));
+ assert.ok(source.includes("accept.textContent='Aceptar'"));
+ assert.ok(source.includes('window.__glRecoveryNoticeDismissed=true;notice.remove()'));
  assert.ok(source.includes('recoveryReadOnlyReason'));
- assert.ok(source.includes('realizar entrenamientos temporales'));
- assert.ok(source.includes('se pierde al cerrar o recargar'));
+ assert.ok(source.includes('La importación y los cambios permanentes del historial y de las copias internas siguen bloqueados'));
+ assert.ok(!source.includes("document.querySelector('.app')?.prepend(banner)"));
 });
 test('v3.016: navegación móvil muestra siete destinos sin scroll horizontal',()=>{
  const styles=readFileSync(new URL('../css/ui.css',import.meta.url),'utf8');

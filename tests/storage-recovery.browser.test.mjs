@@ -88,7 +88,13 @@ for(const source of ['local','session']){
   const expectedStorage=await seed(page,source);
   const expectedDb=await databaseSnapshot(page);
   await page.goto(baseUrl+'/GYMLOG/');
-  await page.waitForSelector('#recoveryReadOnlyBanner',{timeout:20000});
+  await page.waitForSelector('.nav button[data-page="more"] .gl-recovery-indicator',{timeout:20000});
+  await page.locator('#privacyAccept').click();
+  assert.equal(await page.locator('#recoveryReadOnlyNotice').count(),0,'El aviso no debe aparecer en Inicio');
+  await page.locator('.nav button[data-page="more"]').click();
+  await page.waitForSelector('#recoveryReadOnlyNotice',{timeout:5000});
+  await page.locator('#recoveryReadOnlyNotice button').click();
+  assert.equal(await page.locator('#recoveryReadOnlyNotice').count(),0,'Aceptar debe cerrar el aviso');
   const result=await page.evaluate(async()=>{
    const blocked=[];
    const attempt=(name,fn)=>{try{fn();blocked.push([name,false])}catch{blocked.push([name,true])}};
@@ -109,9 +115,10 @@ for(const source of ['local','session']){
    let redactBlocked=false;
    try{await window.redactInternalPhotos(db,11)}catch{redactBlocked=true}
    db.close();
-   return {blocked,readonlyValue,redactBlocked,banner:!!document.querySelector('#recoveryReadOnlyBanner')};
+   return {blocked,readonlyValue,redactBlocked,notice:!!document.querySelector('#recoveryReadOnlyNotice'),indicator:!!document.querySelector('.nav button[data-page="more"] .gl-recovery-indicator')};
   });
-  assert.equal(result.banner,true);
+  assert.equal(result.notice,false);
+  assert.equal(result.indicator,true);
   assert.equal(result.readonlyValue,currentRaw);
   assert.equal(result.redactBlocked,true);
   assert.ok(result.blocked.every(([,blocked])=>blocked),JSON.stringify(result.blocked));
