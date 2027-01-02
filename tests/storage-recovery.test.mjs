@@ -293,3 +293,18 @@ test('v3.016: el guardado real en modo protegido no escribe historial antes ni d
  assert.equal(writes,0,'No se debe invocar ninguna escritura persistente');
  assert.equal(JSON.stringify(storedHistory),before,'Los entrenamientos históricos deben permanecer idénticos');
 });
+
+
+test('modo protegido permite únicamente agua, favoritos y rutinas en claves locales aisladas',()=>{
+ const start=script.indexOf('function protectedStorageWriteAllowed('),end=script.indexOf('function installRecoveryReadOnlyGuards(',start);
+ assert.ok(start>=0&&end>start);
+ const guard=script.slice(start,end);
+ assert.match(guard,/method!=='setItem'/);
+ assert.match(guard,/storage!==window\.localStorage/);
+ assert.match(guard,/gymlog_nutrition_v3_alpha_meta/);
+ assert.match(guard,/current\.target!==next\.target/);
+ assert.match(guard,/gymlog_exercise_favorites_v1/);
+ assert.match(guard,/gymlog_stretching_favorites_v1/);
+ assert.match(guard,/gymlog_protected_routines_v1/);
+ assert.match(guard,/r\.isTemplate!==true/);
+});
