@@ -225,12 +225,12 @@ def verify_muscle_filter_and_picker_pagination(browser):
     page.locator('#pickCancel').click()
 
     page.locator('#daysEdit [data-replace-ex="0"]').click()
-    page.wait_for_selector('#replaceList [data-replace-id]')
-    assert page.locator('#replaceList [data-replace-id]').count()<=24
-    assert page.locator('#replacePager [data-replace-page="1"]').count()==1
-    page.locator('#replacePager [data-replace-page="1"]').click()
-    assert page.locator('#replaceList [data-replace-id]').count()<=24
-    page.locator('#replaceClose').click()
+    page.wait_for_selector('#pickList [data-pick]')
+    assert page.locator('#pickList [data-pick]').count()<=24
+    assert page.locator('#pickPager [data-pick-page="1"]').count()==1
+    page.locator('#pickPager [data-pick-page="1"]').click()
+    assert page.locator('#pickList [data-pick]').count()<=24
+    page.locator('#pickCancel').click()
     context.close()
 
 def verify_doblej(browser,day_index,exercise_name,expected_sets):
