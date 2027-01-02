@@ -135,6 +135,7 @@ test('Estiramientos fijados se guardan en clave aislada y funcionan en consulta 
  const source=readFileSync(new URL('../js/stretching.js',import.meta.url),'utf8');
  assert.match(source,/gymlog_stretching_favorites_v1/);
  assert.match(source,/if\(!context\.recoveryReadOnly&&!await context\.save/);
+ assert.match(source,/if\(!context\.recoveryReadOnly\)\{\s*const priorSetting/,'En modo protegido el fijado no modifica settings ni bloquea el espacio aislado de rutinas');
  assert.match(source,/context\.db\.settings\.stretchingFavorites=current/);
 });
 
