@@ -91,6 +91,7 @@ test('Favoritos de Ejercicios se guardan por separado y pueden filtrarse',()=>{
  assert.match(html,/data-action="toggle-exercise-favorites"/);
  assert.match(html,/favoritesOnly\|\|favIds\.has\(e\.id\)/);
  assert.match(html,/writeStored\(exerciseFavoritesKey,JSON\.stringify\(next\)\)/);
+ assert.match(html,/glLibraryFavoritesOnly=false/,'Limpiar filtros también desactiva solo favoritos');
 });
 
 test('Avisos de Estiramientos configurables y solo al cambiar de lado',()=>{
