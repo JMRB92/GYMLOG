@@ -196,6 +196,39 @@ def verify_day_reorder(browser,viewport):
     assert days[1]["exercises"][0]["notes"]=="Conservar nota del día uno"
     context.close()
 
+
+def verify_muscle_filter_and_picker_pagination(browser):
+    context=browser.new_context(viewport={"width":390,"height":844},service_workers="block")
+    page=boot_with_fixture(context,FIXTURE)
+    page.locator('#nav [data-page="library"]').click()
+    page.wait_for_selector('#libMuscleSelect')
+    page.wait_for_selector('.tamadu-body [data-muscle="1"]')
+    selector=page.locator('#libMuscleSelect')
+    selector.select_option("1")
+    assert selector.input_value()=="1"
+    assert page.locator('.tamadu-body [data-muscle="1"]').get_attribute("aria-pressed")=="true"
+    page.locator('.tamadu-body [data-muscle="2"]').click()
+    assert page.locator('#libMuscleSelect').input_value()=="2"
+    assert page.locator('.tamadu-body [data-muscle="2"]').get_attribute("aria-pressed")=="true"
+
+    open_editor(page)
+    page.locator('#daysEdit [data-add-ex="0"]').click()
+    page.wait_for_selector('#pickList [data-pick]')
+    assert page.locator('#pickList [data-pick]').count()<=24
+    assert page.locator('#pickPager [data-pick-page="1"]').count()==1
+    page.locator('#pickPager [data-pick-page="1"]').click()
+    assert page.locator('#pickList [data-pick]').count()<=24
+    page.locator('#pickCancel').click()
+
+    page.locator('#daysEdit [data-replace-ex="0"]').click()
+    page.wait_for_selector('#replaceList [data-replace-id]')
+    assert page.locator('#replaceList [data-replace-id]').count()<=24
+    assert page.locator('#replacePager [data-replace-page="1"]').count()==1
+    page.locator('#replacePager [data-replace-page="1"]').click()
+    assert page.locator('#replaceList [data-replace-id]').count()<=24
+    page.locator('#replaceClose').click()
+    context.close()
+
 def verify_doblej(browser,day_index,exercise_name,expected_sets):
     context=browser.new_context(viewport={"width":390,"height":844},service_workers="block")
     empty_fixture={**FIXTURE,"routines":[]}
@@ -341,8 +374,9 @@ with sync_playwright() as playwright:
         verify_reorder(browser,{"width":width,"height":844 if width<600 else 900})
     verify_day_reorder(browser,{"width":390,"height":844})
     verify_day_reorder(browser,{"width":1280,"height":900})
+    verify_muscle_filter_and_picker_pagination(browser)
     verify_doblej(browser,0,"Máquina fondo tríceps",0)
     verify_doblej(browser,2,"Zancadas",1)
     verify_concurrent_tabs(browser)
     browser.close()
-print("Chromium: editor móvil 320/360/390/430 px, modal de parámetros, reordenar, límites, guardar, recargar, reabrir, persistencia y Doble J: OK.")
+print("Chromium: editor móvil 320/360/390/430 px, modal, reordenar, guardar, persistencia, mapa muscular sincronizado, selectores paginados y Doble J: OK.")
