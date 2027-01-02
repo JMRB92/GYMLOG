@@ -565,7 +565,7 @@ function showRecoveryReadOnlyBanner(){
  if(!bootReady||!recoveryReadOnly)return;
  const navButton=document.querySelector('.nav button[data-page="more"]');
  if(navButton&&!navButton.querySelector('.gl-recovery-indicator')){
-  const indicator=document.createElement('span');indicator.className='gl-recovery-indicator';indicator.textContent='•';indicator.setAttribute('aria-label','Aviso de consulta protegida');indicator.title='Aviso de consulta protegida';navButton.append(indicator);
+  const indicator=document.createElement('span');indicator.className='gl-recovery-indicator';indicator.textContent='•';indicator.setAttribute('aria-label','Aviso de consulta protegida');indicator.title='Aviso de consulta protegida';indicator.style.cssText='display:inline-flex;align-items:center;justify-content:center;margin-left:4px;width:8px;height:8px;border-radius:50%;background:var(--accent,#ffcc00);font-size:0;';navButton.append(indicator);
  }
  if(page!=='more'||window.__glRecoveryNoticeDismissed||document.getElementById('recoveryReadOnlyNotice'))return;
  const notice=document.createElement('section');notice.id='recoveryReadOnlyNotice';notice.className='card gl-recovery-notice';notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');
