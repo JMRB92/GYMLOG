@@ -57,7 +57,7 @@
   {id:'cooldown-full',name:'Cuerpo completo exprés',items:['cuello-lateral','pecho-esquina','postura-nino','flexor-cadera','isquios-pie','gemelo-pared','respiracion-diafragmatica']},
   {id:'cooldown-pelvis',name:'Pelvis y espalda baja',items:['rodillas-pecho','postura-nino','mariposa','puente-gluteos','postura-cachorro','torsion-tumbado']}
  ];
- let selectedId=null,selectedRoutineId=null,activeTab='catalog',query='',timer=null,timerInterval=null,audio=null,warmRequested=false;
+ let selectedId=null,selectedRoutineId=null,activeTab='catalog',query='',timer=null,timerInterval=null,audio=null,warmRequested=false,alertsEnabled=true;
  const byId=id=>CATALOG.find(item=>item.id===id)||null;
  function sortPinned(items,pinnedIds=[]){
   const rank=new Map((Array.isArray(pinnedIds)?pinnedIds:[]).map((id,index)=>[id,index]));
@@ -99,6 +99,7 @@
   try{const AudioContext=root.AudioContext||root.webkitAudioContext;if(!AudioContext)return;audio=audio||new AudioContext();if(audio.state==='suspended')audio.resume().catch(()=>{})}catch(e){}
  }
  function soundAndVibrate(final=false){
+  if(!alertsEnabled)return;
   try{if(navigator.vibrate)navigator.vibrate(final?[260,100,260]:[140,70,140])}catch(e){}
   try{
    const AudioContext=root.AudioContext||root.webkitAudioContext;
@@ -131,7 +132,7 @@
   if(routine&&next.routineIndex<routine.items.length-1){next.routineIndex++;next.id=routine.items[next.routineIndex];next.phases=phasesFor(byId(next.id));next.phase=0;next.remaining=next.phases[0].seconds;next.phaseDuration=next.remaining;next.phaseStartedAt=now;next.endAt=now+next.remaining*1000;next.status='En curso';return next}
   next.running=false;next.completed=true;next.remaining=0;next.status=routine?'Rutina completada':'Estiramiento completado';return next
  }
- function advanceTimer(){if(!timer||timer.completed)return false;Object.assign(timer,advanceState(timer,Date.now()));if(timer.completed){stopTimerInterval();soundAndVibrate(true);return false}timer.running=true;timer.status='En curso';if(!timerInterval)timerInterval=setInterval(updateTimer,200);soundAndVibrate(false);return true}
+ function advanceTimer(){if(!timer||timer.completed)return false;const previousId=timer.id,previousPhase=timer.phase,next=advanceState(timer,Date.now()),sideChanged=next.id===previousId&&next.phase!==previousPhase;Object.assign(timer,next);if(timer.completed){stopTimerInterval();soundAndVibrate(true);return false}timer.running=true;timer.status='En curso';if(!timerInterval)timerInterval=setInterval(updateTimer,200);if(sideChanged)soundAndVibrate(false);return true}
  function updateTimer(){
   if(!timer)return;
   if(timer.running){timer.remaining=Math.max(0,(timer.endAt-Date.now())/1000);if(timer.remaining<=0)advanceTimer()}
@@ -230,6 +231,7 @@
  function openRoutine(id){if(!routineById(id))return;activeTab='routines';selectedRoutineId=id;selectedId=null;query='';}
  function bind(main,context){
   if(!main||!context)return;
+  alertsEnabled=context.db?.settings?.stretchAlerts!==false;
   requestOfflineWarm();
   main.querySelectorAll('[data-stretch-tab]').forEach(button=>button.onclick=()=>{activeTab=button.dataset.stretchTab;selectedId=null;selectedRoutineId=null;context.render()});
   main.querySelectorAll('[data-stretch-routine]').forEach(button=>button.onclick=()=>{selectedRoutineId=button.dataset.stretchRoutine;context.render()});
