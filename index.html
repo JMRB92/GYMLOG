@@ -35,6 +35,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const now=()=>new Date().toISOString();
 function readStored(key){try{return localStorage.getItem(key)}catch(e){return null}}
 const exerciseFavoritesKey='gymlog_exercise_favorites_v1';
+const protectedRoutineOverlayKey='gymlog_protected_routines_v1';
 function exerciseFavoriteIds(){try{const ids=JSON.parse(readStored(exerciseFavoritesKey)||'[]');return Array.isArray(ids)?ids.filter(id=>typeof id==='string'):[]}catch{return []}}
 function writeStored(key,value){try{localStorage.setItem(key,value);return localStorage.getItem(key)===value}catch(e){return false}}
 function removeStored(key){try{localStorage.removeItem(key);return localStorage.getItem(key)===null}catch(e){return false}}
@@ -310,7 +311,7 @@ function restoreFromTrash(data,kind,id){
  if(index<0||data[key].some(x=>x.id===id))return false;
  data[key].push(data.trash[index].item);data.trash.splice(index,1);return true;
 }
-let persistedRaw=null,recoveryRaw=null,recoveryCandidates=[],storageProblem='',storeConnection=null,storeRevision=0,saveBusy=false,bootReady=false,failedRaw=null,recoveryReadOnly=false,recoveryReadOnlyReason='',saveConflictPending=false,volatileWorkoutSession=false;
+let persistedRaw=null,recoveryRaw=null,recoveryCandidates=[],storageProblem='',storeConnection=null,storeRevision=0,saveBusy=false,bootReady=false,failedRaw=null,recoveryReadOnly=false,recoveryReadOnlyReason='',saveConflictPending=false,volatileWorkoutSession=false,recoveryProtectedBaseline=null;
 function canSaveVolatileWorkout(){return recoveryReadOnly&&volatileWorkoutSession&&(window._startingSession||page==='workout'||page==='timer');}
 function createGymSaveQueue(onPendingChange=()=>{}){
  let tail=Promise.resolve(),pending=0;
@@ -393,6 +394,26 @@ function mergeLegacyGymData(target,source){
  if(!target.lastDay&&source?.lastDay)target.lastDay=source.lastDay;
  return added;
 }
+function applyProtectedRoutineOverlay(){
+ const raw=readStored(protectedRoutineOverlayKey);if(!raw)return;
+ try{
+  const routines=JSON.parse(raw);
+  if(!Array.isArray(routines)||routines.some(r=>!r||typeof r.id!=='string'||r.isTemplate===true))throw Error('Formato de rutinas protegidas no válido');
+  const templates=db.routines.filter(r=>r.isTemplate);
+  const candidate=validateGymData(JSON.stringify({...db,routines:[...templates,...routines]}));
+  db.routines=candidate.routines;
+ }catch(error){console.warn('No se ha aplicado el espacio aislado de rutinas:',error)}
+}
+function saveProtectedRoutineOverlay(){
+ if(!recoveryReadOnly||!recoveryProtectedBaseline)return false;
+ const snapshot=JSON.stringify({...db,routines:[],activeSession:null,restTimer:null,lastRoutine:null,lastDay:null});
+ if(snapshot!==recoveryProtectedBaseline)return false;
+ try{
+  const templates=db.routines.filter(r=>r.isTemplate),routines=db.routines.filter(r=>!r.isTemplate);
+  const candidate=validateGymData(JSON.stringify({...db,routines:[...templates,...routines]}));
+  return writeStored(protectedRoutineOverlayKey,JSON.stringify(candidate.routines.filter(r=>!r.isTemplate)));
+ }catch(error){console.warn('No se pudieron guardar las rutinas en el espacio aislado:',error);return false}
+}
 async function load(){
  let legacyRaw=null;
  try{legacyRaw=readLegacyGymData(localStorage)}catch(e){}
@@ -413,6 +434,7 @@ async function load(){
    if(legacyRaw===null)seed();else db=validateGymData(legacyRaw);
   }
   normalizeDatabase({legacyActiveFallback:!db.routines.some(r=>typeof r.active==='boolean')});
+  applyProtectedRoutineOverlay();
   if(!Array.isArray(db.trash))db.trash=[];
   Object.assign(timer,timerFromRecord(db.restTimer));timer.open=!!db.restTimer?.open||timer.running;timer.hidden=!!db.restTimer?.hidden;
   const indexedBackups=recoveryCandidates.filter(item=>item.key==='before-release-v3'||/^backup-\d+$/.test(item.key));
@@ -427,7 +449,7 @@ async function load(){
    if(richer.length){
     recoveryReadOnly=true;
     recoveryReadOnlyReason='Modo de consulta protegido: una o más copias internas parecen contener registros que no están en current. No se ha restaurado ni modificado ninguna copia.';
-    persistedRaw=existing.raw;
+    persistedRaw=existing.raw;recoveryProtectedBaseline=JSON.stringify({...db,routines:[],activeSession:null,restTimer:null,lastRoutine:null,lastDay:null});
     installRecoveryReadOnlyGuards(storeConnection);
     return true;
    }
@@ -435,7 +457,7 @@ async function load(){
   if(legacyRaw!==null){
    recoveryReadOnly=true;
    recoveryReadOnlyReason='Modo de consulta protegido: se han detectado datos legacy en LocalStorage o SessionStorage. Se conservan como candidato independiente; no se fusionan, migran ni sobrescriben.';
-   persistedRaw=existing?.raw??null;
+   persistedRaw=existing?.raw??null;recoveryProtectedBaseline=JSON.stringify({...db,routines:[],activeSession:null,restTimer:null,lastRoutine:null,lastDay:null});
    installRecoveryReadOnlyGuards(storeConnection);
    return true;
   }
@@ -453,13 +475,13 @@ async function load(){
 async function save(backup=false,releaseSnapshot=undefined,{blockUI=false}={}){
  const perfStarted=performance.now();
  assertGymStorageScope();
- if(recoveryReadOnly){showRecoveryReadOnlyBanner();if(canSaveVolatileWorkout())return true;return false;}
+ if(recoveryReadOnly){showRecoveryReadOnlyBanner();if(saveProtectedRoutineOverlay())return true;if(canSaveVolatileWorkout())return true;return false;}
  if(saveConflictPending){failedRaw=JSON.stringify(db);showGymSaveProblem(storageProblem||'Hay cambios simultáneos sin resolver. Descarga una copia antes de cerrar.',failedRaw);return true;}
  return gymSaveQueue.enqueue(async()=>{
   const wasInert=document.body.inert;
   if(blockUI)document.body.inert=true;
   try{
-   if(recoveryReadOnly){showRecoveryReadOnlyBanner();if(canSaveVolatileWorkout())return true;return false;}
+   if(recoveryReadOnly){showRecoveryReadOnlyBanner();if(saveProtectedRoutineOverlay())return true;if(canSaveVolatileWorkout())return true;return false;}
    if(saveConflictPending){failedRaw=JSON.stringify(db);showGymSaveProblem(storageProblem||'Hay cambios simultáneos sin resolver. Descarga una copia antes de cerrar.',failedRaw);return true;}
    if(!Array.isArray(db.trash))db.trash=[];
    db.restTimer={running:timer.running,end:timer.end,remaining:getRemaining(),duration:timer.duration,open:!!timer.open,hidden:!!timer.hidden,paused:!!timer.paused};
@@ -493,7 +515,7 @@ async function save(backup=false,releaseSnapshot=undefined,{blockUI=false}={}){
     showGymSaveProblem(storageProblem,failedRaw);return true;
    }
    db=validateGymData(result.raw);
-   storeRevision=result.revision;persistedRaw=result.raw;failedRaw=null;storageProblem='';saveConflictPending=false;
+   storeRevision=result.revision;persistedRaw=result.raw;removeStored(protectedRoutineOverlayKey);failedRaw=null;storageProblem='';saveConflictPending=false;
    if(concurrentMerge&&bootReady)render();
    document.getElementById('saveProblemBanner')?.remove();return true;
   }catch(e){
@@ -1389,7 +1411,7 @@ async function downloadStorageDiagnostic(){
  finally{if(button){button.disabled=false;button.textContent='Diagnóstico y exportación de almacenamiento'}}
 }
 function backupPanelView(){return `<div class="card" id="backupPanel"><div class="subtitle">Copias de seguridad</div><details><summary>¿Cómo funcionan las copias?</summary><p class="muted small">Después de guardar una rutina o terminar un entrenamiento, GYM LOG puede sugerirte descargar una copia local. Puedes silenciar el aviso una semana o para siempre. Los datos se guardan en este dispositivo. Las copias son responsabilidad tuya; borrar los datos del navegador puede eliminarlos.</p></details><div class="actions"><button data-action="backup">Descargar copia de seguridad</button><button class="secondary" data-action="backup-pre-release">Descargar copia anterior a GYM LOG 3.0</button><button class="secondary" data-action="storage-diagnostic">Diagnóstico y exportación de almacenamiento</button><button class="secondary" data-action="restore">Restaurar copia de seguridad</button><input id="restoreFile" type="file" accept=".json,.gymlog,application/json" class="hidden"></div><details><summary>Otros formatos de copia</summary><div class="actions"><button class="secondary" data-action="backup-private">Copia cifrada (privada)</button><button class="secondary" data-action="backup-no-photos">Copia sin fotografías</button></div></details>${recoveryToolsView()}<hr class="hr"><button class="ghost" data-action="export-all-routines">Exportar rutinas</button></div>`}
-function exchangeView(){const routines=[...(db.routines||[])].filter(r=>r&&r.id).sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'es'));return '<div class="title">Mis datos</div>'+(recoveryReadOnly?'<div class="card gl-protected-data"><h3>Consulta protegida</h3><p>El modo protegido se activa porque las copias internas contienen posibles registros adicionales. No se restauran ni sobrescriben automáticamente.</p><ul><li><strong>Bloqueado:</strong> importar copias completas y guardar cambios permanentes en rutinas, historial o copias internas.</li><li><strong>Permitido:</strong> consultar datos, iniciar entrenamientos temporales en memoria, registrar agua y guardar favoritos de Ejercicios.</li><li>Los entrenamientos temporales se pierden al cerrar o recargar. Agua y favoritos se guardan por separado en el almacenamiento local.</li></ul></div>':'')+'<div class="card"><h3>Exportar todos mis datos</h3><p class="small muted">Descarga un archivo completo con tus rutinas, entrenamientos, sesiones, ejercicios, series, repeticiones, cargas, fechas, ajustes y demás información guardada. No modifica los datos de este dispositivo.</p><button data-action="export-all-data">Exportar todos mis datos</button></div><div class="card"><h3>Importar copia completa</h3><p class="small muted">Añade registros nuevos de una copia JSON de GYM LOG. No reemplaza ni modifica registros existentes ni copias internas. No está disponible en modo de consulta protegida.</p><button class="secondary" data-action="import-full-backup">Importar copia completa</button><input id="fullBackupImportFile" type="file" accept=".json,.gymlog,application/json" class="hidden"></div><div class="card"><h3>Exportar una rutina</h3><p class="small muted">Selecciona una rutina para descargarla completa, con sus días, ejercicios, objetivos y datos de catálogo asociados.</p><label for="routineExportSelect">Rutina</label><select id="routineExportSelect" '+(routines.length?'':'disabled')+'>'+(routines.length?routines.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name||'Rutina sin nombre')+'</option>').join(''):'<option value="">No hay rutinas disponibles</option>')+'</select><button data-action="export-one-routine" '+(routines.length?'':'disabled')+'>Exportar una rutina</button></div>'}
+function exchangeView(){const routines=[...(db.routines||[])].filter(r=>r&&r.id).sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'es'));return '<div class="title">Mis datos</div>'+(recoveryReadOnly?'<div class="card gl-protected-data"><h3>Consulta protegida</h3><p>El modo protegido se activa porque las copias internas contienen posibles registros adicionales. No se restauran ni sobrescriben automáticamente.</p><ul><li><strong>Bloqueado:</strong> importar copias completas y guardar cambios permanentes en rutinas, historial o copias internas.</li><li><strong>Permitido:</strong> consultar datos, crear y editar rutinas en un espacio local aislado, iniciar entrenamientos temporales en memoria, registrar agua y guardar favoritos/fijados.</li><li>Las rutinas nuevas se guardan fuera de current y de las copias internas; los entrenamientos temporales se pierden al cerrar o recargar. Agua y favoritos se guardan por separado en el almacenamiento local.</li></ul></div>':'')+'<div class="card"><h3>Exportar todos mis datos</h3><p class="small muted">Descarga un archivo completo con tus rutinas, entrenamientos, sesiones, ejercicios, series, repeticiones, cargas, fechas, ajustes y demás información guardada. No modifica los datos de este dispositivo.</p><button data-action="export-all-data">Exportar todos mis datos</button></div><div class="card"><h3>Importar copia completa</h3><p class="small muted">Añade registros nuevos de una copia JSON de GYM LOG. No reemplaza ni modifica registros existentes ni copias internas. No está disponible en modo de consulta protegida.</p><button class="secondary" data-action="import-full-backup">Importar copia completa</button><input id="fullBackupImportFile" type="file" accept=".json,.gymlog,application/json" class="hidden"></div><div class="card"><h3>Exportar una rutina</h3><p class="small muted">Selecciona una rutina para descargarla completa, con sus días, ejercicios, objetivos y datos de catálogo asociados.</p><label for="routineExportSelect">Rutina</label><select id="routineExportSelect" '+(routines.length?'':'disabled')+'>'+(routines.length?routines.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name||'Rutina sin nombre')+'</option>').join(''):'<option value="">No hay rutinas disponibles</option>')+'</select><button data-action="export-one-routine" '+(routines.length?'':'disabled')+'>Exportar una rutina</button></div>'}
 function bodyChart(){const key=window.glBodyMetric||'weight',rows=GymPersonal.measurementSeries(db.measurements,key),label=key==='lean'?'Masa libre de grasa estimada (kg)':GymPersonal.fields.find(x=>x[0]===key)[1],points=GymPersonal.bodyPoints(rows);return '<div class="card"><h3>Gráfica corporal</h3><label>Medida <select id="bodyMetric">'+[...GymPersonal.fields,['lean','Masa libre de grasa estimada (kg)']].map(([k,n])=>'<option value="'+k+'" '+(k===key?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'+(rows.length?'<svg viewBox="0 0 600 145" style="width:100%" role="img" aria-label="'+esc(label)+' por fecha"><polyline fill="none" stroke="#d6aa22" stroke-width="3" points="'+points.map(x=>x.join(',')).join(' ')+'"/>'+points.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#d6aa22"><title>'+esc(rows[i].date+' · '+rows[i].value)+'</title></circle>').join('')+'</svg><p>'+esc(rows[0].date)+' · '+rows[0].value+' → '+esc(rows.at(-1).date)+' · '+rows.at(-1).value+' ('+esc(label)+')</p>':'<p>Sin medidas para esta gráfica.</p>')+'</div>'}
 function photoCompare(){const photos=[...(db.photos||[])].sort((a,b)=>b.date.localeCompare(a.date));if(photos.length<2)return '';const a=photos.find(x=>x.id===window.glPhotoA)||photos[0],b=photos.find(x=>x.id===window.glPhotoB)||photos.find(x=>x.id!==a.id&&x.view===a.view)||photos.find(x=>x.id!==a.id);const option=x=>photos.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===x.id?'selected':'')+'>'+esc(p.date+' · '+({front:'Frontal',side:'Lateral',back:'Posterior'}[p.view]||p.view))+'</option>').join(''),pic=x=>'<img alt="Foto de evolución '+esc(x.date)+'" class="gl-photo-comparison" loading="lazy" src="'+esc(GymPersonal.photo(x.id,x.date,x.view,x.data).data)+'">';return '<div class="card"><h3>Comparar fotografías</h3><p class="small muted">Elige dos fechas. Para comparar, utiliza la misma postura e iluminación.</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><div><label>Foto A <select id="photoA">'+option(a)+'</select></label>'+pic(a)+'</div><div><label>Foto B <select id="photoB">'+option(b)+'</select></label>'+pic(b)+'</div></div></div>'}
 function bodyGoalView(){const w=GymPersonal.weeklyWeight(db.measurements),goal=db.settings.bodyWeightGoal??'',s=GymPersonal.measurementSeries(db.measurements,'weight'),last=s.at(-1)?.value;return '<div class="card"><h3>Objetivo de peso</h3><label>Objetivo personal (kg, opcional) <input id="bodyWeightGoal" type="number" min="20" max="500" step=".1" value="'+esc(goal)+'"></label><button data-action="body-goal-save">Guardar objetivo</button><p>Media esta semana: '+(w.current??'—')+' kg · Semana anterior: '+(w.previous??'—')+' kg</p>'+(goal!==''&&last!=null?'<p>Último registro: '+last+' kg · Diferencia respecto al objetivo: '+Math.round((last-goal)*100)/100+' kg</p>':'')+'<p class="small muted">Objetivo introducido por el usuario, no una recomendación de peso.</p></div>'}
