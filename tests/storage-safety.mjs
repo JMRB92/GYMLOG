@@ -45,7 +45,9 @@ async function runTests(html){
  const legacyData={...fixture,sessions:[...fixture.sessions,{id:'legacy-session',status:'completed',exercises:[]}]};
  const legacyRaw=JSON.stringify(legacyData),beforeDb=sim.snapshot();
  let legacyHarness=harness(sim,legacyRaw),legacyBefore=legacyHarness.localStorage.snapshot();
- check('Datos legacy detectados sin migrarse a IndexedDB',await legacyHarness.app.load()&&legacyHarness.app.readOnly&&!JSON.parse(sim.raw('current').raw).sessions.some(x=>x.id==='legacy-session')&&sim.snapshot()===beforeDb);
+ const legacyLoaded=await legacyHarness.app.load(),legacyReadOnly=legacyHarness.app.readOnly,legacyCurrentIntact=!JSON.parse(sim.raw('current').raw).sessions.some(x=>x.id==='legacy-session'),legacyDbIntact=sim.snapshot()===beforeDb;
+ if(!(legacyLoaded&&legacyReadOnly&&legacyCurrentIntact&&legacyDbIntact))console.log('Diagnóstico legacy protegido',{legacyLoaded,legacyReadOnly,legacyCurrentIntact,legacyDbIntact,problem:legacyHarness.app.problem});
+ check('Datos legacy detectados sin migrarse a IndexedDB',legacyLoaded&&legacyReadOnly&&legacyCurrentIntact&&legacyDbIntact);
  const sessionOnly=harness(sim,null,legacyRaw),sessionBefore=sessionOnly.sessionStorage.snapshot(),sessionDbBefore=sim.snapshot();
  check('Datos legacy en SessionStorage tampoco se migran',await sessionOnly.app.load()&&sessionOnly.app.readOnly&&sessionOnly.sessionStorage.getItem('gymlog_db')===legacyRaw&&sessionOnly.sessionStorage.snapshot()===sessionBefore&&sim.snapshot()===sessionDbBefore);
 
