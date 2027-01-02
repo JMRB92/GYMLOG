@@ -337,13 +337,33 @@ function updateGymSaveStatus(pending){
  if(status)status.textContent=pending>1?'Guardando de forma segura… ('+pending+' pendientes)':'Guardando de forma segura…';
 }
 const gymSaveQueue=createGymSaveQueue(pending=>{saveBusy=pending>0;updateGymSaveStatus(pending)});
+function protectedStorageWriteAllowed(storage,method,args){
+ if(method!=='setItem')return false;
+ try{
+  if(storage!==window.localStorage)return false;
+  const key=String(args[0]??''),raw=String(args[1]??'');
+  if(key==='gymlog_nutrition_v3_alpha_meta'){
+   const current=JSON.parse(storage.getItem(key)||'{"target":null,"water":{}}'),next=JSON.parse(raw);
+   if(!validNutritionMeta(current)||!validNutritionMeta(next)||current.target!==next.target)return false;
+   const strip=value=>{const{water,waterTargetMl,...other}=value;return other};
+   return JSON.stringify(strip(current))===JSON.stringify(strip(next));
+  }
+  if(key==='gymlog_exercise_favorites_v1'||key==='gymlog_stretching_favorites_v1'){
+   const ids=JSON.parse(raw);return Array.isArray(ids)&&ids.every(id=>typeof id==='string');
+  }
+  if(key==='gymlog_protected_routines_v1'){
+   const routines=JSON.parse(raw);return Array.isArray(routines)&&routines.every(r=>r&&typeof r.id==='string'&&r.isTemplate!==true);
+  }
+ }catch(error){return false}
+ return false;
+}
 function installRecoveryReadOnlyGuards(connection){
- const deny=()=>{throw Error('GYM LOG está en modo de recuperación de solo lectura. No se permiten escrituras en el almacenamiento local.')};
+ const deny=()=>{throw Error('GYM LOG está en modo de recuperación de solo lectura. No se permiten escrituras no autorizadas en el almacenamiento local.')};
  if(typeof Storage!=='undefined'){
   for(const method of ['setItem','removeItem','clear']){
    const original=Storage.prototype[method];
    if(typeof original!=='function'||original.__gymlogReadOnlyGuard)continue;
-   const guarded=function(...args){if(recoveryReadOnly)deny();return original.apply(this,args)};
+   const guarded=function(...args){if(recoveryReadOnly&&!protectedStorageWriteAllowed(this,method,args))deny();return original.apply(this,args)};
    Object.defineProperty(guarded,'__gymlogReadOnlyGuard',{value:true});
    Object.defineProperty(Storage.prototype,method,{configurable:true,writable:true,value:guarded});
   }
