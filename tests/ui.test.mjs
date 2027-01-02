@@ -45,6 +45,7 @@ test('Biblioteca y selectores: mapa sincronizado y resultados paginados',()=>{
  assert.match(bind,/window\.glLibraryMuscle=mid/);
  assert.match(bind,/muscleSelect\.onchange/);
  assert.match(bind,/aria-pressed/);
+ assert.match(html,/\$\$\('\.tamadu-body \[data-muscle\]'\)\.forEach/,'El mapa anatómico debe usar el selector múltiple seguro en todas las vistas');
  const pickerStart=html.indexOf('function chooseExercise('),pickerEnd=html.indexOf('function editExercise(',pickerStart);
  const picker=html.slice(pickerStart,pickerEnd);
  assert.match(picker,/const limit=24/);
