@@ -31,3 +31,28 @@ test('marcar una serie comunica el error de validación sin completar ni guardar
  assert.ok(action.indexOf('if(error)')<action.indexOf('set.completed=!done'),'La validación debe ocurrir antes de cambiar el estado de la serie');
  assert.ok(action.indexOf('if(error)')<action.indexOf('await save()'),'La validación debe ocurrir antes de guardar');
 });
+
+test('Biblioteca y selectores: mapa sincronizado y resultados paginados',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const muscleStart=html.indexOf('function libraryMuscles()'),muscleEnd=html.indexOf('function libraryView()',muscleStart);
+ assert.ok(muscleStart>=0&&muscleEnd>muscleStart);
+ const map=html.slice(muscleStart,muscleEnd);
+ assert.match(map,/id="libMuscleSelect"/);
+ assert.match(map,/tamaduMuscleLabels/);
+ const bindStart=html.indexOf("$$\('.tamadu-body [data-muscle]'"),bindEnd=html.indexOf("const equipment=\$('#libEquipment')",bindStart);
+ assert.ok(bindStart>=0&&bindEnd>bindStart);
+ const bind=html.slice(bindStart,bindEnd);
+ assert.match(bind,/window\.glLibraryMuscle=mid/);
+ assert.match(bind,/muscleSelect\.onchange/);
+ assert.match(bind,/aria-pressed/);
+ const pickerStart=html.indexOf('function chooseExercise('),pickerEnd=html.indexOf('function editExercise(',pickerStart);
+ const picker=html.slice(pickerStart,pickerEnd);
+ assert.match(picker,/const limit=24/);
+ assert.match(picker,/data-pick-page/);
+ assert.doesNotMatch(picker,/slice\(0,500\)/);
+ const replaceStart=html.indexOf('function openSessionReplaceModal('),replaceEnd=html.indexOf('function openSetTech(',replaceStart);
+ const replace=html.slice(replaceStart,replaceEnd);
+ assert.match(replace,/replaceLimit=24/);
+ assert.match(replace,/data-replace-page/);
+ assert.doesNotMatch(replace,/slice\(0,150\)/);
+});
