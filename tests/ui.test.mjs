@@ -57,3 +57,59 @@ test('Biblioteca y selectores: mapa sincronizado y resultados paginados',()=>{
  assert.match(replace,/data-replace-page/);
  assert.doesNotMatch(replace,/slice\(0,150\)/);
 });
+
+
+test('Agua: objetivo diario, porcentaje, historial de siete días y racha',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(html,/waterTargetMl/);
+ assert.match(html,/data-water-percent/);
+ assert.match(html,/data-water-progress/);
+ assert.match(html,/data-water-days/);
+ assert.match(html,/Racha actual:/);
+ assert.match(html,/waterTargetMl===undefined\|\|Number\.isInteger\(meta\.waterTargetMl\)/);
+});
+
+test('Calendario distingue días pasados sin entrenar y días futuros',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(html,/const missed=d<today&&!sessions\.length&&!planned\.length/);
+ assert.match(html,/missed\?'missed'/);
+ assert.match(html,/future\?'future'/);
+ assert.match(html,/Pasado sin entrenar/);
+});
+
+test('Más ofrece accesos directos a ayuda y privacidad',()=>{
+ const source=readFileSync(new URL('../js/ui.js',import.meta.url),'utf8');
+ assert.match(source,/\['academy','Ayuda y guías','library'\]/);
+ assert.match(source,/data-action="show-privacy">Privacidad/);
+});
+
+test('Favoritos de Ejercicios se guardan por separado y pueden filtrarse',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(html,/gymlog_exercise_favorites_v1/);
+ assert.match(html,/data-action="exercise-favorite"/);
+ assert.match(html,/data-action="toggle-exercise-favorites"/);
+ assert.match(html,/favoritesOnly\|\|favIds\.has\(e\.id\)/);
+ assert.match(html,/writeStored\(exerciseFavoritesKey,JSON\.stringify\(next\)\)/);
+});
+
+test('Avisos de Estiramientos configurables y solo al cambiar de lado',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const stretching=readFileSync(new URL('../js/stretching.js',import.meta.url),'utf8');
+ assert.match(html,/id="stretchAlerts"/);
+ assert.match(html,/db\.settings\.stretchAlerts=\$\('#stretchAlerts'\)\.checked/);
+ assert.match(stretching,/alertsEnabled=context\.db\?\.settings\?\.stretchAlerts!==false/);
+ assert.match(stretching,/sideChanged=next\.id===previousId&&next\.phase!==previousPhase/);
+ assert.match(stretching,/if\(sideChanged\)soundAndVibrate\(false\)/);
+});
+
+test('La vista previa de rutina PRO mantiene los ejercicios bloqueados sin exponer prescripciones',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const start=html.indexOf('function viewTemplate('),end=html.indexOf('// Lector XLSX',start);
+ assert.ok(start>=0&&end>start);
+ const view=html.slice(start,end);
+ assert.match(view,/Vista previa de GYM LOG PRO/);
+ assert.match(view,/Contenido PRO/);
+ assert.match(view,/Ver activación PRO/);
+ assert.match(view,/locked\?/);
+ assert.match(html,/La descarga PDF de progreso está disponible gratis y no requiere PRO/);
+});
