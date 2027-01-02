@@ -147,7 +147,7 @@ test('v3.016: guardar una mutación de entrenamiento protegido solo confirma mem
  const saveStart=script.indexOf('async function save('),saveEnd=script.indexOf('function showGymSaveProblem(',saveStart);
  const saveSource=script.slice(saveStart,saveEnd);
  assert.match(script,/function canSaveVolatileWorkout\(\)\{return recoveryReadOnly&&volatileWorkoutSession&&\(window\._startingSession\|\|page==='workout'\|\|page==='timer'\);\}/);
- assert.match(saveSource,/if\(recoveryReadOnly\)\{showRecoveryReadOnlyBanner\(\);if\(canSaveVolatileWorkout\(\)\)return true;return false;\}/);
+ assert.match(saveSource,/if\(recoveryReadOnly\)\{showRecoveryReadOnlyBanner\(\);if\(saveProtectedRoutineOverlay\(\)\)return true;if\(canSaveVolatileWorkout\(\)\)return true;return false;\}/);
  assert.ok(saveSource.indexOf('canSaveVolatileWorkout()')<saveSource.indexOf('gymSaveQueue.enqueue'));
  assert.ok(saveSource.includes('return false;'),'Las escrituras fuera del entrenamiento volátil deben seguir bloqueadas.');
  assert.ok(script.includes('if(!await save()){db.activeSession=previousSession'));
@@ -238,7 +238,7 @@ test('v3.016: navegación móvil muestra siete destinos sin scroll horizontal',(
 test('v3.016: la protección de escritura y el inventario de copias siguen intactos',()=>{
  const saveStart=script.indexOf('async function save('),saveEnd=script.indexOf('function showGymSaveProblem(',saveStart);
  const saveSource=script.slice(saveStart,saveEnd);
- assert.match(saveSource,/if\(recoveryReadOnly\)\{showRecoveryReadOnlyBanner\(\);if\(canSaveVolatileWorkout\(\)\)return true;return false;\}/);
+ assert.match(saveSource,/if\(recoveryReadOnly\)\{showRecoveryReadOnlyBanner\(\);if\(saveProtectedRoutineOverlay\(\)\)return true;if\(canSaveVolatileWorkout\(\)\)return true;return false;\}/);
  for(const key of ['current','backup-0','backup-1','backup-2','backup-3','backup-4','before-release-v3'])assert.ok(script.includes("'"+key+"'"));
  assert.ok(!script.includes('indexedDB.deleteDatabase('));
  assert.ok(!script.includes('localStorage.clear('));
