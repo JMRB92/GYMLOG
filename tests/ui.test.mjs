@@ -113,3 +113,32 @@ test('La vista previa de rutina PRO mantiene los ejercicios bloqueados sin expon
  assert.match(view,/locked\?/);
  assert.match(html,/La descarga PDF de progreso está disponible gratis y no requiere PRO/);
 });
+
+
+test('Consulta protegida: rutinas en espacio aislado sin escribir current ni copias internas',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(html,/gymlog_protected_routines_v1/);
+ assert.match(html,/function applyProtectedRoutineOverlay\(/);
+ assert.match(html,/function saveProtectedRoutineOverlay\(/);
+ assert.match(html,/if\(saveProtectedRoutineOverlay\(\)\)return true/);
+ assert.match(html,/recoveryProtectedBaseline=JSON\.stringify/);
+ assert.match(html,/crear y editar rutinas en un espacio local aislado/);
+ assert.match(html,/separado de current y de las copias internas/);
+ const saver=html.slice(html.indexOf('function saveProtectedRoutineOverlay'),html.indexOf('async function load()',html.indexOf('function saveProtectedRoutineOverlay')));
+ assert.match(saver,/writeStored\(protectedRoutineOverlayKey/);
+ assert.doesNotMatch(saver,/commitGymState|storeConnection\.transaction/);
+});
+
+test('Estiramientos fijados se guardan en clave aislada y funcionan en consulta protegida',()=>{
+ const source=readFileSync(new URL('../js/stretching.js',import.meta.url),'utf8');
+ assert.match(source,/gymlog_stretching_favorites_v1/);
+ assert.match(source,/if\(!context\.recoveryReadOnly&&!await context\.save/);
+ assert.match(source,/context\.db\.settings\.stretchingFavorites=current/);
+});
+
+test('Mis datos explica con precisión los permisos de consulta protegida',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(html,/Permitido:<\/strong> consultar datos, crear y editar rutinas en un espacio local aislado/);
+ assert.match(html,/iniciar entrenamientos temporales en memoria, registrar agua y guardar favoritos\/fijados/);
+ assert.match(html,/La importación y los cambios permanentes del historial y las copias internas están bloqueados/);
+});
