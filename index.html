@@ -311,7 +311,7 @@ function restoreFromTrash(data,kind,id){
  if(index<0||data[key].some(x=>x.id===id))return false;
  data[key].push(data.trash[index].item);data.trash.splice(index,1);return true;
 }
-let persistedRaw=null,recoveryRaw=null,recoveryCandidates=[],storageProblem='',storeConnection=null,storeRevision=0,saveBusy=false,bootReady=false,failedRaw=null,recoveryReadOnly=false,recoveryReadOnlyReason='',saveConflictPending=false,volatileWorkoutSession=false,recoveryProtectedBaseline=null;
+let persistedRaw=null,recoveryRaw=null,recoveryCandidates=[],storageProblem='',storeConnection=null,storeRevision=0,saveBusy=false,bootReady=false,failedRaw=null,recoveryReadOnly=false,recoveryReadOnlyReason='',saveConflictPending=false,volatileWorkoutSession=false,recoveryProtectedBaseline=null,recoveryProtectedRoutinesBaseline=null;
 function canSaveVolatileWorkout(){return recoveryReadOnly&&volatileWorkoutSession&&(window._startingSession||page==='workout'||page==='timer');}
 function createGymSaveQueue(onPendingChange=()=>{}){
  let tail=Promise.resolve(),pending=0;
@@ -425,7 +425,8 @@ function applyProtectedRoutineOverlay(){
  }catch(error){console?.warn?.('No se ha aplicado el espacio aislado de rutinas:',error)}
 }
 function saveProtectedRoutineOverlay(){
- if(!recoveryReadOnly||!recoveryProtectedBaseline)return false;
+ if(!recoveryReadOnly||!recoveryProtectedBaseline||!recoveryProtectedRoutinesBaseline)return false;
+ if(JSON.stringify(db.routines)===recoveryProtectedRoutinesBaseline)return false;
  const snapshot=JSON.stringify({...db,routines:[],activeSession:null,restTimer:null,lastRoutine:null,lastDay:null});
  if(snapshot!==recoveryProtectedBaseline)return false;
  try{
@@ -469,7 +470,7 @@ async function load(){
    if(richer.length){
     recoveryReadOnly=true;
     recoveryReadOnlyReason='Modo de consulta protegido: una o más copias internas parecen contener registros que no están en current. No se ha restaurado ni modificado ninguna copia.';
-    persistedRaw=existing.raw;recoveryProtectedBaseline=JSON.stringify({...db,routines:[],activeSession:null,restTimer:null,lastRoutine:null,lastDay:null});
+    persistedRaw=existing.raw;recoveryProtectedBaseline=JSON.stringify({...db,routines:[],activeSession:null,restTimer:null,lastRoutine:null,lastDay:null});recoveryProtectedRoutinesBaseline=JSON.stringify(db.routines);
     installRecoveryReadOnlyGuards(storeConnection);
     return true;
    }
@@ -477,7 +478,7 @@ async function load(){
   if(legacyRaw!==null){
    recoveryReadOnly=true;
    recoveryReadOnlyReason='Modo de consulta protegido: se han detectado datos legacy en LocalStorage o SessionStorage. Se conservan como candidato independiente; no se fusionan, migran ni sobrescriben.';
-   persistedRaw=existing?.raw??null;recoveryProtectedBaseline=JSON.stringify({...db,routines:[],activeSession:null,restTimer:null,lastRoutine:null,lastDay:null});
+   persistedRaw=existing?.raw??null;recoveryProtectedBaseline=JSON.stringify({...db,routines:[],activeSession:null,restTimer:null,lastRoutine:null,lastDay:null});recoveryProtectedRoutinesBaseline=JSON.stringify(db.routines);
    installRecoveryReadOnlyGuards(storeConnection);
    return true;
   }
