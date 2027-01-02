@@ -218,12 +218,14 @@
   const previous=pinnedIds(context.db),current=previous.slice(),index=current.indexOf(id);
   if(index>=0)current.splice(index,1);else if(byId(id))current.push(id);
   try{root.localStorage?.setItem('gymlog_stretching_favorites_v1',JSON.stringify(current));if(root.localStorage?.getItem('gymlog_stretching_favorites_v1')!==JSON.stringify(current))throw Error('No se pudo guardar el favorito.')}catch(error){return}
-  const priorSetting=context.db.settings.stretchingFavorites;
-  context.db.settings.stretchingFavorites=current;
-  if(!context.recoveryReadOnly&&!await context.save(false,undefined,{blockUI:false})){
-   context.db.settings.stretchingFavorites=priorSetting;
-   try{root.localStorage?.setItem('gymlog_stretching_favorites_v1',JSON.stringify(previous))}catch(e){}
-   return;
+  if(!context.recoveryReadOnly){
+   const priorSetting=context.db.settings.stretchingFavorites;
+   context.db.settings.stretchingFavorites=current;
+   if(!await context.save(false,undefined,{blockUI:false})){
+    context.db.settings.stretchingFavorites=priorSetting;
+    try{root.localStorage?.setItem('gymlog_stretching_favorites_v1',JSON.stringify(previous))}catch(e){}
+    return;
+   }
   }
   context.render();
  }
