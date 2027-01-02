@@ -278,7 +278,7 @@ test('v3.016: el guardado real en modo protegido no escribe historial antes ni d
   setTimeout(){},
   requestIdleCallback:null
  };
- const save=vm.runInNewContext('(()=>{'+guardSource+';'+saveSource+';return save})()',context);
+ const save=vm.runInNewContext('(()=>{'+guardSource+';const saveProtectedRoutineOverlay=()=>false;'+saveSource+';return save})()',context);
  assert.equal(await save(),true,'La sesión temporal activa puede seguir siendo volátil');
  const handlerStart=script.indexOf('let controllerReloaded=false;navigator.serviceWorker.addEventListener');
  const handlerEnd=script.indexOf('let registrationPromise=null,lastUpdateCheck=0;',handlerStart);
